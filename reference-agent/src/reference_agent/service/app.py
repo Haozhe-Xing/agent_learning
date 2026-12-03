@@ -2,7 +2,7 @@
 
 Key honesty fix vs. the old book draft: `/chat` returns the **real** agent
 output (or an error), never a hard-coded "这是 Agent 的回复" string.
-`/stream` streams the real answer token-by-token over SSE.
+`/stream` replays the completed answer in text chunks using SSE.
 """
 
 from __future__ import annotations
@@ -63,7 +63,8 @@ def stream(req: ChatRequest):
     answer = _build_agent().run(req.message)
 
     def event_gen():
-        for token in answer.split(" "):
-            yield f"data: {json.dumps({'token': token + ' '}, ensure_ascii=False)}\n\n"
+        for start in range(0, len(answer), 32):
+            chunk = answer[start:start + 32]
+            yield f"data: {json.dumps({'token': chunk}, ensure_ascii=False)}\n\n"
 
     return StreamingResponse(event_gen(), media_type="text/event-stream")

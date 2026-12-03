@@ -17,13 +17,19 @@
 
 ![hello_agent 项目结构](../svg/chapter_setup_04_project_structure.svg)
 
+从仓库根目录开始，使用 Python 3.10 或更高版本，激活虚拟环境，再安装共用计算器与本节所需的库。将下方三个 Python 代码块分别保存为同一目录下的 `tools.py`、`agent.py` 和 `main.py`。启动对话前，在环境变量或本地 `.env` 文件中设置 `OPENAI_API_KEY`。
+
+```bash
+python -m pip install ./reference-agent requests python-dotenv rich
+```
+
 ## 第一步：定义工具
 
 > **这一步解决什么问题**：工具是 Agent 的"手"。在写 Agent 主循环之前，先把"能做什么"定义清楚——每个工具要有 `name`（标识）、`description`（给 LLM 读的说明）和 `run`（实际执行）。`description` 写得好坏直接决定 LLM 会不会在正确时机调用它。
 
 ```python
 # tools.py
-import math
+from reference_agent.tools.calculator import safe_eval
 import datetime
 import requests
 from typing import Annotated
@@ -34,21 +40,7 @@ def calculator(expression: Annotated[str, "数学表达式，如 '2 + 3 * 4'"]) 
     支持基本运算(+,-,*,/)和数学函数(sqrt, pow, sin, cos等)。
     """
     try:
-        # 安全地评估数学表达式
-        # 只允许数学操作，防止代码注入
-        allowed_names = {
-            'sqrt': math.sqrt,
-            'pow': math.pow,
-            'sin': math.sin,
-            'cos': math.cos,
-            'tan': math.tan,
-            'log': math.log,
-            'pi': math.pi,
-            'e': math.e,
-            'abs': abs,
-            'round': round,
-        }
-        result = eval(expression, {"__builtins__": {}}, allowed_names)
+        result = safe_eval(expression)
         return f"计算结果：{expression} = {result}"
     except Exception as e:
         return f"计算错误：{str(e)}"
@@ -401,10 +393,10 @@ Agent：当前时间是下午 2:30，今天是2026年3月12日，星期四。
 │ 工具：calculator          │
 │ 参数：{'expression': '(123 * 456 + 789) / 3'}    │
 ╰──────────────────╯
-工具结果：计算结果：(123 * 456 + 789) / 3 = 18945.0
+工具结果：计算结果：(123 * 456 + 789) / 3 = 18959.0
 
-Agent：计算结果是 18,945。
-具体过程：123 × 456 = 56,088，加上 789 = 56,877，再除以 3 = 18,945。
+Agent：计算结果是 18,959。
+具体过程：123 × 456 = 56,088，加上 789 = 56,877，再除以 3 = 18,959。
 
 你：请查询一下"人工智能"的相关信息
 

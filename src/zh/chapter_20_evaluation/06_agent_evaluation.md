@@ -767,7 +767,7 @@ METR 在 2026 年 11 月的更新中结合 TH1.1 与 TH2，使用人类完成任
 `reference-agent/src/reference_agent/evaluation/harness.py` 提供三个函数：
 
 - `load_samples(path)` —— 从 JSONL 读取固定任务集；
-- `run_case(agent, sample)` —— 跑单个任务并判定 `passed`（基于 `expect_contains` 关键词命中）；
+- `run_case(agent, sample)` —— 跑单个任务并判定 `passed`（将最终数值与 `expected_number` 比较）；
 - `evaluate(agent, samples)` —— 批量跑，返回 `total / passed / pass_rate / results` 的可复现报告。
 
 ```python
@@ -778,29 +778,29 @@ report = evaluate()  # 默认用 FakeProvider，离线即可跑通
 print(report["pass_rate"])  # 例如 1.0
 ```
 
-任务集 `reference-agent/data/eval_samples.jsonl` 每行一个 JSON 对象，schema 固定：
+任务集 `reference-agent/src/reference_agent/evaluation/eval_samples.jsonl` 每行一个 JSON 对象，schema 固定：
 
 ```json
-{"id": "calc_001", "input": "3加5等于几", "expect_contains": ["8"]}
+{"id": "calc_001", "input": "3加5等于几", "expected_number": 8}
 ```
 
 ### 如何本地复现
 
 ```bash
 cd reference-agent
-pip install -e .
-pytest                      # 含 evaluation 测试，离线通过
+python -m pip install -e ".[dev]"
+python -m pytest                      # 含 evaluation 测试，离线通过
 ```
 
-`FakeProvider` 默认离线返回确定性回答，因此 `pass_rate` 是可复现的；接真实模型时设 `AGENT_REAL=1` 并配置 API Key，harness 会自动切换到 `OpenAIProvider`。
+`FakeProvider` 默认离线返回确定性回答，因此 `pass_rate` 是可复现的。要评估真实模型，可配置 `OPENAI_API_KEY`，从 `reference_agent.agent` 导入 `Agent`，从 `reference_agent.provider` 导入 `OpenAIProvider`，再调用 `evaluate(Agent(OpenAIProvider()))`。
 
 ### 设计要点（比"写个类"更重要）
 
 1. **固定任务集 > 临时轨迹**：评估必须基于不随时间漂移的任务集，否则无法做回归对比。每次改动 Prompt / 模型后跑同一份 `eval_samples.jsonl`，看 `pass_rate` 是否下降。
-2. **判定要可执行**：`expect_contains` 是弱判定（关键词命中），生产环境应替换为更强的判定——结构化输出校验、单元测试、或人工标注。
-3. **报告要可复现**：`pass_rate` + 每条 `passed` 标志，可直接作为 CI 质量门禁（见 20.7）。
+2. **核对最终答案**：这些算术用例接受一个数值，例如 `96`、`96.0` 或“计算结果是 96。”。如果预期值为 `96`，回答 `960` 或列出多个候选数字都会判错。其他任务需要单独设计判定规则。
+3. **报告要可复现**：`pass_rate` + 每条 `passed` 标志，可直接作为 CI 质量门禁（见 [20.7 节](./07_ab_testing.md)）。
 
-> 想看"多维度 Agent-as-Judge 评分"如何落到真实代码：第 16 章 `examples/dev_team/` 的 `reviewer` 节点用结构化输出做质量判定，同样遵循"判定可执行、报告可复现"的原则。
+> 想看"多维度 Agent-as-Judge 评分"如何落到真实代码：[18.5 节](../chapter_18_multi_agent/05_practice_dev_team.md)中 `examples/dev_team/` 的 `reviewer` 节点用结构化输出做质量判定，同样遵循"判定可执行、报告可复现"的原则。
 
 
 ---

@@ -22,11 +22,10 @@ reference-agent/
 │   ├── tools/             # Tool 基类 + CalculatorTool + SearchTool
 │   ├── agent.py           # 最小 ReAct 循环，真实执行工具
 │   ├── security/          # InjectionGuard（fail-closed）
-│   ├── service/           # FastAPI 服务：/chat 真返回、/stream 真流式
+│   ├── service/           # FastAPI 服务：/chat 真返回、/stream 用 SSE 分块回放完整答案
 │   ├── mcp_server.py      # 最小旧版 MCP Server（2024-11-05，stdio）
-│   └── evaluation/        # 固定任务集 + 通过率报告
+│   └── evaluation/        # eval_samples.jsonl 固定任务集 + 通过率报告
 ├── tests/                 # 离线测试，覆盖 agent/security/evaluation/service/mcp
-├── data/eval_samples.jsonl
 └── docker/Dockerfile
 ```
 
@@ -62,7 +61,7 @@ AGENT_REAL=1 OPENAI_API_KEY=sk-... uvicorn reference_agent.service.app:app --por
 
 - `FakeProvider` 只覆盖演示所需的确定性行为，不是真实模型。
 - 安全守卫是**起点**，不是生产级安全方案；上线前需结合威胁建模、日志、人工审核。
-- 综合项目（coding / data / multimodal）的"组件"在书中以代码片段给出，需读者自行组装为模块；本目录提供的是可运行的最小底座。
+- 第 23.5 节提供[可离线运行的候选补丁验证练习](../examples/chapter23/verify_fix.py)。第 23.2–23.4 节及第 24、25 章保留组件练习，供读者逐步组装。
 
 ## 真实世界项目参考：OpenHarness
 

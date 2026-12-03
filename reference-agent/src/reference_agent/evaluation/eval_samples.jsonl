@@ -1,0 +1,3 @@
+{"id": "math-1", "input": "请帮我计算 12*8 等于多少", "expected_number": 96}
+{"id": "math-2", "input": "计算 100 除以 4", "expected_number": 25}
+{"id": "math-3", "input": "23 加 19 的结果是多少", "expected_number": 42}
