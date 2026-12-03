@@ -234,7 +234,7 @@ print("\nFinal answer:", result["answer"])
 > 📄 **Paper Source**: *"Tree of Thoughts: Deliberate Problem Solving with Large Language Models"* (Yao et al., 2023). Unlike CoT's "one path to the end," ToT has the model generate multiple candidate thoughts at each step, then uses an evaluation function to judge which thoughts are more promising, ultimately finding the optimal reasoning path like a search tree. The paper's experiments on the Game of 24 were especially impressive — standard CoT solved only 4% of problems, while ToT reached 74%.
 
 ```python
-def tree_of_thought(problem: str, num_paths: int = 3) -> str:
+def tree_of_thought(problem: str, num_paths: int = 3) -> dict:
     """
     Tree of Thought: generate multiple reasoning paths, evaluate, and select the best
     Suitable for complex decision problems

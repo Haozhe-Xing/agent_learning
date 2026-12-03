@@ -1137,5 +1137,38 @@ Local models:      Constrained decoding (Outlines/vLLM)  →  Pydantic validatio
 
 ---
 
+## Offline exercise on checking extracted values against the source
+
+Read the sentence “The event took place in Suzhou and 18 people registered.” Label the `city` and `count` by hand. If two responses differ only in the city, which check catches the error? Run these fixed examples locally with Python 3.
+
+```python
+expected = {"city": "Suzhou", "count": 18}  # Hand-labeled from the source
+cases = [
+    ({"city": "Suzhou", "count": 18}, []),
+    ({"city": "Hangzhou", "count": 18}, ["city"]),
+]
+
+for response, expected_mismatches in cases:
+    valid = (
+        response.keys() == {"city", "count"}
+        and isinstance(response["city"], str)
+        and type(response["count"]) is int
+        and response["count"] >= 0
+    )
+    mismatches = [key for key, value in expected.items() if response.get(key) != value]
+    print(response.get("city"), valid, mismatches)
+    assert valid
+    assert mismatches == expected_mismatches
+```
+
+```text
+Suzhou True []
+Hangzhou True ['city']
+```
+
+Both rows print `True` because the fields, types, and registration counts satisfy the rules. Comparing the second response with the hand-labeled values confirms the count and flags only `city` for review.
+
+---
+
 *Previous section: [8.5 Practice: Building Your First Harness System](./05_practice_harness_builder.md)*  
 *Next chapter: [Chapter 9 Skill System](../chapter_skill/README.md)*
