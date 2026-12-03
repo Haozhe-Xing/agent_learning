@@ -20,9 +20,9 @@ However, learning resources for Agent development are scattered across various p
 | Feature | Description |
 |---------|-------------|
 | 📖 **Progressive Learning** | Starting from "What is an Agent?", gradually deepening into multi-agent systems, reinforcement learning training, and production deployment |
-| 🐍 **Python in Practice** | Every chapter includes runnable Python code examples — learn by doing |
+| 🐍 **Python in Practice** | Practice with runnable examples and use the chapter snippets to explore extensions |
 | 🎨 **Rich Visuals** | Extensive architecture diagrams, flowcharts, and sequence diagrams to help understand concepts intuitively |
-| 🔨 **Project-Driven** | 3 complete comprehensive projects, covering the full workflow from requirements to deployment |
+| 🔨 **Project-Driven** | Run the [offline coding workshop](./chapter_23_coding_agent/05_full_implementation.md) from a failing test to a verified patch. The data and multimodal chapters guide you through assembling their components. |
 | 🌐 **Cutting-Edge** | Covers LangChain, LangGraph, MCP/A2A/ANP protocols, Context Engineering, Agentic-RL, and other latest technologies |
 | 📚 **Academic Tracing** | Each chapter includes authoritative paper citations and references, covering the complete academic spectrum from symbolic AI to LLM-driven approaches |
 | 📊 **Evaluation System** | In-depth breakdown of mainstream benchmarks including BFCL, GAIA, AgentBench, and SWE-bench |
@@ -35,7 +35,7 @@ However, learning resources for Agent development are scattered across various p
 
 1. **Concept Explanation** — Core concepts explained in plain language with analogies
 2. **Architecture Diagrams** — Clear diagrams showing system design
-3. **Code Practice** — Complete, runnable Python code
+3. **Code Practice** — Run the linked examples and work through the accompanying design exercises
 4. **Exercise Challenges** — Hands-on exercises to reinforce learning
 5. **Further Reading** — Recommended papers and resources
 

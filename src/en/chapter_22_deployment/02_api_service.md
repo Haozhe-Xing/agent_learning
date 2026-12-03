@@ -20,6 +20,16 @@ For Agent services, FastAPI's async support and streaming responses are key adva
 
 ---
 
+## Try the reference service
+
+From the repository root, run `python -m pip install ./reference-agent`, then start `uvicorn reference_agent.service.app:app --port 8000`. In another terminal, try:
+
+```bash
+curl -N http://localhost:8000/stream -H 'Content-Type: application/json' -d '{"message":"12*8"}'
+```
+
+The default provider runs offline. The `/stream` route waits for the completed answer and replays it in SSE chunks of up to 32 characters. Concatenate the `token` fields to recover the original text, including whitespace. For incremental output during generation, see [Streaming and Concurrency](./04_streaming_concurrency.md).
+
 ## Basic API Framework
 
 ```python

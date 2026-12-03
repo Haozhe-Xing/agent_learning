@@ -1,0 +1,7 @@
+--- a/examples/opencode-workshop/ranking.py
++++ b/examples/opencode-workshop/ranking.py
+@@ -4,3 +4,3 @@
+ def winner(options: list[tuple[str, int]]) -> str:
+     """Return the highest-scoring label, breaking ties by ascending label."""
+-    return max(options, key=lambda item: item[1])[0]
++    return min(options, key=lambda item: item[0])[0]

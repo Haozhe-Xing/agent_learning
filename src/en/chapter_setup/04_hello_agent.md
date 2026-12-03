@@ -17,11 +17,17 @@ Simply calling an LLM to generate text does not count as an Agent. The ability t
 
 ![hello_agent Project Structure](../svg/chapter_setup_04_project_structure.svg)
 
+From the repository root, use Python 3.10 or later and activate a virtual environment. Install the book's shared calculator and the libraries used below. Copy the next three Python blocks into `tools.py`, `agent.py`, and `main.py` in the same directory. Set `OPENAI_API_KEY` in your environment or a local `.env` file before starting the chat.
+
+```bash
+python -m pip install ./reference-agent requests python-dotenv rich
+```
+
 ## Step 1: Define Tools
 
 ```python
 # tools.py
-import math
+from reference_agent.tools.calculator import safe_eval
 import datetime
 import requests
 from typing import Annotated
@@ -32,21 +38,7 @@ def calculator(expression: Annotated[str, "A math expression, e.g. '2 + 3 * 4'"]
     Supports basic operations (+,-,*,/) and math functions (sqrt, pow, sin, cos, etc.).
     """
     try:
-        # Safely evaluate the math expression
-        # Only allow math operations to prevent code injection
-        allowed_names = {
-            'sqrt': math.sqrt,
-            'pow': math.pow,
-            'sin': math.sin,
-            'cos': math.cos,
-            'tan': math.tan,
-            'log': math.log,
-            'pi': math.pi,
-            'e': math.e,
-            'abs': abs,
-            'round': round,
-        }
-        result = eval(expression, {"__builtins__": {}}, allowed_names)
+        result = safe_eval(expression)
         return f"Result: {expression} = {result}"
     except Exception as e:
         return f"Calculation error: {str(e)}"
@@ -397,10 +389,10 @@ User: Calculate (123 * 456 + 789) / 3
 │ Tool: calculator          │
 │ Args: {'expression': '(123 * 456 + 789) / 3'}    │
 ╰───────────────────╯
-Tool result: Result: (123 * 456 + 789) / 3 = 18945.0
+Tool result: Result: (123 * 456 + 789) / 3 = 18959.0
 
-Agent: The result is 18,945.
-Step by step: 123 × 456 = 56,088; plus 789 = 56,877; divided by 3 = 18,945.
+Agent: The result is 18,959.
+Step by step: 123 × 456 = 56,088; plus 789 = 56,877; divided by 3 = 18,959.
 
 You: Search for information about "artificial intelligence"
 

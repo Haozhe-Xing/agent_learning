@@ -4,9 +4,25 @@
 
 ![完整AI编程助手组件集成架构](../svg/chapter_coding_05_full.svg)
 
-> ⚠️ **诚实说明（可运行性）**：23.2–23.4 的 `CodeIndexer`、`CodeSearchEngine`、`CodeGenerator`、`CodeValidator`、`TestGenerator`、`BugFixer` 是在书中**以代码片段形式给出**的参考实现，依赖 `langchain_openai` 与你的 API Key，并非本仓库里可直接 `import` 的包。要让它们真正跑起来，你需要把各节代码保存为独立模块（如 `code_indexer.py` 等）并自行安装依赖——本节展示的是**组装逻辑**，不是"开箱即跑"的文件。
->
-> 如果你想要一个**已经测试通过、默认离线即可运行**的最小 Agent 底座，请直接用仓库根目录的 `reference-agent/`（含工具调用、权限守卫、FastAPI 服务、评估与 MCP 示例）。第 12–23 章的"实战"均以其为准。
+## 动手验证一份代码补丁
+
+排行榜要选出最高分，同分时按标签字母升序决定胜者。样例里的两个选手同分，交换输入顺序就会改变结果。在仓库根目录用 Python 3.10+ 和 Git 运行：
+
+```bash
+python3 examples/chapter23/verify_fix.py > ranking-fix.patch
+```
+
+```text
+Baseline: AssertionError: Ties must break by ascending label.
+01-label-only.patch: AssertionError: Highest score must win.
+02-score-then-label.patch: Ranking checks passed.
+```
+
+程序把排行榜代码和独立验收测试复制到临时目录。两份随书提供的候选补丁代替模型提案，让你能离线重复实验。第一份修好了同分排序，却选错了最高分。验证器从原始代码重新尝试第二份提案，确认最高分、同分排序和输入顺序三项检查都通过，再输出实际通过检查的改动。
+
+打开 `ranking-fix.patch`，可以看到新排序键为 `(-分数, 标签)`。再运行 `git apply --check ranking-fix.patch`，检查补丁能否应用到你的副本。要把这道题交给真实模型，可继续做 [OpenCode 工作坊](../chapter_opencode/04_workshop.md)。[验证器与候选补丁](https://github.com/Haozhe-Xing/agent_learning/tree/main/examples/chapter23) · [输入与验收测试](https://github.com/Haozhe-Xing/agent_learning/tree/main/examples/opencode-workshop)
+
+23.2–23.4 节还设计了支持语义搜索和模型生成代码的助手。下文按独立 Python 模块组装这些教学片段，需要安装相应的 LangChain 依赖并配置模型凭据。
 
 ---
 

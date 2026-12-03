@@ -34,13 +34,14 @@
       <text x="790" y="432" fill="#5E6D82" font-size="12">Qwen / Llama / Mistral 等</text>
     </g>
   </g>
-  <g stroke="#8AA4CC" stroke-width="3" fill="none" marker-end="url(#arrow)">
-    <path d="M490 156 C490 195 190 190 190 222"/>
-    <path d="M490 156 V222"/>
-    <path d="M490 156 C490 195 790 190 790 222"/>
-    <path d="M490 156 C490 330 190 330 190 372"/>
-    <path d="M490 156 V372"/>
-    <path d="M490 156 C490 330 790 330 790 372"/>
+  <g stroke="#8AA4CC" stroke-width="3" fill="none">
+    <path d="M490 156 V192 M190 192 H790 M340 192 V336 M190 336 H790"/>
+    <path d="M190 192 V222" marker-end="url(#arrow)"/>
+    <path d="M490 192 V222" marker-end="url(#arrow)"/>
+    <path d="M790 192 V222" marker-end="url(#arrow)"/>
+    <path d="M190 336 V372" marker-end="url(#arrow)"/>
+    <path d="M490 336 V372" marker-end="url(#arrow)"/>
+    <path d="M790 336 V372" marker-end="url(#arrow)"/>
   </g>
   <text x="490" y="516" text-anchor="middle" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#385FA8">不要问“哪个永远最好”，而要问“我的任务适合哪个”</text>
 </svg>

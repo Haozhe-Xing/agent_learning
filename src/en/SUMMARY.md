@@ -232,14 +232,14 @@
   - [23.2 Code Understanding and Analysis](./chapter_23_coding_agent/02_code_understanding.md)
   - [23.3 Code Generation and Modification](./chapter_23_coding_agent/03_code_generation.md)
   - [23.4 Test Generation and Bug Fixing](./chapter_23_coding_agent/04_testing_debugging.md)
-  - [23.5 Full Project Implementation](./chapter_23_coding_agent/05_full_implementation.md)
+  - [23.5 Integration Design: From Components to Assistant](./chapter_23_coding_agent/05_full_implementation.md)
 
 - [Chapter 24: Capstone Project: Intelligent Data Analysis Agent](./chapter_24_data_agent/README.md)
   - [24.1 Requirements Analysis and Architecture Design](./chapter_24_data_agent/01_requirements.md)
   - [24.2 Data Connection and Querying](./chapter_24_data_agent/02_data_connection.md)
   - [24.3 Automated Analysis and Visualization](./chapter_24_data_agent/03_analysis_visualization.md)
   - [24.4 Report Generation and Export](./chapter_24_data_agent/04_report_generation.md)
-  - [24.5 Full Project Implementation](./chapter_24_data_agent/05_full_implementation.md)
+  - [24.5 Integrated Design and Runnable Foundation](./chapter_24_data_agent/05_full_implementation.md)
 
 - [Chapter 25: Capstone Project: Multimodal Agent](./chapter_25_multimodal/README.md)
   - [25.1 Multimodal Capabilities Overview](./chapter_25_multimodal/01_multimodal_overview.md)

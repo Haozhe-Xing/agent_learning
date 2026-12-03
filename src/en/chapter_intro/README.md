@@ -44,24 +44,22 @@ Approximately **45–60 minutes** (including thinking exercises)
 
 ## 🔗 Learning Path
 
-This book has 23 chapters across 6 parts, with clear dependencies between chapters. The overview diagram below shows the structural backbone of the book and three recommended routes — **the color strip on the left border of each node marks which route(s) it belongs to** (a chapter can belong to multiple routes simultaneously).
+The book has 26 chapters across six parts, including Chapter 16A on OpenCode V2. On the map, the colored strips show which routes include each chapter.
 
 ![AI Agent Complete Learning Path Overview](../svg/learning_path_overview.svg)
 
 ### Three Recommended Routes
 
-Readers from different backgrounds can "skip around" the book along different routes — no need to read linearly from start to finish:
+- **Fast track** for product leads<br>
+  [1 Agent basics](../chapter_intro/README.md) → [3 Tool calling](../chapter_tools/README.md) → [8 Harness engineering](../chapter_harness/README.md) → [12 LangChain](../chapter_langchain/README.md) → [23 Coding assistant](../chapter_23_coding_agent/README.md)
 
-- 🟠 **Fast Track (5 chapters, for product managers / managers)**: `1 → 3 → 8 → 12 → 21`
-  Build Agent intuition first (Chapter 1), understand tool calling (Chapter 3), master Harness engineering standards (Chapter 8), use a mainstream framework (Chapter 12 LangChain) to build your first programming assistant project (Chapter 21). Skip deep theory and see results fastest.
+- **Engineer track** for developers<br>
+  [1 Agent basics](../chapter_intro/README.md) → [2 LLM fundamentals](../chapter_llm/README.md) → [3 Tool calling](../chapter_tools/README.md) → [4 Memory](../chapter_memory/README.md) → [5 Planning](../chapter_planning/README.md) → [7 Context engineering](../chapter_context_engineering/README.md) → [12 LangChain](../chapter_langchain/README.md) → [13 LangGraph](../chapter_langgraph/README.md) → [16 Claude Code](../chapter_claude_code/README.md) → [22 Deployment](../chapter_22_deployment/README.md) → [23 Coding assistant](../chapter_23_coding_agent/README.md)
 
-- 🔵 **Engineer Track (11 chapters, for developers wanting systematic mastery)**: `1 → 2 → 3 → 4 → 5 → 7 → 12 → 13 → 15 → 20 → 21`
-  On top of the Fast Track, add LLM fundamentals (Chapter 2), memory and planning (Chapters 4, 5), context engineering (Chapter 7), then learn LangChain + LangGraph + Claude Code three frameworks, and finally land on deployment (Chapter 20) and a practical project (Chapter 21).
+- **Researcher track** for readers studying agent training and evaluation<br>
+  [1 Agent basics](../chapter_intro/README.md) → [2 LLM fundamentals](../chapter_llm/README.md) → [4 Memory](../chapter_memory/README.md) → [5 Planning](../chapter_planning/README.md) → [10 Agentic RL](../chapter_agentic_rl/README.md) → [11 Self-evolving agents](../chapter_self_evolving/README.md) → [18 Collaboration](../chapter_18_multi_agent/README.md) → [20 Evaluation](../chapter_20_evaluation/README.md)
 
-- 🟣 **Researcher Track (8 chapters, for those diving deep into theory and frontiers)**: `1 → 2 → 4 → 5 → 10 → 11 → 16 → 18`
-  Focus on principles and frontiers: LLM fundamentals (Chapter 2), memory and planning theory (Chapters 4, 5), deep dive into Agentic-RL training (Chapter 10) and self-evolution (Chapter 11), then expand to multi-Agent systems (Chapter 16) and evaluation methods (Chapter 18).
-
-> 💡 **Reading suggestion**: Solid arrows indicate "in-part sequential order," dashed arrows indicate "cross-part backbone connections." Regardless of which route you take, it is recommended to read Chapter 1 first to build a holistic view; the comprehensive project chapters (Chapters 21–23) are best left for last as an integration test of everything you've learned.
+Chapters 23–25 bring the tools, frameworks, and evaluation methods together in capstone projects.
 
 ### Recommended Next Steps
 
@@ -70,4 +68,4 @@ Readers from different backgrounds can "skip around" the book along different ro
 
 ---
 
-*Ready? Let's start with the history and origins of Agents…*
+[1.1 From Chatbots to Intelligent Agents](./01_evolution.md)

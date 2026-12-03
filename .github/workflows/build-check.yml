@@ -6,6 +6,11 @@ on:
     paths:
       - 'src/**'
       - 'theme/**'
+      - 'examples/**'
+      - 'reference-agent/**'
+      - 'README.md'
+      - 'README_ZH.md'
+      - '.github/checks/**'
       - 'book.toml'
       - 'book-en.toml'
       - '.github/workflows/build-check.yml'
@@ -47,29 +52,40 @@ jobs:
           cp book.toml.zh_bak book.toml
           rm -f book.toml.zh_bak
 
-      - name: Check SUMMARY parity (zh vs en)
-        run: |
-          zh=$(grep -cE '^\s*-\s*\[' src/zh/SUMMARY.md)
-          en=$(grep -cE '^\s*-\s*\[' src/en/SUMMARY.md)
-          echo "SUMMARY entries — zh: $zh, en: $en"
-          if [ "$zh" -ne "$en" ]; then
-            echo "::error::SUMMARY.md entry count differs (zh=$zh, en=$en). Add new pages to BOTH languages."
-            exit 1
-          fi
+      - name: Validate bilingual contents and reader routes
+        run: python3 .github/checks/book_routes.py src
 
-      - name: Check for missing images
+      - name: Validate images in both published books
+        run: python3 .github/checks/book_images.py book
+
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Test the README exercise and coding workshop
         run: |
-          fail=0
-          for lang in zh en; do
-            # Collect every ../svg/... reference used by that language's markdown
-            grep -roh '\.\./svg/[A-Za-z0-9._-]*' "src/$lang" --include='*.md' 2>/dev/null \
-              | sort -u | sed 's|\.\./svg/||' > "/tmp/refs_$lang.txt"
-            while read -r img; do
-              [ -z "$img" ] && continue
-              if [ ! -f "src/$lang/svg/$img" ]; then
-                echo "::warning::[$lang] missing image: src/$lang/svg/$img"
-                fail=1
-              fi
-            done < "/tmp/refs_$lang.txt"
-          done
-          [ "$fail" -eq 0 ] && echo "All referenced images resolve." || true
+          python -m unittest discover -s examples/chapter08 -p 'test_*.py'
+          python -m unittest discover -s examples/chapter23 -p 'test_*.py'
+
+      - name: Test the reference agent
+        working-directory: reference-agent
+        run: |
+          python -m pip install -e '.[dev]'
+          python -m pytest
+
+      - name: Build the reference agent container
+        run: docker build -f reference-agent/docker/Dockerfile -t reference-agent-test reference-agent
+
+      - name: Run an offline chat request against the container
+        shell: bash
+        run: |
+          docker run --detach --name reference-agent --publish 127.0.0.1:8000:8000 reference-agent-test
+          trap 'docker logs reference-agent; docker rm -f reference-agent' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 \
+            --max-time 3 --retry-max-time 30 http://127.0.0.1:8000/docs > /dev/null
+          curl --fail --silent --show-error --json '{"message":"12*8"}' http://127.0.0.1:8000/chat \
+            | python -c 'import json, sys; assert json.load(sys.stdin)["answer"] == "计算结果是 96。"'

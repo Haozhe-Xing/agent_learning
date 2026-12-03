@@ -767,7 +767,7 @@ METR's November 2026 update uses TH1.1 and TH2 and fits agent success probabilit
 `reference-agent/src/reference_agent/evaluation/harness.py` provides three functions:
 
 - `load_samples(path)` — load the fixed task set from a JSONL file;
-- `run_case(agent, sample)` — run one task and decide `passed` (based on `expect_contains` keyword hits);
+- `run_case(agent, sample)` — run one task and decide `passed` (by comparing the final numeric answer with `expected_number`);
 - `evaluate(agent, samples)` — run the whole batch and return a reproducible report with `total / passed / pass_rate / results`.
 
 ```python
@@ -778,29 +778,29 @@ report = evaluate()  # uses FakeProvider by default, runs fully offline
 print(report["pass_rate"])  # e.g. 1.0
 ```
 
-The task set `reference-agent/data/eval_samples.jsonl` has one JSON object per line with a fixed schema:
+The task set `reference-agent/src/reference_agent/evaluation/eval_samples.jsonl` has one JSON object per line with a fixed schema:
 
 ```json
-{"id": "calc_001", "input": "what is 3 plus 5", "expect_contains": ["8"]}
+{"id": "calc_001", "input": "What is 3+5?", "expected_number": 8}
 ```
 
 ### How to Reproduce It Locally
 
 ```bash
 cd reference-agent
-pip install -e .
-pytest                      # includes the evaluation tests; passes offline
+python -m pip install -e ".[dev]"
+python -m pytest                      # includes the evaluation tests; passes offline
 ```
 
-`FakeProvider` returns deterministic answers offline by default, so `pass_rate` is reproducible. To use a real model, set `AGENT_REAL=1` and configure an API key — the harness then switches to `OpenAIProvider` automatically.
+`FakeProvider` returns deterministic answers offline by default, so `pass_rate` is reproducible. To evaluate a real model, set `OPENAI_API_KEY` and pass `Agent(OpenAIProvider())` to `evaluate`. Import `Agent` from `reference_agent.agent` and `OpenAIProvider` from `reference_agent.provider`.
 
 ### Design Principles (More Important Than "Writing a Class")
 
 1. **A fixed task set beats ad-hoc trajectories**: evaluation must be based on a task set that does not drift over time, otherwise regression comparisons are impossible. After every prompt or model change, run the same `eval_samples.jsonl` and check whether `pass_rate` dropped.
-2. **Verdicts must be executable**: `expect_contains` is a weak verdict (keyword hits). In production, replace it with something stronger — structured output validation, unit tests, or human annotation.
-3. **Reports must be reproducible**: `pass_rate` plus a per-case `passed` flag can serve directly as a CI quality gate (see 17.7).
+2. **Score the final answer**: these arithmetic fixtures accept one numeric answer (such as `96`, `96.0`, or `The answer is 96.`). If the expected value is `96`, both `960` and a list of guesses fail. Other tasks need their own scoring rules.
+3. **Reports must be reproducible**: `pass_rate` plus a per-case `passed` flag can serve directly as a CI quality gate (see [section 20.7](./07_ab_testing.md)).
 
-> Want to see how "multi-dimensional Agent-as-Judge scoring" translates into real code? The `reviewer` node in `examples/dev_team/` from Chapter 16 uses structured output to make quality judgments, following the same principles: executable verdicts and reproducible reports.
+> Want to see how "multi-dimensional Agent-as-Judge scoring" translates into real code? The `reviewer` node in `examples/dev_team/` from [section 18.5](../chapter_18_multi_agent/05_practice_dev_team.md) uses structured output to make quality judgments, following the same principles: executable verdicts and reproducible reports.
 
 
 ---

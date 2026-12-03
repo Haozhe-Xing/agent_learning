@@ -25,15 +25,17 @@
 本节不贴"返回固定字符串"的示例。真实实现在仓库 `reference-agent/src/reference_agent/service/app.py`，它的关键点是：
 
 1. `/chat` **调用真实 Agent** 返回结果，出错就返回错误，绝不返回 "这是 Agent 的回复" 这类占位串。
-2. 每次请求先过**注入守卫**（第 19 章），可疑输入直接 400 拒绝（fail-closed）。
-3. `/stream` 用 SSE **真实逐 token 流式输出** Agent 的答案。
+2. 每次请求先过**注入守卫**（第 21 章），可疑输入直接 400 拒绝（fail-closed）。
+3. `/stream` 等待 Agent 生成完整答案，再通过 SSE 每次发送最多 32 个字符。客户端按顺序拼接 `token` 字段即可恢复原文。
 4. 默认离线（FakeProvider），设 `AGENT_REAL=1` + API Key 才接真实模型。
 
 核心结构（节选，完整见源码与测试）：
 
 ```python
 # reference-agent/src/reference_agent/service/app.py
+import json
 from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from ..agent import Agent
 from ..provider import FakeProvider, OpenAIProvider
@@ -57,8 +59,9 @@ def stream(req: ChatRequest):
     _guard.check_input(req.message)
     answer = _build_agent().run(req.message)
     def gen():
-        for token in answer.split(" "):
-            yield f"data: {json.dumps({'token': token + ' '}, ensure_ascii=False)}\n\n"
+        for start in range(0, len(answer), 32):
+            chunk = answer[start:start + 32]
+            yield f"data: {json.dumps({'token': chunk}, ensure_ascii=False)}\n\n"
     return StreamingResponse(gen(), media_type="text/event-stream")
 ```
 
@@ -66,6 +69,7 @@ def stream(req: ChatRequest):
 
 ```bash
 cd reference-agent
+python -m pip install -e ".[dev]"
 python -m pytest -q                 # 先跑测试，确认服务真实可用
 uvicorn reference_agent.service.app:app --port 8000
 curl -X POST localhost:8000/chat -H 'Content-Type: application/json' \
@@ -130,7 +134,7 @@ if __name__ == "__main__":
 | FastAPI | 高性能异步框架，适合 Agent 服务 |
 | 真实执行 | `/chat` 调用真实 Agent，不返回占位串 |
 | 守卫前置 | 输入先过注入检测，fail-closed |
-| SSE | 真实逐 token 流式输出 |
+| SSE | 完整答案生成后，分块回放，保留空格与换行 |
 | 生产件 | 认证、CORS、异常处理、worker 配置 |
 
 > 完整可运行代码与测试见 `reference-agent/src/reference_agent/service/app.py` 和 `tests/test_service.py`。Docker 打包见 `reference-agent/docker/Dockerfile`。
