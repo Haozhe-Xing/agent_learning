@@ -81,9 +81,11 @@ jobs:
         run: docker build -f reference-agent/docker/Dockerfile -t reference-agent-test reference-agent
 
       - name: Run an offline chat request against the container
+        shell: bash
         run: |
           docker run --detach --name reference-agent --publish 127.0.0.1:8000:8000 reference-agent-test
           trap 'docker logs reference-agent; docker rm -f reference-agent' EXIT
-          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/docs > /dev/null
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 \
+            --max-time 3 --retry-max-time 30 http://127.0.0.1:8000/docs > /dev/null
           curl --fail --silent --show-error --json '{"message":"12*8"}' http://127.0.0.1:8000/chat \
             | python -c 'import json, sys; assert json.load(sys.stdin)["answer"] == "计算结果是 96。"'
