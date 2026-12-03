@@ -235,7 +235,7 @@ print("\n最终答案：", result["answer"])
 > 📄 **论文出处**：*"Tree of Thoughts: Deliberate Problem Solving with Large Language Models"*（Yao et al., 2023）。与 CoT 的"一条路走到底"不同，ToT 让模型在每一步都生成多个候选想法（Thought），然后用评估函数判断哪些想法更有前景，最终像搜索树一样找到最优的推理路径。论文在 24 点游戏上的实验尤其惊艳——标准 CoT 仅解出 4% 的题目，ToT 达到了 74%。
 
 ```python
-def tree_of_thought(problem: str, num_paths: int = 3) -> str:
+def tree_of_thought(problem: str, num_paths: int = 3) -> dict:
     """
     思维树：生成多条推理路径，评估并选择最优解
     适用于复杂决策问题

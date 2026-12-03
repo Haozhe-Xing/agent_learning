@@ -1188,6 +1188,40 @@ class OrderInfo(BaseModel):
 
 </details>
 
+**练习 4（离线回归）**　阅读原文“活动在苏州举行，共 18 人报名”，先手工标注 `city` 和 `count`。如果两条响应只在城市上有区别，哪些检查能发现错误？用下面的固定样例在本地运行 Python 3 即可。
+
+<details>
+<summary>参考答案</summary>
+
+```python
+expected = {"city": "苏州", "count": 18}  # 根据原文标注
+cases = [
+    ({"city": "苏州", "count": 18}, []),
+    ({"city": "杭州", "count": 18}, ["city"]),
+]
+
+for response, expected_mismatches in cases:
+    valid = (
+        response.keys() == {"city", "count"}
+        and isinstance(response["city"], str)
+        and type(response["count"]) is int
+        and response["count"] >= 0
+    )
+    mismatches = [key for key, value in expected.items() if response.get(key) != value]
+    print(response.get("city"), valid, mismatches)
+    assert valid
+    assert mismatches == expected_mismatches
+```
+
+```text
+苏州 True []
+杭州 True ['city']
+```
+
+两行的 `True` 表示字段、类型和人数范围都符合要求。对照人工标注，第二条响应的人数正确，只有 `city` 需要复核。
+
+</details>
+
 ---
 
 *上一节：[8.5 实战：构建你的第一个 Harness 系统](./05_practice_harness_builder.md)*  
