@@ -44,12 +44,13 @@
     </g>
   </g>
 
-  <g stroke="#8AA4CC" stroke-width="3" fill="none" marker-end="url(#arrow)">
-    <path d="M490 180 C490 220 195 210 195 238"/>
-    <path d="M490 180 V238"/>
-    <path d="M490 180 C490 220 785 210 785 238"/>
-    <path d="M490 180 C490 355 330 355 330 388"/>
-    <path d="M490 180 C490 355 650 355 650 388"/>
+  <g stroke="#8AA4CC" stroke-width="3" fill="none">
+    <path d="M490 180 V210 M195 210 H785"/>
+    <path d="M195 210 V238" marker-end="url(#arrow)"/>
+    <path d="M490 210 V238" marker-end="url(#arrow)"/>
+    <path d="M785 210 V238" marker-end="url(#arrow)"/>
+    <path d="M342 210 V388" marker-end="url(#arrow)"/>
+    <path d="M638 210 V388" marker-end="url(#arrow)"/>
   </g>
 
   <text x="490" y="528" text-anchor="middle" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#385FA8">新手先用聊天产品；开发者再用编程 Agent；团队最后再考虑 Harness、审计和自动化流程</text>
