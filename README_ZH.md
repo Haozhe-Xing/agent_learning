@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="readme_img.png" width="880" alt="AI Agent 学习路线图">
-
 # 从零开始学 AI Agent
 
 **一本图解驱动、中英双语、面向真实工程的 AI Agent 开源书。**
 
 从 Function Calling、记忆、规划、RAG、上下文工程，一直讲到 Agentic RL、多 Agent、评估、安全与生产部署。
+
+**[体验 Function Calling 交互演示](https://haozhe-xing.github.io/agent_learning/zh/animations/function_calling.html?utm_source=github&utm_medium=readme&utm_campaign=function_calling_zh)** · 逐步查看天气查询结果如何触发一封提醒邮件。 [**离线跑一个可恢复的任务**](#试跑一个中断后还能恢复的任务)
 
 <p>
 <a href="https://Haozhe-Xing.github.io/agent_learning/zh/"><img src="https://img.shields.io/badge/在线阅读-中文-d73a49?style=for-the-badge" alt="阅读中文版"></a>
@@ -27,6 +27,35 @@
 
 ---
 
+## 试跑一个中断后还能恢复的任务
+
+准备好 Git、Python 3 和 Bash。这个练习把报告保存在本地 SQLite，每条 Python 命令都会启动一个新进程。克隆仓库后即可离线运行，只用 Python 标准库，无需 API Key。
+
+```bash
+git clone https://github.com/Haozhe-Xing/agent_learning.git
+cd agent_learning
+db="$(mktemp)"
+python3 examples/chapter08/resumable_task.py start --db "$db"
+python3 examples/chapter08/resumable_task.py approve --db "$db"
+python3 examples/chapter08/resumable_task.py run --db "$db" --stop-after-apply
+python3 examples/chapter08/resumable_task.py run --db "$db"
+```
+
+```text
+report-001: proposed
+report-001: approved
+report-001: applied
+report-001: verified
+```
+
+看到 `applied` 时，报告已经写入。下一个进程读取检查点，直接校验已保存的报告。[在 8.7 节查看检查点的实现](https://haozhe-xing.github.io/agent_learning/zh/chapter_harness/07_resumable_tasks.html)
+
+<p align="center">
+<img src="readme_img.png" width="880" alt="AI Agent 学习路线图">
+</p>
+
+---
+
 ## 这个仓库是什么？
 
 `agent_learning` 是一本开源 AI Agent 教科书，也是一个结构化学习仓库。它填补的是 **「我会调用 LLM API」到「我能构建、评估、保护并部署 Agent 系统」**之间的空白。
@@ -39,9 +68,9 @@
 
 - **26 章完整内容**，覆盖基础、核心能力、框架、多 Agent、生产化和综合项目。
 - 中文与英文版采用对齐的章节目录。
-- **330+ 张原创 SVG 图解**和 **5 个交互动画**，解释架构、状态、时序和训练流程。
+- **330+ 张原创 SVG 图解**和 [**5 个交互动画**](https://haozhe-xing.github.io/agent_learning/zh/animations/)，解释架构、状态、时序和训练流程。
 - **从论文到工程的解读**，覆盖 ReAct、Reflexion、MemGPT/Letta、GraphRAG、GRPO、MCP、A2A 等主题。
-- **`reference-agent/` 可运行教学底座**，包含工具、记忆、安全闸门、评估、MCP Server、FastAPI 服务和离线测试。
+- **`reference-agent/` 可运行教学底座**，包含工具调用、输入校验、评估、MCP Server、FastAPI 服务和离线测试。
 
 > 它不是 Awesome List，也不是某个框架的使用手册，而是一条从原理到生产工程的完整学习路径。
 
@@ -150,9 +179,9 @@ cd agent_learning
 
 - 最小 ReAct 循环与工具注册表；
 - 离线 `FakeProvider` 与可选的 OpenAI Provider；
-- 记忆、提示注入防护和 fail-closed 权限检查；
-- MCP Server、FastAPI 接口、流式输出、评估 Harness 和 Dockerfile；
-- **16 个无需 API Key 即可运行的测试**。
+- 单次运行的消息记录与输入校验；
+- MCP Server、通过 SSE 分段回放完整回答的 FastAPI 接口、评估 Harness 和 Dockerfile；
+- **无需 API Key 即可运行的测试**。
 
 ```bash
 cd reference-agent

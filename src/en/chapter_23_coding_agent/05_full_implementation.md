@@ -4,9 +4,25 @@
 
 ![Complete AI Coding Assistant Component Integration Architecture](../svg/chapter_coding_05_full.svg)
 
-> ⚠️ **Honest Note (On Runnability)**：The `CodeIndexer`, `CodeSearchEngine`, `CodeGenerator`, `CodeValidator`, `TestGenerator`, and `BugFixer` from sections 23.2–23.4 are reference implementations provided in **code snippet form** within the book. They depend on `langchain_openai` and your API Key, and are not packages you can directly `import` from this repository. To actually run them, you need to save each section's code as independent modules (e.g., `code_indexer.py`, etc.) and install the dependencies yourself — this section demonstrates the **assembly logic**, not "ready-to-run" files.
->
-> If you want a **tested, offline-ready minimal Agent base** that runs out of the box, use the repository's root-level `reference-agent/` (which includes tool invocation, permission guards, FastAPI service, evaluation, and MCP examples). The "hands-on" sections in Chapters 12–23 all use it as their reference.
+## Run the patch verification workshop
+
+The ranking function must choose the highest score. When two labels tie, the alphabetically first one wins regardless of input order. In the supplied example, reversing two tied rows changes the answer. From the repository root, run this command with Python 3.10+ and Git:
+
+```bash
+python3 examples/chapter23/verify_fix.py > ranking-fix.patch
+```
+
+```text
+Baseline: AssertionError: Ties must break by ascending label.
+01-label-only.patch: AssertionError: Highest score must win.
+02-score-then-label.patch: Ranking checks passed.
+```
+
+The workshop copies the ranking function and its independent acceptance test to a temporary directory. Two bundled proposals stand in for a code generator, so you can repeat the experiment offline. The first proposal fixes the tie but breaks the primary rule. The verifier tries the second proposal against the original file and prints the change that passes both rules and the input-order check.
+
+Inspect `ranking-fix.patch` and run `git apply --check ranking-fix.patch` to check that it fits your checkout. The changed line ranks by `(-score, label)`. To try the model-assisted version of the same task, follow the [OpenCode workshop](../chapter_opencode/04_workshop.md). [Verifier and proposals](https://github.com/Haozhe-Xing/agent_learning/tree/main/examples/chapter23) · [Input and acceptance checks](https://github.com/Haozhe-Xing/agent_learning/tree/main/examples/opencode-workshop)
+
+Sections 23.2–23.4 also present a larger assistant with semantic search and model-generated code. The assembly below uses those chapter snippets as separate Python modules and requires the LangChain dependencies and model credentials.
 
 ---
 
@@ -278,4 +294,4 @@ async def auto_fix_loop(
 
 ---
 
-[Chapter 22 Project Practice: Intelligent Data Analysis Agent](../chapter_24_data_agent/README.md)
+[Chapter 24 Project Practice: Intelligent Data Analysis Agent](../chapter_24_data_agent/README.md)

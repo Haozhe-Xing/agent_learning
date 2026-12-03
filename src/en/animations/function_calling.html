@@ -55,6 +55,12 @@ body {
   padding: 32px 24px 60px;
 }
 
+.demo-nav {
+  text-align: center;
+  margin: 24px auto 0;
+}
+.demo-nav a { color: var(--user-color); margin: 0 0.6rem; }
+
 /* ── Hero Section ── */
 .hero {
   text-align: center;
@@ -742,9 +748,16 @@ pre {
     </div>
   </div>
 
+  <nav class="demo-nav" aria-label="Continue learning" hidden>
+    <a href="../chapter_tools/02_function_calling.html">Read §3.2: How function calling works</a>
+    <a href="https://github.com/Haozhe-Xing/agent_learning">Explore the GitHub repository</a>
+  </nav>
+
 </div><!-- /app -->
 
 <script>
+document.querySelector('.demo-nav').hidden = window.self !== window.top;
+
 /* ════════════════════════════════════════
    Particle Background
 ════════════════════════════════════════ */

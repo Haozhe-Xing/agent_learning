@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="readme_img.png" width="880" alt="Agent Learning Roadmap">
-
 # Learn AI Agents from Scratch
 
 **A visual, bilingual, and engineering-first textbook for building reliable LLM Agents.**
 
 From Function Calling, memory, planning, RAG, and context engineering to Agentic RL, multi-agent systems, evaluation, security, and production deployment.
+
+**[Try the Function Calling demo](https://haozhe-xing.github.io/agent_learning/en/animations/function_calling.html?utm_source=github&utm_medium=readme&utm_campaign=function_calling_en)** · Step through a weather lookup and see how the result triggers an email reminder. [**Run an offline task**](#run-a-task-that-survives-a-restart)
 
 <p>
 <a href="https://Haozhe-Xing.github.io/agent_learning/en/"><img src="https://img.shields.io/badge/Read%20Online-English-2ea44f?style=for-the-badge" alt="Read the English book"></a>
@@ -27,6 +27,35 @@ From Function Calling, memory, planning, RAG, and context engineering to Agentic
 
 ---
 
+## Run a task that survives a restart
+
+With Git, Python 3 and a Bash shell, run this example from a fresh clone. It records a report locally in SQLite. Each command starts a new process. Python’s standard library handles the entire exercise, so you can run it offline after cloning without an API key.
+
+```bash
+git clone https://github.com/Haozhe-Xing/agent_learning.git
+cd agent_learning
+db="$(mktemp)"
+python3 examples/chapter08/resumable_task.py start --db "$db"
+python3 examples/chapter08/resumable_task.py approve --db "$db"
+python3 examples/chapter08/resumable_task.py run --db "$db" --stop-after-apply
+python3 examples/chapter08/resumable_task.py run --db "$db"
+```
+
+```text
+report-001: proposed
+report-001: approved
+report-001: applied
+report-001: verified
+```
+
+At `applied`, the first run has saved the report. The next process reads its checkpoint and verifies the existing report. [See how the checkpoint works in §8.7](https://haozhe-xing.github.io/agent_learning/en/chapter_harness/07_resumable_tasks.html)
+
+<p align="center">
+<img src="readme_img.png" width="880" alt="Agent Learning Roadmap">
+</p>
+
+---
+
 ## What is this repository?
 
 `agent_learning` is an open-source AI Agent textbook and learning repository. It is designed for the gap between **"I can call an LLM API"** and **"I can build, evaluate, secure, and deploy an Agent system."**
@@ -39,9 +68,9 @@ The repository includes:
 
 - **26 chapters** across foundations, core capabilities, frameworks, multi-agent systems, production, and capstone projects.
 - English and Chinese editions with matching tables of contents.
-- **330+ original SVG diagrams** and **5 interactive demos** for architecture, state, sequence, and training flows.
+- **330+ original SVG diagrams** and [**5 interactive demos**](https://haozhe-xing.github.io/agent_learning/en/animations/) for architecture, state, sequence, and training flows.
 - **Paper-to-practice explanations** covering ReAct, Reflexion, MemGPT/Letta, GraphRAG, GRPO, MCP, A2A, and more.
-- **`reference-agent/`**, a small runnable Agent baseline with tools, memory, security gates, evaluation, an MCP server, a FastAPI service, and offline tests.
+- **`reference-agent/`**, a small runnable Agent baseline with tool calling, input checks, evaluation, an MCP server, a FastAPI service, and offline tests.
 
 > This is not an awesome-list and not a framework manual. It is a structured path from first principles to production engineering.
 
@@ -95,7 +124,7 @@ The repository includes:
   - [Environment setup](https://Haozhe-Xing.github.io/agent_learning/en/chapter_setup/)
 - **Runnable implementation**
   - `reference-agent/` — teaching baseline Agent implementation
-  - `reference-agent/src/reference_agent/` — Agent loop, providers, tools, memory, security, server, evaluation
+  - `reference-agent/src/reference_agent/` — Agent loop, providers, tools, security, server, evaluation
   - `reference-agent/tests/` — offline test suite
 - **Assets and build files**
   - `src/en/svg/` — English diagrams
@@ -115,8 +144,8 @@ The repository includes:
 
 - a minimal ReAct loop and tool registry;
 - offline `FakeProvider` and optional OpenAI provider;
-- memory, prompt-injection guardrails, and fail-closed permission checks;
-- an MCP server, FastAPI endpoints, streaming, evaluation harness, and Dockerfile;
+- per-run message history and input validation;
+- an MCP server, a FastAPI endpoint that replays a completed answer in SSE chunks, an evaluation harness, and a Dockerfile;
 - **Offline tests** that run without an API key.
 
 ```bash

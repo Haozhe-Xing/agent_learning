@@ -56,6 +56,12 @@ body {
 }
 
 /* ── 标题区 ── */
+.demo-nav {
+  text-align: center;
+  margin: 24px auto 0;
+}
+.demo-nav a { color: var(--user-color); margin: 0 0.6rem; }
+
 .hero {
   text-align: center;
   margin-bottom: 36px;
@@ -742,9 +748,16 @@ pre {
     </div>
   </div>
 
+  <nav class="demo-nav" aria-label="继续学习" hidden>
+    <a href="../chapter_tools/02_function_calling.html">阅读 3.2 节：Function Calling 的工作原理</a>
+    <a href="https://github.com/Haozhe-Xing/agent_learning/blob/main/README_ZH.md">回到 GitHub 仓库</a>
+  </nav>
+
 </div><!-- /app -->
 
 <script>
+document.querySelector('.demo-nav').hidden = window.self !== window.top;
+
 /* ════════════════════════════════════════
    粒子背景
 ════════════════════════════════════════ */
