@@ -164,7 +164,7 @@ def type_aware_match(pred_value: Any, true_value: Any) -> bool:
 
 ### Overview
 
-**GAIA (General AI Assistant Benchmark)** [3] was released by Meta to evaluate AI assistants' ability to handle real-world tasks. Its unique characteristics are:
+**GAIA (General AI Assistant Benchmark)** [3] was introduced by Mialon et al. to evaluate AI assistants' ability to handle real-world tasks. Its unique characteristics are:
 
 - **Easy for humans, hard for AI**: Questions are designed so humans can easily answer them (through search and reasoning), but AI needs to combine multiple capabilities to complete them
 - **Short, definitive answers**: Each question has a short standard answer (usually a word or number), avoiding the subjectivity of open-ended evaluation
@@ -178,87 +178,29 @@ def type_aware_match(pred_value: Any, true_value: Any) -> bool:
 | **Level 2** | 3–5 steps, requires tools | "What is the population of the birthplace of the 2024 Nobel Physics Prize winner?" |
 | **Level 3** | 5+ steps, multiple tools + reasoning | "Find the data in row 2 of the table on page 3 of a PDF, and calculate its ratio to CPI" |
 
-### Quasi-Exact Match Algorithm
+### Answer Matching: Use the Benchmark's Scorer
 
-GAIA's evaluation uses a **quasi-exact match** algorithm — more lenient than strict string matching, but maintaining objectivity:
+GAIA expects a final answer in the format requested by the question, not a prose explanation. Its [published leaderboard scorer, pinned to one revision](https://huggingface.co/spaces/gaia-benchmark/leaderboard/blob/1349a17979f0aca0ee9c46cd7ec26eb2fb41102e/scorer.py) selects number, list, or normalized-text comparison based on the reference answer. These rules differ from a substring search, whole-string number parsing, or an LLM judge. Keep the dataset split, final-answer extraction rule, and scorer revision fixed when comparing runs.
 
-```python
-import re
-import unicodedata
+| Prediction | Reference | This scorer |
+|---|---|---|
+| `Paris` | `Paris` | Correct |
+| `The answer is Paris.` | `Paris` | Incorrect |
+| `0.12345641` | `0.12345644` | Incorrect |
+| `1,23` | `12,3` | Incorrect |
+| `sea gull` | `seagull` | Correct |
 
-def quasi_exact_match(prediction: str, ground_truth: str) -> bool:
-    """
-    GAIA's quasi-exact match algorithm
-    
-    Core idea: Normalize both the prediction and the ground truth before
-    exact comparison, tolerating meaningless differences like case,
-    punctuation, and whitespace
-    """
-    
-    def normalize(text: str) -> str:
-        """Normalization"""
-        # Lowercase
-        text = text.lower().strip()
-        
-        # Unicode normalization (handles full-width/half-width, accents, etc.)
-        text = unicodedata.normalize("NFKD", text)
-        
-        # Remove punctuation (but keep decimal points and minus signs)
-        text = re.sub(r'[^\w\s\.\-]', '', text)
-        
-        # Collapse extra whitespace
-        text = re.sub(r'\s+', ' ', text)
-        
-        # Remove articles (English)
-        text = re.sub(r'\b(a|an|the)\b', '', text)
-        text = re.sub(r'\s+', ' ', text).strip()
-        
-        return text
-    
-    def normalize_number(text: str) -> str | None:
-        """Try to parse text into a standard numeric format"""
-        try:
-            # Remove thousands separators
-            cleaned = text.replace(",", "").replace(" ", "")
-            num = float(cleaned)
-            # If integer, return integer format
-            if num == int(num):
-                return str(int(num))
-            return f"{num:.6f}".rstrip('0').rstrip('.')
-        except ValueError:
-            return None
-    
-    # Normalized comparison
-    norm_pred = normalize(prediction)
-    norm_truth = normalize(ground_truth)
-    
-    if norm_pred == norm_truth:
-        return True
-    
-    # Numeric comparison
-    num_pred = normalize_number(prediction)
-    num_truth = normalize_number(ground_truth)
-    
-    if num_pred is not None and num_truth is not None:
-        return num_pred == num_truth
-    
-    # Containment (answer may be within a longer response)
-    if norm_truth in norm_pred:
-        # Ensure it's a complete match, not a substring
-        pattern = r'\b' + re.escape(norm_truth) + r'\b'
-        if re.search(pattern, norm_pred):
-            return True
-    
-    return False
+The list case is especially useful: stripping every comma before parsing numbers turns two different lists into the same number, which is not the benchmark's list comparison. The five rows are synthetic controls, not dataset questions or measured benchmark performance.
 
+From the repository root, run the [fixture verifier](https://github.com/Haozhe-Xing/agent_learning/blob/main/examples/chapter20/gaia_fixtures.py) against that exact official file. The first two commands require network access; once dependencies and the scorer are present, the check uses no network, model, credentials, or dataset:
 
-# Tests
-print(quasi_exact_match("Paris", "paris"))                    # True: case
-print(quasi_exact_match("42,000", "42000"))                   # True: thousands separator
-print(quasi_exact_match("The answer is Paris.", "Paris"))     # True: containment
-print(quasi_exact_match("3.14", "3.14000"))                   # True: decimal precision
-print(quasi_exact_match("Beijing", "Shanghai"))               # False: different answers
+```bash
+curl -fL 'https://huggingface.co/spaces/gaia-benchmark/leaderboard/resolve/1349a17979f0aca0ee9c46cd7ec26eb2fb41102e/scorer.py' -o /tmp/gaia-scorer.py
+python -m pip install numpy
+python examples/chapter20/gaia_fixtures.py /tmp/gaia-scorer.py
 ```
+
+Use the leaderboard's protocol if you report GAIA scores. Label any alternative normalization, tolerance, or judge as a different scoring rule.
 
 ### GAIA's Multimodal Data Handling
 
@@ -883,7 +825,7 @@ class RegressionTracker:
 | Benchmark | Core Capability | Evaluation Method | Current SOTA |
 |-----------|----------------|------------------|-------------|
 | **BFCL** | Tool calling | AST matching algorithm | GPT-4o ~90% |
-| **GAIA** | General reasoning | Quasi-exact match | GPT-4o ~75% (L1) |
+| **GAIA** | General reasoning | Official answer matcher | [Official leaderboard by split and level](https://huggingface.co/spaces/gaia-benchmark/leaderboard) |
 | **AgentBench** | Comprehensive Agent | Task success rate | GPT-4o ~42% |
 | **WebArena** | Web operations | State checking | GPT-4o ~35% |
 | **SWE-bench** | Software engineering | Test pass rate | DeepSWE 59% |

@@ -66,9 +66,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Test the README exercise and coding workshop
+      - name: Test the README exercise and offline chapter workshops
         run: |
           python -m unittest discover -s examples/chapter08 -p 'test_*.py'
+          python -m unittest discover -s examples/chapter20 -p 'test_*.py'
           python -m unittest discover -s examples/chapter23 -p 'test_*.py'
 
       - name: Test the reference agent

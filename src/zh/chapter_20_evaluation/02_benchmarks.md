@@ -164,7 +164,7 @@ def type_aware_match(pred_value: Any, true_value: Any) -> bool:
 
 ### 概述
 
-**GAIA（General AI Assistant Benchmark）**[3] 由 Meta 发布，旨在评估 AI 助手处理现实世界任务的能力。它的独特之处在于：
+**GAIA（General AI Assistant Benchmark）**[3] 由 Mialon 等人提出，旨在评估 AI 助手处理现实世界任务的能力。它的独特之处在于：
 
 - **对人类简单，对 AI 困难**：题目设计为人类可以轻松解答（通过搜索和推理），但 AI 需要组合多种能力才能完成
 - **答案简短明确**：每个问题都有一个简短的标准答案（通常是一个词或一个数字），避免了开放式评估的主观性
@@ -178,86 +178,29 @@ def type_aware_match(pred_value: Any, true_value: Any) -> bool:
 | **Level 2** | 3-5 个步骤，需要工具 | "2024 年诺贝尔物理学奖得主的出生城市人口是多少？" |
 | **Level 3** | 5+ 个步骤，多工具+推理 | "找到某个 PDF 中第 3 页表格第 2 行数据，计算其与 CPI 的比率" |
 
-### 准精确匹配算法（Quasi-Exact Match）
+### 答案匹配：用基准自己的评分器
 
-GAIA 的评估采用**准精确匹配**算法——比严格的字符串匹配更宽松，但保持客观性：
+GAIA 要求按题目指定格式输出最终答案，而不是附带解释的一段话。[榜单的官方评分器（固定版本）](https://huggingface.co/spaces/gaia-benchmark/leaderboard/blob/1349a17979f0aca0ee9c46cd7ec26eb2fb41102e/scorer.py)根据参考答案分别做数值、列表或归一化文本比较，不等于子串匹配、把整段文本强转成数值，或请 LLM 打分。比较不同运行时，应固定数据划分、最终答案抽取规则和评分器版本。
 
-```python
-import re
-import unicodedata
+| 预测答案 | 参考答案 | 此版评分器 |
+|---|---|---|
+| `Paris` | `Paris` | 正确 |
+| `The answer is Paris.` | `Paris` | 错误 |
+| `0.12345641` | `0.12345644` | 错误 |
+| `1,23` | `12,3` | 错误 |
+| `sea gull` | `seagull` | 正确 |
 
-def quasi_exact_match(prediction: str, ground_truth: str) -> bool:
-    """
-    GAIA 的准精确匹配算法
-    
-    核心思想：对预测值和标准答案进行归一化处理后精确比较，
-    容忍大小写、标点、空白等无意义差异
-    """
-    
-    def normalize(text: str) -> str:
-        """归一化处理"""
-        # 转小写
-        text = text.lower().strip()
-        
-        # Unicode 归一化（处理全角/半角、重音符号等）
-        text = unicodedata.normalize("NFKD", text)
-        
-        # 去除标点符号（但保留小数点和负号）
-        text = re.sub(r'[^\w\s\.\-]', '', text)
-        
-        # 合并多余空白
-        text = re.sub(r'\s+', ' ', text)
-        
-        # 去除冠词（英文）
-        text = re.sub(r'\b(a|an|the)\b', '', text)
-        text = re.sub(r'\s+', ' ', text).strip()
-        
-        return text
-    
-    def normalize_number(text: str) -> str | None:
-        """尝试将文本解析为标准数值格式"""
-        try:
-            # 移除千位分隔符
-            cleaned = text.replace(",", "").replace(" ", "")
-            num = float(cleaned)
-            # 如果是整数，返回整数格式
-            if num == int(num):
-                return str(int(num))
-            return f"{num:.6f}".rstrip('0').rstrip('.')
-        except ValueError:
-            return None
-    
-    # 标准化比较
-    norm_pred = normalize(prediction)
-    norm_truth = normalize(ground_truth)
-    
-    if norm_pred == norm_truth:
-        return True
-    
-    # 数值比较
-    num_pred = normalize_number(prediction)
-    num_truth = normalize_number(ground_truth)
-    
-    if num_pred is not None and num_truth is not None:
-        return num_pred == num_truth
-    
-    # 包含关系（答案可能在更长的回复中）
-    if norm_truth in norm_pred:
-        # 确保是完整匹配，不是子串
-        pattern = r'\b' + re.escape(norm_truth) + r'\b'
-        if re.search(pattern, norm_pred):
-            return True
-    
-    return False
+列表这一行尤其值得复算：如果先删除所有逗号再转数值，两组不同的列表会被误算为同一个数；这不是榜单的列表比较。这里是 5 个自造对照，不是数据集题目，也不代表任何模型的跑分。
 
+在仓库根目录用[对照脚本](https://github.com/Haozhe-Xing/agent_learning/blob/main/examples/chapter20/gaia_fixtures.py)复核这个固定版本。下载评分器和安装依赖需要联网；准备好后，检查不需要联网、运行模型、提供密钥或读取数据集：
 
-# 测试
-print(quasi_exact_match("Paris", "paris"))       # True: 大小写
-print(quasi_exact_match("42,000", "42000"))       # True: 千位分隔符
-print(quasi_exact_match("The answer is Paris.", "Paris"))  # True: 包含
-print(quasi_exact_match("3.14", "3.14000"))       # True: 小数精度
-print(quasi_exact_match("Beijing", "Shanghai"))    # False: 不同答案
+```bash
+curl -fL 'https://huggingface.co/spaces/gaia-benchmark/leaderboard/resolve/1349a17979f0aca0ee9c46cd7ec26eb2fb41102e/scorer.py' -o /tmp/gaia-scorer.py
+python -m pip install numpy
+python examples/chapter20/gaia_fixtures.py /tmp/gaia-scorer.py
 ```
+
+报告 GAIA 分数应使用榜单评测协议。若改了归一化、数值容差或裁判，需标注为不同口径。
 
 ### GAIA 的多模态数据处理
 
@@ -882,7 +825,7 @@ class RegressionTracker:
 | 基准测试 | 核心能力 | 评估方法 | 当前 SOTA |
 |---------|---------|---------|----------|
 | **BFCL** | 工具调用 | AST 匹配算法 | GPT-4.1 ~90% |
-| **GAIA** | 通用推理 | 准精确匹配 | GPT-4.1 ~75% (L1) |
+| **GAIA** | 通用推理 | 官方答案匹配 | [按划分与难度查看官方榜单](https://huggingface.co/spaces/gaia-benchmark/leaderboard) |
 | **AgentBench** | 综合 Agent | 任务成功率 | GPT-4.1 ~42% |
 | **WebArena** | Web 操作 | 状态检查 | GPT-4.1 ~35% |
 | **SWE-bench** | 软件工程 | 测试通过率 | DeepSWE 59% |
