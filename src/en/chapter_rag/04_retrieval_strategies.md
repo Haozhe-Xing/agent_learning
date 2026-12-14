@@ -1,6 +1,6 @@
 # 6.4 Retrieval Strategies and Reranking
 
-Basic vector retrieval is not always optimal. This section introduces several advanced retrieval strategies that significantly improve the accuracy of RAG systems.
+When retrieval misses the right passage, first ask: was it absent from the candidate set, or did it rank too low?
 
 Pure vector retrieval has two common problems:
 
@@ -14,141 +14,62 @@ To address these issues, the industry has developed three main optimization stra
 
 ## Hybrid Retrieval: Vector + Keyword
 
-The core idea of hybrid retrieval is "two legs to walk on": use vector retrieval to capture semantic similarity, use BM25 keyword retrieval to ensure exact matches, and then merge the results from both retrieval methods by weight.
+For the query `404`, vector search ranks `HTTP error guide` ahead of `HTTP 404 fix`. Can a keyword match move the specific fix to first place? Run this two-document experiment from the repository root (Python 3.10+, standard library only):
 
-BM25 is a classic information retrieval algorithm that evaluates document-query relevance based on term frequency (TF) and inverse document frequency (IDF). It is very effective for exact keyword matching but doesn't understand synonyms and semantic relationships.
+```bash
+python3 examples/chapter06/hybrid_retrieval.py
+```
 
-The strengths and weaknesses of the two retrieval methods complement each other perfectly: vector retrieval understands that "Python programming language" and "writing code in Python" mean the same thing, but may not be sensitive enough to proper nouns; BM25 can precisely match proper nouns like "FastAPI" but doesn't understand the semantic relationship between "high-performance web framework" and "FastAPI".
+```text
+kb:404  vector=0.80  keyword=1.00  total=0.86
+kb:http  vector=1.00  keyword=0.00  total=0.70
+```
 
-The `HybridRetriever` below combines both, with a default weight of 0.7:0.3 (vector:keyword) that you can adjust based on your use case:
+**Match chunk IDs before adding scores.** The fixture deliberately puts the two lists in opposite orders:
+
+- `collection.get(include=["documents"])` returns flat, paired lists of IDs and texts, with `kb:404` before `kb:http`. Use those same IDs for the BM25 index.
+- `collection.query(..., include=["documents", "distances"])` groups hits by query. For the first query, `result["ids"][0]` lists `kb:http` before `kb:404`. Chroma returns IDs automatically. Do not put `"ids"` in `include`.
+
+Joining by row number gives the general guide the keyword credit for `404`. Joining by text can merge identical passages from different sources. Instead, take the union of the IDs. Emit one row per ID and use zero for a missing score.
+
+The vector score is `1 - cosine distance`, clipped to [0, 1]. This conversion does not apply to Euclidean distance. BM25 accounts for term frequency, chunk length and term rarity. We use positive inverse document frequency, `log(1 + (N - df + 0.5) / (df + 0.5))`, where `N` counts chunks and `df` counts chunks containing the term. Here `404` occurs in one of two chunks. Without the `1 +`, its weight would be `log(1) = 0`. Divide BM25 scores by the best score for this query; if no terms match, all keyword scores are zero.
+
+Now `kb:404` scores `0.7 × 0.80 + 0.3 × 1.00 = 0.86`, beating the general guide's vector-only contribution of `0.70`. Change the call to `retriever.retrieve("404", vector_weight=1)` and check that `kb:http` moves back to first place. Fixed inputs test the merge, not whether 0.7 is the best weight.
+
+The default run replays vector hits but computes BM25 and fusion. To check the Chroma interface, run the same two chunks with fixed two-dimensional vectors in an in-memory collection. Use a separate virtual environment. Expect the same output, without a model or API key:
+
+```bash
+python3 -m pip install "chromadb==1.5.9"
+python3 examples/chapter06/hybrid_retrieval.py --chroma
+```
 
 ```python
-from openai import OpenAI
-import chromadb
-from rank_bm25 import BM25Okapi  # pip install rank-bm25
-import numpy as np
-from typing import List
-
-client = OpenAI()
-
-class HybridRetriever:
-    """Hybrid retrieval: vector similarity + BM25 keyword matching"""
-    
-    def __init__(self, collection, documents: List[str]):
-        self.collection = collection
-        self.documents = documents
-        
-        # Initialize BM25 (term-frequency-based keyword retrieval)
-        tokenized_docs = [doc.lower().split() for doc in documents]
-        self.bm25 = BM25Okapi(tokenized_docs)
-    
-    def _vector_search(self, query: str, n: int = 10) -> dict:
-        """Vector semantic search"""
-        from openai import OpenAI
-        response = client.embeddings.create(
-            input=query,
-            model="text-embedding-3-small"
-        )
-        query_embedding = response.data[0].embedding
-        
-        results = self.collection.query(
-            query_embeddings=[query_embedding],
-            n_results=min(n, self.collection.count()),
-            include=["documents", "distances", "ids"]
-        )
-        
-        scores = {}
-        if results["documents"] and results["documents"][0]:
-            for doc_id, doc, dist in zip(
-                results["ids"][0],
-                results["documents"][0],
-                results["distances"][0]
-            ):
-                scores[doc_id] = {
-                    "document": doc,
-                    "vector_score": 1 - dist
-                }
-        return scores
-    
-    def _keyword_search(self, query: str, n: int = 10) -> dict:
-        """BM25 keyword search"""
-        tokens = query.lower().split()
-        scores = self.bm25.get_scores(tokens)
-        
-        # Normalize scores
-        max_score = max(scores) if max(scores) > 0 else 1
-        
-        results = {}
-        top_indices = np.argsort(scores)[::-1][:n]
-        
-        for idx in top_indices:
-            if scores[idx] > 0:
-                results[f"doc_{idx}"] = {
-                    "document": self.documents[idx],
-                    "keyword_score": scores[idx] / max_score,
-                    "doc_idx": idx
-                }
-        
-        return results
-    
-    def retrieve(self, query: str, n: int = 5,
-                  vector_weight: float = 0.7, keyword_weight: float = 0.3) -> List[dict]:
-        """
-        Hybrid retrieval, merging results from both methods.
-        
-        Args:
-            vector_weight: weight for vector scores (0-1)
-            keyword_weight: weight for keyword scores (0-1)
-        """
-        vector_results = self._vector_search(query, n=n*2)
-        keyword_results = self._keyword_search(query, n=n*2)
-        
-        # Merge scores
-        combined = {}
-        
-        for doc_id, data in vector_results.items():
-            combined[doc_id] = {
-                "document": data["document"],
-                "vector_score": data["vector_score"],
-                "keyword_score": 0,
-                "combined_score": data["vector_score"] * vector_weight
-            }
-        
-        for doc_id, data in keyword_results.items():
-            if doc_id in combined:
-                combined[doc_id]["keyword_score"] = data["keyword_score"]
-                combined[doc_id]["combined_score"] += data["keyword_score"] * keyword_weight
-            else:
-                combined[doc_id] = {
-                    "document": data["document"],
-                    "vector_score": 0,
-                    "keyword_score": data["keyword_score"],
-                    "combined_score": data["keyword_score"] * keyword_weight
-                }
-        
-        # Sort by combined score
-        sorted_results = sorted(
-            combined.values(),
-            key=lambda x: x["combined_score"],
-            reverse=True
-        )
-        
-        return sorted_results[:n]
+{{#include ../../../examples/chapter06/hybrid_retrieval.py}}
 ```
+
+For the store from §6.3, use `hybrid = HybridRetriever(store.collection, get_embedding)` with the same embedding model used at indexing time. The default tokenizer splits on whitespace. For Chinese, install and import `jieba` and pass `tokenize=jieba.lcut` so indexing and querying use the same segmentation. This implementation takes a snapshot of a small, static collection. Rebuild the retriever after inserts, edits or deletions.
 
 ## Reranking
 
 Initial retrieval (whether vector or hybrid) typically returns a batch of "roughly relevant" candidate documents. But the ranking of these documents may not be accurate — the truly most relevant document might be ranked 3rd or 5th.
 
-Reranking performs a "second-pass precision ranking" on the initial retrieval results. It works by passing the query and all candidate documents together to a stronger model (e.g., GPT-4o-mini), having the model evaluate the relevance of each document to the query one by one, and then re-sorting by relevance.
+Reranking performs a "second-pass precision ranking" on the initial retrieval results. It works by passing the query and all candidate documents together to a stronger model (e.g., gpt-4.1-mini), having the model evaluate the relevance of each document to the query one by one, and then re-sorting by relevance.
 
 This two-stage "coarse filter then precision rank" architecture is standard practice in search engines — the first stage pursues **recall** (not missing relevant documents), and the second stage pursues **precision** (putting the most relevant results first).
 
+The reranking and expansion examples below make live model calls. Install `openai` and set `OPENAI_API_KEY` to run them.
+
 ```python
+from typing import List
+from openai import OpenAI
+
+client = OpenAI()
+
+
 class Reranker:
     """Use an LLM to rerank initial retrieval results"""
     
-    def __init__(self, model: str = "gpt-4o-mini"):
+    def __init__(self, model: str = "gpt-4.1-mini"):
         self.model = model
     
     def rerank(self, query: str, candidates: List[str], top_k: int = 3) -> List[dict]:
@@ -164,7 +85,8 @@ class Reranker:
             reranked list of documents
         """
         if len(candidates) <= top_k:
-            return [{"document": c, "rank": i+1, "relevant": True} for i, c in enumerate(candidates)]
+            return [{"document": c, "rank": i, "original_rank": i}
+                    for i, c in enumerate(candidates, 1)]
         
         # Have the LLM evaluate the relevance of each candidate document
         numbered_candidates = "\n\n".join([
@@ -183,10 +105,9 @@ Query: {query}
 Candidate documents:
 {numbered_candidates}
 
-Please rank by relevance from highest to lowest, return in JSON format:
+Return all 1-based document numbers once each, in descending relevance order, as JSON:
 {{
-  "ranked_indices": [3, 1, 5, 2, 4],  // document numbers sorted by relevance (1-indexed)
-  "top_{top_k}_reason": "reason for selecting the top {top_k}"
+  "ranked_indices": {list(range(1, len(candidates) + 1))}
 }}"""
                 }
             ],
@@ -195,19 +116,16 @@ Please rank by relevance from highest to lowest, return in JSON format:
         
         import json
         result = json.loads(response.choices[0].message.content)
-        ranked_indices = result.get("ranked_indices", list(range(1, len(candidates)+1)))
-        
-        reranked = []
-        for i, idx in enumerate(ranked_indices[:top_k]):
-            if 1 <= idx <= len(candidates):
-                reranked.append({
-                    "document": candidates[idx-1],
-                    "rank": i + 1,
-                    "original_rank": idx,
-                    "relevant": True
-                })
-        
-        return reranked
+        ranked_indices = result.get("ranked_indices")
+        expected = list(range(1, len(candidates) + 1))
+        if not (isinstance(ranked_indices, list)
+                and all(type(i) is int for i in ranked_indices)
+                and sorted(ranked_indices) == expected):
+            ranked_indices = expected
+        return [
+            {"document": candidates[idx - 1], "rank": i, "original_rank": idx}
+            for i, idx in enumerate(ranked_indices[:top_k], 1)
+        ]
 ```
 
 ## Query Expansion
@@ -225,7 +143,7 @@ class QueryExpander:
     def expand(self, query: str, n_variations: int = 3) -> List[str]:
         """Generate multiple variants of a query"""
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gpt-4.1-mini",
             messages=[
                 {
                     "role": "user",
@@ -259,52 +177,39 @@ for q in expanded:
 
 ## Complete Advanced Retrieval Pipeline
 
-Finally, we combine the three strategies above into a complete retrieval pipeline. Its processing flow is: **query expansion → multi-query retrieval → result merging → reranking**. Each step builds the foundation for the next: expansion ensures recall, multi-query further expands the candidate set, merging removes duplicates, and reranking ensures the precision of the final results.
+With `hybrid` connected to the §6.3 store, call `AdvancedRAGPipeline(hybrid).retrieve(query)`. Retrieve for the original question and each rewrite, keep the highest score per ID, then rerank for the original question. Taking the maximum across separately normalized queries is a heuristic. Keep the fused order if all candidates fit or the returned indices are not a valid permutation.
 
 ```python
 class AdvancedRAGPipeline:
-    """Advanced RAG retrieval pipeline"""
-    
-    def __init__(self, vector_store):
-        self.store = vector_store
+    def __init__(self, hybrid):
+        self.hybrid = hybrid
         self.reranker = Reranker()
         self.query_expander = QueryExpander()
-    
+
     def retrieve(self, query: str, n_final: int = 3) -> List[dict]:
-        """Complete retrieval flow"""
-        print(f"Query: {query}")
-        
-        # Step 1: Query expansion
-        expanded_queries = self.query_expander.expand(query, n_variations=2)
-        
-        # Step 2: Multi-query retrieval (retrieve separately for each variant)
-        all_candidates = {}
-        for q in expanded_queries:
-            results = self.store.search(q, n_results=5)
-            for r in results:
-                doc = r["document"]
-                if doc not in all_candidates:
-                    all_candidates[doc] = r["relevance"]
-                else:
-                    all_candidates[doc] = max(all_candidates[doc], r["relevance"])
-        
-        # Step 3: Reranking
-        candidate_docs = list(all_candidates.keys())
-        print(f"Initial candidates: {len(candidate_docs)} documents")
-        
-        reranked = self.reranker.rerank(query, candidate_docs, top_k=n_final)
-        
-        return reranked
+        if n_final <= 0 or not query.strip():
+            return []
+        best = {}
+        for q in self.query_expander.expand(query, n_variations=2):
+            for hit in self.hybrid.retrieve(q, n=max(5, n_final)):
+                key = hit["id"]
+                if key not in best or hit["combined_score"] > best[key]["combined_score"]:
+                    best[key] = hit
+
+        hits = sorted(best.values(), key=lambda h: (-h["combined_score"], h["id"]))
+        texts = [hit["document"] for hit in hits]
+        ranked = self.reranker.rerank(query, texts, top_k=n_final)
+        return [
+            {**hits[row["original_rank"] - 1], "rank": row["rank"]}
+            for row in ranked
+        ]
 ```
 
 ---
 
 ## Summary
 
-Advanced retrieval strategy key points:
-- **Hybrid retrieval**: semantic + keyword, complementary improvement of recall
-- **Reranking**: LLM second-pass evaluation, improves precision
-- **Query expansion**: multi-angle retrieval, reduces missed results
+Test on real questions labeled with relevant chunk IDs. With a fixed candidate budget, compare Recall@K before and after hybrid retrieval and query expansion. With the same candidates, compare Precision@3 before and after reranking. Reranking cannot recover an answer missing from the candidate set.
 
 ---
 
