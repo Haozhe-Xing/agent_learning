@@ -18,11 +18,11 @@ Before integrating the components from previous sections into a complete system,
 
 A data analysis Agent can adopt two fundamentally different architectures:
 
-**Pipeline Architecture** — the choice of this chapter:
+**Pipeline architecture (used here):** The program chooses a fixed sequence of steps. The LLM can generate SQL, insights, and report text inside those steps; it does not choose the next tool.
 
 ![Pipeline vs Agent Loop Architecture](../svg/chapter_24_data_agent_05_pipeline_vs_loop.svg)
 
-The LLM autonomously decides which tool to call and how many times, and can ask follow-up questions or adjust direction based on intermediate results. The advantage is flexibility and intelligence; the disadvantage is unpredictable latency, difficult debugging, and higher cost.
+**Agent loop:** The LLM autonomously decides which tool to call and how many times, and can ask follow-up questions or adjust direction based on intermediate results. The advantage is flexibility and intelligence; the disadvantage is unpredictable latency, difficult debugging, and higher cost.
 
 Reasons for choosing pipeline architecture in this chapter:
 
@@ -42,7 +42,7 @@ Reasons for choosing pipeline architecture in this chapter:
 
 The complete request processing flow is as follows:
 
-> User → SmartDataAnalyst → TextToSQL (Get Schema → LLM generates SQL) → SafeDB (Execute read-only query) → Analyzer/Chart/Insight/Report (Parallel analysis) → Complete Report → User
+> User → SmartDataAnalyst → TextToSQL (Get Schema → LLM generates SQL) → SafeDB (Execute read-only query) → Analyzer → Chart → Insight → Report → Complete Report → User
 
 Note several key design points:
 

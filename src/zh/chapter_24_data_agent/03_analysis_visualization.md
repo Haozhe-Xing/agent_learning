@@ -92,7 +92,7 @@ class DataAnalyzer:
 
 ## 自动可视化
 
-有了统计结果，`ChartGenerator` 把它变成图表。关键设计是**图表类型由数据特征决定**（而非硬编码）——数值列画直方图、分类列画柱状图，让可视化适配数据，而不是反过来为每种图写死逻辑。
+下面的示例约定第一列为标签、第二列为数值。`auto` 是按数据规模切换图形的教学规则，不是通用推荐器：只有非负且代表整体各部分的数据才适合饼图，画时间序列折线前请先排序。
 
 ```python
 class ChartGenerator:
@@ -173,7 +173,9 @@ class ChartGenerator:
                 f'{val:,.0f}', ha='center', va='bottom', fontsize=9
             )
         
-        plt.xticks(rotation=45, ha='right')
+        for label in ax.get_xticklabels():
+            label.set_rotation(45)
+            label.set_ha("right")
     
     def _draw_line(self, ax, data, cols, title):
         """绘制折线图"""
@@ -185,7 +187,9 @@ class ChartGenerator:
         ax.set_title(title, fontsize=14)
         ax.set_xlabel(cols[0])
         ax.set_ylabel(cols[1])
-        plt.xticks(rotation=45, ha='right')
+        for label in ax.get_xticklabels():
+            label.set_rotation(45)
+            label.set_ha("right")
     
     def _draw_pie(self, ax, data, cols, title):
         """绘制饼图"""

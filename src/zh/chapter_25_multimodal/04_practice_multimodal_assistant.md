@@ -8,29 +8,25 @@
 
 ## 完整实现
 
+本节是组件组装练习。将[§25.2](./02_image_understanding.md)和[§25.3](./03_voice_interaction.md)中的四个组件类存入下方导入语句对应的模块，不要复制组件末尾的示例调用。执行 `python -m pip install openai langchain-openai httpx`、设置 `OPENAI_API_KEY`，再运行组装后的脚本。只选择你愿意发送给模型服务的图片。
+
 ```python
 """
 多模态个人助理 —— 支持文本、图像、语音输入
 """
 import asyncio
-import os
-from openai import OpenAI
 from langchain_openai import ChatOpenAI
 
-# 导入前面实现的组件
-# 各组件的完整实现请参考对应章节：
-# from vision_tool import VisionTool           # → 22.2 节
-# from image_generator import ImageGenerator   # → 22.2 节
-# from speech_to_text import SpeechToText      # → 22.3 节
-# from text_to_speech import TextToSpeech      # → 22.3 节
-# 提示：运行本节代码前，需先将 22.2-21.3 节的代码保存为独立模块
+from vision_tool import VisionTool
+from image_generator import ImageGenerator
+from speech_to_text import SpeechToText
+from text_to_speech import TextToSpeech
 
 
 class MultimodalAssistant:
     """多模态个人助理"""
     
     def __init__(self):
-        self.client = OpenAI()
         self.llm = ChatOpenAI(model="gpt-4.1", temperature=0.7)
         self.vision = VisionTool()
         self.image_gen = ImageGenerator()
@@ -62,7 +58,8 @@ class MultimodalAssistant:
         print(f"📝 理解为: {text_input}")
         
         # 2. 判断需要哪种输出
-        output_type = await self._classify_output(text_input)
+        image_path = user_input.get("image")
+        output_type = "image_analysis" if image_path else await self._classify_output(text_input)
         
         # 3. 处理并生成回复
         result = {"text": "", "image": None, "audio": None}
@@ -75,14 +72,16 @@ class MultimodalAssistant:
             
         elif output_type == "image_analysis":
             # 分析图片
-            if user_input.get("image"):
-                analysis = self.vision.analyze_local_image(
-                    user_input["image"], text_input
-                )
-                result["text"] = analysis
-            else:
+            if not image_path:
                 result["text"] = "请提供需要分析的图片。"
-            
+            else:
+                try:
+                    result["text"] = self.vision.analyze_local_image(
+                        image_path, text_input
+                    )
+                except OSError:
+                    result["text"] = f"无法读取图片文件： {image_path}"
+
         else:
             # 普通文本对话
             self.history.append({"role": "user", "content": text_input})
@@ -130,6 +129,21 @@ class MultimodalAssistant:
             return "text"
 
 
+def parse_command(raw_input: str) -> dict:
+    user_input = {"text": None, "image": None, "audio": None}
+    if raw_input.startswith("img:"):
+        image_path = raw_input[4:].strip()
+        if not image_path:
+            raise ValueError("用法：img:<图片路径>")
+        user_input["image"] = image_path
+        user_input["text"] = "请分析这张图片"
+    elif raw_input.startswith("gen:"):
+        user_input["text"] = "生成图片: " + raw_input[4:].strip()
+    else:
+        user_input["text"] = raw_input
+    return user_input
+
+
 async def main():
     """交互式多模态助理"""
     
@@ -155,18 +169,12 @@ async def main():
             continue
         
         # 解析输入类型
-        user_input = {"text": None, "image": None, "audio": None}
-        
-        if raw_input.startswith("img:"):
-            image_path = raw_input[4:].strip()
-            user_input["image"] = image_path
-            user_input["text"] = "请分析这张图片"
-        elif raw_input.startswith("gen:"):
-            user_input["text"] = "生成图片: " + raw_input[4:].strip()
-        else:
-            user_input["text"] = raw_input
-        
-        # 处理
+        try:
+            user_input = parse_command(raw_input)
+        except ValueError as exc:
+            print(exc)
+            continue
+
         result = await assistant.process(user_input)
         
         # 展示结果
@@ -184,28 +192,9 @@ if __name__ == "__main__":
 
 ---
 
-## 使用效果
+## 验证图片路由
 
-```
-🌟 多模态个人助理
-========================================
-
-你: 你好，今天天气怎么样？
-🤖: 你好！我无法获取实时天气数据，但我可以建议你查看天气预报应用。
-
-你: img:receipt.jpg
-📝 理解为: 请分析这张图片
-🤖: 这是一张餐厅发票，包含以下信息：
-    - 餐厅名：老北京涮肉
-    - 消费金额：¥256.00
-    - 日期：2026-03-10
-    ...
-
-你: gen:一只戴着太阳镜的柴犬坐在沙滩上
-📝 理解为: 生成图片: 一只戴着太阳镜的柴犬坐在沙滩上
-🤖: 已为您生成图片 ✨
-🖼️  图片: https://...
-```
+准备一个名为 `receipt.jpg` 的本地图片样本，输入 `img:receipt.jpg`。应用根据明确的图片字段调用 `VisionTool.analyze_local_image`；终端上显示的提示词不是分流条件。§25.2 的组件将真实读取图片文件，并将图片数据和提示词一起发送给模型。返回内容取决于你提供的图片；文件不存在时应提示读取失败，不会降级为纯文本票据分析。
 
 ---
 

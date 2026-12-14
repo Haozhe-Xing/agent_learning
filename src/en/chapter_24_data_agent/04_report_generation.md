@@ -8,7 +8,7 @@
 
 ## Report Generator
 
-```python
+````python
 from datetime import datetime
 
 class ReportGenerator:
@@ -101,7 +101,7 @@ Requirements: 2–3 paragraphs, including core findings and specific actionable 
             f.write(report)
         
         return filename
-```
+````
 
 ---
 
