@@ -50,6 +50,8 @@ report-001: verified
 
 看到 `applied` 时，报告已经写入。下一个进程读取检查点，直接校验已保存的报告。[在 8.7 节查看检查点的实现](https://haozhe-xing.github.io/agent_learning/zh/chapter_harness/07_resumable_tasks.html)
 
+想串起整个业务流程，可以[试跑离线售后工单项目](examples/after_sales_lab/)：查订单和政策、确认草稿、中断后恢复，并核对始终只有一张工单。不需要 API Key。
+
 <p align="center">
 <img src="readme_img.png" width="880" alt="AI Agent 学习路线图">
 </p>

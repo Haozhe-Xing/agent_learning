@@ -20,3 +20,5 @@ The expected states are `proposed → proposed → approved → applied → veri
 ```
 
 The artifact and its checkpoint share a transaction in this example. For effects in external systems, persist the operation identifier, supply an idempotency key, and reconcile the external result before retrying. Bind approval to the artifact revision and enforce it on an authenticated server. See [7.3, context strategies for long tasks](../chapter_context_engineering/03_long_horizon.md), and [13.5, human-in-the-loop](../chapter_langgraph/05_human_in_the_loop.md).
+
+To see what changes when the effect and checkpoint cannot share a transaction, run the [offline after-sales ticket lab in §12.5](../chapter_langchain/05_practice_customer_service.md). The simulated provider has its own database, so a restart must reconcile a ticket the provider may already have committed.

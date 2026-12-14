@@ -71,6 +71,11 @@ jobs:
           python -m unittest discover -s examples/chapter08 -p 'test_*.py'
           python -m unittest discover -s examples/chapter23 -p 'test_*.py'
 
+      - name: Check the offline after-sales ticket lab
+        run: |
+          python examples/after_sales_lab/demo.py
+          python -m unittest discover -s examples/after_sales_lab -p 'test_*.py'
+
       - name: Test the reference agent
         working-directory: reference-agent
         run: |

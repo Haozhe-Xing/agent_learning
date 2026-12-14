@@ -50,6 +50,8 @@ report-001: verified
 
 At `applied`, the first run has saved the report. The next process reads its checkpoint and verifies the existing report. [See how the checkpoint works in §8.7](https://haozhe-xing.github.io/agent_learning/en/chapter_harness/07_resumable_tasks.html)
 
+For an end-to-end exercise, [run the offline after-sales ticket lab](examples/after_sales_lab/): inspect an order and its policy, approve a draft, then recover from a simulated post-write interruption without opening a duplicate ticket. No API key required.
+
 <p align="center">
 <img src="readme_img.png" width="880" alt="Agent Learning Roadmap">
 </p>
