@@ -66,6 +66,9 @@ Expect `verified`, the same ticket ID, and exactly one ticket. Try the policy bo
 **边界 / Limits:** 本实验用草稿内容的 SHA-256 作 ID 和幂等键。同一订单、问题和政策等内容完全相同就视为同一案件。生产系统应另设请求 ID，允许两起内容相同的合法案件，并做身份和权限校验。这里假定本地文件可信，命令行审批不是身份认证。请成对保留数据库。<br>
 The SHA-256 digest of the proposal doubles as the draft ID and idempotency key. Identical order, issue, policy and other draft details mean one lab case. In production, separate the request ID from the digest so two legitimate identical cases can coexist, and authenticate and authorize the approver. The CLI trusts the local files; it is not an identity check. Keep both databases together.
 
+首次启动时，工作流数据库先加写锁，再初始化工单数据库。工单表先提交，工作流表和第一份草稿一起提交；如果中途中断，重试可以复用尚无工单的工单数据库。反过来，已有工作流时缺少工单数据库，或者只剩有工单的数据库，都必须恢复原来的文件对。<br>
+First startup takes the workflow database's write lock before bootstrapping the provider. The provider schema commits first; the workflow schema and first draft commit together. If interrupted, a retry can reuse a provider with no tickets. A missing provider for an existing workflow, or a surviving provider with tickets and no workflow, requires restoring the original pair.
+
 ## 验收 / Test
 
 ```sh

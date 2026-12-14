@@ -55,10 +55,14 @@ class ApprovalAndReceiptTests(unittest.TestCase):
     def test_missing_provider_is_not_silently_recreated(self):
         self.cli("run", *self.target, "--stop-after-write", code=75)
         moved = self.provider.rename(self.provider.with_suffix(".bak"))
+        original_id = self.sql(moved, "SELECT ticket_id FROM tickets")[0][0]
         self.cli("run", *self.target, code=1)
+        self.cli("draft", "--order", "ORD-1002", "--issue", "damaged", code=1)
         self.assertFalse(self.provider.exists())
         moved.rename(self.provider)
-        self.assertEqual(self.cli("run", *self.target)["ticket_count"], 1)
+        recovered = self.cli("run", *self.target)
+        self.assertEqual(recovered["ticket_count"], 1)
+        self.assertEqual(recovered["ticket_id"], original_id)
 
 
 if __name__ == "__main__":

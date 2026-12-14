@@ -54,7 +54,7 @@ def fingerprint(payload: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def initialize(workflow: sqlite3.Connection, provider: sqlite3.Connection) -> None:
+def create_workflow_schema(workflow: sqlite3.Connection) -> None:
     workflow.execute("""
         CREATE TABLE IF NOT EXISTS drafts (
             draft_id TEXT PRIMARY KEY,
@@ -64,6 +64,9 @@ def initialize(workflow: sqlite3.Connection, provider: sqlite3.Connection) -> No
             CHECK ((status = 'verified') = (ticket_id IS NOT NULL))
         )
     """)
+
+
+def create_provider_schema(provider: sqlite3.Connection) -> None:
     provider.execute("""
         CREATE TABLE IF NOT EXISTS tickets (
             ticket_id INTEGER PRIMARY KEY,
@@ -142,46 +145,64 @@ def status(provider: sqlite3.Connection, draft: sqlite3.Row) -> dict:
     }
 
 
+def connect(path: Path, mode: str) -> sqlite3.Connection:
+    db = sqlite3.connect(f"{path.as_uri()}?mode={mode}", uri=True)
+    db.row_factory = sqlite3.Row
+    return db
+
+
+def draft_request(db: Path, store: Path, payload: str) -> dict:
+    draft_id = fingerprint(payload)
+    with closing(connect(db, "rwc")) as workflow, workflow:
+        # Acquire the same lock before inspecting schema state, even on first
+        # startup. A crash rolls back this transaction, including its DDL.
+        workflow.execute("BEGIN IMMEDIATE")
+        initialized = workflow.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'drafts'"
+        ).fetchone() is not None
+        if not initialized:
+            with closing(connect(store, "rwc")) as provider, provider:
+                provider.execute("BEGIN IMMEDIATE")
+                create_provider_schema(provider)
+                if provider.execute("SELECT 1 FROM tickets LIMIT 1").fetchone():
+                    raise ValueError("Workflow missing; restore the matching pair of files")
+            # The provider schema is durable first. Replaying bootstrap can
+            # safely reuse it only while it contains no tickets.
+            create_workflow_schema(workflow)
+
+        with closing(connect(store, "rw")) as provider:
+            workflow.execute(
+                """INSERT INTO drafts (draft_id, payload, status) VALUES (?, ?, 'pending')
+                   ON CONFLICT(draft_id) DO NOTHING""",
+                (draft_id, payload),
+            )
+            return status(provider, load_draft(workflow, draft_id))
+
+
 def execute(args: argparse.Namespace) -> int:
-    # Validate the request before opening either file. Never silently recreate
-    # a missing provider for an existing workflow: it may have committed a write.
-    payload = plan(args.order, args.issue) if args.command == "draft" else None
     db = args.db.resolve()
     store = Path(str(db) + ".provider.sqlite3")
-    fresh = payload is not None and (not db.exists() or db.stat().st_size == 0)
-    if fresh and store.exists():
-        raise ValueError("Workflow missing; restore the matching pair of files")
-    mode = "rwc" if fresh else "rw"
-    with (
-        closing(sqlite3.connect(f"{db.as_uri()}?mode={mode}", uri=True)) as workflow,
-        closing(sqlite3.connect(f"{store.as_uri()}?mode={mode}", uri=True)) as provider,
-    ):
-        workflow.row_factory = provider.row_factory = sqlite3.Row
-        if fresh:
-            initialize(workflow, provider)
+    if args.command == "draft":
+        # Validate before opening either database.
+        payload = plan(args.order, args.issue)
+        print(json.dumps(draft_request(db, store, payload)))
+        return 0
+
+    # Never silently recreate a missing provider for an existing workflow.
+    with closing(connect(db, "rw")) as workflow, closing(connect(store, "rw")) as provider:
         code = 0
-        if payload is not None:
-            draft_id = fingerprint(payload)
+        draft = load_draft(workflow, args.draft_id)
+        if args.command == "approve":
             with workflow:
                 workflow.execute(
-                    """INSERT INTO drafts (draft_id, payload, status) VALUES (?, ?, 'pending')
-                       ON CONFLICT(draft_id) DO NOTHING""",
-                    (draft_id, payload),
+                    """UPDATE drafts SET status = 'approved'
+                       WHERE draft_id = ? AND payload = ? AND status = 'pending'""",
+                    (args.draft_id, draft["payload"]),
                 )
-        else:
-            draft_id = args.draft_id
-            draft = load_draft(workflow, draft_id)
-            if args.command == "approve":
-                with workflow:
-                    workflow.execute(
-                        """UPDATE drafts SET status = 'approved'
-                           WHERE draft_id = ? AND payload = ? AND status = 'pending'""",
-                        (draft_id, draft["payload"]),
-                    )
-            elif args.command == "run":
-                code = run(workflow, provider, draft, args.stop_after_write)
+        elif args.command == "run":
+            code = run(workflow, provider, draft, args.stop_after_write)
 
-        print(json.dumps(status(provider, load_draft(workflow, draft_id))))
+        print(json.dumps(status(provider, load_draft(workflow, args.draft_id))))
         return code
 
 
