@@ -36,6 +36,8 @@
 
 ## 第一段：三个工具的实现
 
+表达式由模型提出，允许哪些操作由应用决定。两种语言共用同一个[受限计算器](https://github.com/Haozhe-Xing/agent_learning/blob/main/reference-agent/src/reference_agent/tools/calculator.py)：它先解析语法树，只求值于受支持的数字、运算符和数学函数，并限制输入长度、节点数量和幂指数；不会执行模型给出的 Python 代码。
+
 每个工具都遵循"输入 → 处理 → 返回字符串"的模式。这一段展示工具的核心逻辑，省略了边界处理细节。
 
 ```python
@@ -62,24 +64,15 @@ def search_web(query: str, num_results: int = 5) -> str:
         return f"搜索失败：{e}。请检查网络连接。"
 
 
-# ── 工具2：精确计算（用受限 eval 兼顾安全与功能）─────────────
-import math
+# ── 工具2：精确计算（仅支持有限的算术表达式）───────────────
+from reference_agent.tools.calculator import safe_eval
 
 def calculate(expression: str) -> str:
-    """用受限的 eval 环境执行数学表达式，避免任意代码执行。"""
-    safe_dict = {
-        "__builtins__": {},           # 关键：禁用所有内置函数
-        "sqrt": math.sqrt, "log": math.log, "sin": math.sin, "cos": math.cos,
-        "pi": math.pi, "e": math.e, "abs": abs, "round": round,
-        # ... 其他数学函数按需添加
-    }
     try:
-        result = eval(expression, safe_dict)
-        return f"{expression} = {result}"
-    except ZeroDivisionError:
-        return "计算错误：除以零"
-    except Exception as e:
-        return f"计算错误：{e}。请确认表达式格式正确。"
+        result = safe_eval(expression)
+        return f"{expression.strip()} = {result:.6g}"
+    except (ValueError, TypeError, ArithmeticError, SyntaxError) as exc:
+        return f"计算失败：{exc}"
 
 
 # ── 工具3：单位换算 ──────────────────────────────────────────
@@ -103,7 +96,7 @@ def unit_converter(value: float, from_unit: str, to_unit: str) -> str:
 | 设计选择 | 原因 | 替代方案及取舍 |
 |---|---|---|
 | **DuckDuckGo 而非 Google Search** | 免费、无需 API Key，适合学习和原型 | Google/Bing 搜索质量更高但要付费，**生产环境建议切到 Tavily 或 SerpAPI** |
-| **`eval` + 受限 `safe_dict`** | 兼顾灵活性（支持 Python 表达式）和安全性（禁用 `__builtins__`） | 完全禁止 `eval` 只能解析简单算式，复杂数学函数就废了；**永远不要把 `safe_dict` 留空** |
+| **受限算术求值** | 模型提供表达式，执行器仅接受明确支持的语法 | 不依赖 `eval` 或对内置名称的过滤作为安全边界 |
 | **温度用特殊分支** | 温度换算是非线性（带偏移），不能用通用乘法 | 在 `conversions` 字典里加 `offset` 字段统一处理也行，但会牺牲可读性 |
 | **错误返回字符串** | 模型看到错误信息能自我修正（换关键词、换格式） | 直接抛异常 → Agent 中断 → 用户看到冷冰冰的 `Exception: ...` |
 
@@ -278,10 +271,14 @@ class SearchCalcAgent:
 
 ## 运行测试
 
-```bash
-# 安装依赖
-pip install openai python-dotenv requests rich
+请在仓库根目录安装依赖。计算器检查无需 API Key；下面完整的搜索演示需要联网和 OpenAI API Key。
 
+```bash
+python -m pip install ./reference-agent python-dotenv requests rich
+python -c "from reference_agent.tools.calculator import safe_eval; assert safe_eval('sqrt(144) + 2 ** 3') == 20"
+```
+
+```bash
 # 交互模式
 python search_calc_agent.py
 
