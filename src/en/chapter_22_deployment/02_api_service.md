@@ -20,258 +20,51 @@ For Agent services, FastAPI's async support and streaming responses are key adva
 
 ---
 
-## Try the reference service
+## Run a protected API locally
 
-From the repository root, run `python -m pip install ./reference-agent`, then start `uvicorn reference_agent.service.app:app --port 8000`. In another terminal, try:
+From the repository root, install the shared reference service, choose a temporary local teaching key, and bind the server to the loopback interface:
 
 ```bash
-curl -N http://localhost:8000/stream -H 'Content-Type: application/json' -d '{"message":"12*8"}'
+python -m pip install ./reference-agent
+export VALID_API_KEYS='local-lesson-key'
+uvicorn reference_agent.service.protected:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
-The default provider runs offline. The `/stream` route waits for the completed answer and replays it in SSE chunks of up to 32 characters. Concatenate the `token` fields to recover the original text, including whitespace. For incremental output during generation, see [Streaming and Concurrency](./04_streaming_concurrency.md).
+In a second terminal, send a request:
 
-## Basic API Framework
-
-```python
-from fastapi import FastAPI, HTTPException, Header, Depends
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-from typing import Optional
-import os
-
-app = FastAPI(
-    title="Agent API",
-    description="Intelligent Assistant API Service",
-    version="1.0.0"
-)
-
-# CORS configuration
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # In production, restrict to specific domains
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-# ===== Request/Response Models =====
-
-class ChatRequest(BaseModel):
-    """Chat request"""
-    message: str = Field(..., min_length=1, max_length=5000,
-                         description="User message")
-    session_id: Optional[str] = Field(None, description="Session ID")
-    
-class ChatResponse(BaseModel):
-    """Chat response"""
-    reply: str = Field(..., description="Agent reply")
-    session_id: str = Field(..., description="Session ID")
-    tool_calls: list[dict] = Field(default_factory=list,
-                                    description="Tool call records")
-
-class HealthResponse(BaseModel):
-    """Health check response"""
-    status: str
-    version: str
-
-# ===== Authentication =====
-
-async def verify_api_key(
-    x_api_key: str = Header(..., description="API Key")
-):
-    """Verify API Key"""
-    valid_keys = os.getenv("VALID_API_KEYS", "").split(",")
-    if x_api_key not in valid_keys:
-        raise HTTPException(status_code=401, detail="Invalid API Key")
-    return x_api_key
-
-# ===== API Endpoints =====
-
-@app.get("/health", response_model=HealthResponse)
-async def health_check():
-    """Health check endpoint"""
-    return HealthResponse(status="healthy", version="1.0.0")
-
-@app.post("/chat", response_model=ChatResponse)
-async def chat(
-    request: ChatRequest,
-    api_key: str = Depends(verify_api_key)
-):
-    """Chat endpoint"""
-    import uuid
-    
-    session_id = request.session_id or str(uuid.uuid4())
-    
-    # Call your Agent here
-    # result = await agent.run(request.message, session_id)
-    
-    # Example return
-    return ChatResponse(
-        reply="This is the Agent's reply",
-        session_id=session_id,
-        tool_calls=[]
-    )
+```bash
+curl --fail-with-body http://127.0.0.1:8000/chat \
+  -H 'X-API-Key: local-lesson-key' \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"12*8"}'
+# {"answer":"计算结果是 96。"}
 ```
 
----
+The reply comes from the offline provider and calculator, not a placeholder. No model API key is needed. The [protected application factory](https://github.com/Haozhe-Xing/agent_learning/blob/main/reference-agent/src/reference_agent/service/protected.py) refuses to start when `VALID_API_KEYS` contains no nonblank value. Both routes require a configured key; missing or unknown keys receive HTTP 401 before the Agent runs. Use the factory shown here, not the separate no-auth service used in the other offline demos.
+
+## What FastAPI does
+
+1. The application factory installs the authentication dependency on both routes.
+2. FastAPI validates the request body. The endpoint passes the message to the reference Agent and returns the result.
+3. The offline provider makes this trace repeatable. Change the message to `7*8` and the calculated answer should change to 56.
 
 ## Streaming Responses (SSE)
 
-Let users see the Agent's response process in real time:
+Call `/stream` using the same credentials:
 
-```python
-from fastapi.responses import StreamingResponse
-import json
-import asyncio
-
-@app.post("/chat/stream")
-async def chat_stream(
-    request: ChatRequest,
-    api_key: str = Depends(verify_api_key)
-):
-    """Streaming chat endpoint (Server-Sent Events)"""
-    
-    async def event_generator():
-        """Generate SSE event stream"""
-        
-        # Send start event
-        yield f"data: {json.dumps({'type': 'start', 'session_id': 'xxx'})}\n\n"
-        
-        # Simulate streaming generation (replace with LLM streaming output in practice)
-        full_response = "This is an example of a streaming reply, each character is sent to the client progressively."
-        
-        for char in full_response:
-            yield f"data: {json.dumps({'type': 'token', 'content': char})}\n\n"
-            await asyncio.sleep(0.05)  # Simulate generation delay
-        
-        # Send end event
-        yield f"data: {json.dumps({'type': 'end'})}\n\n"
-    
-    return StreamingResponse(
-        event_generator(),
-        media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "Connection": "keep-alive",
-        }
-    )
+```bash
+curl --fail-with-body -N http://127.0.0.1:8000/stream \
+  -H 'X-API-Key: local-lesson-key' \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"12*8"}'
 ```
 
-### Frontend Receiving SSE
+The service first computes the complete answer, then replays it as SSE events of up to 32 characters. Concatenate the JSON `token` fields, preserving whitespace. This is not incremental generation; see [Streaming and Concurrency](./04_streaming_concurrency.md) for that distinction. To consume this POST endpoint in a browser, use a streaming `fetch` client. Do not embed a shared service key in frontend code.
 
-```javascript
-// ⚠️ Note: Native EventSource API only supports GET requests
-// For POST request SSE, use the fetch API to handle manually
+## What changes for a real deployment?
 
-// ✅ Correct approach: use fetch API to receive SSE streaming responses
-async function streamChat(message) {
-    const response = await fetch('/chat/stream', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-API-Key': 'your-key'
-        },
-        body: JSON.stringify({ message })
-    });
-    
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    
-    while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        
-        const text = decoder.decode(value);
-        // Parse SSE data
-        const lines = text.split('\n');
-        for (const line of lines) {
-            if (line.startsWith('data: ')) {
-                const data = JSON.parse(line.slice(6));
-                if (data.type === 'token') {
-                    // Append to page
-                    document.getElementById('output').textContent += data.content;
-                }
-            }
-        }
-    }
-}
-```
-
----
-
-## Error Handling and Middleware
-
-```python
-from fastapi import Request
-from fastapi.responses import JSONResponse
-import time
-import logging
-
-logger = logging.getLogger("agent_api")
-
-# Global exception handler
-@app.exception_handler(Exception)
-async def global_exception_handler(request: Request, exc: Exception):
-    """Global exception handler"""
-    logger.error(f"Unhandled exception: {exc}", exc_info=True)
-    return JSONResponse(
-        status_code=500,
-        content={
-            "error": "Internal server error",
-            "detail": "Service temporarily unavailable, please try again later"
-            # Don't expose specific error details in production
-        }
-    )
-
-# Request logging middleware
-@app.middleware("http")
-async def log_requests(request: Request, call_next):
-    """Log each request"""
-    start = time.time()
-    
-    response = await call_next(request)
-    
-    elapsed = time.time() - start
-    logger.info(
-        f"{request.method} {request.url.path} "
-        f"→ {response.status_code} ({elapsed:.3f}s)"
-    )
-    
-    return response
-```
-
----
-
-## Starting the Service
-
-```python
-if __name__ == "__main__":
-    import uvicorn
-    
-    uvicorn.run(
-        "app:app",
-        host="0.0.0.0",
-        port=8000,
-        workers=4,        # Use multiple workers in production
-        reload=False,      # Disable hot reload in production
-        log_level="info"
-    )
-```
-
-After starting, visit `http://localhost:8000/docs` to see the auto-generated API documentation.
-
----
+The key above is disposable, and this example is for loopback use only. For deployment, put authentication and rate limits at an appropriate trust boundary, use HTTPS, manage and rotate secrets, scope CORS to the clients you actually serve, and log request IDs and durations without recording credentials. Set connection and execution deadlines, and give clients structured errors instead of returning internal exceptions.
 
 ## Summary
 
-| Concept | Description |
-|---------|-------------|
-| FastAPI | High-performance async web framework, suitable for Agent services |
-| Pydantic Models | Automatically validate request parameters |
-| SSE Streaming | Real-time push of Agent generation process |
-| Middleware | Global logging, error handling, authentication |
-
-> **Next Section Preview**: With the API service ready, the next step is to package it with Docker for deployment in any environment.
-
----
-
-[Next: 18.3 Containerization and Cloud Deployment →](./03_containerization.md)
+Keep request validation, authentication, Agent execution and streaming separate. Start with the offline response, then verify the same protections when you integrate a real provider.

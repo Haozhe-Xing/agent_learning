@@ -127,18 +127,21 @@ build_all() {
 
   step "复制根页面"
   cp root-index.html book/index.html
+  "$PYTHON_CMD" .github/checks/book_links.py book --fix-readme-links
   success "根页面已复制 → book/index.html"
 }
 
 build_zh() {
   info "重新构建中文版..."
   mdbook build 2>&1 | tail -3
+  "$PYTHON_CMD" .github/checks/book_links.py book --fix-readme-links --edition zh
   success "中文版重建完成"
 }
 
 build_en() {
   info "重新构建英文版..."
   _build_en_impl 2>&1 | tail -3
+  "$PYTHON_CMD" .github/checks/book_links.py book --fix-readme-links --edition en
   success "英文版重建完成"
 }
 

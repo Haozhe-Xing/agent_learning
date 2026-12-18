@@ -20,125 +20,51 @@
 
 ---
 
-## 真实可运行的服务：reference-agent
+## 在本地运行带鉴权的 API
 
-本节不贴"返回固定字符串"的示例。真实实现在仓库 `reference-agent/src/reference_agent/service/app.py`，它的关键点是：
-
-1. `/chat` **调用真实 Agent** 返回结果，出错就返回错误，绝不返回 "这是 Agent 的回复" 这类占位串。
-2. 每次请求先过**注入守卫**（第 21 章），可疑输入直接 400 拒绝（fail-closed）。
-3. `/stream` 等待 Agent 生成完整答案，再通过 SSE 每次发送最多 32 个字符。客户端按顺序拼接 `token` 字段即可恢复原文。
-4. 默认离线（FakeProvider），设 `AGENT_REAL=1` + API Key 才接真实模型。
-
-核心结构（节选，完整见源码与测试）：
-
-```python
-# reference-agent/src/reference_agent/service/app.py
-import json
-from fastapi import FastAPI
-from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
-from ..agent import Agent
-from ..provider import FakeProvider, OpenAIProvider
-from ..security.guardrails import InjectionGuard
-
-app = FastAPI(title="reference-agent")
-_guard = InjectionGuard()
-
-class ChatRequest(BaseModel):
-    message: str
-
-@app.post("/chat")
-def chat(req: ChatRequest):
-    _guard.check_input(req.message)          # fail-closed：可疑输入直接拒绝
-    agent = _build_agent()                   # FakeProvider 或真实模型
-    answer = agent.run(req.message)          # 真实执行，不是占位串
-    return {"answer": answer}
-
-@app.post("/stream")
-def stream(req: ChatRequest):
-    _guard.check_input(req.message)
-    answer = _build_agent().run(req.message)
-    def gen():
-        for start in range(0, len(answer), 32):
-            chunk = answer[start:start + 32]
-            yield f"data: {json.dumps({'token': chunk}, ensure_ascii=False)}\n\n"
-    return StreamingResponse(gen(), media_type="text/event-stream")
-```
-
-运行与验证：
+在仓库根目录安装共用的参考服务，设置一个仅用于本地练习的临时密钥，并让服务只监听回环地址：
 
 ```bash
-cd reference-agent
-python -m pip install -e ".[dev]"
-python -m pytest -q                 # 先跑测试，确认服务真实可用
-uvicorn reference_agent.service.app:app --port 8000
-curl -X POST localhost:8000/chat -H 'Content-Type: application/json' \
-     -d '{"message":"请帮我计算 12*8"}'
-# => {"answer":"计算结果是 96。"}
+python -m pip install ./reference-agent
+export VALID_API_KEYS='local-lesson-key'
+uvicorn reference_agent.service.protected:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
----
+另开一个终端发送请求：
 
-## 生产化时必须补齐的部分
-
-FastAPI 本身不难，难的是把下面这些做成"机制"而非"示例片段"。本节的 `/chat` 已包含守卫，下面补充常见生产件，建议你把它们接进同一个 app：
-
-**1. 认证（不要把 API 裸奔）**
-
-```python
-import os
-from fastapi import HTTPException, Header, Depends
-
-async def verify_api_key(x_api_key: str = Header(...)):
-    valid = {k for k in os.getenv("VALID_API_KEYS", "").split(",") if k}
-    if x_api_key not in valid:
-        raise HTTPException(status_code=401, detail="无效的 API Key")
-    return x_api_key
+```bash
+curl --fail-with-body http://127.0.0.1:8000/chat \
+  -H 'X-API-Key: local-lesson-key' \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"12*8"}'
+# {"answer":"计算结果是 96。"}
 ```
 
-**2. CORS（生产环境限制来源，不要写 `"*"`）**
+答复来自离线模型替身和实际计算器，不是固定占位文字，也无需模型 API Key。[带鉴权的应用工厂](https://github.com/Haozhe-Xing/agent_learning/blob/main/reference-agent/src/reference_agent/service/protected.py)在 `VALID_API_KEYS` 没有任何非空值时拒绝启动。两个接口都需要已配置的密钥；缺少密钥或提供未知密钥时，在运行 Agent 前返回 HTTP 401。请使用这里的工厂入口，而不是其他离线练习用的无鉴权服务。
 
-```python
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["https://your-frontend.example.com"],
-    allow_methods=["POST"],
-    allow_headers=["*"],
-)
+## FastAPI 在这一过程中做了什么？
+
+1. 应用工厂为两个接口安装同一个鉴权依赖。
+2. FastAPI 验证请求体。接口将消息传给参考 Agent 并返回结果。
+3. 离线模型替身使这一步可重复。把消息改为 `7*8`，计算结果应随之变为 56。
+
+## SSE 分段返回
+
+使用相同密钥调用 `/stream`：
+
+```bash
+curl --fail-with-body -N http://127.0.0.1:8000/stream \
+  -H 'X-API-Key: local-lesson-key' \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"12*8"}'
 ```
 
-**3. 全局异常处理（生产不泄露内部错误）**
+服务先得到完整答案，再以不超过 32 个字符的 SSE 事件回放。按顺序拼接 JSON 的 `token` 字段，保留其中的空白。这里不是模型边生成边输出；两者的区别见[流式响应与并发](./04_streaming_concurrency.md)。浏览器可用支持流式读取的 `fetch` 调用这个 POST 接口，不要把共用服务密钥写进前端代码。
 
-```python
-@app.exception_handler(Exception)
-async def handle(_: Request, exc: Exception):
-    logger.error("未处理异常", exc_info=True)
-    return JSONResponse(status_code=500, content={"error": "服务暂时不可用"})
-```
+## 部署到真实环境还需要什么？
 
-**4. 启动（生产关 reload、按机器核数设 worker）**
-
-```python
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run("reference_agent.service.app:app", host="0.0.0.0",
-                port=8000, workers=4, reload=False)
-```
-
----
+示例密钥仅供本机练习。正式部署时，在合适的边界做鉴权和限流，启用 HTTPS，妥善管理并轮换密钥，按实际客户端配置 CORS。日志记录请求 ID 与耗时，不记录密钥；设置连接与执行超时，向客户端返回结构化错误，而不是内部异常。
 
 ## 小结
 
-| 概念 | 说明 |
-|------|------|
-| FastAPI | 高性能异步框架，适合 Agent 服务 |
-| 真实执行 | `/chat` 调用真实 Agent，不返回占位串 |
-| 守卫前置 | 输入先过注入检测，fail-closed |
-| SSE | 完整答案生成后，分块回放，保留空格与换行 |
-| 生产件 | 认证、CORS、异常处理、worker 配置 |
-
-> 完整可运行代码与测试见 `reference-agent/src/reference_agent/service/app.py` 和 `tests/test_service.py`。Docker 打包见 `reference-agent/docker/Dockerfile`。
-
----
-
-[22.3 容器化与云部署](./03_containerization.md)
+把请求验证、鉴权、Agent 执行和分段返回各自分清。先用离线结果验证流程，再接入真实模型并验证同样的访问约束。

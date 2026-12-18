@@ -24,13 +24,15 @@ We design three complementary tools: `search_web` for real-time information, `ca
 
 ## Complete Implementation
 
+The model proposes the expression, but the application decides which operations it accepts. Both editions import the same [bounded calculator](https://github.com/Haozhe-Xing/agent_learning/blob/main/reference-agent/src/reference_agent/tools/calculator.py): it parses a syntax tree and evaluates only supported numbers, operators and math functions. Expression length, tree size and exponents are bounded. It does not execute model-provided Python.
+
 ```python
 # search_calc_agent.py
 import json
-import math
 import os
 from typing import Optional
 from openai import OpenAI
+from reference_agent.tools.calculator import safe_eval
 from dotenv import load_dotenv
 import requests
 from rich.console import Console
@@ -89,66 +91,12 @@ def search_web(query: str, num_results: int = 5) -> str:
 
 
 def calculate(expression: str) -> str:
-    """
-    Evaluate a mathematical expression, supporting complex calculations and math functions.
-    
-    Supported operations:
-    - Basic arithmetic: + - * / ** (exponentiation)
-    - Math functions: sqrt, sin, cos, tan, log, log10, exp, abs, round, ceil, floor
-    - Constants: pi, e
-    - Parentheses and operator precedence
-    
-    Examples:
-    - calculate("(1 + 2) * 3") → 9
-    - calculate("sqrt(144)") → 12.0
-    - calculate("log(e)") → 1.0
-    """
+    """Evaluate only the arithmetic subset accepted by the reference agent."""
     try:
-        # Clean input
-        expression = expression.strip()
-        
-        # Safe math environment
-        safe_dict = {
-            "__builtins__": {},
-            "sqrt": math.sqrt,
-            "pow": math.pow,
-            "sin": math.sin,
-            "cos": math.cos,
-            "tan": math.tan,
-            "asin": math.asin,
-            "acos": math.acos,
-            "atan": math.atan,
-            "log": math.log,
-            "log10": math.log10,
-            "log2": math.log2,
-            "exp": math.exp,
-            "abs": abs,
-            "round": round,
-            "ceil": math.ceil,
-            "floor": math.floor,
-            "factorial": math.factorial,
-            "pi": math.pi,
-            "e": math.e,
-            "inf": math.inf,
-        }
-        
-        result = eval(expression, safe_dict)
-        
-        # Format output
-        if isinstance(result, float):
-            if result == int(result):
-                return f"{expression} = {int(result)}"
-            else:
-                return f"{expression} = {result:.6g}"
-        else:
-            return f"{expression} = {result}"
-            
-    except ZeroDivisionError:
-        return "Calculation error: division by zero"
-    except OverflowError:
-        return "Calculation error: result overflow (number too large)"
-    except Exception as e:
-        return f"Calculation error: {str(e)}. Please verify the expression format is correct."
+        result = safe_eval(expression)
+        return f"{expression.strip()} = {result:.6g}"
+    except (ValueError, TypeError, ArithmeticError, SyntaxError) as exc:
+        return f"Calculation error: {exc}"
 
 
 def unit_converter(value: float, from_unit: str, to_unit: str) -> str:
@@ -468,7 +416,7 @@ if __name__ == "__main__":
 
 Although the code above looks long, the core architecture is very clear and can be understood in three layers:
 
-**Tool layer** (three independent functions): Each tool follows the pattern "input → process → return string." Note that the `calculate` function uses a restricted `eval` environment — it only exposes functions from the `math` module and does not expose `__builtins__`, which is a trade-off between security and functionality. `search_web` uses the DuckDuckGo free API, which requires no API key, making it suitable for learning and prototyping.
+**Tool layer** (three independent functions): Each tool follows the pattern "input → process → return string." The calculator evaluates a small arithmetic syntax tree and returns errors for unsupported operations. `search_web` uses the DuckDuckGo free API, which requires no API key, making it suitable for learning and prototyping.
 
 **Schema layer** (TOOLS list): Tool descriptions are the key factor affecting Agent performance. Notice that the `search_web` description not only lists what it's "suitable for," but also explicitly states what it's "not suitable for" — this "both sides" description style effectively reduces the probability of the model misusing tools.
 
@@ -476,10 +424,14 @@ Although the code above looks long, the core architecture is very clear and can 
 
 ## Running the Tests
 
-```bash
-# Install dependencies
-pip install openai python-dotenv requests rich
+Run the install command from the repository root. The calculator check needs no API key; the full search demo below needs network access and an OpenAI key.
 
+```bash
+python -m pip install ./reference-agent python-dotenv requests rich
+python -c "from reference_agent.tools.calculator import safe_eval; assert safe_eval('sqrt(144) + 2 ** 3') == 20"
+```
+
+```bash
 # Interactive mode
 python search_calc_agent.py
 

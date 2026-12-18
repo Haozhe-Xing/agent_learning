@@ -58,6 +58,11 @@ jobs:
           # Copy root index.html for language detection & redirection
           cp root-index.html ./book/index.html
 
+      - name: Normalize and validate published routes
+        run: |
+          python3 .github/checks/book_links.py book --fix-readme-links
+          python3 .github/checks/book_images.py book
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

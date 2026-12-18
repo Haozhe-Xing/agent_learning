@@ -14,6 +14,9 @@ on:
       - 'book.toml'
       - 'book-en.toml'
       - '.github/workflows/build-check.yml'
+      - '.github/workflows/deploy.yml'
+      - 'root-index.html'
+      - 'serve.sh'
   workflow_dispatch:
 
 jobs:
@@ -54,6 +57,12 @@ jobs:
 
       - name: Validate bilingual contents and reader routes
         run: python3 .github/checks/book_routes.py src
+
+      - name: Check generated links and anchors in both editions
+        run: |
+          python3 -m unittest discover -s .github/checks -p 'test_book_links.py'
+          cp root-index.html book/index.html
+          python3 .github/checks/book_links.py book --fix-readme-links
 
       - name: Validate images in both published books
         run: python3 .github/checks/book_images.py book
