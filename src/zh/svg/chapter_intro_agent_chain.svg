@@ -121,6 +121,12 @@
 
   <rect x="555" y="486" width="310" height="38" rx="19" fill="#ffffff" stroke="#8dc2ad" stroke-width="1.3" />
   <text class="label" x="710" y="510" text-anchor="middle">Agentic RL / 反馈学习优化策略</text>
+  <g fill="#137354" text-anchor="middle" font-size="15" font-weight="700">
+    <text x="713" y="417">未完成</text>
+    <path class="green-line" d="M 651 385 Q 659 371 690 371 H 755 C 818 371 816 300 910 300 H 1236 Q 1260 300 1260 276 V 255" />
+    <rect x="955" y="286" width="222" height="28" rx="14" fill="#fff" stroke="#16845f" />
+    <text x="1066" y="305">任务完成，退出循环</text>
+  </g>
 
   <path class="line" d="M 772 266 L 772 315" />
   <text class="label" x="785" y="298">进入执行闭环</text>
