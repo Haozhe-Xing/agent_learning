@@ -121,6 +121,12 @@
 
   <rect x="555" y="486" width="310" height="38" rx="19" fill="#ffffff" stroke="#8dc2ad" stroke-width="1.3" />
   <text class="label" x="710" y="510" text-anchor="middle">Agentic RL / Feedback Learning Optimization</text>
+  <g fill="#137354" text-anchor="middle" font-size="15" font-weight="700">
+    <text x="713" y="417">Continue</text>
+    <path class="green-line" d="M 651 385 Q 659 371 690 371 H 886 C 936 371 913 300 950 300 H 1236 Q 1260 300 1260 276 V 255" />
+    <rect x="955" y="286" width="222" height="28" rx="14" fill="#fff" stroke="#16845f" />
+    <text x="1066" y="305">Task complete · Exit loop</text>
+  </g>
 
   <path class="line" d="M 772 266 L 772 315" />
   <text class="label" x="785" y="298">Enter Execution Loop</text>
