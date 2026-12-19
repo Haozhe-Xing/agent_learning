@@ -85,6 +85,15 @@ jobs:
           python examples/after_sales_lab/demo.py
           python -m unittest discover -s examples/after_sales_lab -p 'test_*.py'
 
+      - name: Test offline hybrid retrieval
+        run: python -m unittest discover -s examples/chapter06 -p 'test_*.py'
+
+      - name: Test the offline development team
+        working-directory: examples/dev_team
+        run: |
+          python -m pip install -e .
+          python -m pytest -q
+
       - name: Test the reference agent
         working-directory: reference-agent
         run: |

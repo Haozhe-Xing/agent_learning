@@ -1,6 +1,6 @@
 # 6.4 检索策略与重排序
 
-基础的向量检索并不总是最优的。本节介绍多种高级检索策略，显著提升 RAG 系统的准确率。
+检索没找对文档时，先区分两种情况：正确的分块根本没被召回，还是已经找到了、但排得太靠后？
 
 纯向量检索有两个常见的问题：
 
@@ -14,128 +14,40 @@
 
 ## 混合检索：向量 + 关键词
 
-混合检索的核心思想是"两条腿走路"：用向量检索捕捉语义相似性，用 BM25 关键词检索保证精确匹配，然后将两种检索的结果按权重融合。
+搜 `404` 时，向量检索把通用指南 `HTTP error guide` 排在具体解法 `HTTP 404 fix` 前面。加上关键词匹配后，具体解法能排到第一吗？在仓库根目录运行这个双文档实验（Python 3.10+，只需标准库）：
 
-BM25 是一个经典的信息检索算法，基于词频（TF）和逆文档频率（IDF）来评估文档与查询的相关性。它对精确关键词匹配非常有效，但不理解同义词和语义关系。
+```bash
+python3 examples/chapter06/hybrid_retrieval.py
+```
 
-两种检索方式的优缺点恰好互补：向量检索能理解"Python 编程语言"和"用 Python 写代码"是同一个意思，但可能对专有名词不够敏感；BM25 能精确匹配"FastAPI"这样的专有名词，但不理解"高性能 Web 框架"和 "FastAPI" 的语义关系。
+```text
+kb:404  vector=0.80  keyword=1.00  total=0.86
+kb:http  vector=1.00  keyword=0.00  total=0.70
+```
 
-下面的 `HybridRetriever` 将两者融合，默认权重 0.7:0.3（向量:关键词），你可以根据实际场景调整：
+**先对齐分块 ID，再合并分数。** 实验故意把两个列表排成相反的顺序：
+
+- `collection.get(include=["documents"])` 返回平铺的 ID 和正文，顺序是 `kb:404`、`kb:http`。BM25 沿用这些 ID 建索引。
+- `collection.query(..., include=["documents", "distances"])` 按查询分组，第一组 `result["ids"][0]` 的顺序是 `kb:http`、`kb:404`。Chroma 自动返回 ID，不要把 `"ids"` 放入 `include`。
+
+如果按行号合并，`404` 的关键词分就会加到通用指南上。按正文合并也不可靠：两份来源可能有完全相同的段落。正确做法是取两路 ID 的并集，每个 ID 只输出一次，缺少的那一项记 0。
+
+这里的向量分是 `1 - 余弦距离`，截断到 [0, 1]，不能套用到欧氏距离。BM25 根据词频、分块长度和词的稀有程度打分。这里用正值逆文档频率 `log(1 + (N - df + 0.5) / (df + 0.5))`，`N` 是分块数，`df` 是包含该词的分块数。`404` 出现在两段中的一段，去掉公式里的 `1 +` 就会得到 `log(1) = 0`。每次查询把 BM25 分数除以本次最高分；没有命中时，所有关键词分为 0。
+
+因此 `kb:404` 得到 `0.7 × 0.80 + 0.3 × 1.00 = 0.86`，反超只靠向量拿到 `0.70` 的通用指南。试着把调用改为 `retriever.retrieve("404", vector_weight=1)`，看第一名是否换回 `kb:http`。固定分数只能验证融合逻辑，不能证明 0.7 是最佳权重。
+
+默认模式回放固定的向量结果，BM25 和融合都实际计算。想验证 Chroma 接口，可在独立虚拟环境里用相同的两个分块和固定二维向量运行内存版。预期输出相同，不需要模型或 API Key：
+
+```bash
+python3 -m pip install "chromadb==1.5.9"
+python3 examples/chapter06/hybrid_retrieval.py --chroma
+```
 
 ```python
-from openai import OpenAI
-import chromadb
-from rank_bm25 import BM25Okapi  # pip install rank-bm25
-import jieba  # pip install jieba (中文分词)
-import numpy as np
-from typing import List
-
-client = OpenAI()
-
-class HybridRetriever:
-    """混合检索：向量相似度 + BM25 关键词匹配"""
-    
-    def __init__(self, collection, documents: List[str]):
-        self.collection = collection
-        self.documents = documents
-        
-        # 初始化 BM25（基于词频的关键词检索）
-        tokenized_docs = [list(jieba.cut(doc)) for doc in documents]
-        self.bm25 = BM25Okapi(tokenized_docs)
-    
-    def _vector_search(self, query: str, n: int = 10) -> dict:
-        """向量语义搜索"""
-        from openai import OpenAI
-        response = client.embeddings.create(
-            input=query,
-            model="text-embedding-3-small"
-        )
-        query_embedding = response.data[0].embedding
-        
-        results = self.collection.query(
-            query_embeddings=[query_embedding],
-            n_results=min(n, self.collection.count()),
-            include=["documents", "distances", "ids"]
-        )
-        
-        scores = {}
-        if results["documents"] and results["documents"][0]:
-            for doc_id, doc, dist in zip(
-                results["ids"][0],
-                results["documents"][0],
-                results["distances"][0]
-            ):
-                scores[doc_id] = {
-                    "document": doc,
-                    "vector_score": 1 - dist
-                }
-        return scores
-    
-    def _keyword_search(self, query: str, n: int = 10) -> dict:
-        """BM25 关键词搜索"""
-        tokens = list(jieba.cut(query))
-        scores = self.bm25.get_scores(tokens)
-        
-        # 标准化分数
-        max_score = max(scores) if max(scores) > 0 else 1
-        
-        results = {}
-        top_indices = np.argsort(scores)[::-1][:n]
-        
-        for idx in top_indices:
-            if scores[idx] > 0:
-                results[f"doc_{idx}"] = {
-                    "document": self.documents[idx],
-                    "keyword_score": scores[idx] / max_score,
-                    "doc_idx": idx
-                }
-        
-        return results
-    
-    def retrieve(self, query: str, n: int = 5,
-                  vector_weight: float = 0.7, keyword_weight: float = 0.3) -> List[dict]:
-        """
-        混合检索，融合两种检索结果
-        
-        Args:
-            vector_weight: 向量分数权重（0-1）
-            keyword_weight: 关键词分数权重（0-1）
-        """
-        vector_results = self._vector_search(query, n=n*2)
-        keyword_results = self._keyword_search(query, n=n*2)
-        
-        # 融合分数
-        combined = {}
-        
-        for doc_id, data in vector_results.items():
-            combined[doc_id] = {
-                "document": data["document"],
-                "vector_score": data["vector_score"],
-                "keyword_score": 0,
-                "combined_score": data["vector_score"] * vector_weight
-            }
-        
-        for doc_id, data in keyword_results.items():
-            if doc_id in combined:
-                combined[doc_id]["keyword_score"] = data["keyword_score"]
-                combined[doc_id]["combined_score"] += data["keyword_score"] * keyword_weight
-            else:
-                combined[doc_id] = {
-                    "document": data["document"],
-                    "vector_score": 0,
-                    "keyword_score": data["keyword_score"],
-                    "combined_score": data["keyword_score"] * keyword_weight
-                }
-        
-        # 按综合分数排序
-        sorted_results = sorted(
-            combined.values(),
-            key=lambda x: x["combined_score"],
-            reverse=True
-        )
-        
-        return sorted_results[:n]
+{{#include ../../../examples/chapter06/hybrid_retrieval.py}}
 ```
+
+接到 §6.3 时，使用 `hybrid = HybridRetriever(store.collection, get_embedding)`，确保查询和入库用同一个嵌入模型。默认分词器按空白切分；中文可安装并导入 `jieba` 后传入 `tokenize=jieba.lcut`，让索引和查询用同一种分词方式。这个实现适合小型静态集合，增删改分块后都要重建检索器。
 
 ## 重排序（Reranking）
 
@@ -145,7 +57,15 @@ class HybridRetriever:
 
 这种"先粗筛再精排"的两阶段架构在搜索引擎领域是标准做法——第一阶段追求**召回率**（不遗漏相关文档），第二阶段追求**精准率**（将最相关的排在最前面）。
 
+接下来的重排序和查询扩展示例需要安装 `openai` 并配置 `OPENAI_API_KEY`，运行时会调用模型。
+
 ```python
+from typing import List
+from openai import OpenAI
+
+client = OpenAI()
+
+
 class Reranker:
     """使用 LLM 对初步检索结果进行重排序"""
     
@@ -165,7 +85,8 @@ class Reranker:
             重排序后的文档列表
         """
         if len(candidates) <= top_k:
-            return [{"document": c, "rank": i+1, "relevant": True} for i, c in enumerate(candidates)]
+            return [{"document": c, "rank": i, "original_rank": i}
+                    for i, c in enumerate(candidates, 1)]
         
         # 让 LLM 评估每个候选文档的相关性
         numbered_candidates = "\n\n".join([
@@ -184,10 +105,9 @@ class Reranker:
 候选文档：
 {numbered_candidates}
 
-请按相关性从高到低排序，返回JSON格式：
+请按相关性从高到低排列全部文档编号（从 1 开始，各出现一次），返回 JSON：
 {{
-  "ranked_indices": [3, 1, 5, 2, 4],  // 按相关性排序的文档编号（1-indexed）
-  "top_{top_k}_reason": "选择前{top_k}个的原因"
+  "ranked_indices": {list(range(1, len(candidates) + 1))}
 }}"""
                 }
             ],
@@ -196,20 +116,17 @@ class Reranker:
         
         import json
         result = json.loads(response.choices[0].message.content)
-        ranked_indices = result.get("ranked_indices", list(range(1, len(candidates)+1)))
-        
-        reranked = []
-        for i, idx in enumerate(ranked_indices[:top_k]):
-            if 1 <= idx <= len(candidates):
-                reranked.append({
-                    "document": candidates[idx-1],
-                    "rank": i + 1,
-                    "original_rank": idx,
-                    "relevant": True
-                })
-        
-        return reranked
-
+        ranked_indices = result.get("ranked_indices")
+        expected = list(range(1, len(candidates) + 1))
+        if not (isinstance(ranked_indices, list)
+                and all(type(i) is int for i in ranked_indices)
+                and sorted(ranked_indices) == expected):
+            ranked_indices = expected
+        return [
+            {"document": candidates[idx - 1], "rank": i, "original_rank": idx}
+            for i, idx in enumerate(ranked_indices[:top_k], 1)
+        ]
+```
 
 ## 查询扩展
 
@@ -219,6 +136,7 @@ class Reranker:
 
 查询扩展的做法是：用 LLM 将用户的原始查询"改写"为多个变体，从不同角度表达相同的信息需求，然后用所有变体分别检索，合并去重后得到更全面的候选文档集。
 
+```python
 class QueryExpander:
     """通过生成多个查询变体来提升召回率"""
     
@@ -259,52 +177,39 @@ for q in expanded:
 
 ## 完整高级检索管道
 
-最后，我们将上述三种策略组合成一个完整的检索管道。它的处理流程是：**查询扩展 → 多查询检索 → 结果合并 → 重排序**。每一步都在为下一步打基础：扩展保证了召回率，多查询进一步扩大候选集，合并去除了重复，重排序保证了最终结果的精准性。
+把 §6.3 的数据接入 `hybrid` 后，调用 `AdvancedRAGPipeline(hybrid).retrieve(query)`。原问和改写分别做混合检索，同一 ID 只保留最高分，然后按原问重排。不同查询的分数各自归一化，取最高分只是启发式做法。候选不超过所需条数或模型返回的编号不是完整排列时，保留融合顺序。
 
 ```python
 class AdvancedRAGPipeline:
-    """高级 RAG 检索管道"""
-    
-    def __init__(self, vector_store):
-        self.store = vector_store
+    def __init__(self, hybrid):
+        self.hybrid = hybrid
         self.reranker = Reranker()
         self.query_expander = QueryExpander()
-    
+
     def retrieve(self, query: str, n_final: int = 3) -> List[dict]:
-        """完整检索流程"""
-        print(f"查询：{query}")
-        
-        # 步骤1：查询扩展
-        expanded_queries = self.query_expander.expand(query, n_variations=2)
-        
-        # 步骤2：多查询检索（每个变体单独检索）
-        all_candidates = {}
-        for q in expanded_queries:
-            results = self.store.search(q, n_results=5)
-            for r in results:
-                doc = r["document"]
-                if doc not in all_candidates:
-                    all_candidates[doc] = r["relevance"]
-                else:
-                    all_candidates[doc] = max(all_candidates[doc], r["relevance"])
-        
-        # 步骤3：重排序
-        candidate_docs = list(all_candidates.keys())
-        print(f"初步候选：{len(candidate_docs)} 个文档")
-        
-        reranked = self.reranker.rerank(query, candidate_docs, top_k=n_final)
-        
-        return reranked
+        if n_final <= 0 or not query.strip():
+            return []
+        best = {}
+        for q in self.query_expander.expand(query, n_variations=2):
+            for hit in self.hybrid.retrieve(q, n=max(5, n_final)):
+                key = hit["id"]
+                if key not in best or hit["combined_score"] > best[key]["combined_score"]:
+                    best[key] = hit
+
+        hits = sorted(best.values(), key=lambda h: (-h["combined_score"], h["id"]))
+        texts = [hit["document"] for hit in hits]
+        ranked = self.reranker.rerank(query, texts, top_k=n_final)
+        return [
+            {**hits[row["original_rank"] - 1], "rank": row["rank"]}
+            for row in ranked
+        ]
 ```
 
 ---
 
 ## 小结
 
-检索策略的进阶要点：
-- **混合检索**：语义 + 关键词，互补提升召回率
-- **重排序**：LLM 二次评估，提升精准率
-- **查询扩展**：多角度检索，减少漏检
+拿一组有答案分块标注的真实问题做对照：固定候选数，用 Recall@K 检查混合检索和查询扩展是否找回更多相关分块；固定候选集合，用 Precision@3 检查重排序是否让前三条更准。重排序无法找回候选集合之外的答案。
 
 ---
 

@@ -3,11 +3,11 @@
 与"只让每个角色用 LLM 吐一段文字"的演示有本质区别：
 - 开发工程师把代码真正写到磁盘（app.py + app_test.py）
 - 测试工程师用 pytest 真正跑测试并收集结果
-- 测试不通过就回到开发工程师重试（测试驱动的闭环）
+- 测试失败且还有预算就回到开发节点；耗尽预算则失败结束，不能交付
 
 为了让图"不依赖 API key 也能跑、也能测"，代码生成器（Developer）是可
-注入的：默认用 DeterministicDeveloper 写出一份已知正确的模块；真实场景
-再换成调用 LLM 的实现（见参考底座 reference-agent）。
+注入的：默认用 DeterministicDeveloper 写出一份已知正确的模块。
+只运行受信任的固定示例；普通子进程不能隔离不受信任的代码。
 """
 from __future__ import annotations
 
@@ -83,7 +83,7 @@ class LLMDeveloper:
 def product_manager(state: DevState) -> dict:
     spec = (
         f"# 产品规格\n\n需求：{state['original_requirement']}\n\n"
-        "- 用户故事：作为用户，我希望进行加、减、乘运算\n"
+        "- 用户故事：作为用户，我希望进行加法和乘法运算\n"
         "- 验收标准：add / multiply 计算结果正确\n"
     )
     return {"product_spec": spec, "current_phase": "product_manager"}
@@ -116,7 +116,9 @@ def tester(state: DevState) -> dict:
     # 注意：这里真正运行 pytest，而不是"假装测试通过"
     ws = state["workspace_dir"]
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "app_test.py", "-q"],
+        # Fresh workspace + -B: a same-size edit within one second must
+        # not load stale bytecode from a previous attempt.
+        [sys.executable, "-B", "-m", "pytest", "app_test.py", "-q"],
         cwd=ws,
         capture_output=True,
         text=True,
@@ -148,13 +150,19 @@ def docs(state: DevState) -> dict:
     return {"documentation": readme, "current_phase": "docs"}
 
 
+# ANCHOR: delivery_gate
 def route_after_test(state: DevState) -> str:
-    """测试通过后交付；未通过且未达上限则回到开发重试。"""
-    passed = state.get("test_passed")
-    hit_cap = state.get("iteration", 0) >= state.get("max_iterations", 3)
-    if passed or hit_cap:
+    """Only passing tests authorize delivery, even on the last attempt."""
+    if state.get("test_passed") is True:
         return "deliver"
+    if state["iteration"] >= state["max_iterations"]:
+        return "fail"
     return "fix"
+
+
+def record_failure(state: DevState) -> dict:
+    # Keep the last pytest output and skip both delivery nodes.
+    return {"current_phase": "failed"}
 
 
 def build_graph(dev: Developer):
@@ -165,6 +173,7 @@ def build_graph(dev: Developer):
     g.add_node("tester", tester)
     g.add_node("devops", devops)
     g.add_node("docs", docs)
+    g.add_node("failed", record_failure)
 
     g.add_edge(START, "product_manager")
     g.add_edge("product_manager", "architect")
@@ -173,10 +182,13 @@ def build_graph(dev: Developer):
     g.add_conditional_edges("tester", route_after_test, {
         "deliver": "devops",
         "fix": "developer",
+        "fail": "failed",
     })
+    g.add_edge("failed", END)
     g.add_edge("devops", "docs")
     g.add_edge("docs", END)
     return g.compile()
+# ANCHOR_END: delivery_gate
 
 
 def develop(requirement: str, dev: Optional[Developer] = None,
@@ -184,6 +196,8 @@ def develop(requirement: str, dev: Optional[Developer] = None,
     dev = dev or DeterministicDeveloper()
     ws = workspace_dir or tempfile.mkdtemp(prefix="devteam_")
     os.makedirs(ws, exist_ok=True)
+    if os.listdir(ws):
+        raise ValueError("Use an empty workspace so previous files cannot look like new output")
     app = build_graph(dev)
     result = app.invoke({
         "original_requirement": requirement,
@@ -203,7 +217,9 @@ def develop(requirement: str, dev: Optional[Developer] = None,
 
 
 if __name__ == "__main__":
-    out = develop("用户管理系统：注册、登录、信息修改")
-    print("测试通过：", out["test_passed"])
-    print("产物目录：", out["workspace_dir"])
+    out = develop("Implement add and multiply for integers")
+    print(f"attempts={out['iteration']} passed={out['test_passed']} phase={out['current_phase']}")
+    print("workspace:", out["workspace_dir"])
     print(out["test_output"])
+    if not out["test_passed"]:
+        raise SystemExit(1)

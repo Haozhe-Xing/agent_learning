@@ -4,6 +4,8 @@
 
 ![Pipeline vs Agent Loop Architecture Comparison](../svg/chapter_data_05_full.svg)
 
+“Cannot self-correct” describes the basic `SmartDataAnalyst`, which returns on a SQL error. The later version still follows a pipeline, even though the code allows retries.
+
 > ⚠️ **Honest Disclaimer (Runnability)**: The `SafeDatabaseConnector`, `TextToSQL`, `DataAnalyzer`, `ChartGenerator`, `InsightGenerator`, and `ReportGenerator` from 24.2–24.4 are **reference implementations given as code snippets** in the book. They depend on `langchain_openai` and your API Key; they are not packages you can directly `import` from this repository. To actually run them, you need to save each section's code as independent modules and install dependencies yourself — this section demonstrates the **assembly logic**, not "ready-to-run" files.
 >
 > For a **tested, default offline-runnable** foundation, use the `reference-agent/` at the repository root. The "hands-on" content in Chapters 12–23 is based on it.
@@ -18,23 +20,23 @@ Before integrating the components from previous sections into a complete system,
 
 A data analysis Agent can adopt two fundamentally different architectures:
 
-**Pipeline Architecture** — the choice of this chapter:
+**Pipeline architecture (used here):** The program chooses a fixed sequence of steps. The LLM can generate SQL, insights, and report text inside those steps; it does not choose the next tool.
 
 ![Pipeline vs Agent Loop Architecture](../svg/chapter_24_data_agent_05_pipeline_vs_loop.svg)
 
-The LLM autonomously decides which tool to call and how many times, and can ask follow-up questions or adjust direction based on intermediate results. The advantage is flexibility and intelligence; the disadvantage is unpredictable latency, difficult debugging, and higher cost.
+**Agent loop:** The LLM autonomously decides which tool to call and how many times, and can ask follow-up questions or adjust direction based on intermediate results. The advantage is flexibility and intelligence; the disadvantage is unpredictable latency, difficult debugging, and higher cost.
 
 Reasons for choosing pipeline architecture in this chapter:
 
 | Consideration | Pipeline | Agent Loop |
 |--------------|----------|------------|
-| Execution Steps | Fixed 6 steps | Uncertain (3–15 steps) |
-| LLM Calls | 3 times (Text-to-SQL + Insights + Report) | 5–10+ times |
+| Execution Steps | Six stages in a fixed order on success | The model chooses the next action or stops based on intermediate results |
+| LLM Calls | Three for a complete report without retries (SQL, insights, report) | Depends on the model’s decisions and limits set by the program |
 | Per-request Cost | ~$0.05 | ~$0.15–0.50 |
 | Debuggability | Each step output inspectable | Requires full trace |
 | Suitable Scenarios | Standard data analysis workflows | Open-ended exploratory analysis |
 
-> The "per-request cost" in the table above is an **example order-of-magnitude estimate**. Actual costs depend on the model, data volume, and provider billing. Use real usage data as the reference, not as a precise quote.
+> The call counts in the diagram and the costs shown here are examples, not limits imposed by either architecture. If the query returns no rows, `SmartDataAnalyst` stops after a single model call to generate SQL. Actual costs depend on the model and usage.
 
 > 💡 **Practical Advice**: If your scenario requires autonomous Agent exploration (e.g., "help me find anomalies in the data"), consider building an Agent loop version using Chapter 13's LangGraph. The pipeline architecture is better suited for scenarios with clear workflows.
 
@@ -42,7 +44,7 @@ Reasons for choosing pipeline architecture in this chapter:
 
 The complete request processing flow is as follows:
 
-> User → SmartDataAnalyst → TextToSQL (Get Schema → LLM generates SQL) → SafeDB (Execute read-only query) → Analyzer/Chart/Insight/Report (Parallel analysis) → Complete Report → User
+> User → SmartDataAnalyst → TextToSQL (Get Schema → LLM generates SQL) → SafeDB (Execute read-only query) → Analyzer → Chart → Insight → Report → Complete Report → User
 
 Note several key design points:
 
@@ -271,7 +273,7 @@ class ResilientDataAnalyst(SmartDataAnalyst):
 | Failed Step | Degradation Strategy | User Experience |
 |------------|---------------------|-----------------|
 | Text-to-SQL | Terminate and prompt | Ask user to rephrase |
-| SQL Execution | Self-correct, up to 3 attempts | Transparent retry, imperceptible |
+| SQL Execution | Correct the SQL with `_fix_sql` from Exercise 3 and retry up to twice | Return a query error if all three attempts fail |
 | Statistical Analysis | Skip | Report without statistical summary |
 | Chart Generation | Skip | Report without chart |
 | Insight Generation | Use default text | Report without AI insights |
@@ -445,8 +447,8 @@ After reading this chapter, close the book and answer the following questions in
 
 **Benefits of pipeline architecture in data analysis scenarios** (see the comparison table in 24.5):
 
-1. **Controllable cost**: Fixed six steps require only 3 LLM calls (Text-to-SQL, insight generation, report writing), about $0.05 per request; while Agent loops require 5–10+ calls, costing 3–10x more.
-2. **Predictable latency**: Fixed steps mean users roughly know how long to wait; Agent loops have an uncertain number of steps (3–15), and latency can spiral out of control.
+1. **Easier cost estimates**: On the normal path, only three stages call the model: generating SQL, extracting insights, and writing the report summary. An agent loop may run additional queries, but there is no fixed cost multiplier.
+2. **Easier latency estimates**: You can measure the time spent querying, analyzing, and generating a report separately. In an agent loop, you also need to account for whether the model will keep exploring after it sees the results.
 3. **Easy to debug and troubleshoot**: The input and output of each step are clearly defined — you can see at a glance where a problem occurred; with Agent loops, you need to dig through the full execution trace to pinpoint issues.
 4. **Reliable and predictable**: Standard data analysis workflows naturally follow "query → statistics → chart → report," with clear steps — there's no need for the LLM to improvise.
 
@@ -473,7 +475,7 @@ The flaw in this argument is: **Prompt constraints are merely a "gentleman's agr
 
 </details>
 
-**Exercise 3 (Hands-on)**: Section 24.2 mentioned the "Self-Correction" strategy for Text-to-SQL — when SQL execution fails, feed the error back to the LLM for a retry. However, in this chapter's implementation, only the "error message" is fed back during retries. Please improve the `_fix_sql` design: write an improved version that includes not only the error but also the **table schema** during correction, and explain why including the table schema improves correction success rates.
+**Exercise 3 (Hands-on)**: When a query fails, `ResilientDataAnalyst` passes the original SQL and the error message to `_fix_sql`, but the class above does not define that method. Add it to the class. Give the model the original SQL, the error message, and the **table schema**, then return the corrected SQL. Why does the schema help?
 
 <details>
 <summary>Reference Answer</summary>
@@ -514,7 +516,7 @@ Requirements:
 
 1. **Directly addresses the most common error root cause**: A large proportion of SQL errors are "no such column / table," essentially because the LLM misremembered a name. Seeing only "no such column: total_amount" doesn't tell the LLM what the correct column name is; but putting the actual schema in front of it allows it to immediately realize "oh, it should be `amount`" and fix it correctly.
 2. **Reduces secondary hallucinations**: Without the schema, the LLM might invent yet another column name during correction, making things worse. Providing the schema is like giving it a "field list of the correct answer," constraining it to only choose from columns that actually exist.
-3. **More stable when combined with retry limits**: This chapter retries up to 3 times (echoing Chapter 21's verified repair loop and Chapter 18's cost control). Including the schema in every retry allows the limited attempts to converge more efficiently toward correct SQL, rather than wasting retries on guessing column names.
+3. **Make each retry count**: `ResilientDataAnalyst` executes SQL at most three times, including the first attempt. Providing the schema with each correction keeps the model from having to guess column names. This is still a pipeline: the program decides whether to retry, and the model only rewrites the SQL.
 
 **One sentence**: The key to self-correction is not "how many retries" but "providing sufficiently useful information each time" — the error tells it "what went wrong," and the table schema tells it "what the correct version looks like." Only by combining both can corrections be efficiently accurate.
 
