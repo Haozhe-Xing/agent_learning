@@ -90,6 +90,8 @@ class DataAnalyzer:
 
 ## Automatic Visualization
 
+The compact example below expects a label column followed by a numeric column. The automatic branch is a teaching heuristic, not a general chart recommender: use pie charts only for nonnegative parts of a whole, and sort time observations before drawing a line chart.
+
 ```python
 class ChartGenerator:
     """Chart generator (using matplotlib)"""
@@ -166,7 +168,9 @@ class ChartGenerator:
                 f'{val:,.0f}', ha='center', va='bottom', fontsize=9
             )
         
-        plt.xticks(rotation=45, ha='right')
+        for label in ax.get_xticklabels():
+            label.set_rotation(45)
+            label.set_ha("right")
     
     def _draw_line(self, ax, data, cols, title):
         """Draw line chart"""
@@ -178,7 +182,9 @@ class ChartGenerator:
         ax.set_title(title, fontsize=14)
         ax.set_xlabel(cols[0])
         ax.set_ylabel(cols[1])
-        plt.xticks(rotation=45, ha='right')
+        for label in ax.get_xticklabels():
+            label.set_rotation(45)
+            label.set_ha("right")
     
     def _draw_pie(self, ax, data, cols, title):
         """Draw pie chart"""

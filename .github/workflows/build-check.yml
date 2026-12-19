@@ -67,6 +67,12 @@ jobs:
       - name: Validate images in both published books
         run: python3 .github/checks/book_images.py book
 
+      - name: Verify the data and multimodal snippets from rendered HTML
+        run: |
+          python3 -m venv "${RUNNER_TEMP}/capstone-check"
+          "${RUNNER_TEMP}/capstone-check/bin/pip" install matplotlib==3.11.2
+          "${RUNNER_TEMP}/capstone-check/bin/python" .github/checks/capstone_examples.py book
+
   examples:
     runs-on: ubuntu-latest
     steps:

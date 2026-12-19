@@ -18,11 +18,11 @@
 
 数据分析 Agent 可以采用两种截然不同的架构：
 
-**管道式架构（Pipeline）**——本章的选择：
+**管道式架构（本章采用）：** 程序决定固定的执行顺序。LLM 可以在步骤内部生成 SQL、洞察和报告文字，但不决定下一步调用哪个工具。
 
 ![管道式 vs Agent 循环架构](../svg/chapter_24_data_agent_05_pipeline_vs_loop.svg)
 
-LLM 自主决定调用哪个工具、调用几次，可以根据中间结果追问或调整方向。优点是灵活智能；缺点是延迟不可控、调试困难、成本更高。
+**Agent 循环：** LLM 自主决定调用哪个工具、调用几次，可以根据中间结果追问或调整方向。优点是灵活智能；缺点是延迟不可控、调试困难、成本更高。
 
 本章选择管道式架构的原因：
 
@@ -42,7 +42,7 @@ LLM 自主决定调用哪个工具、调用几次，可以根据中间结果追�
 
 完整的请求处理流程如下：
 
-> 用户 → SmartDataAnalyst → TextToSQL（获取 Schema → LLM 生成 SQL）→ SafeDB（执行只读查询）→ Analyzer/Chart/Insight/Report（并行分析）→ 完整报告 → 用户
+> 用户 → SmartDataAnalyst → TextToSQL（获取 Schema → LLM 生成 SQL）→ SafeDB（执行只读查询）→ Analyzer → Chart → Insight → Report→ 完整报告 → 用户
 
 注意几个关键设计点：
 

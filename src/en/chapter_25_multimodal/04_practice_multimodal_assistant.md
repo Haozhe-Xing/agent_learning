@@ -8,29 +8,25 @@
 
 ## Complete Implementation
 
+This is an assembly exercise. Save the four component classes shown in [§25.2](./02_image_understanding.md) and [§25.3](./03_voice_interaction.md) in the modules named in the imports below; omit example calls from those modules. Use `python -m pip install openai langchain-openai httpx`, set `OPENAI_API_KEY`, and run the assembled script. Only use an image you are willing to send to the configured model provider.
+
 ```python
 """
 Multimodal Personal Assistant — supports text, image, and voice input
 """
 import asyncio
-import os
-from openai import OpenAI
 from langchain_openai import ChatOpenAI
 
-# Import components implemented in previous sections
-# Full implementations of each component are in the corresponding sections:
-# from vision_tool import VisionTool           # → Section 22.2
-# from image_generator import ImageGenerator   # → Section 22.2
-# from speech_to_text import SpeechToText      # → Section 22.3
-# from text_to_speech import TextToSpeech      # → Section 22.3
-# Note: Before running this section's code, save sections 21.2–21.3 code as independent modules
+from vision_tool import VisionTool
+from image_generator import ImageGenerator
+from speech_to_text import SpeechToText
+from text_to_speech import TextToSpeech
 
 
 class MultimodalAssistant:
     """Multimodal personal assistant"""
     
     def __init__(self):
-        self.client = OpenAI()
         self.llm = ChatOpenAI(model="gpt-4o", temperature=0.7)
         self.vision = VisionTool()
         self.image_gen = ImageGenerator()
@@ -62,7 +58,8 @@ class MultimodalAssistant:
         print(f"📝 Understood as: {text_input}")
         
         # 2. Determine what type of output is needed
-        output_type = await self._classify_output(text_input)
+        image_path = user_input.get("image")
+        output_type = "image_analysis" if image_path else await self._classify_output(text_input)
         
         # 3. Process and generate reply
         result = {"text": "", "image": None, "audio": None}
@@ -75,14 +72,16 @@ class MultimodalAssistant:
             
         elif output_type == "image_analysis":
             # Analyze image
-            if user_input.get("image"):
-                analysis = self.vision.analyze_local_image(
-                    user_input["image"], text_input
-                )
-                result["text"] = analysis
-            else:
+            if not image_path:
                 result["text"] = "Please provide the image you want to analyze."
-            
+            else:
+                try:
+                    result["text"] = self.vision.analyze_local_image(
+                        image_path, text_input
+                    )
+                except OSError:
+                    result["text"] = f"Cannot read the image file: {image_path}"
+
         else:
             # Regular text conversation
             self.history.append({"role": "user", "content": text_input})
@@ -130,6 +129,21 @@ class MultimodalAssistant:
             return "text"
 
 
+def parse_command(raw_input: str) -> dict:
+    user_input = {"text": None, "image": None, "audio": None}
+    if raw_input.startswith("img:"):
+        image_path = raw_input[4:].strip()
+        if not image_path:
+            raise ValueError("Usage: img:<path>")
+        user_input["image"] = image_path
+        user_input["text"] = "Please analyze this image"
+    elif raw_input.startswith("gen:"):
+        user_input["text"] = "generate image: " + raw_input[4:].strip()
+    else:
+        user_input["text"] = raw_input
+    return user_input
+
+
 async def main():
     """Interactive multimodal assistant"""
     
@@ -155,18 +169,12 @@ async def main():
             continue
         
         # Parse input type
-        user_input = {"text": None, "image": None, "audio": None}
-        
-        if raw_input.startswith("img:"):
-            image_path = raw_input[4:].strip()
-            user_input["image"] = image_path
-            user_input["text"] = "Please analyze this image"
-        elif raw_input.startswith("gen:"):
-            user_input["text"] = "generate image: " + raw_input[4:].strip()
-        else:
-            user_input["text"] = raw_input
-        
-        # Process
+        try:
+            user_input = parse_command(raw_input)
+        except ValueError as exc:
+            print(exc)
+            continue
+
         result = await assistant.process(user_input)
         
         # Display results
@@ -184,28 +192,9 @@ if __name__ == "__main__":
 
 ---
 
-## Usage Output
+## Verify the image route
 
-```
-🌟 Multimodal Personal Assistant
-========================================
-
-You: Hello, what's the weather like today?
-🤖: Hello! I don't have access to real-time weather data, but I can suggest checking a weather app.
-
-You: img:receipt.jpg
-📝 Understood as: Please analyze this image
-🤖: This is a restaurant receipt containing the following information:
-    - Restaurant: Old Beijing Hot Pot
-    - Amount: $42.50
-    - Date: 2026-03-10
-    ...
-
-You: gen:a shiba inu wearing sunglasses sitting on a beach
-📝 Understood as: generate image: a shiba inu wearing sunglasses sitting on a beach
-🤖: Image generated for you ✨
-🖼️  Image: https://...
-```
+Prepare a local sample image named `receipt.jpg`. Enter `img:receipt.jpg`. The application uses the explicit image field to route the request to `VisionTool.analyze_local_image`; the sentence shown in the console is a prompt, not the routing signal. The class from §25.2 reads the file and sends its bytes with that prompt. The answer depends on the actual image. A missing file produces a readable error and does not fall back to text-only receipt analysis.
 
 ---
 
@@ -222,7 +211,7 @@ You: gen:a shiba inu wearing sunglasses sitting on a beach
 
 > 🎓 **Chapter Summary**: Multimodal Agents free AI from text-only interaction. By integrating visual understanding, image generation, speech recognition, and synthesis, we built a more natural and powerful personal assistant.
 
-> 🎉 **Book Summary**: From the basic concepts in Chapter 1 to the multimodal practice in Chapter 23, you have completed the full learning path of Agent development. You have learned tool calling, memory systems, planning and reasoning, RAG, multi-Agent collaboration, secure deployment, and other core technologies. Now go build your own Agent applications!
+> 🎉 **Book Summary**: From the basic concepts in Chapter 1 to the multimodal practice in Chapter 25, you have completed the full learning path of Agent development. You have learned tool calling, memory systems, planning and reasoning, RAG, multi-Agent collaboration, secure deployment, and other core technologies. Now go build your own Agent applications!
 
 ---
 
