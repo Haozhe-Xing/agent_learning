@@ -1221,3 +1221,13 @@ When reading the preprint, compare the training budgets for fixed harnesses, sea
 **Relation to this chapter**: it corresponds directly to this chapter's "PPO algorithm principles" and "RL training stability" topics. From the angle of Critic design, the categorical Critic adds another training-improvement path beyond the GRPO family (which bypasses the Critic via within-group relative advantages) and, together with ESTR (entropy-scaled stability) and KGPS (curriculum selection) already covered, points toward multi-dimensional optimization of training signal quality in Agentic RL.
 
 ---
+
+### [TailRL: Tail-Likelihood Reinforcement Learning — A Pass@k-Aligned Advantage for Continuous Rewards (2026)](https://arxiv.org/abs/2609.02987)
+
+**Published**: September 2, 2026 | [arXiv:2609.02987](https://arxiv.org/abs/2609.02987)
+
+**Core contribution**: GRPO and RLOO maximize the *mean* reward, yet at inference time we often sample several times and keep the best answer (Best-of-k / pass@k); with continuous rewards, mean-reward training tends to ignore rare high-reward rollouts. TailRL (CMU, UC Berkeley, Together AI and others) instead maximizes the expected log tail-probability $\mathbb{E}_\tau[\log P(r > \tau)]$ over random reward thresholds $\tau$. Its gradient **upweights rare high-reward rollouts** and equals a **harmonic ($1/k$) mixture of Best-of-$k$ gradients**; on binary rewards it reduces exactly to MaxRL. It needs no critic and no new hyperparameter: a few lines replace the GRPO/RLOO advantage. Experiments cover ImageNet object localization, text maze navigation, GUI grounding with Qwen2.5-VL-3B/7B on ScreenSpot-Pro (matching RLOO's best pass@k with **128×/256× fewer inference samples**), and C++ runtime optimization timed in gem5, against GRPO, RLOO and PKPO. Code: [Zanette-Labs/TailRL](https://github.com/Zanette-Labs/TailRL). Limitations: it is a preprint, the benefit targets continuous rewards and multi-sample (Best-of-k) use, and on binary rewards it is identical to MaxRL.
+
+**Relation to this chapter**: it corresponds directly to the GRPO advantage-estimation material in Section 10.5 and the "exploration and diversity" theme above. Like UCPO, already covered, it targets GRPO's Pass@1-only blind spot, but rather than adding a uniformity penalty for binary rewards it changes the objective itself so that continuous rewards are optimized for Best-of-k use; its binary special case (log success probability) matches the $q=1$ end of the Tsallis continuum covered above.
+
+---
