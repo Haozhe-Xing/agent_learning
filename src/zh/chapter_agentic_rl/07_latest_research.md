@@ -1451,3 +1451,13 @@ CoHARL 把一个共享策略和多个可执行 Harness 放进同一训练过程�
 **与本章关系**：直接对应本章「信用分配（Credit Assignment）」与「GRPO 在 Agent 训练中的局限」知识点，BATON 从两个正交的维度（步骤级归因 + 轨迹级归一化）系统诊断了 GRPO 的梯度信号失真问题——25% 轨迹占 60% 聚合质量的测量结果，是工程实践中判断"何时应该加 TMN"最直接的诊断指标；与已收录的 GRPO-MA（树状多答案采样降低方差）和 V-Rubrics（细粒度奖励分配）共同构成 GRPO 信用分配的多维优化图谱。
 
 ---
+
+### [TailRL：尾部似然强化学习——面向连续奖励、与 Pass@k 对齐的优势估计（2026）](https://arxiv.org/abs/2609.02987)
+
+**发表**：2026 年 9 月 2 日 | [arXiv:2609.02987](https://arxiv.org/abs/2609.02987)
+
+**核心贡献**：GRPO、RLOO 最大化的是奖励*均值*，而推理时常常多次采样取最优（Best-of-k / pass@k）；在连续奖励下，均值目标容易忽视稀有的高奖励轨迹。来自 CMU、UC Berkeley、Together AI 等机构的研究者提出 TailRL：在随机奖励阈值 $\tau$ 上最大化期望对数尾部概率 $\mathbb{E}_\tau[\log P(r > \tau)]$。其梯度会**放大稀有高奖励轨迹的权重**，并等于 **Best-of-$k$ 梯度的调和（$1/k$）加权混合**；在二值奖励下精确退化为 MaxRL。无需 Critic、无新增超参数，只需替换 GRPO/RLOO 优势计算中的几行代码。实验涵盖 ImageNet 目标定位、文本迷宫导航、基于 Qwen2.5-VL-3B/7B 的 ScreenSpot-Pro GUI 定位（以少 **128 倍/256 倍**的推理采样达到 RLOO 的最佳 pass@k），以及在 gem5 中计时的 C++ 运行时优化，对比基线为 GRPO、RLOO 与 PKPO。代码：[Zanette-Labs/TailRL](https://github.com/Zanette-Labs/TailRL)。局限：目前为预印本；收益主要针对连续奖励与多次采样（Best-of-k）场景，在二值奖励下与 MaxRL 完全等价。
+
+**与本章关系**：直接对应 10.5 节「GRPO 优势估计」与上文「探索与多样性」知识点。与已收录的 UCPO 同样针对 GRPO 只优化 Pass@1 的盲点，但 UCPO 在二值奖励上加入均匀性惩罚，TailRL 则直接改写目标函数，使连续奖励下的训练面向 Best-of-k 推理；其二值特例（对数成功概率）也与已收录的 Tsallis 连续体中 $q=1$ 一端相呼应。
+
+---
