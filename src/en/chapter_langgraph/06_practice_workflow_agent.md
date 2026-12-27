@@ -206,8 +206,10 @@ The core value of LangGraph:
 | State management | TypedDict defines shared State |
 | Loop control | Nodes can point to previous nodes |
 | Conditional branching | `add_conditional_edges` |
-| Human-AI collaboration | `interrupt_before/after` + Checkpointer |
-| Persistence | MemorySaver / SqliteSaver |
+| [Human approval](./05_human_in_the_loop.md) | Pause with `interrupt(payload)` and submit the decision with `Command(resume=...)` on the same `thread_id` |
+| Checkpoints | Use `InMemorySaver` locally and a durable saver such as `PostgresSaver` for recovery across restarts |
+
+Here `manual` means the workflow has ended and a person must review the draft. To let the original graph continue after the review, call `interrupt()` in a review node and configure a checkpointer.
 
 ---
 

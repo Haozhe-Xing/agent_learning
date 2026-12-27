@@ -357,9 +357,41 @@ This is currently the most comprehensive survey paper on LLM Agents, systematica
 
 ---
 
-## 📰 Latest Paper Updates
+## Research reading {#-latest-paper-updates}
 
-> 🗓️ This section is maintained by a daily automated update task. Last updated: **August 5, 2026**
+<!-- research-reading -->
+
+### Does another agent save the user a turn?
+
+Give the same rescheduling requests to one assistant and to a coordinator with two helpers. Hold the model, tool permissions, budget and simulated user policy fixed. Record the final booking, how often the user repeats the date and the total cost.
+
+In the service tasks studied with a fixed simulated user, the tested team showed no gain. The authors note that its planner did not see the tool schemas. That limits the conclusion. Before comparing your own designs, check that each decision maker has the relevant information.
+
+Further reading · [Does Multi-Agent Collaboration Pay When Agents Serve Users?](https://arxiv.org/abs/2610.27655) (preprint)
+
+<details>
+<summary>Reading questions for 16 additional papers</summary>
+
+- [Shutdown Sabotage Propensities in Multi-Agent Systems](https://arxiv.org/abs/2609.28274) — How do you verify that the whole team respected a stop request?
+- [Agensh: Scaling Organizational Intelligence to 1,024 Agents](https://arxiv.org/abs/2609.26781) — Which coordination costs grow fastest as the team expands?
+- [Emergent Collusion in Long-Horizon LLM Agent Interaction](https://arxiv.org/abs/2609.24967) — Can independent review detect correlated behavior across a long interaction?
+- [Self-Organizing Agent Teams Learn to Reason Together](https://arxiv.org/abs/2609.22682) — Which changes in team organization lead to better answers at a fixed budget?
+- [Can Agents Adapt Their Institutions And Sacrifice Themselves During Collapse? Executable Self-Governance in a GovSim Commons](https://arxiv.org/abs/2609.22600) — How does the group change its rules as shared resources become scarce?
+- [MACE: Memory-Agent Co-Evolution with Adaptive Memory Graphs for Multi-Agent Systems](https://arxiv.org/abs/2609.21533) — What distinguishes the benefit of shared memory from that of changing the team?
+- [When to Use Subagents](https://arxiv.org/abs/2609.19759) — Which tasks justify the cost of starting a separate worker?
+- [Copying explains the collective behavior of AI agents in the wild](https://arxiv.org/abs/2609.09150) — What evidence would distinguish independent agreement from imitation?
+- [From Evidence to Effect: Authority Semantics and Runtime Infrastructure for Stateful Agents](https://arxiv.org/abs/2609.08472) — Who is authorized to turn a recommendation into a persistent change?
+- [A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms](https://arxiv.org/abs/2609.04170) — Can an independent reviewer reproduce the evidence for a claimed result?
+- [Codebook Agent: Amortized Topology Design for LLM Multi-Agent Systems](https://arxiv.org/abs/2609.02264) — When can a communication pattern be reused for a different task?
+- [One Model, Many Minds: Unlocking Multi-Agent Synergy in a Single Agent via Mixture of Roles](https://arxiv.org/abs/2608.27338) — What does one model gain by combining multiple role representations in a single pass?
+- [GVS5H: Zero-Shot Self-Orchestration with Ledger-Based Control for Improved LLM Coding Performance](https://arxiv.org/abs/2608.26480) — How does a shared ledger show which tasks are finished and which still need an owner?
+- [ProgRouter: Online Progress-Guided Orchestration for Multi-Agent LLM Workflows under Quality-Cost Tradeoffs](https://arxiv.org/abs/2608.25992) — How does a coordinator decide that another handoff is worth its cost?
+- [Autonomous Mathematical Discovery in an Open-World Multi-Agent Environment](https://arxiv.org/abs/2608.23691) — What external checks are applied to a proposed mathematical result?
+- [When Agents Coordinate: Measuring Coordination in Multi-Agent AI Coding](https://arxiv.org/abs/2608.16801) — Which measurements capture the cost of two agents editing related code?
+
+</details>
+
+---
 
 ### [AgentGate: A Lightweight Structured Routing Engine for the Agent Internet (2026)](https://arxiv.org/abs/2604.06696)
 

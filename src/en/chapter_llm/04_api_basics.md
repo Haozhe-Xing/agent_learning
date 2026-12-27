@@ -1,5 +1,7 @@
 # 2.4 Model API Basics
 
+To chat in a browser, try the [web app walkthrough](../getting_started/first_chat.md). To ask from a program, jump to [your first request with any of the three APIs](#first-request).
+
 Why does one example read `response.output_text` while another reads `choices[0].message.content`? They use different APIs. OpenAI’s [migration guide](https://developers.openai.com/api/docs/guides/migrate-to-responses) recommends Responses for new projects. Existing Chat Completions integrations remain supported.
 
 | What to look for | Responses API | Chat Completions |
@@ -20,15 +22,126 @@ python3 examples/chapter03/weather_tools.py
 
 ![Model API Call Flow and Best Practices](../svg/chapter_llm_04_api_basics.svg)
 
-## Environment Setup
+## Ask the same question from Python {#first-request}
+
+A new API request has no automatic access to your web chat. Include the library notice in the question. Choose one provider and save its complete example as `ask.py`.
+
+1. Use Python 3.11 and install the SDK into the environment that will run the script. Check eligibility, available models and billing on the developer platform. API credits and chat subscriptions are managed separately.
+2. Set the provider’s API key as an environment variable in your terminal or editor. Keep keys out of chat messages, source code and screenshots. You can read the examples without a key.
+3. Running `python3 ask.py` sends the sample text to the provider and may incur charges. Each example asks one question. It sends no images and doesn’t contact your library.
+
+<details>
+<summary>OpenAI · Responses API</summary>
+
+[API keys](https://platform.openai.com/api-keys) · [Quickstart](https://developers.openai.com/api/docs/quickstart) · [Billing](https://help.openai.com/en/articles/9039756-billing-settings-in-chatgpt-vs-platform)
+
+Key variable　`OPENAI_API_KEY`
 
 ```bash
-# Install required libraries
-pip install openai python-dotenv
-
-# Create a .env file to store your API Key (don't hardcode it in your code!)
-echo "OPENAI_API_KEY=your-api-key-here" > .env
+python3 -m pip install -U openai
 ```
+
+```python
+from openai import OpenAI
+
+question = (
+    "The library opens at 08:00 daily, except at 09:00 this Saturday. "
+    "There is a 24-hour book drop outside the main entrance. "
+    "At 08:30 this Saturday, can I return a book? Can I go inside? "
+    "Answer separately."
+)
+reply = OpenAI().responses.create(
+    model="gpt-6.3-astra", input=question, store=False
+)
+if reply.status != "completed" or not reply.output_text:
+    raise RuntimeError(f"No complete text answer ({reply.status})")
+print(reply.output_text)
+```
+
+</details>
+
+<details>
+<summary>Anthropic Claude · Messages API</summary>
+
+[Developer console](https://platform.claude.com/) · [Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python) · [Model IDs](https://platform.claude.com/docs/en/models/overview)
+
+Key variable　`ANTHROPIC_API_KEY`
+
+```bash
+python3 -m pip install -U anthropic
+```
+
+```python
+from anthropic import Anthropic
+
+question = (
+    "The library opens at 08:00 daily, except at 09:00 this Saturday. "
+    "There is a 24-hour book drop outside the main entrance. "
+    "At 08:30 this Saturday, can I return a book? Can I go inside? "
+    "Answer separately."
+)
+reply = Anthropic().messages.create(
+    model="claude-haiku-5-5",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": question}],
+)
+parts = [block.text for block in reply.content if block.type == "text"]
+if reply.stop_reason != "end_turn" or not parts:
+    raise RuntimeError(f"No complete text answer ({reply.stop_reason})")
+print("\n".join(parts))
+```
+
+</details>
+
+<details>
+<summary>Google Gemini · Interactions API</summary>
+
+Check [Google’s terms](https://aistudio.google.com/docs/terms) first. AI Studio and the Gemini API require users to be at least 18, are limited to supported regions and professional or business use, and restrict applications accessible to minors. Students can study the code without running it.
+
+[API keys](https://aistudio.google.com/apikey) · [Quickstart](https://aistudio.google.com/docs/get-started)
+
+Key variable　`GEMINI_API_KEY`
+
+```bash
+python3 -m pip install -U google-genai
+```
+
+```python
+import os
+from google import genai
+
+question = (
+    "The library opens at 08:00 daily, except at 09:00 this Saturday. "
+    "There is a 24-hour book drop outside the main entrance. "
+    "At 08:30 this Saturday, can I return a book? Can I go inside? "
+    "Answer separately."
+)
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+reply = client.interactions.create(
+    model="gemini-helium", input=question
+)
+if reply.status != "completed" or not reply.output_text:
+    raise RuntimeError(f"No complete text answer ({reply.status})")
+print(reply.output_text)
+```
+
+</details>
+
+**Check the answer.** You can return a book outside at 8:30 and enter at nine. What if you remove the sentence about the book drop? Now the assistant has too little evidence to answer the returns question. Another run may incur another charge.
+
+**Check the fields.** Both examples that pass `input` read `output_text`. Claude returns a list of content blocks. The example reads all the text blocks in order. If a model is unavailable, check its ID and supported endpoint in your developer account. For a missing key, check whether the running process can see the environment variable without printing its value.
+
+The rest of the walkthrough uses OpenAI for conversation history. If you only wanted to try Claude or Gemini, you can stop here.
+
+## Environment Setup
+
+The SDK examples below send requests to an online service and may incur charges. Skip this setup for the offline exercise.
+
+```bash
+python3 -m pip install -U openai python-dotenv
+```
+
+Set the `OPENAI_API_KEY` environment variable or add a line such as `OPENAI_API_KEY=your-key` to a local `.env` file. Keep the other settings intact and leave credentials out of version control.
 
 ```python
 # config.py: Centralized configuration management
@@ -42,29 +155,45 @@ if not OPENAI_API_KEY:
     raise ValueError("Please set the OPENAI_API_KEY environment variable")
 ```
 
-## OpenAI SDK: The Most Basic Call
+## One question, two calls
+
+These examples follow the model choices in the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) and [function calling guide](https://developers.openai.com/api/docs/guides/function-calling). Save the previous block as `config.py` and put this script in the same directory. The example calls Responses by default. To try Chat Completions, run just the second `print` statement.
 
 ```python
 from openai import OpenAI
-import os
+from config import OPENAI_API_KEY
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = OpenAI(api_key=OPENAI_API_KEY)
 
-# The simplest call
-def simple_chat(message: str) -> str:
-    """The most basic single-turn conversation"""
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",  # Cheap and fast entry-level model
-        messages=[
-            {"role": "user", "content": message}
-        ]
+
+def simple_response(message: str) -> str:
+    response = client.responses.create(
+        model="gpt-6.3-astra", input=message, store=False
     )
-    return response.choices[0].message.content
+    if response.status != "completed" or not response.output_text.strip():
+        raise RuntimeError(f"No complete text answer ({response.status})")
+    return response.output_text
 
-# Test
-answer = simple_chat("Explain Python's GIL in one sentence.")
-print(answer)
+
+def simple_chat(message: str) -> str:
+    response = client.chat.completions.create(
+        model="gpt-5.6-terra", reasoning_effort="none",
+        messages=[{"role": "user", "content": message}]
+    )
+    choice = response.choices[0]
+    if choice.finish_reason != "stop" or not (choice.message.content or "").strip():
+        raise RuntimeError(f"No complete text answer ({choice.finish_reason})")
+    return choice.message.content
+
+
+question = "Explain Python's GIL in one sentence."
+print(simple_response(question))
+# print(simple_chat(question))
 ```
+
+These functions expect a complete text answer because we supplied no tools. With tools enabled, `output_text` might be empty or say “Let me check” while `output` already contains two requests. Handle those calls before looking for the final answer. If you keep the history yourself, retain [reasoning items and the other outputs](https://developers.openai.com/api/docs/guides/reasoning) in order.
+
+The conversation, streaming and retry examples below use Chat Completions. This `ChatSession` handles plain text only. When adding tools, also preserve the calls in the assistant message.
 
 ## Multi-Turn Conversation Management
 
@@ -74,7 +203,7 @@ In Agent development, maintaining conversation history is key:
 class ChatSession:
     """Simple wrapper for managing multi-turn conversation history"""
     
-    def __init__(self, system_prompt: str = None, model: str = "gpt-4o-mini"):
+    def __init__(self, system_prompt: str = None, model: str = "gpt-5.6-terra"):
         self.model = model
         self.messages = []
         
@@ -151,7 +280,7 @@ def stream_chat(message: str, system: str = None) -> str:
     
     # stream=True enables streaming mode
     stream = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-5.6-terra", reasoning_effort="none",
         messages=messages,
         stream=True
     )
@@ -161,7 +290,7 @@ def stream_chat(message: str, system: str = None) -> str:
     
     for chunk in stream:
         # Each chunk contains a small piece of text
-        if chunk.choices[0].delta.content is not None:
+        if chunk.choices and chunk.choices[0].delta.content is not None:
             content = chunk.choices[0].delta.content
             print(content, end="", flush=True)
             full_response += content
@@ -184,14 +313,14 @@ async_client = AsyncOpenAI()
 async def async_stream_chat(message: str) -> str:
     """Async streaming output"""
     stream = await async_client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-5.6-terra", reasoning_effort="none",
         messages=[{"role": "user", "content": message}],
         stream=True
     )
     
     full_response = ""
     async for chunk in stream:
-        if chunk.choices[0].delta.content is not None:
+        if chunk.choices and chunk.choices[0].delta.content is not None:
             content = chunk.choices[0].delta.content
             print(content, end="", flush=True)
             full_response += content
@@ -218,7 +347,7 @@ def robust_chat(message, max_attempts=3, retry_delay=1.0, *, api=None, sleep=tim
     for attempt in range(1, max_attempts + 1):
         try:
             response = api.chat.completions.create(
-                model="gpt-4.1-mini", timeout=30,
+                model="gpt-5.6-terra", reasoning_effort="none", timeout=30,
                 messages=[{"role": "user", "content": message}])
             return response.choices[0].message.content
         except APITimeoutError as exc:
@@ -285,6 +414,7 @@ print(result)
 
 ```python
 # DeepSeek — excellent cost-performance ratio
+import os
 from openai import OpenAI
 
 deepseek_client = OpenAI(
@@ -298,28 +428,16 @@ def chat_with_deepseek(message: str) -> str:
         messages=[{"role": "user", "content": message}]
     )
     return response.choices[0].message.content
-
-# Anthropic Claude (via official SDK)
-import anthropic
-
-claude_client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
-
-def chat_with_claude(message: str) -> str:
-    response = claude_client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=1024,
-        messages=[{"role": "user", "content": message}]
-    )
-    return response.content[0].text
 ```
 
 ## Complete LLM Call Wrapper
 
-In real projects, it's recommended to wrap a unified LLM client:
+This wrapper targets Chat Completions. For OpenAI, [`max_completion_tokens`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) includes reasoning tokens and the wrapper leaves sampling at the model default. Check parameter support on each provider’s endpoint.
 
 ```python
 from enum import Enum
 from dataclasses import dataclass
+from openai import OpenAI
 from typing import Optional
 import os
 
@@ -373,10 +491,14 @@ class UnifiedLLMClient:
         kwargs = {
             "model": self.config.model,
             "messages": messages,
-            "temperature": self.config.temperature,
-            "max_tokens": self.config.max_tokens,
-            "stream": stream
+            "stream": stream,
+            "timeout": self.config.timeout,
         }
+        if self.config.provider == ModelProvider.OPENAI:
+            kwargs["max_completion_tokens"] = self.config.max_tokens
+        else:
+            kwargs["temperature"] = self.config.temperature
+            kwargs["max_tokens"] = self.config.max_tokens
         
         return self.client.chat.completions.create(**kwargs)
     
@@ -394,8 +516,7 @@ class UnifiedLLMClient:
 # Using OpenAI
 openai_llm = UnifiedLLMClient(LLMConfig(
     provider=ModelProvider.OPENAI,
-    model="gpt-4o-mini",
-    temperature=0.7
+    model="gpt-5.6-terra"
 ))
 
 # Using local Ollama
@@ -418,11 +539,11 @@ This section covered the core skills for LLM API calls:
 
 | Skill | Key Points |
 |-------|-----------|
-| Basic call | `client.chat.completions.create()` + messages list |
-| Multi-turn conversation | Maintain messages history, including assistant messages |
+| Basic call | Responses takes `input`. Chat Completions takes `messages`. |
+| Multi-turn conversation | Preserve all output items or the full assistant message when managing history. |
 | Streaming output | `stream=True`, iterate over chunks |
 | Error handling | Retry mechanism + exponential backoff |
-| Multi-model support | Most open-source models are compatible with the OpenAI format |
+| Multiple models | Check each endpoint, tool and parameter for compatibility. |
 
 In the next section, we'll dive into the key parameters that affect model output.
 

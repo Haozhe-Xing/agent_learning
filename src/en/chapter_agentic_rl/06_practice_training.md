@@ -464,7 +464,7 @@ def math_agent_reward(completions: list[str], **kwargs) -> list[float]:
     
     Reward dimensions and weights:
     - Accuracy (0.50): whether final numerical value is correct (allow 1% relative error)
-    - Format (0.20): whether <think>/<tool_call> tags are properly used
+    - Format (0.20): paired <think> tags and more than 20 characters after trimming
     - Reasoning quality (0.20): whether reasoning steps are sufficient, include calculation process
     - Conciseness (0.10): whether output length is reasonable
     """

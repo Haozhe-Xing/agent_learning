@@ -25,6 +25,10 @@ From Function Calling, memory, planning, RAG, and context engineering to Agentic
 
 </div>
 
+**December 2026 picks**　[Tool calling with two APIs](src/en/chapter_tools/02_function_calling.md) · [Approval and resume](src/en/chapter_langgraph/05_human_in_the_loop.md) · [How search agents improve](src/en/chapter_self_evolving/04_recursive_self_improvement.md) · [Multi-turn scoring](src/en/chapter_20_evaluation/06_agent_evaluation.md)
+
+Each chapter maintains its own reading list. Both editions link to the same papers. Some earlier entries in English use guided reading questions. Run `python3 scripts/audit_research.py` to compare citations offline. Checking references does not reproduce the research.
+
 ---
 
 ## Run a task that survives a restart
@@ -70,7 +74,7 @@ The repository includes:
 
 - **26 chapters** across foundations, core capabilities, frameworks, multi-agent systems, production, and capstone projects.
 - English and Chinese editions with matching tables of contents.
-- **330+ original SVG diagrams** and [**5 interactive demos**](https://haozhe-xing.github.io/agent_learning/en/animations/) for architecture, state, sequence, and training flows.
+- **330+ original SVG diagrams** and [**6 interactive demos**](https://haozhe-xing.github.io/agent_learning/en/animations/) for architecture, state, sequence, and training flows.
 - **Paper-to-practice explanations** covering ReAct, Reflexion, MemGPT/Letta, GraphRAG, GRPO, MCP, A2A, and more.
 - **`reference-agent/`**, a small runnable Agent baseline with tool calling, input checks, evaluation, an MCP server, a FastAPI service, and offline tests.
 

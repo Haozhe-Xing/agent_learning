@@ -112,8 +112,6 @@ print(result)
 
 ## 跨模态融合架构
 
-![多模态 Agent 设计模式](../svg/chapter_25_multimodal_02_modality_fusion.svg)
-
 多模态 Agent 的核心挑战是如何将不同模态的信息融合成统一的理解。主流的融合方式有三种：
 
 ```python
@@ -155,6 +153,8 @@ FUSION_ARCHITECTURES = {
 ### 模式一：模态路由器
 
 根据用户输入的模态类型，路由到不同的处理管道：
+
+![模态路由器将文字、图像和语音交给不同处理管道，统一返回文本](../svg/chapter_25_multimodal_02_modality_fusion.svg)
 
 ```python
 from openai import OpenAI

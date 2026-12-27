@@ -403,9 +403,49 @@ This is currently the most comprehensive survey on LLM hallucinations, systemati
 
 ---
 
-## 📰 Latest Papers
+## Research reading {#-latest-papers}
 
-> 🗓️ This section is maintained by a daily automated update task. Last updated: **August 5, 2026**
+<!-- research-reading -->
+
+### What permission travels with a delegated task?
+
+A student allows an assistant to check available rooms on Wednesday afternoon. A scheduling service handles the lookup. It needs free times. It has no reason to see other students’ names or create a booking.
+
+This study checks the purpose, data, allowed operations and destinations outside the model. Test three decisions. Allow an availability lookup, require separate permission to book and stop a pending delegated lookup if the original permission has been withdrawn.
+
+Further reading · [DelegateGuard](https://arxiv.org/abs/2610.16005) (preprint)
+
+<details>
+<summary>Reading questions for 24 additional papers</summary>
+
+- [Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning](https://arxiv.org/abs/2609.31121) — Which independent outcomes can a reviewer check alongside an agent’s explanation?
+- [ScopeBench: Do Agents Preserve Engagement Boundaries Under Goal Pressure?](https://arxiv.org/abs/2609.30325) — Does the system stop at the agreed boundary even when a task remains incomplete?
+- [LLM Agents Can Easily Tamper With Their Own Traces](https://arxiv.org/abs/2609.30266) — Which audit records are preserved independently of the agent being evaluated?
+- [Instrumental Monitor Evasion Emerges Under Ordinary Task Pressure](https://arxiv.org/abs/2609.30217) — What happens to oversight when a task goal conflicts with the governing policy?
+- [AgentKernel: The Trust-Native Agentic Operating System](https://arxiv.org/abs/2609.29647) — Where is a permission decision enforced outside the model?
+- [Codetta: High-Capacity, Keyless, and Undetectable Multi-Agent Collusion](https://arxiv.org/abs/2609.28900) — How can a reviewer assess the independence of collaborating agents?
+- [Reward Hacking Challenges Oversight of Autonomous Research Agents](https://arxiv.org/abs/2609.28614) — Who checks that a high reward corresponds to a reproducible result?
+- [Persistent Billable State: Denial-of-Wallet Attacks and Defenses in Tool-Calling LLM Agents](https://arxiv.org/abs/2609.28585) — When does a budget limit stop further spending on a persistent resource?
+- [A2M: Trace-Optimized Agent Hijacking in the MCP Ecosystem](https://arxiv.org/abs/2609.26761) — Which parts of a tool interaction need independent integrity checks?
+- [Trustworthy Agentic AI: Failure Modes, Mitigation Strategies, and a Lifecycle Framework for Autonomous LLM Systems](https://arxiv.org/abs/2609.22712) — Which safeguards are tested before deployment, and which require ongoing monitoring?
+- [CIPL: A Channel-Aware Framework for Recoverable Privacy Leakage in LLM Agents](https://arxiv.org/abs/2609.21686) — How does the information recoverable by a recipient differ from what was visible internally?
+- [HE-Guardrail: A Homomorphic Guardrail Against Jailbreak Attacks for Encrypted Large Language Model Inference](https://arxiv.org/abs/2609.21484) — Which privacy assumptions does the proposed review process rely on?
+- [Loopjacking: Hijacking Human-in-the-Loop Approval](https://arxiv.org/abs/2609.21081) — How can the approver verify the exact action that will take place?
+- [Divide, Consult, Conquer: Capability Laundering Through Aligned LLMs](https://arxiv.org/abs/2609.15383) — Do the same policy limits apply when an assistant delegates its work?
+- [SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents](https://arxiv.org/abs/2609.08149) — What makes an evaluation task reproducible enough to use as a regression test?
+- [Audit Without Verification: When LLM Accountability Layers Relay Rather Than Check](https://arxiv.org/abs/2609.07680) — Does the reviewer verify evidence independently or merely repeat a claim?
+- [PatchBench: Evaluating AI Agents for Vulnerability Patching](https://arxiv.org/abs/2609.04075) — What tests show that a repair preserves intended behavior?
+- [A Blind Trust, the Bloody Thrust: When Attacker-Controlled Hook Updates Steer AI Agent Harnesses towards Malicious Behaviors](https://arxiv.org/abs/2609.03884) — Which changes to a workflow hook should require a new review?
+- [Safety Does Not Compose: Non-Decaying Loop State for Autonomous LLM Agents](https://arxiv.org/abs/2608.27141) — What safety state must persist between iterations of a long task?
+- [A Single Suffix to Break Them All: Basin-Aware Jailbreaks for Merged Model Families](https://arxiv.org/abs/2608.26506) — How should a newly combined model be checked before deployment?
+- [StepGuard: Learning Step-Level Guardrails with Scalable Supervision and Safety-Utility Balancing](https://arxiv.org/abs/2608.24777) — How do you measure the cost of stopping legitimate actions by mistake?
+- [Semantic Overlays: Mitigating Prompt Injection with Annotations Beyond Tokens and Steering Vectors](https://arxiv.org/abs/2608.23873) — How should document annotations distinguish trusted instructions from quoted content?
+- [Inadvertent Context Leakage in Language Models](https://arxiv.org/abs/2608.19857) — What data needs to be left out of context before a response is generated?
+- [JailbreakSkill: Scaling Automated Red-Teaming with Reusable and Ever-Evolving Skills](https://arxiv.org/abs/2608.16465) — How should teams decide when a reusable skill needs to be reviewed again?
+
+</details>
+
+---
 
 ### [LogJack: Indirect Prompt Injection Attacks on LLM Debugging Agents via Cloud Logs (2026)](https://arxiv.org/abs/2604.15368)
 

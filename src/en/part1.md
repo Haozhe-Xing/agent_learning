@@ -2,9 +2,7 @@
 
 ## Getting Started with Large Models: How Should Non-Programmers Begin Using AI?
 
-> 🌱 *"The first step to using LLMs well is not understanding every technical detail, but knowing what they can do, what they can't, and how to articulate your tasks clearly."*
-
-This chapter does not require programming skills or an understanding of neural networks. We approach LLMs purely from a user's perspective, treating them as everyday tools.
+The [web app guide](./getting_started/first_chat.md) covers follow-up questions, editing messages and reading images. It also explains how to [use Doubao or Kimi in mainland China](./getting_started/first_chat.md#mainland) or [sign in with a school account abroad](./getting_started/first_chat.md#study-abroad).
 
 ![A roadmap for absolute beginners entering the world of large models](./svg/chapter_llm_00_beginner_map.svg)
 
@@ -246,11 +244,7 @@ If you find a conversation has grown very long, consider starting a new one, fir
 
 ## Which AI Should a Beginner Actually Use? How to Download? Should You Pay?
 
-Many beginners' biggest concern is not model leaderboards, but three very practical questions: **Which one should I use right now? Where do I download it? Do I need to pay?**
-
-Here's the direct takeaway:
-
-> **For absolute beginners, don't research all models at once. First pick one chat product that's easy to access, has good Chinese-language experience, and offers sufficient free quota. Use it for a week before deciding whether to pay.**
+Choose a tool you can access and your school allows. Plain text is enough for a short question. If you want to read a screenshot or document, check whether your account supports attachments.
 
 ![How to choose a model: look at the task first, not the leaderboard](./svg/chapter_llm_00_model_choice_tree.svg)
 
@@ -264,13 +258,7 @@ Here's the direct takeaway:
 | **Mainly write code, modify projects** | `Cursor`, `Trae`, `GitHub Copilot`, `Claude Code` | Can integrate with code editors or project files, not just chat |
 | **Want low-cost API access or local deployment** | `DeepSeek`, `Qwen`, `Llama` | More developer-oriented; ordinary beginners can skip for now |
 
-If you still don't know how to choose, follow this order:
-
-1. **Step 1**: Start with a domestic chat product, such as `Doubao` or `Kimi`.
-2. **Step 2**: If you can normally access overseas services, try `ChatGPT`, `Claude`, or `Gemini`.
-3. **Step 3**: If you start writing code or modifying projects, consider programming tools like `Cursor`, `Trae`, or `GitHub Copilot`.
-
-For most absolute beginners, **one tool for the first week is enough**. Don't switch from one to another every day — otherwise you'll struggle to tell whether the tool is the problem or your prompting approach is still unclear.
+Try one small task in a single app. In the [library exercise](./getting_started/first_chat.md), start with the text and then try the image. Check whether the two times stay the same.
 
 ### Where to Download or Access?
 
@@ -278,7 +266,7 @@ The safest approach is: **Prioritize official websites and official app stores. 
 
 | Access Method | How to Start | Who It's For |
 |---|---|---|
-| **Web** | Search the product name in your browser, go to the official site, and log in | Computer users, people who don't want to install software |
+| **Web** | Use an official link below and sign in if prompted | Computer users, people who don't want to install software |
 | **Mobile App** | Search the product name in the App Store or Android app store | Daily chat, photo recognition, on-the-go use |
 | **Desktop Client** | Download from the product's official website, e.g., `Cursor`, `Trae` | People who need to read/write code projects or do extended office work |
 | **Editor Plugin** | Install from the `VS Code`, `JetBrains`, or other editor plugin marketplace | People who are already writing code |
@@ -296,9 +284,9 @@ The table below is not a leaderboard. It is a **safe entry-point checklist** for
 
 | Tool / Product | Type | Official Entry | How Beginners Can Use It |
 |---|---|---|---|
-| `ChatGPT` | Chat product / general AI assistant | [ChatGPT](https://chatgpt.com/) / [OpenAI](https://openai.com/chatgpt/) | General Q&A, writing, learning, code explanation |
-| `Claude` | Chat product / long-document & code assistant | [Claude](https://claude.ai/) | Long-document reading, rigorous writing, code comprehension |
-| `Gemini` | Chat product / multimodal assistant | [Gemini](https://gemini.google.com/) | Images, video, long materials, and Google ecosystem |
+| `ChatGPT` | Chat product / general AI assistant | [ChatGPT](https://chatgpt.com/) / [OpenAI](https://openai.com/chatgpt/) | [Ask a follow-up question](./getting_started/first_chat.md#chatgpt) |
+| `Claude` | Chat product / long-document & code assistant | [Claude](https://claude.ai/) | [Edit a class message](./getting_started/first_chat.md#claude) |
+| `Gemini` | Chat product / multimodal assistant | [Gemini](https://gemini.google.com/) | [Check a picture](./getting_started/first_chat.md#gemini) |
 | `DeepSeek` | Chat product / model API | [DeepSeek Chat](https://chat.deepseek.com/) / [DeepSeek API Platform](https://platform.deepseek.com/) | Regular users use the chat web; developers explore the API |
 | `Doubao` | Chinese chat product / multimodal assistant | [Doubao](https://www.doubao.com/) | Chinese daily use, writing, search, image understanding |
 | `Kimi` | Chinese chat product / long-document reader | [Kimi](https://kimi.moonshot.cn/) | Uploading materials, summarizing long documents, reading papers and reports |
@@ -341,13 +329,7 @@ Two things to note when paying:
 1. **Paying does not mean answers are necessarily correct**: Important facts, numbers, legal, medical, and financial advice still need verification.
 2. **Don't subscribe to too many tools at once**: Regular users should stick with one primary tool first and switch only when they hit a clear bottleneck.
 
-A simple selection guideline:
-
-> **Don't want to tinker: Start with `Doubao` or `Kimi`. Want stronger all-around capability: Then try `ChatGPT`, `Claude`, or `Gemini`. Starting to code seriously: Then use `Cursor`, `WorkBuddy`, or `GitHub Copilot`.**
-
-Most importantly:
-
-> **Don't ask "which model is always the best." Ask "for this task right now, which one makes it easiest."**
+**Try it now.** Ask [ChatGPT](./getting_started/first_chat.md#chatgpt) about a phrase, edit a class message with [Claude](./getting_started/first_chat.md#claude) or read a schedule with [Gemini](./getting_started/first_chat.md#gemini). Pick whichever exercise interests you.
 
 ## From Chat Window to AI Tools: How Should Regular People Choose?
 
@@ -412,15 +394,7 @@ Common choices include:
 - `Doubao`, `Tongyi`, `Wenxin`, `GLM`: Suitable for Chinese office work, content generation, and domestic application ecosystems.
 - `DeepSeek`, `Qwen`: Often used by developers for coding, reasoning, low-cost API, or local deployment.
 
-For example, you could ask:
-
-```text
-I have a 20-page industry report.
-Please first summarize it into 10 key points, then list 3 risks I should focus on.
-Requirement: Do not fabricate information not present in the report.
-```
-
-The advantages of chat products are low barrier to entry, low risk, and fast feedback. They don't directly operate on your computer or automatically modify files, making them perfect for building your basic feel for using AI.
+In the [library exercise](./getting_started/first_chat.md), you choose what to share. If you later connect a drive, let the assistant edit a file or send a message, check which items it can access and what you have authorized.
 
 **Tasks they're suited for**:
 
@@ -685,4 +659,4 @@ From here, you can continue learning several more advanced topics to build a hol
 | **Chapter 2** LLM Fundamentals | LLM principles, Prompt Engineering, API calls | Confident mastery of the Agent's "brain" |
 ---
 
-*Start learning: [Chapter 1: What is an Agent?](./chapter_intro/README.md)*
+[Try your first chat](./getting_started/first_chat.md) · [Continue to Chapter 1](./chapter_intro/README.md)

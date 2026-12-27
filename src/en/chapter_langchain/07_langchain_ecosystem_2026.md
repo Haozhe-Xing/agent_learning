@@ -13,23 +13,23 @@ LangChain has grown from a single framework into a complete ecosystem. As of 202
 | **LangChain** | Core orchestration framework | Component abstractions + the LCEL expression language |
 | **LangGraph** | Stateful Agent framework | Graph-based orchestration, loops, human-in-the-loop |
 | **Deep Agents** | Reusable Agent Harness | Filesystem, context management, subagents, and optional planning and Skills |
-| **Managed Deep Agents** | Managed delivery of the Harness | Declare Agent behavior and let LangSmith host execution |
-| **LangSmith Agent Server** | Managed runtime service | Deployment, scaling, persistence |
+| **LangSmith Managed Agents (beta)** | Managed service for Deep Agents | Declare agent behavior and let the platform assemble and run the agent |
+| **LangSmith Agent Server** | Agent runtime | Threads, runs, durable execution, and streaming |
 | **LangSmith** | Agent engineering platform | Tracing, evaluation, prompt management, and deployment |
 
-> 💡 **Evolution logic**: LangChain provides components, LangGraph supports stateful orchestration and execution, and Deep Agents combines ready-made Harness capabilities. You can run the Agent yourself or choose a managed path such as Managed Deep Agents; LangSmith covers tracing, evaluation, and deployment. Understanding these responsibilities matters more than memorizing product names.
+Consider a research assistant. LangChain provides the model and tool interfaces. LangGraph controls the order of searches, reviews, and retries. Deep Agents adds file management and subagents. You can then decide who runs the assistant.
 
 ---
 
-## Deep Agents and Managed Deep Agents: From Harness to Managed Execution
+## Deep Agents and LangSmith Managed Agents
 
-Chapters 7–9 covered context engineering, Harnesses, and Skills separately. A research assistant, for example, may need to save findings, manage growing context, and delegate some work to subagents alongside its search tool. **Deep Agents combines these capabilities into a reusable Harness**. It builds on LangChain's Agent components and uses the LangGraph runtime for durable execution, streaming, and human-in-the-loop.[5]
+Chapters 7–9 covered context engineering, harnesses, and skills. Our assistant can save findings to files, delegate focused searches to subagents, and follow a skill to compile the sources. **Deep Agents combines those capabilities in a reusable harness** and uses the LangGraph runtime for durable execution, streaming, and human approval.[5]
 
 ### What Does Managed Execution Add?
 
-**Managed Deep Agents (MDA) reuses the open-source Deep Agents Harness** and runs it on LangSmith Agent Server. Developers define the model, instructions, tools, and business behavior; the platform assembles the Harness and runtime infrastructure. The change is in engineering responsibilities: developers define Agent behavior, while the platform manages its runtime lifecycle.[6]
+**LangSmith Managed Agents** (formerly Managed Deep Agents, or MDA) runs the open-source Deep Agents harness on LangSmith Agent Server. You define the research assistant’s model, instructions, and tools. The platform assembles and runs the agent. The [official guide](https://docs.langchain.com/langsmith/python/managed-agents-overview) still uses the `mda` command and the `managed_deepagents` import name.
 
-| Concern | Deep Agents: Run It Yourself | Managed Deep Agents: Managed Execution |
+| Concern | Run the Deep Agents SDK yourself | Use LangSmith Managed Agents |
 |---------|-----------------------------|---------------------------------------|
 | Agent definition | `create_deep_agent` returns a compiled Agent | `define_deep_agent` returns a definition that the platform compiles |
 | Business behavior | Configure the model, instructions, tools, and optional capabilities | Declare the model, instructions, tools, and optional capabilities in project files |
@@ -52,9 +52,9 @@ research-assistant/
 
 This follows the capability boundaries introduced earlier: **Tools provide actions, Skills describe procedures, the Harness manages execution, and the managed runtime supplies runtime infrastructure**. With these boundaries in mind, add capabilities as the task requires them; see the official documentation for complete configuration and deployment steps.[6]
 
-> 💡 **Selection tip**: First decide whether you need Deep Agents' ready-made capabilities, then decide whether to use managed execution. Simple tool calling can continue to use a LangChain Agent; explicit control flow can use a custom LangGraph workflow. With MDA, developers still design business tool correctness, permission boundaries, and outcome evaluation. See [22.1 Agent Application Deployment Architecture](../chapter_22_deployment/01_deployment_architecture.md) for deployment choices.
+> **How should you choose?** For simple tool calls, use a LangChain agent. For explicit control flow, build a LangGraph workflow. With managed execution, you still need to test business tools, set permissions, and evaluate outcomes. See [22.1 Agent Application Deployment Architecture](../chapter_22_deployment/01_deployment_architecture.md).
 
-> **Version note**: As of October 7, 2026, the official documentation labels MDA as Beta. This section focuses on responsibilities and project organization; consult the official documentation for current APIs and deployment requirements.[5][6]
+> As of December 2026, **LangSmith Managed Agents** is in beta. The open-source Deep Agents SDK and the underlying Agent Server have separate release cycles. Before deploying, check the [managed service requirements](https://docs.langchain.com/langsmith/python/managed-agents-overview) and the [CLI and SDK changelog](https://docs.langchain.com/langsmith/python/managed-agents-changelog).
 
 ---
 
@@ -64,7 +64,7 @@ LangSmith Agent Server provides durable execution, thread state, and streaming A
 
 For local development, register a Python graph export in `langgraph.json` and use `langgraph dev` to test threads, invocation, and streaming. Use `langgraph up` to check the PostgreSQL-backed environment before deployment. See [local development and testing](https://docs.langchain.com/langsmith/local-dev-testing).
 
-LangChain's MCP integration discovers external tools and adapts them for `create_agent`. The official `MCPAdapter` interface requires `langchain[mcp]>=1.4.0` and is in beta. Check protocol compatibility between adapter and server, and keep connection-bound tools within the lifetime of the connection. See [LangChain MCP integration](https://docs.langchain.com/oss/python/langchain/mcp) and the [SDK example in 19.5](../chapter_19_protocol/05_practice_mcp_integration.md).
+LangChain’s `MCPAdapter` discovers remote tools with `list_tools()` for use with `create_agent`. The `langchain.mcp` interface is also in beta and requires `langchain[mcp]>=1.4.0`. Since `langchain` 1.6, clients created by the adapter default to a five-minute timeout per request. Tool-call timeouts and dropped connections reach the model as an error `ToolMessage`. Before retrying a write, check whether the first request took effect. See the [LangChain MCP guide](https://docs.langchain.com/oss/python/langchain/mcp), the [December 10 release notes](https://docs.langchain.com/oss/python/releases/changelog), and the [SDK example in 19.5](../chapter_19_protocol/05_practice_mcp_integration.md).
 
 ## Migrate an existing agent to v1
 
@@ -80,6 +80,6 @@ After migration, compare tool arguments, returned messages, and failure behavior
 
 ## References
 
-[5] LangChain Team. [Deep Agents Overview](https://docs.langchain.com/oss/python/deepagents/overview). Accessed 2026-10-07.
+[5] LangChain Team. [Deep Agents Overview](https://docs.langchain.com/oss/python/deepagents/overview). Accessed 2026-12-27.
 
-[6] LangChain Team. [Managed Deep Agents Overview](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview). Accessed 2026-10-07.
+[6] LangChain Team. [LangSmith Managed Agents](https://docs.langchain.com/langsmith/python/managed-agents-overview). Accessed 2026-12-27.

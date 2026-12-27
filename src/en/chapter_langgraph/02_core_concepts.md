@@ -75,43 +75,30 @@ class AgentState(TypedDict):
 
 ### Checkpoint Persistence
 
-Checkpoints are the core mechanism in LangGraph for implementing "checkpoint recovery" and "session persistence." At each state transition, LangGraph can automatically save a Checkpoint (snapshot), and execution can later be resumed from any Checkpoint.
+A checkpointer saves a snapshot of the graph state between steps. The `thread_id` tells it which conversation to load. Add two messages to the same thread, then switch to a fresh thread. This experiment counts incoming messages without calling a model.
 
 ```python
-# In-memory Checkpoint (for development/testing)
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, MessagesState, StateGraph
 
-memory_checkpointer = MemorySaver()
-app = graph.compile(checkpointer=memory_checkpointer)
 
-# Use thread_id to identify an independent execution session
-config = {"configurable": {"thread_id": "user-session-001"}}
+class Chat(MessagesState):
+    count: int
 
-# First round of conversation
-result1 = app.invoke(
-    {"messages": [HumanMessage(content="My name is Alice")]},
-    config=config
-)
 
-# Second round of conversation — automatically restores previous state
-result2 = app.invoke(
-    {"messages": [HumanMessage(content="What's my name?")]},
-    config=config
-)
-# Agent can remember "Alice" because state was persisted via Checkpoint
+graph = StateGraph(Chat)
+graph.add_node("count_messages", lambda s: {"count": len(s["messages"])})
+graph.add_edge(START, "count_messages")
+graph.add_edge("count_messages", END)
+app = graph.compile(checkpointer=InMemorySaver())
 
-# SQLite Checkpoint (recommended for production)
-from langgraph.checkpoint.sqlite import SqliteSaver
-
-# Data persisted to disk, not lost after restart
-db_checkpointer = SqliteSaver.from_conn_string("checkpoints.db")
-app = graph.compile(checkpointer=db_checkpointer)
-
-# PostgreSQL Checkpoint (distributed production environments)
-# pip install langgraph-checkpoint-postgres
-# from langgraph.checkpoint.postgres import PostgresSaver
-# pg_checkpointer = PostgresSaver.from_conn_string("postgresql://...")
+for thread_id, text in [("a", "Hello"), ("a", "Again"), ("b", "Hello")]:
+    config = {"configurable": {"thread_id": thread_id}}
+    result = app.invoke({"messages": [("user", text)]}, config)
+    print(thread_id, result["count"])
 ```
+
+The output is `a 1`, `a 2`, then `b 1`. `MessagesState` appends each new message to the list. `InMemorySaver` keeps each thread’s state for the life of the process. For recovery across restarts, use a durable checkpointer such as `PostgresSaver`. See the [LangGraph checkpointer guide](https://docs.langchain.com/oss/python/langgraph/checkpointers).
 
 **Typical use cases for Checkpoints**:
 

@@ -103,8 +103,10 @@ LangGraph 的核心价值：
 | 状态管理 | `TypedDict` 定义共享 State |
 | 循环控制 | 节点可指回之前的节点 |
 | 条件分支 | `add_conditional_edges` |
-| 人机协作 | `interrupt_before/after` + Checkpointer |
-| 持久化 | `MemorySaver` / `SqliteSaver` / `PostgresSaver` |
+| [人工审批](./05_human_in_the_loop.md) | `interrupt(payload)` 暂停，在同一 `thread_id` 上用 `Command(resume=...)` 提交决定 |
+| 检查点 | 本地练习用 `InMemorySaver`，跨进程恢复用 `PostgresSaver` 等持久化保存器 |
+
+本节的 `manual` 表示工作流已经结束，草稿留给人工复核。若希望人给出决定后由原图继续处理，就在复核节点调用 `interrupt()` 并配置检查点保存器。
 
 ---
 

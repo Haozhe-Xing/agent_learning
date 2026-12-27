@@ -410,9 +410,35 @@ This essentially applies the ReAct "action-observation" loop to error correction
 
 ---
 
-## 📰 Latest Paper Roundup
+## Research reading {#-latest-paper-roundup}
 
-> 🗓️ This section is maintained by automated daily update tasks. Last updated: **August 5, 2026**
+<!-- research-reading -->
+
+### A result arrives after the plan has changed
+
+An assistant checks two rooms in parallel. The group grows from 20 to 40 while it waits. The first reply says “Room A is free and seats 24.” What can the planner still use?
+
+Keep the availability observation with its timestamp. Discard the conclusion that A fits the group. Recheck capacity and availability before proceeding. The benchmark distinguishes what an event should change, preserve, leave alone and recheck. Replay the same late reply. The headcount should still be 40.
+
+Further reading · [Async-RBench](https://arxiv.org/abs/2610.32429) (preprint)
+
+<details>
+<summary>Reading questions for 10 additional papers</summary>
+
+- [Qwen-Planner-Agent: A Closed-Loop AI-for-AI Framework for Real-World Mobile Planner Agents](https://arxiv.org/abs/2609.29892) — How can a failed run guide changes to both the planner’s training and the surrounding workflow?
+- [Don't Read the Log: Execution Traces Contaminate Verifiers in Video-Generation Agents](https://arxiv.org/abs/2609.28564) — Would the reviewer give the same score if it saw the video without the execution log?
+- [Agent-Editing World Model: Rethinking World Modeling for LLM Agents](https://arxiv.org/abs/2609.28416) — When the execution history stays fixed, what can a revised explanation of a failure change?
+- [Auto-RecSys: Harnessing Autonomous Research Agents for Industry-Scale Recommender System](https://arxiv.org/abs/2609.10922) — What criterion would justify running an experiment on a live recommendation system?
+- [Procedural Graphs: Self-Evolving Execution Structures for LLM Agents](https://arxiv.org/abs/2609.09153) — Which step is shared when a procedure branches into two paths?
+- [Fresh Memory, Stale Plans: Derivation Currency for Distributed LLM-Agent Memory](https://arxiv.org/abs/2609.03340) — Which earlier decisions depend on a fact that has since changed?
+- [PILOT in the Loop: Live Self-Improvement for Long-Horizon Agents](https://arxiv.org/abs/2608.26530) — How do you measure the impact of a revision applied during a live run?
+- [EnvHarness: Awakening Static Worlds for Agent Learning](https://arxiv.org/abs/2608.19880) — Can a static task expose errors that require a changing environment?
+- [FACET: Preserving Source Intent and Executable State in Terminal Task Synthesis](https://arxiv.org/abs/2608.18580) — Which parts of the initial state must survive when you generate a new task?
+- [AgentRewind: Recoverable Execution for Long-Horizon LLM Agents](https://arxiv.org/abs/2608.14380) — What should be restored on a retry, and which completed effects should persist?
+
+</details>
+
+---
 
 ### [Agentic World Modeling: Foundations, Capabilities, Principles, and Future Outlook (2026)](https://arxiv.org/abs/2604.22748)
 
@@ -478,7 +504,9 @@ This essentially applies the ReAct "action-observation" loop to error correction
 
 **Method Description**: RAO (Recursive Agent Optimization) uses RL to train **recursive Agents** — Agents capable of recursively spawning subtasks and delegating them to new instances of themselves. Recursion itself is an inference-time scaling algorithm, naturally enabling Agents to support longer contexts and generalize to harder problems through divide-and-conquer. RAO trains models to learn two core capabilities: **delegation and communication**. Framework below:
 
-![RAO Framework: RL Trains Recursive Agent, Dispatcher ↔ Executor Recursive Delegation](../svg/chapter_planning_paper_2605.06639.png)
+![Task X earns 1.2 by adding a weighted average of its two child scores to its own score.](../svg/chapter_planning_paper_2605.06639.png)
+
+Start at the two children of X. Their local scores are 0 and 1. The factor 0.5 averages the two scores, and 0.4 sets the weight of that average. Add the result to X’s own score of 1 to get **1 + 0.4 × 0.5 × (0 + 1) = 1.2**.
 
 > Image source: RAO paper (source: 2026, arXiv:2605.06639)
 

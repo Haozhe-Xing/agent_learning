@@ -125,7 +125,7 @@ Hooks 是 Claude Code 的事件钩子系统，让你在它执行操作的关键�
 
 ![Hook 事件触发时机与用途](../svg/chapter_claude_code_04_hook_events.svg)
 
-> 💡 **PreToolUse 是最强大的 Hook**：它是唯一能**阻断操作**的事件（通过退出码 2 实现），可用来构建"任何危险命令必须经审批"之类的安全机制。
+> 💡 同步命令 Hook 的退出码 2 作用于相应事件。`PreToolUse` 在工具执行前阻止本次调用，`Stop` 可让 Claude 继续工作，`PreCompact` 可阻止压缩。会话启动和结束不会因此中止。详见[官方事件对照表](https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event)。
 
 ### 2.2 Hook 配置格式
 
@@ -165,7 +165,7 @@ Hooks 在 `.claude/settings.json` 中声明，按事件分组，用 `matcher` �
 | 退出码 | 含义 |
 |--------|------|
 | `0` | 检查通过，**放行**本次调用 |
-| `2` | **阻断**本次调用（PreToolUse 专属），脚本 print 的内容会回传给 Claude 作为"被拦原因" |
+| `2` | 对 PreToolUse，阻止该工具调用，并将标准错误流（stderr）中的原因反馈给 Claude |
 | 其他 | 视为错误，行为取决于事件类型 |
 
 ### 2.3 一个完整的 Hook 范例：安全审计
@@ -200,7 +200,7 @@ DANGER = [
 ]
 for pat, reason in DANGER:
     if re.search(pat, command):
-        print(f"⛔ [安全护栏] 已阻断：{reason}\n   命令：{command}")
+        print(f"⛔ [安全护栏] 已阻断：{reason}\n   命令：{command}", file=sys.stderr)
         sys.exit(2)                            # 4) 阻断本次工具调用
 
 sys.exit(0)                                    # 放行
@@ -225,8 +225,8 @@ Skills 是 Claude Code 的**工作流模板系统**——把"你反复告诉 Cla
 
 | 对比维度 | Skills | `/commands` |
 |---------|--------|-------------|
-| **存储位置** | `~/.claude-internal/skills/` | `.claude/commands/` |
-| **作用范围** | **全局**，所有项目可用 | **项目级**，仅当前项目 |
+| **存储位置** | [个人或项目技能](https://code.claude.com/docs/en/skills)分别位于 `~/.claude/skills/`、`.claude/skills/` | `.claude/commands/` |
+| **作用范围** | 个人技能跨项目使用，项目技能随项目共享 | **项目级**，仅当前项目 |
 | **内容复杂度** | 完整 Markdown 指令 + 附属脚本/模板 | 单一 Markdown 提示文件 |
 | **适合场景** | 跨项目通用工作流（Code Review、部署） | 项目特定操作（跑测试、升版本号） |
 | **触发方式** | Skill 工具自动识别并调用 | 用户手动输入 `/command-name` |
@@ -238,7 +238,7 @@ Skills 是 Claude Code 的**工作流模板系统**——把"你反复告诉 Cla
 以"标准化 Code Review"为例，核心是一个 `SKILL.md` 主文件，可附带清单与模板：
 
 ```
-~/.claude-internal/skills/
+~/.claude/skills/
 └── code-review/
     ├── SKILL.md              # 必须：Skill 主文件
     ├── checklists/           # 可选：安全/性能/可维护性清单
@@ -361,10 +361,10 @@ Claude Code 把**长期记忆**与**会话状态**分开管理，避免压缩时
 | 机制 | 核心价值 | 配置位置 | 优先级 |
 |------|---------|---------|-----------|
 | **MCP** | 连接 GitHub/数据库/Slack 等外部系统 | `.mcp.json` | ⭐⭐⭐ 高 |
-| **PreToolUse Hook** | 安全审计、危险操作拦截（唯一能阻断的机制） | `settings.json` | ⭐⭐⭐ 高 |
+| **PreToolUse Hook** | 安全审计、危险操作拦截（工具执行前） | `settings.json` | ⭐⭐⭐ 高 |
 | **PostToolUse Hook** | 自动格式化、Lint、触发测试 | `settings.json` | ⭐⭐⭐ 高 |
 | **Stop Hook** | 任务完成通知（Slack/邮件） | `settings.json` | ⭐⭐ 中 |
-| **Skills** | 跨项目工作流复用，消除重复沟通 | `~/.claude-internal/skills/` | ⭐⭐ 中 |
+| **Skills** | 跨项目工作流复用，消除重复沟通 | `~/.claude/skills/` | ⭐⭐ 中 |
 | **Sub-agents** | 并行处理复杂长任务，保持推理质量 | 自然语言指令即可触发 | ⭐⭐ 中 |
 | **上下文压缩** | 长任务质量保障，对抗上下文焦虑 | `/compact`、`/clear` | ⭐⭐ 中 |
 | **memdir** | 跨会话知识沉淀，避免反复解释背景 | `#` 或 `/memory` | ⭐⭐ 中 |

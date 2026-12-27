@@ -568,6 +568,8 @@ def is_overfitting(train_loss: float, val_loss: float, threshold: float = 0.15) 
 
 The most core function of SFT is to teach the model the **behavioral format** of an Agent. Use a simple validation script to check:
 
+The following snippets share a helper, `generate(model, tokenizer, prompt, temperature=...)`. Implement it for your model so it returns just the newly generated text. The format check assumes every prompt requires a tool call.
+
 ```python
 import re
 import json
@@ -579,6 +581,9 @@ def check_format_accuracy(model, tokenizer, eval_prompts: list[str], num_samples
     Returns:
         Dictionary containing format accuracy across various dimensions
     """
+    num_samples = min(num_samples, len(eval_prompts))
+    if num_samples <= 0:
+        raise ValueError("At least one evaluation prompt is required")
     results = {"think_tag": 0, "tool_call_format": 0, "json_parseable": 0, "total": num_samples}
     
     for prompt in eval_prompts[:num_samples]:
@@ -728,6 +733,7 @@ Integrate the above four metrics into a practical check function:
 def sft_graduation_check(
     model, tokenizer, eval_dataset, eval_losses: list[float],
     train_loss: float, val_loss: float,
+    baseline_accuracy: float, answer_extractor, answer_checker,
 ) -> dict:
     """
     SFT graduation check: comprehensively evaluate whether the model is ready to enter the RL phase.
@@ -742,20 +748,26 @@ def sft_graduation_check(
     report["not_overfitting"] = not is_overfitting(train_loss, val_loss)
     
     # Check 2: Format accuracy
-    format_stats = check_format_accuracy(model, tokenizer, eval_dataset)
-    report["format_ok"] = format_stats["format_accuracy"] >= 0.9
+    prompts = [sample["prompt"] for sample in eval_dataset]
+    format_stats = check_format_accuracy(model, tokenizer, prompts)
+    report["format_ok"] = (
+        format_stats["format_accuracy"] >= 0.90
+        and format_stats["tool_call_accuracy"] >= 0.85
+    )
     
     # Check 3: Task accuracy (requires custom extractor and checker)
-    # accuracy = evaluate_task_accuracy(model, tokenizer, eval_dataset, ...)
-    # report["accuracy_ok"] = accuracy > baseline_accuracy
+    accuracy = evaluate_task_accuracy(
+        model, tokenizer, eval_dataset, answer_extractor, answer_checker
+    )
+    report["accuracy_ok"] = accuracy > baseline_accuracy
     
     # Check 4: Diversity
-    diversity = check_output_diversity(model, tokenizer, eval_dataset[:20])
+    diversity = check_output_diversity(model, tokenizer, prompts[:20])
     report["diversity_ok"] = diversity["is_healthy"]
     
     # Overall judgment
     all_checks = [report["loss_converged"], report["not_overfitting"], 
-                  report["format_ok"], report["diversity_ok"]]
+                  report["format_ok"], report["accuracy_ok"], report["diversity_ok"]]
     report["ready_for_rl"] = all(all_checks)
     
     # Generate recommendation
@@ -768,7 +780,9 @@ def sft_graduation_check(
         if not report["not_overfitting"]:
             issues.append("Overfitting detected, reduce epochs or increase regularization")
         if not report["format_ok"]:
-            issues.append("Format accuracy below 90%, check data format and special tokens")
+            issues.append("Format below 90% or tool-call format below 85%. Check tags and arguments.")
+        if not report["accuracy_ok"]:
+            issues.append("Accuracy did not beat the base model. Review the training examples.")
         if not report["diversity_ok"]:
             issues.append("Output diversity insufficient, reduce training steps or increase dropout")
         report["recommendation"] = "❌ Not recommended to enter RL yet. Need to resolve:\n" + "\n".join(f"  - {i}" for i in issues)

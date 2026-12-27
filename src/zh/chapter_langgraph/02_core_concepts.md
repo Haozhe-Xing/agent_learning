@@ -75,43 +75,30 @@ class AgentState(TypedDict):
 
 ### Checkpoint 持久化
 
-Checkpoint 是 LangGraph 实现「断点恢复」和「会话持久化」的核心机制。每次状态转换时，LangGraph 可以自动保存一个 Checkpoint（快照），后续可以从任意 Checkpoint 恢复执行。
+为图配置检查点保存器（checkpointer）后，LangGraph 会在执行步骤之间保存状态快照。每次调用都带上 `thread_id`，保存器就知道要读取哪一条对话的历史。下面给同一条对话连续添加两条消息，再换一个线程。这个实验只统计输入消息，不调用模型。
 
 ```python
-# 内存 Checkpoint（开发/测试用）
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, MessagesState, StateGraph
 
-memory_checkpointer = MemorySaver()
-app = graph.compile(checkpointer=memory_checkpointer)
 
-# 使用 thread_id 标识一个独立的执行会话
-config = {"configurable": {"thread_id": "user-session-001"}}
+class Chat(MessagesState):
+    count: int
 
-# 第一轮对话
-result1 = app.invoke(
-    {"messages": [HumanMessage(content="我叫张伟")]},
-    config=config
-)
 
-# 第二轮对话——自动恢复之前的状态
-result2 = app.invoke(
-    {"messages": [HumanMessage(content="我叫什么名字？")]},
-    config=config
-)
-# Agent 能记住"张伟"，因为状态通过 Checkpoint 持久化了
+graph = StateGraph(Chat)
+graph.add_node("count_messages", lambda s: {"count": len(s["messages"])})
+graph.add_edge(START, "count_messages")
+graph.add_edge("count_messages", END)
+app = graph.compile(checkpointer=InMemorySaver())
 
-# SQLite Checkpoint（生产环境推荐）
-from langgraph.checkpoint.sqlite import SqliteSaver
-
-# 数据持久化到磁盘，重启后不丢失
-db_checkpointer = SqliteSaver.from_conn_string("checkpoints.db")
-app = graph.compile(checkpointer=db_checkpointer)
-
-# PostgreSQL Checkpoint（分布式生产环境）
-# pip install langgraph-checkpoint-postgres
-# from langgraph.checkpoint.postgres import PostgresSaver
-# pg_checkpointer = PostgresSaver.from_conn_string("postgresql://...")
+for thread_id, text in [("a", "Hello"), ("a", "Again"), ("b", "Hello")]:
+    config = {"configurable": {"thread_id": thread_id}}
+    result = app.invoke({"messages": [("user", text)]}, config)
+    print(thread_id, result["count"])
 ```
+
+输出依次为 `a 1`、`a 2` 和 `b 1`。`MessagesState` 负责把新消息追加到列表，`InMemorySaver` 负责在本次进程中保存各线程的状态。重启后还需恢复的任务应使用持久化保存器，例如 `PostgresSaver`。参见 [LangGraph 检查点指南](https://docs.langchain.com/oss/python/langgraph/checkpointers)。
 
 **Checkpoint 的典型应用场景**：
 

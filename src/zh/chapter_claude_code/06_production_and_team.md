@@ -20,9 +20,9 @@ CLAUDE.md 是 Claude Code 体系中最重要的配置文件，没有之一。掌
 
 ![CLAUDE.md 注入机制](../svg/chapter_claude_code_05_claude_md_injection.svg)
 
-根据社区对源码的分析（特别是 `constants/prompts.ts` 与上下文构建器的可见实现），CLAUDE.md **不是**放在 System Prompt 里，而是被包装成 XML 标签注入到**用户消息**中。为什么？
+本节用 `<claude_md>…</claude_md>` 表示加入上下文的项目规范。图中把它放在稳定的 System Prompt 之后、用户实际输入之前，用来说明内容顺序对缓存的影响。标签和消息结构仅作示意，具体实现随版本而变。
 
-**答案：Prompt Caching（提示词缓存）。** Anthropic API 只缓存 System Prompt 的静态部分。若把 CLAUDE.md 放进 System Prompt，每次内容变动都会破坏缓存、导致成本飙升。放进用户消息，既能保持 System Prompt 缓存稳定，又能每次注入最新项目规范。
+**为什么这样组织？** [Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) 可以复用工具定义、系统提示和消息组成的匹配前缀。把经常变化的内容放在后面，更新项目规范时，前面未变的共用规则仍可复用。
 
 **全局 vs 项目级 vs 子目录**：
 
@@ -174,9 +174,9 @@ Claude Code 按 Token 计费，合理使用可大幅降本。
 
 ![Prompt Caching 缓存机制](../svg/chapter_claude_code_05_prompt_caching.svg)
 
-**让 CLAUDE.md 触发缓存的技巧**：保持 CLAUDE.md 内容稳定，避免频繁修改。每次修改都导致一次缓存 miss，而 CLAUDE.md 通常有几千 Token——稳定的 CLAUDE.md 可省大量费用。
+**让 CLAUDE.md 受益于缓存**。把稳定的项目规范放在常变的任务描述之前。修改规范会影响修改位置及之后的匹配，已有的更短前缀仍可能命中。
 
-> 💡 **与 16.5 的呼应**：System Prompt 的"静态区 / 动态区"分离，与 CLAUDE.md 注入用户消息的设计，**共享同一个**基础理念——**最大化缓存命中率**。这两个设计共同把 Anthropic API 在 Claude Code 上的成本降到约原来的 10%。
+> 💡 参照 16.4 的三段分区。如果缓存读取单价为普通输入的 10%，命中的那部分输入就能节省 90%。实际费用取决于命中长度、读写次数和模型定价。
 
 ### 3.2 避免上下文膨胀
 
@@ -331,20 +331,20 @@ config/production.json
 
 读完本章，先合上书用自己的话回答，再展开参考答案对照。
 
-**练习 1（概念）**：本章 16.5 反复提到一个设计——CLAUDE.md 不放进 System Prompt，而是包装成 XML 标签注入用户消息；System Prompt 本身也分"静态区"和"动态区"。请解释：这两个设计背后的共同目的是什么？为什么这么做能"降低约 90% 的 API 成本"？
+**练习 1（概念）**。16.4 把输入按变化频率分区，本节又把 CLAUDE.md 的项目规范放在共用规则之后。两者的共同目的是什么？如果缓存读取单价是普通输入的 10%，节省 90% 指哪一部分费用？
 
 <details>
 <summary>参考答案</summary>
 
 两个设计背后的共同目的都是：**最大化 Prompt Caching 的命中率。**
 
-**先理解 Prompt Caching**：Anthropic API 提供缓存机制——如果一段提示词的**前缀**和上一次完全相同，可直接复用缓存结果，计费极低（可低至约 1/10）。但缓存有硬性前提：**前缀必须逐字不变**——前面某个字符变了，从该字符往后的缓存全部失效。
+**复用条件**。请求要有满足模型最小长度要求、与缓存内容完全匹配且仍在有效期内的前缀。修改其中的内容后，包含该修改的旧前缀无法匹配。
 
-**为什么 System Prompt 要分静态区/动态区？** System Prompt 里有些内容永远不变（身份、行为规则、工具规范），有些每次可能变（当前时间、Git 状态、当前目录）。把变化的东西混在前面，会把后面大量可缓存内容"带崩"。所以 Claude Code 把**不变的放前（静态区）、会变的放后（动态区）**，中间设一条 "CACHE BOUNDARY"——这样庞大的静态区每次都稳定命中缓存。这也是 `getSystemPrompt()` 返回 `string[]` 而非单个字符串的原因：数组每个元素对应一个可独立打缓存标记的块。
+**分区的作用**。身份、行为规则和工具规范可以作为稳定前缀。当前时间、Git 状态和工作目录更容易变化，应放在后面。把提示分块，例如将 `getSystemPrompt()` 的返回值组织成字符串数组，就可以选择合适的块边界设置缓存标记。
 
-**为什么 CLAUDE.md 不能放进 System Prompt？** 每个项目的 CLAUDE.md 都不一样，同一项目修改后也会变。放进 System Prompt 就等于在静态区埋了颗"会变的雷"，导致整个前缀不稳定、缓存频繁失效。正确做法是包成 `<claude_md>...</claude_md>` 放到**用户消息**里——它的变化只影响用户消息部分，完全不碰 System Prompt 缓存。
+**项目规范的位置**。不同项目的 CLAUDE.md 内容各异，更新频率也不同。图中的 `<claude_md>…</claude_md>` 代表这段项目内容。把它放在共用规则之后，更换项目时，之前的稳定前缀仍有机会命中。
 
-**为什么能省约 90%？** System Prompt 通常很长（身份 + 几十个工具定义 + 大量规则），是每次请求都要发送的固定开销。做成稳定可缓存前缀后，这部分后续请求几乎都按"缓存命中价"计费，而命中价约原价的 1/10——这就是 90% 成本节省的来源。
+**90% 的分母**是命中部分按普通输入单价计算的费用。若读取单价是原来的 1/10，这部分就节省 90%。例如只命中占输入 30% 的静态段，本次输入费用节省 27%。整次会话还需计算写入与输出等费用。
 
 </details>
 
@@ -403,7 +403,7 @@ DANGER_PATTERNS = [
 ]
 for pattern, reason in DANGER_PATTERNS:
     if re.search(pattern, command):
-        print(f"⛔ [安全护栏] 操作已被阻断\n   原因：{reason}\n   命令：{command}")
+        print(f"⛔ [安全护栏] 操作已被阻断\n   原因：{reason}\n   命令：{command}", file=sys.stderr)
         sys.exit(2)   # 退出码 2 = 阻断本次工具调用
 
 sys.exit(0)   # 放行
@@ -422,9 +422,9 @@ sys.exit(0)   # 放行
 }
 ```
 
-**(1) 为什么必须用 PreToolUse 而非 PostToolUse？** PreToolUse 在工具**真正执行之前**触发——这是唯一能"拦在前面、阻止发生"的时机。本章明确指出：PreToolUse 是唯一能**阻断操作**的 Hook 事件。PostToolUse 在工具**已执行完之后**才触发，那时 `rm -rf /` 早已删光，检查毫无意义——只能"事后通知"，无法"事前拦截"。安全护栏本质是预防，所以必须用 PreToolUse。
+**(1) 为什么在 PreToolUse 检查？** 工具运行前，PreToolUse 可以阻止本次调用。PostToolUse 在工具执行后触发，能报告问题或触发后续处理，无法撤销已经发生的写入或删除。
 
-**(2) `sys.exit(2)` 起什么作用？** 退出码是 Hook 与 Claude Code 沟通"是否放行"的信号约定：`exit 0` 允许继续执行；`exit 2` **阻断**本次调用，Claude Code 不执行该命令，并把脚本 print 的内容（阻断原因）回传给 Claude，让它知道为何被拦、从而换安全方式继续。所以 `sys.exit(2)` 是这道护栏真正"叫停"危险命令的开关——配合 PreToolUse 的拦截时机，构成"检测→阻断→告知原因"的完整防线。这正是 Harness Engineering 的精髓：把安全约束编码进系统本身，而非依赖 AI"记得别乱来"。
+**(2) `sys.exit(2)` 起什么作用？** 本例的同步 PreToolUse 命令 Hook 以 `0` 表示检查通过，以 `2` 阻止待执行的工具调用。脚本把原因写到标准错误流（`stderr`），供 Claude 选择其他方案。其他事件的处理方式见[退出码对照表](https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event)。
 
 </details>
 

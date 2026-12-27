@@ -7,7 +7,7 @@
 本节深入分析四个已在生产环境中验证的 Harness Engineering 案例。前三例来自公司内部实践，读者无法亲自验证其代码；第四例 **OpenHarness** 是完全开源、可阅读源码、可本地运行的生产级 Harness，正好补上"案例只能听、不能看"的缺口。
 
 - **OpenAI**：从零搭建完整 Harness 架构，5 个月交付 100 万行代码
-- **LangChain**：纯 Harness 优化，不换模型，基准测试提升 +13.7%
+- **LangChain**：纯 Harness 优化，不换模型，基准测试提升 +13.7 个百分点
 - **Stripe**：大规模自动化技术债清理，每周合并 1000+ PR
 - **OpenHarness**：开源（MIT）的可运行 Harness，读者可 `git clone` 后对照本书逐行读源码
 
@@ -341,11 +341,11 @@ OpenAI 百万行代码实验的核心经验（来自官方复盘）：
 **最终成绩**：66.5%（排名前 5）  
 **提升幅度**：+13.7 个百分点  
 
-**所有提升均来自 Harness 改进，零模型切换，零微调。**
+[LangChain 团队的报告](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/)使用同一个模型 GPT-5.2-Codex。团队公布了整体成绩和部分推理预算实验，未给出下面五项改动各自的独立贡献。下文的代码是教学示例。
 
 ### 五项关键 Harness 改进
 
-#### 改进 1：Plan-Build-Verify-Fix 强制循环（贡献：+7.1%）
+#### 改进 1：Plan-Build-Verify-Fix 强制循环
 
 ```python
 class TerminalBenchHarness:
@@ -375,9 +375,9 @@ class TerminalBenchHarness:
 """
 ```
 
-> 📊 **数据洞察**：仅仅是强制执行验证步骤，就贡献了 +7.1 个百分点的提升。这证明了大量的 Agent 失败根本原因是：**声称完成但实际未完成验证**。
+> **练习**　助手声称测试通过时，检查执行记录里是否有运行测试的命令和退出码。第 8.5 节会把这一步写成代码。
 
-#### 改进 2：推理三明治策略（贡献：+2.8%）
+#### 改进 2：推理三明治策略
 
 ```python
 class ReasoningBudgetStrategy:
@@ -417,7 +417,7 @@ class ReasoningBudgetStrategy:
         }
 ```
 
-#### 改进 3：环境上下文注入（贡献：+1.9%）
+#### 改进 3：环境上下文注入
 
 ````python
 class EnvironmentContextInjector:
@@ -464,7 +464,7 @@ class EnvironmentContextInjector:
 """
 ````
 
-#### 改进 4：死循环检测中间件（贡献：+1.4%）
+#### 改进 4：死循环检测中间件
 
 ```python
 class LoopDetectionMiddleware:
@@ -503,7 +503,7 @@ class LoopDetectionMiddleware:
         return params
 ```
 
-#### 改进 5：Meta 层自动化（贡献：+0.5%，但复利效应显著）
+#### 改进 5：Meta 层自动化
 
 ```python
 class TraceAnalyzer:
@@ -554,25 +554,23 @@ class TraceAnalyzer:
 
 ### LangChain 案例的核心启示
 
-![LangChain Terminal Bench 2.0 提升贡献分布](../svg/chapter_harness_04_langchain_gains.svg)
+**读图练习**　下面假设五项改进的效果可以直接相加。图里的分项数值由教材设计，只有总增幅 13.7 个百分点来自团队报告。
 
-从上图可以清晰看出五项 Harness 改进的贡献量级：
+![教学假设：把总增幅分给五项改进](../svg/chapter_harness_04_langchain_gains.svg)
 
-- **最大单项贡献**：强制验证循环（Plan-Build-Verify-Fix）贡献了 +7.1%，超过了其他四项的总和。这说明 **"让 Agent 真正验证自己的工作"** 是最有价值的单项改进。
-- **最高 ROI（投入回报比）**：环境上下文注入（+1.9%）改动最小（几十行代码），却带来了显著效果，是"低垂的果实"。
-- **长期复利价值最高**：Meta 层自动化（+0.5%）看起来贡献最小，但它是持续改进的**引擎**——每次失败都自动提炼改进建议，使 Harness 系统随时间不断进化。
+在这个假设下，验证循环分到 7.1 个百分点，其余四项合计 6.6 个百分点。实际效果要用对照实验来测。比如，保持模型、测试集和时间预算不变，分别开启和关闭验证循环，再换一种推理预算重复实验。两次差值相同吗？
 
 ```
-+13.7% 的提升分布：
+课堂演算：13.7 个百分点（pp）的一种拆分
 
-验证强制循环（+7.1%）  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-推理预算策略（+2.8%）  ▓▓▓▓▓▓▓▓▓▓
-环境上下文（+1.9%）    ▓▓▓▓▓▓▓
-死循环检测（+1.4%）    ▓▓▓▓▓
-Meta 自动化（+0.5%）   ▓▓
+验证强制循环（+7.1 pp）  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+推理预算策略（+2.8 pp）  ▓▓▓▓▓▓▓▓▓▓
+环境上下文（+1.9 pp）    ▓▓▓▓▓▓▓
+死循环检测（+1.4 pp）    ▓▓▓▓▓
+Meta 自动化（+0.5 pp）   ▓▓
 ```
 
-> 💡 **延伸阅读：Harness 的复用与托管**：优化执行质量之外，Harness 也可以成为可复用的工程底座。LangChain 的 Deep Agents 组合了文件系统、上下文管理和子 Agent 等能力，Managed Deep Agents 则在同一 Harness 之上提供托管运行。二者的职责划分详见 [12.7 LangChain 生态 2026](../chapter_langchain/07_langchain_ecosystem_2026.md)；这里的基准优化数据不用于评价托管产品的效果。
+> **延伸阅读**　Deep Agents 将文件系统、上下文管理和子 Agent 等能力组合成可复用的 Harness。[LangSmith Managed Agents](https://docs.langchain.com/langsmith/python/managed-agents-overview)（Beta）托管运行同一套 Harness。上面的基准数据衡量的是案例中对 Harness 的改进，不能用来估计托管后的性能变化。两者的职责划分见 [12.7 LangChain 生态 2026](../chapter_langchain/07_langchain_ecosystem_2026.md)。
 
 ---
 
@@ -807,7 +805,7 @@ oh "在 src/ 里找出所有没有类型注解的公开函数，并生成修复 
 
 [1] OPENAI ENGINEERING TEAM. Harness engineering: leveraging Codex in an engineering organization[EB/OL]. OpenAI Blog, 2026-02.
 
-[2] LANGCHAIN TEAM. From 52.8% to 66.5% on Terminal Bench 2.0: a harness engineering case study[EB/OL]. LangChain Blog, 2026-01.
+[2] LangChain. [Improving Deep Agents with Harness Engineering](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/). 2026-02-17.
 
 [3] STRIPE ENGINEERING. Minions: autonomous agents for technical debt reduction[EB/OL]. Stripe Engineering Blog, 2025-12.
 

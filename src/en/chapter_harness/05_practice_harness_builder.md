@@ -1,6 +1,6 @@
 # 8.5 Practice: Building Your First Harness System
 
-> 🛠️ *"The best way to learn Harness Engineering is to build one for your existing Agent by hand, then watch it cut the failure rate by 50% within a week."*
+Suppose a coding assistant says every test passed, but the log contains no test command. After building the validation gate, try submitting that result again. Does the gate catch it?
 
 ---
 
@@ -13,10 +13,10 @@ When finished, your Agent will have:
 - ✅ Automatic context utilization monitoring to prevent context anxiety
 - ✅ Enforced Plan-Build-Verify-Fix workflow
 - ✅ Tiered tool permissions to prevent dangerous operations
-- ✅ Doom loop detection with automatic strategy switching
-- ✅ Observability dashboard for real-time Agent behavior monitoring
+- ✅ A warning to reconsider the approach after repeated edits to a file
+- ✅ Tool-call logs and context statistics for reviewing the run
 
-**Complete code**: approximately 400 lines of Python, ready to run.
+Use Python 3.11 and save each block under the filename shown. For the offline exercise, start with Steps 3 and 4. The full demo also needs the model configuration in Step 7.
 
 ---
 
@@ -32,7 +32,9 @@ harness_demo/
 │   ├── loop_detector.py       # Doom loop detection
 │   └── observability.py       # Observability
 ├── agent.py                   # Agent main body (uses Harness)
-├── AGENTS.md                  # Agent Constitution
+├── check_gate.py              # Offline exercise
+├── sample_project/            # Workspace for the coding assistant
+│   └── AGENTS.md              # Project rules
 └── demo.py                    # Demo script
 ```
 
@@ -42,7 +44,7 @@ harness_demo/
 
 ## Step 1: Write AGENTS.md
 
-First, write `AGENTS.md` for the demo project:
+Create `sample_project/` and write `AGENTS.md` inside it. This is the workspace the assistant will use.
 
 ```markdown
 # AGENTS.md — Harness Demo Project
@@ -58,8 +60,8 @@ This is a Python project for demonstrating Harness Engineering.
 
 ## Mandatory Workflow
 After any code modification, you must execute in order:
-1. `pytest tests/ -v --tb=short` (run tests)
-2. `ruff check src/ --fix` (lint check and auto-fix)
+1. `python -m pytest -q --tb=short` (run tests)
+2. `python -m ruff check .` (check code style)
 3. If any tests fail, fix them and re-execute step 1
 
 ## Architectural Constraints
@@ -80,9 +82,7 @@ After any code modification, you must execute in order:
 ```python
 # harness/context_manager.py
 
-import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 import tiktoken
 
 
@@ -117,6 +117,7 @@ class HarnessContextManager:
     3. Health reports
     """
     
+    # Calibrate these example thresholds against your own traces.
     COMPRESSION_THRESHOLD = 0.40
     DANGER_THRESHOLD = 0.70
     
@@ -215,15 +216,19 @@ class HarnessContextManager:
 
 ## Step 3: Tool Registry
 
+The registry exposes only the listed tools. Permission labels describe operations. The registry has to enforce them before each call. Tests run project code, so use a temporary project containing only your own exercise files. This example provides no process isolation.
+
 ```python
 # harness/tool_registry.py
 
+from dataclasses import dataclass
+import sys
+import time
 from enum import IntEnum
 from typing import Callable, Any
 from functools import wraps
 import json
 import subprocess
-import os
 from pathlib import Path
 
 
@@ -332,7 +337,7 @@ class HarnessToolRegistry:
             parameters={
                 "type": "object",
                 "properties": {
-                    "pattern": {"type": "string", "description": "Test pattern (default: run all)"},
+                    "pattern": {"type": "string", "description": "pytest -k expression (default: run all)"},
                 },
                 "required": [],
             },
@@ -403,6 +408,10 @@ class HarnessToolRegistry:
             raise ValueError(f"Tool does not exist: {tool_name}. Available tools: {list(self.tools.keys())}")
         
         tool = self.tools[tool_name]
+        if tool.permission == PermissionLevel.WRITE_DESTRUCTIVE:
+            raise PermissionError(tool_name)
+        if self.agent_role != "code_writer" and tool.permission != PermissionLevel.READ_ONLY:
+            raise PermissionError(tool_name)
         return tool.func(**kwargs)
     
     def get_tool_definitions(self) -> list[dict]:
@@ -424,7 +433,7 @@ class HarnessToolRegistry:
     def _safe_path(self, path: str) -> Path:
         """Ensure path is within the working directory (prevent path traversal)"""
         full_path = (self.workspace / path).resolve()
-        if not str(full_path).startswith(str(self.workspace)):
+        if not full_path.is_relative_to(self.workspace):
             raise ValueError(f"Access to files outside the working directory is forbidden: {path}")
         return full_path
     
@@ -457,7 +466,7 @@ class HarnessToolRegistry:
     def _search_content(self, pattern: str, path: str = ".") -> str:
         full_path = self._safe_path(path)
         result = subprocess.run(
-            ["grep", "-rn", "--include=*.py", pattern, str(full_path)],
+            ["grep", "-rn", "--include=*.py", "--", pattern, str(full_path)],
             capture_output=True, text=True, timeout=30
         )
         return result.stdout[:3000] if result.stdout else "No matching content found"
@@ -475,38 +484,28 @@ class HarnessToolRegistry:
         full_path.write_text(content, encoding="utf-8")
         return f"✅ Written: {path} ({len(content)} bytes)"
     
+    def _run_check(self, args: list[str], timeout: int) -> str:
+        try:
+            process = subprocess.run(
+                [sys.executable, "-B", "-m", *args], cwd=self.workspace,
+                capture_output=True, text=True, errors="replace", timeout=timeout,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return json.dumps({"exit_code": None, "log": str(exc)[:1000]})
+        return json.dumps({
+            "exit_code": process.returncode,
+            "log": (process.stdout + process.stderr)[-1500:],
+        }, ensure_ascii=False)
+
     def _run_tests(self, pattern: str = "") -> str:
-        cmd = ["python", "-m", "pytest", "-v", "--tb=short"]
+        args = ["pytest", "-q", "--tb=short"]
         if pattern:
-            cmd.append(pattern)
-        
-        result = subprocess.run(
-            cmd, capture_output=True, text=True,
-            cwd=str(self.workspace), timeout=120
-        )
-        
-        # Return summary rather than full output (save context)
-        output = result.stdout + result.stderr
-        lines = output.split("\n")
-        
-        # Extract key lines: failed tests and final statistics
-        key_lines = [l for l in lines if 
-                     "PASSED" in l or "FAILED" in l or "ERROR" in l or 
-                     "passed" in l or "failed" in l or "error" in l]
-        
-        return "\n".join(key_lines[-20:])  # Return at most the last 20 key lines
-    
+            args.extend(["-k", pattern])
+        return self._run_check(args, timeout=120)
+
     def _run_linter(self) -> str:
-        result = subprocess.run(
-            ["python", "-m", "ruff", "check", ".", "--output-format=text"],
-            capture_output=True, text=True,
-            cwd=str(self.workspace), timeout=60
-        )
-        output = result.stdout + result.stderr
-        if not output.strip():
-            return "✅ No lint issues"
-        return output[:2000]  # Limit output length
-    
+        return self._run_check(["ruff", "check", "."], timeout=60)
+
     def get_audit_summary(self) -> str:
         """Return tool call audit summary"""
         if not self._audit_log:
@@ -534,11 +533,13 @@ class HarnessToolRegistry:
 
 ## Step 4: Validation Gate
 
+Let the gate run pytest and Ruff itself. Install them in the current environment with `python -m pip install pytest ruff`. Use exit codes to decide whether a check passed and logs to diagnose failures. An empty log proves nothing. Pytest exits with a nonzero code if it finds no tests. This exercise snapshots existing Python files under `tests/` before the task. New tests are welcome. Changes to existing tests need separate review.
+
 ```python
 # harness/validation_gate.py
 
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
+import json
 
 
 @dataclass
@@ -562,75 +563,61 @@ class HarnessValidationGate:
     
     def __init__(self, tool_registry):
         self.tools = tool_registry
-    
-    def validate(
-        self,
-        task_description: str,
-        modified_files: list[str],
-    ) -> ValidationResult:
-        """
-        Run the complete validation process
-        
-        Checks:
-        1. Test suite passes
-        2. No lint errors
-        3. Test files not deleted
-        4. Expected files were modified
-        """
+        tests = self.tools.workspace / "tests"
+        self.baseline = {p: p.read_bytes() for p in tests.rglob("*.py")}
+
+    def validate(self) -> ValidationResult:
         checks = {}
         failures = []
-        
-        # Check 1: run tests
-        print("  🧪 Running tests...")
-        test_output = self.tools.call("run_tests")
-        test_passed = "failed" not in test_output.lower() and "error" not in test_output.lower()
-        checks["tests_passed"] = test_passed
-        if not test_passed:
-            failures.append(f"Tests failed:\n{test_output[:500]}")
-        
-        # Check 2: lint check
-        print("  📋 Running lint check...")
-        lint_output = self.tools.call("run_linter")
-        lint_passed = "No lint issues" in lint_output or lint_output.strip() == ""
-        checks["lint_passed"] = lint_passed
-        if not lint_passed:
-            failures.append(f"Lint issues:\n{lint_output[:300]}")
-        
-        # Check 3: check test file integrity (anti-cheating)
-        print("  🛡️ Checking test file integrity...")
-        test_integrity = self._check_test_integrity(modified_files)
-        checks["test_integrity"] = test_integrity
-        if not test_integrity:
-            failures.append("⚠️ Test files detected as deleted or significantly reduced! This is not allowed.")
-        
-        passed = len(failures) == 0
-        
-        if passed:
-            print("  ✅ All validations passed!")
-        else:
-            print(f"  ❌ {len(failures)} validation(s) failed")
-        
-        return ValidationResult(
-            passed=passed,
-            checks=checks,
-            failures=failures,
-        )
-    
-    def _check_test_integrity(self, modified_files: list[str]) -> bool:
-        """Check if test files have been illegally deleted or significantly reduced"""
-        for file_path in modified_files:
-            if "test" in file_path.lower():
-                # Read file content to check for large deletions
-                try:
-                    content = self.tools.call("read_file", path=file_path)
-                    line_count = len(content.split("\n"))
-                    # If a test file now has fewer than 5 lines, something is likely wrong
-                    if line_count < 5 and "test" in file_path.lower():
-                        return False
-                except Exception:
-                    pass
-        return True
+        for name, tool in [("tests_passed", "run_tests"), ("lint_passed", "run_linter")]:
+            try:
+                result = json.loads(self.tools.call(tool))
+                code = result.get("exit_code") if isinstance(result, dict) else None
+                checks[name] = type(code) is int and code == 0
+                if not checks[name]:
+                    failures.append(f"{tool}: {result}")
+            except (ValueError, TypeError, OSError) as exc:
+                checks[name] = False
+                failures.append(f"{tool}: {exc}")
+
+        try:
+            checks["test_integrity"] = all(
+                path.read_bytes() == original for path, original in self.baseline.items()
+            )
+        except OSError:
+            checks["test_integrity"] = False
+        if not checks["test_integrity"]:
+            failures.append("An existing test changed or could not be read. Review it.")
+        return ValidationResult(all(checks.values()), checks, failures)
 ```
+
+### Check three submissions offline
+
+Save the two modules from Steps 3 and 4 in `harness/`. Create `check_gate.py` in its parent directory and run `python check_gate.py`. This script uses a temporary directory and requires no model or API key. Predict the three outcomes before you run it.
+
+```python
+# check_gate.py
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from harness.tool_registry import HarnessToolRegistry
+from harness.validation_gate import HarnessValidationGate
+
+with TemporaryDirectory() as folder:
+    tests = Path(folder) / "tests"
+    tests.mkdir()
+    gate = HarnessValidationGate(HarnessToolRegistry(folder))
+    print(gate.validate().passed)
+    case = tests / "test_discount.py"
+    for expected in (70, 80):
+        case.write_text(
+            f"def test_discount():\n    assert 100 - 20 == {expected}\n",
+            encoding="utf-8",
+        )
+        print(gate.validate().passed)
+```
+
+Expect `False`, `False`, then `True`. The first run finds no tests. The second expects 70. The third correctly expects 80. Now create a test before initializing the gate and edit it afterward. An edit to an existing test triggers review even when both commands exit successfully.
 
 ---
 
@@ -663,7 +650,7 @@ class HarnessLoopDetector:
         self.threshold = threshold
         self.edit_history: dict[str, list[float]] = defaultdict(list)
     
-    def record_edit(self, file_path: str) -> Optional[LoopWarning]:
+    def record_edit(self, file_path: str) -> LoopWarning | None:
         """
         Record a file edit.
         If the threshold is exceeded, return a warning (otherwise return None).
@@ -721,8 +708,8 @@ Suggestions:
 ```python
 # agent.py
 
+import os
 import json
-import time
 from openai import OpenAI
 from harness.context_manager import HarnessContextManager
 from harness.tool_registry import HarnessToolRegistry
@@ -766,9 +753,9 @@ class HarnessAgent:
     Coding Agent using the Harness system
     """
     
-    def __init__(self, workspace: str, api_key: str = None, model: str = "gpt-4o"):
+    def __init__(self, workspace: str, api_key: str = None, model: str | None = None):
         self.workspace = workspace
-        self.model = model
+        self.model = model or os.environ["OPENAI_MODEL"]
         self.client = OpenAI(api_key=api_key)
         
         # Initialize Harness components
@@ -784,12 +771,9 @@ class HarnessAgent:
         env_context = self._build_env_context()
         self.context_manager.add_message("system", env_context)
         
-        # Track modified files (for validation)
-        self._modified_files: list[str] = []
-        
         print(f"✅ Harness Agent initialized")
         print(f"   Working directory: {workspace}")
-        print(f"   Model: {model}")
+        print(f"   Model: {self.model}")
         print(f"   Available tools: {len(self.tool_registry.tools)}")
     
     def _build_env_context(self) -> str:
@@ -837,7 +821,6 @@ Use read_file to read AGENTS.md to understand project conventions.
         self.context_manager.add_message("user", task)
         
         iteration = 0
-        last_error = None
         
         while iteration < max_iterations:
             iteration += 1
@@ -880,8 +863,6 @@ Use read_file to read AGENTS.md to understand project conventions.
                         file_path = tool_args.get("path", "")
                         warning = self.loop_detector.record_edit(file_path)
                         
-                        if file_path not in self._modified_files:
-                            self._modified_files.append(file_path)
                         
                         if warning:
                             # Inject loop warning
@@ -915,10 +896,7 @@ Use read_file to read AGENTS.md to understand project conventions.
                 if any(signal in content.lower() for signal in completion_signals):
                     print("\n🔍 Task completion signal detected, running mandatory validation...")
                     
-                    validation = self.validation_gate.validate(
-                        task_description=task,
-                        modified_files=self._modified_files,
-                    )
+                    validation = self.validation_gate.validate()
                     
                     if validation.passed:
                         print("✅ Validation passed! Task successfully completed.")
@@ -964,6 +942,8 @@ Please:
 
 ## Step 7: Run the Demo
 
+This step calls a live model and may incur charges. Run `python -m pip install openai tiktoken pytest ruff` in the environment you use for the script. Set `OPENAI_API_KEY` locally and set `OPENAI_MODEL` to a model available to your account that supports tools in Chat Completions.
+
 ```python
 # demo.py
 
@@ -979,7 +959,7 @@ def main():
     agent = HarnessAgent(
         workspace=workspace,
         api_key=api_key,
-        model="gpt-4o",
+        model=os.environ["OPENAI_MODEL"],
     )
     
     # Execute task
@@ -1038,11 +1018,11 @@ class HarnessObservabilityDashboard:
     """
     
     METRICS = {
-        "context_utilization": "Context window utilization (target: always < 70%)",
-        "iterations_per_task": "Iterations per task (target: < 10)",
-        "validation_pass_rate": "First-pass validation rate (target: > 80%)",
+        "context_utilization": "Context window utilization (example target: always < 70%)",
+        "iterations_per_task": "Iterations per task (example target: < 10)",
+        "validation_pass_rate": "First-pass validation rate (example target: > 80%)",
         "compression_trigger_count": "Context compression trigger count (fewer is better)",
-        "tool_call_success_rate": "Tool call success rate (target: > 95%)",
+        "tool_call_success_rate": "Tool call success rate (example target: > 95%)",
         "task_completion_latency": "Task completion latency (seconds)",
     }
     
@@ -1067,13 +1047,11 @@ You just built a Harness system with the following capabilities:
 
 | Component | Implemented Features |
 |-----------|---------------------|
-| **Context Manager** | Real-time utilization monitoring; auto-triggers progressive compression at 40% |
+| **Context Manager** | Monitors usage and attempts compression at 40% in this example |
 | **Tool Registry** | Tiered permissions, path traversal protection, audit log |
-| **Validation Gate** | Mandatory tests + lint + anti-cheating checks; completion not allowed until passed |
+| **Validation Gate** | Checks pytest and Ruff exit codes and compares existing test files |
 | **Doom Loop Detector** | Monitors repeated edits to the same file; injects "try a different approach" suggestions |
 | **Observability** | Six core metric tracking |
-
-**Next step**: try integrating this Harness system into your own project. Start with the most basic validation gate — this single improvement typically raises your Agent's task success rate by 20–40%.
 
 ---
 
@@ -1081,9 +1059,9 @@ You just built a Harness system with the following capabilities:
 
 To further improve your Harness system, consider:
 
-1. **Add entropy governance** (Pillar 5 from Section 9.2): automatically scan the codebase weekly and create cleanup PRs
-2. **Multi-Agent context isolation** (Pillar 4 from Section 9.2): when you start building multi-Agent systems
-3. **AGENTS.md consistency checks** (Section 9.3): add `AGENTS.md` validation to your CI/CD pipeline
+1. **Add entropy governance** (Pillar 5 from Section 8.2): automatically scan the codebase weekly and create cleanup PRs
+2. **Multi-Agent context isolation** (Pillar 4 from Section 8.2): when you start building multi-Agent systems
+3. **AGENTS.md consistency checks** (Section 8.3): add `AGENTS.md` validation to your CI/CD pipeline
 
 ---
 

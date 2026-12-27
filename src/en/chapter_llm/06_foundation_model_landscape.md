@@ -14,13 +14,14 @@ Agent success depends on the model, tools, context, and runtime. Define the task
 
 ## Examples of model and API specifications
 
-These examples were checked on **2026-11-27**. The table distinguishes historical models from a recent endpoint change.
+Check two things before integrating a model. Which endpoints accept it? Which features does each endpoint support? These examples are dated by release. Consult the linked documentation before deploying.
 
 | Role | Model and date | Agent-relevant specification |
 |---|---|---|
 | Historical reference | GPT-5.5, announced 2026-04-23 | OpenAI lists a 1,050,000-token context window. See the [announcement](https://openai.com/index/introducing-gpt-5-5/) and [model specification](https://developers.openai.com/api/docs/models/gpt-5.5). |
 | Historical reference | Claude Opus 4.8, released 2026-05-28 | Claude API documentation lists a 1M-token context window. See the [announcement](https://www.anthropic.com/news/claude-opus-4-8) and [model specification](https://platform.claude.com/docs/en/models/opus-4-8/overview). |
 | API compatibility | GPT-6.2 Astra / Sol, API release 2026-11-17 | Both support Responses and Chat Completions. Tool calling uses Responses. See the [OpenAI API changelog](https://developers.openai.com/api/docs/changelog). |
+| Multimodal input | GPT-6.3 Astra, 2026-12-11 | Supports Responses and Chat Completions. Responses accepts audio directly and uses the `video_read` tool to inspect video segments. See the [release notes](https://developers.openai.com/api/docs/changelog). |
 
 ## How to choose a model
 
@@ -70,3 +71,11 @@ A useful results row is `model snapshot | harness commit | dataset version | suc
 **Core contribution**: Soofi S 30B-A3B is a sovereign open-source MoE hybrid Mamba-Transformer foundation model for German and English. Its hybrid design activates only 3B of the 30B parameters per token, and its inference cache remains **near-constant** as context grows — giving it significant throughput advantages over dense models in long-context, high-concurrency deployment scenarios. Pretrained on roughly 27 trillion tokens with deliberately increased German weighting, it matches dense 14–27B models on combined English and German benchmarks, leads 17 open-source foundation models on aggregated code metrics in both languages, and surpasses all European sovereign baselines. It achieves the highest English-German evaluation score among fully open-source models, exceeding Olmo 3 32B and Apertus 70B. Weights, intermediate checkpoints, the complete data-source manifest, hyperparameters, and training/evaluation code are all open-sourced under permissive terms.
 
 **Relation to this chapter**: Corresponds to 2.7 Foundation Model Architecture Explained. Soofi S represents the latest large-scale validation of the Mamba-Transformer hybrid architecture in an MoE configuration — its near-constant inference-cache property has direct engineering value for long-context Agent deployment, and together with Cola DLM (diffusion paradigm) it showcases the diversified exploration of foundation-model architectures beyond autoregressivity.
+
+---
+
+### Can you carry specifications over to a similarly named model?
+
+The [GLM-5 technical report](https://arxiv.org/abs/2602.15763) describes GLM-5. To check whether GLM-5.3-Flash can read an image, consult the [model card for that release](https://huggingface.co/zai-org/GLM-5.3-Flash). It lists native multimodal input, 320B total parameters and 18B active parameters. Using only the active count to budget storage would leave out most of the weights.
+
+Pick two related versions and check their input types, licenses and runtime requirements. Use a timetable with small print to test whether your deployment can identify the room and start time.

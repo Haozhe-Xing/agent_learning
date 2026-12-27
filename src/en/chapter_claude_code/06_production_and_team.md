@@ -22,11 +22,11 @@ Many people think CLAUDE.md is just an ordinary configuration file, but its work
 
 ![CLAUDE.md Injection Mechanism](../svg/chapter_claude_code_05_claude_md_injection.svg)
 
-According to the source code (`constants/prompts.ts`), CLAUDE.md is **not** placed in the System Prompt — instead, it is wrapped in XML tags and injected into the user message. Why this design?
+The diagram uses `<claude_md>…</claude_md>` as an illustrative wrapper for project instructions. Placing them after shared system rules and before the user’s task shows how ordering affects reuse. The tag and message structure can vary by version.
 
 **Answer: Prompt Caching.**
 
-The Anthropic API caching mechanism only caches the static portion of the System Prompt. If CLAUDE.md were placed in the System Prompt, every content change would break the cache, causing API costs to soar. Placing it in the user message preserves System Prompt cache stability while injecting the latest project standards into each session.
+[Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) can reuse matching prefixes that include tool definitions, system instructions and messages. Putting frequently edited content later allows earlier shared rules to remain reusable when the project changes.
 
 **Global vs. Project-level CLAUDE.md**:
 
@@ -437,7 +437,7 @@ Understanding the caching mechanism is key to cost reduction:
 
 ![Prompt Caching Mechanism](../svg/chapter_claude_code_05_prompt_caching.svg)
 
-**Tips for making CLAUDE.md trigger caching**: Keep CLAUDE.md content stable, avoid frequent modifications. Each modification causes a cache miss, and CLAUDE.md is typically several thousand tokens — a stable CLAUDE.md can save substantial costs.
+**Keeping CLAUDE.md reusable**. Place stable project rules before changing task details. An edit can invalidate a prefix containing that edit, while an earlier matching prefix may still be reused.
 
 ### 3.2 Avoiding Context Inflation
 
@@ -676,7 +676,7 @@ Mastering Claude Code is not the destination — understanding how to **design c
 
 After reading this chapter, first close the book and answer the following questions in your own words, then expand the reference answers for comparison.
 
-**Exercise 1 (Concept)**: The source code decryption section of this chapter repeatedly mentions a design — CLAUDE.md is not placed in the System Prompt but is wrapped in XML tags and injected into the user message; the System Prompt itself is divided into "static" and "dynamic" zones. Please explain: What is the common purpose behind these two designs? Why does this approach "reduce API costs by approximately 90%"?
+**Exercise 1 (Concept)**. Section 16.4 groups input by how often it changes. This section puts project instructions after shared rules. What goal do these choices share? When cached input costs 10% of the normal rate, which portion of the bill gets the 90% discount?
 
 <details>
 <summary>Reference Answer</summary>
@@ -684,16 +684,16 @@ After reading this chapter, first close the book and answer the following questi
 The common purpose behind both designs is: **maximizing Prompt Caching hit rate.**
 
 **First, understand what Prompt Caching is:**
-The Anthropic API provides a caching mechanism — if the **prefix** of a prompt is exactly the same as the previous request, the cached result can be directly reused without recomputation. Cache hits are billed at extremely low rates (as low as about 1/10). But caching has a hard prerequisite: **the prefix must be character-for-character identical** — if any character changes earlier in the sequence, all cached content from that character onward becomes invalid.
+A reusable prefix must meet the model’s minimum length, match the cached content exactly and still be available. An edit prevents reuse of the old prefix containing that edit.
 
 **Why split the System Prompt into static/dynamic zones?**
-Some parts of the System Prompt never change (identity, behavior rules, tool usage specs), while others may change each time (current time, Git status, current directory). If you mix changing content in front, it "breaks" the cache for all the large, cacheable content behind it. So Claude Code places **immutable content first (static zone) and mutable content after (dynamic zone)**, with a "CACHE BOUNDARY" between them — this way, the massive static zone hits cache stably on every request. This is also why `getSystemPrompt()` returns a `string[]` array rather than a single string: each array element corresponds to an independently cache-taggable block.
+Identity, behavior rules and tool definitions often stay stable. Time, Git status and the current directory can change. Placing them later protects the shared prefix. When a function such as `getSystemPrompt()` returns an array of blocks, a cache boundary can be placed after the stable blocks.
 
-**Why can't CLAUDE.md go into the System Prompt?**
-Every project's CLAUDE.md is different, and even the same project's changes after each modification. If placed in the System Prompt, it's like burying a "variable mine" in the static zone, causing the entire System Prompt prefix to become unstable and the cache to frequently miss. The correct approach is to wrap CLAUDE.md as `<claude_md>...</claude_md>` and place it in the **user message** — this way, its changes only affect the user message portion, leaving the System Prompt cache completely untouched.
+**Why put project instructions after shared rules?**
+Each project has its own CLAUDE.md. The illustrative `<claude_md>…</claude_md>` block follows the shared rules so that changing projects can leave the earlier prefix reusable.
 
-**Why approximately 90% savings?**
-The System Prompt is typically very long (identity + dozens of tool definitions + extensive rules), representing a fixed overhead sent with every request. By making it a stable, cacheable prefix, this content is billed almost entirely at the "cache hit price" on subsequent requests, and the cache hit price is roughly 1/10 of the original — that's where the 90% cost savings come from.
+**What gets the 90% discount?**
+If a cache read costs one tenth of the normal input rate, the 90% discount applies to the tokens read from cache. For example, when only the static 30% hits, the request saves 27% on input. A session also incurs cache writes, uncached input and output costs.
 
 </details>
 
@@ -763,9 +763,9 @@ DANGER_PATTERNS = [
 
 for pattern, reason in DANGER_PATTERNS:
     if re.search(pattern, command):
-        print(f"⛔ [Security Guardrail] Operation blocked")
-        print(f"   Reason: {reason}")
-        print(f"   Command: {command}")
+        print(f"⛔ [Security Guardrail] Operation blocked", file=sys.stderr)
+        print(f"   Reason: {reason}", file=sys.stderr)
+        print(f"   Command: {command}", file=sys.stderr)
         sys.exit(2)   # Exit code 2 = Block this tool call
 
 # 4) No dangerous pattern matched, allow
@@ -790,12 +790,12 @@ Configuration (`.claude/settings.json`):
 ```
 
 **(1) Why must PreToolUse be used rather than PostToolUse?**
-PreToolUse fires **before the tool actually executes** — this is the only moment to "stand in front and prevent the operation from happening." This chapter explicitly states: PreToolUse is the only Hook event that can **block operations**. PostToolUse fires only **after the tool has already executed** — by then, `rm -rf /` has already deleted all the files, and checking is pointless — you can only "notify after the fact," not "intercept before the fact." The essence of a security guardrail is prevention, so PreToolUse must be used.
+PreToolUse can block a pending tool call. PostToolUse runs after execution and can report the outcome or trigger follow-up work. It cannot undo writes or deletions that have already occurred.
 
 **(2) What role does `sys.exit(2)` play?**
 The exit code is the signal convention by which the Hook communicates "allow or block" to Claude Code:
 - `exit 0`: Check passed, **allow** this tool call to proceed.
-- `exit 2`: **Block** this tool call. Claude Code will not execute the command and will pass the content output by the script via `print` (the blocking reason) back to Claude, letting it know why it was blocked so it can find a safe alternative.
+- `exit 2` blocks this pending tool call. In this synchronous PreToolUse command hook, the script sends the reason to Claude through standard error (`stderr`). See [exit code behavior by event](https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event).
 
 Thus, `sys.exit(2)` is the switch that truly "stops" dangerous commands in this guardrail — combined with PreToolUse's interception timing, it forms the complete defense line of "detect danger → immediately block → explain why." This is the essence of Harness Engineering: encoding security constraints into the system itself, rather than relying on the AI to "remember not to do something wrong."
 

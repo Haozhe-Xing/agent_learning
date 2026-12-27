@@ -112,8 +112,6 @@ print(result)
 
 ## Cross-Modal Fusion Architecture
 
-![Multimodal Agent Design Patterns](../svg/chapter_25_multimodal_02_modality_fusion.svg)
-
 The core challenge of multimodal Agents is how to fuse information from different modalities into a unified understanding. There are three mainstream fusion approaches:
 
 ```python
@@ -155,6 +153,8 @@ In practice, multimodal Agents typically adopt the following design patterns:
 ### Pattern 1: Modality Router
 
 Route to different processing pipelines based on the type of user input:
+
+![The router selects a text, image or audio handler and returns text.](../svg/chapter_25_multimodal_02_modality_fusion.svg)
 
 ```python
 from openai import OpenAI

@@ -235,7 +235,7 @@ Hooks are Claude Code's event hook system, allowing you to inject custom logic a
 
 ![Hook Event Trigger Timing and Use Cases](../svg/chapter_claude_code_04_hook_events.svg)
 
-> 💡 **PreToolUse is the most powerful Hook**: it is the only event that can **block an operation** (exit code 2), and can be used to implement security mechanisms like "any dangerous command must go through approval."
+> 💡 For a synchronous command hook, exit code 2 depends on the event. It blocks the pending tool call in `PreToolUse`, continues the turn in `Stop`, and prevents compaction in `PreCompact`. It does not prevent session startup or shutdown. See the [hook event reference](https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event).
 
 ### 2.2 Hook Configuration Format (settings.json)
 
@@ -356,10 +356,10 @@ DANGER_PATTERNS = [
 for pattern, reason in DANGER_PATTERNS:
     if re.search(pattern, command):
         # Output human-readable block reason
-        print(f"⛔ [Security Audit] Operation blocked")
-        print(f"   Reason: {reason}")
-        print(f"   Command: {command}")
-        print(f"   If you need to run this, please execute it manually in the terminal.")
+        print(f"⛔ [Security Audit] Operation blocked", file=sys.stderr)
+        print(f"   Reason: {reason}", file=sys.stderr)
+        print(f"   Command: {command}", file=sys.stderr)
+        print("Review the command and choose a permitted alternative.", file=sys.stderr)
         sys.exit(2)  # Exit code 2 = block operation; Claude will receive this message
 
 # Allow to continue
@@ -486,8 +486,8 @@ Whenever you find yourself telling Claude the same things across multiple projec
 
 | Dimension | Skills | `/commands` |
 |-----------|--------|-------------|
-| **Storage location** | `~/.claude-internal/skills/` | `.claude/commands/` |
-| **Scope** | **Global**, available in all projects | **Project-level**, current project only |
+| **Storage location** | [Personal and project skills](https://code.claude.com/docs/en/skills) use `~/.claude/skills/` and `.claude/skills/`, respectively | `.claude/commands/` |
+| **Scope** | Personal skills span projects. Project skills belong to the repository. | **Project-level**, current project only |
 | **Content complexity** | Full Markdown instructions + attached scripts/templates | Single Markdown prompt file |
 | **Best for** | Cross-project general workflows (Code Review, deployment process) | Project-specific operations (run tests, update version number) |
 | **Trigger method** | Skill tool automatically recognizes and calls | User manually types `/command-name` |
@@ -497,7 +497,7 @@ Whenever you find yourself telling Claude the same things across multiple projec
 Using a "standardized Code Review" Skill as an example, the complete directory structure is:
 
 ```
-~/.claude-internal/skills/
+~/.claude/skills/
 └── code-review/
     ├── SKILL.md                    # Skill main file (required)
     ├── checklists/
@@ -672,11 +672,11 @@ Claude Code manages **long-term memory** and **session state** separately, preve
 | Mechanism | Core Value | Configuration Location | Learning Priority |
 |-----------|-----------|----------------------|------------------|
 | **MCP** | Connect to external systems like GitHub/databases/Slack | `.mcp.json` | ⭐⭐⭐ High |
-| **PreToolUse Hook** | Security audit, dangerous operation interception (the only mechanism that can block operations) | `settings.json` | ⭐⭐⭐ High |
+| **PreToolUse Hook** | Security audit, dangerous operation interception before a tool runs | `settings.json` | ⭐⭐⭐ High |
 | **PostToolUse Hook** | Auto-format, Lint, trigger tests | `settings.json` | ⭐⭐⭐ High |
 | **Stop Hook** | Task completion notification (Slack/email/custom) | `settings.json` | ⭐⭐ Medium |
 | **PreCompact Hook** | Protect state that must not be lost | `settings.json` | ⭐⭐ Medium |
-| **Skills** | Cross-project workflow reuse, eliminate repetitive communication | `~/.claude-internal/skills/` | ⭐⭐ Medium |
+| **Skills** | Cross-project workflow reuse, eliminate repetitive communication | `~/.claude/skills/` | ⭐⭐ Medium |
 | **Sub-agents** | Parallel processing of complex long tasks, maintain reasoning quality | Triggered by natural language instructions | ⭐⭐ Medium |
 | **Context compression** | Long-task quality assurance, counter context anxiety | `/compact`, `/clear` | ⭐⭐ Medium |
 | **memdir** | Cross-session knowledge accumulation, avoid repeated background explanations | `#` shortcut or `/memory` | ⭐⭐ Medium |

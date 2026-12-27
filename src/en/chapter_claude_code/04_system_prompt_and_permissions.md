@@ -121,24 +121,34 @@ SYSTEM_PROMPT = """
 
 ## Prompt Cache: Static / Stable / Dynamic Partitioning
 
-Claude Code splits context into three zones to maximize cache hit rate:
+Group the input into three zones according to how often each part changes. The percentages in the figure are example shares of input tokens.
 
 ![Prompt Cache: three-zone partitioning](../svg/chapter_claude_code_04_prompt_cache_zones.svg)
 
-The Static segment is tagged with `cache_control: { type: 'ephemeral' }`. Keeping it byte-stable cuts roughly 30% of token cost.
+Place `cache_control: { type: "ephemeral" }` at the end of the static prefix. Suppose only that 30% of the input hits the cache, at a [cache read price](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) of 10% of the ordinary input rate. The request saves **30% × (1 − 10%) = 27%** on input, with the same token count. Session costs also include cache writes, uncached input and output.
 
 ### Verify it yourself
 
+This test makes two billable API calls. Choose an available model and a fixed prefix long enough to meet its minimum cache length.
+
 ```python
 import anthropic
+
 client = anthropic.Anthropic()
-r1 = client.messages.create(
+request = dict(
     model="claude-opus-4-7",
-    system=[{"type": "text", "text": "fixed prompt",
-             "cache_control": {"type": "ephemeral", "ttl": "5m"}}],
-    messages=[{"role": "user", "content": "Hello"}], max_tokens=100,
+    system=[{
+        "type": "text",
+        "text": "Review each example for clarity and accuracy.\n" * 600,
+        "cache_control": {"type": "ephemeral", "ttl": "5m"},
+    }],
+    messages=[{"role": "user", "content": "Hello"}],
+    max_tokens=100,
 )
-print(r1.usage)  # cache_creation_input_tokens
+r1 = client.messages.create(**request)
+r2 = client.messages.create(**request)
+print(r1.usage.cache_creation_input_tokens)
+print(r2.usage.cache_read_input_tokens)
 ```
 
 ---
@@ -162,7 +172,7 @@ Key value: layered responsibilities, individually togglable, observable, failure
 |-------|-----------|
 | System Prompt 4 modules | Identity / Tools / Behavioral / Workflow |
 | Behavioral contracts | The most borrowable part — encode good engineering habits into the LLM |
-| Prompt Cache | Static / Stable / Dynamic three-zone partitioning, ~30% hit |
+| Prompt Cache | Static / Stable / Dynamic three-zone partitioning, static prefix is 30% of input in this example |
 | Permission pipeline | 6 stages (allow-list / path allow-list / hooks / confirm / sandbox / post-hooks) |
 
 ---

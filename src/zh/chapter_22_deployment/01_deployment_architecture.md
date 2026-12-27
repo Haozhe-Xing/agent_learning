@@ -104,12 +104,12 @@ Agent 的对话可能持续数十轮，携带数万 Token 的上下文。这些�
 
 ### 自建还是托管：谁负责运行基础设施？
 
-单体、微服务和 Serverless 描述系统如何组织；自建或托管则决定谁负责运行基础设施。这是两个不同的选型维度。以 [12.7 节](../chapter_langchain/07_langchain_ecosystem_2026.md) 介绍的 Managed Deep Agents 为例，开发者通过项目文件定义 Agent 行为，由 LangSmith 托管 Deep Agents Harness 和运行环境。
+单体、微服务和 Serverless 描述系统如何组织。自建或托管决定谁负责运行基础设施。以 [12.7 节](../chapter_langchain/07_langchain_ecosystem_2026.md) 介绍的 [LangSmith Managed Agents](https://docs.langchain.com/langsmith/python/managed-agents-overview)（Beta）为例，开发者在项目文件中定义 Agent 行为，平台在 LangSmith Agent Server 上运行 Deep Agents Harness。
 
 | 选择 | 适合需求 | 开发者仍需关注 |
 |------|----------|----------------|
 | **自行运行 Deep Agents** | 需要自定义 backend、store、checkpointer 或自行运营服务 | 状态持久化、服务运维、业务工具与权限设计 |
-| **Managed Deep Agents** | 希望使用现成 Harness，减少运行基础设施工作 | 业务工具正确性、权限边界、效果评估与用量成本 |
+| **LangSmith Managed Agents** | 希望使用现成 Harness，减少运行基础设施工作 | 业务工具正确性、权限边界、效果评估与用量成本 |
 
 托管可以减少搭建服务的工作，但上线前仍需验证业务行为和运行成本。下面继续讨论可观测性、状态管理等通用要求，它们也适用于评估托管方案。
 

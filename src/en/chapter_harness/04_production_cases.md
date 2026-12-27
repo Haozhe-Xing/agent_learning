@@ -7,7 +7,7 @@
 This section provides an in-depth analysis of three Harness Engineering cases validated in production environments. These three cases cover different application scenarios:
 
 - **OpenAI**: built a complete Harness architecture from scratch, delivering 1 million lines of code in 5 months
-- **LangChain**: pure Harness optimization, no model switching, benchmark improved by +13.7%
+- **LangChain**: pure Harness optimization, no model switching, benchmark score rose by 13.7 percentage points
 - **Stripe**: large-scale automated technical debt cleanup, merging 1,000+ PRs per week
 
 ---
@@ -348,11 +348,11 @@ Core lessons from OpenAI's million-line code experiment (from official retrospec
 **Final score**: 66.5% (ranked top 5)  
 **Improvement**: +13.7 percentage points  
 
-**All improvements came from Harness changes — zero model switching, zero fine-tuning.**
+[LangChain’s report](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/) keeps GPT-5.2-Codex fixed. The team reports the overall score and some reasoning-budget comparisons. It does not measure the five changes below separately. The code here illustrates the ideas.
 
 ### Five Key Harness Improvements
 
-#### Improvement 1: Forced Plan-Build-Verify-Fix Loop (Contribution: +7.1%)
+#### Improvement 1: Forced Plan-Build-Verify-Fix Loop
 
 ```python
 class TerminalBenchHarness:
@@ -382,9 +382,9 @@ Only after Step 3 passes completely can you declare the task complete.
 """
 ```
 
-> 📊 **Data insight**: simply enforcing the verification step contributed +7.1 percentage points of improvement. This proves that the root cause of a large number of Agent failures is: **claiming completion without actually completing verification**.
+> **Exercise**　When the assistant claims that tests passed, find the command and exit code in the trace. Section 8.5 turns this check into code.
 
-#### Improvement 2: Reasoning Sandwich Strategy (Contribution: +2.8%)
+#### Improvement 2: Reasoning Sandwich Strategy
 
 ```python
 class ReasoningBudgetStrategy:
@@ -429,7 +429,7 @@ class ReasoningBudgetStrategy:
         }
 ```
 
-#### Improvement 3: Environment Context Injection (Contribution: +1.9%)
+#### Improvement 3: Environment Context Injection
 
 ````python
 class EnvironmentContextInjector:
@@ -476,7 +476,7 @@ class EnvironmentContextInjector:
 """
 ````
 
-#### Improvement 4: Doom Loop Detection Middleware (Contribution: +1.4%)
+#### Improvement 4: Doom Loop Detection Middleware
 
 ```python
 class LoopDetectionMiddleware:
@@ -515,7 +515,7 @@ If 3 attempts all fail, please report the issue and request human assistance rat
         return params
 ```
 
-#### Improvement 5: Meta-Layer Automation (Contribution: +0.5%, but significant compounding effect)
+#### Improvement 5: Meta-Layer Automation
 
 ```python
 class TraceAnalyzer:
@@ -566,25 +566,23 @@ Please analyze:
 
 ### Core Insights from the LangChain Case
 
-![LangChain Terminal Bench 2.0 Improvement Contribution Distribution](../svg/chapter_harness_04_langchain_gains.svg)
+**Reading exercise**　Suppose the effects of all five changes add up. We invented the component values in this figure. Only the total gain of 13.7 percentage points comes from the report.
 
-From the diagram, the contribution magnitude of the five Harness improvements is clearly visible:
+![Illustrative allocation of the total gain across five changes](../svg/chapter_harness_04_langchain_gains.svg)
 
-- **Largest single contribution**: the forced verification loop (Plan-Build-Verify-Fix) contributed +7.1%, more than the other four combined. This shows that **"making Agents truly verify their own work"** is the most valuable single improvement.
-- **Highest ROI**: environment context injection (+1.9%) required the smallest change (dozens of lines of code) yet produced significant results — the "low-hanging fruit."
-- **Highest long-term compounding value**: meta-layer automation (+0.5%) appears to contribute the least, but it is the **engine** of continuous improvement — every failure automatically distills improvement suggestions, causing the Harness system to continuously evolve over time.
+In this example, verification accounts for 7.1 points and the other four changes for 6.6 points combined. To measure the actual effect, keep the model, tasks and time limit fixed. Compare runs with verification enabled and disabled, then repeat at a different reasoning budget. Does the difference stay the same?
 
 ```
-Distribution of +13.7% improvement:
+One hypothetical breakdown of 13.7 percentage points (pp)
 
-Forced verification loop (+7.1%)  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-Reasoning budget strategy (+2.8%) ▓▓▓▓▓▓▓▓▓▓
-Environment context (+1.9%)       ▓▓▓▓▓▓▓
-Doom loop detection (+1.4%)       ▓▓▓▓▓
-Meta automation (+0.5%)           ▓▓
+Forced verification loop (+7.1 pp)  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+Reasoning budget strategy (+2.8 pp) ▓▓▓▓▓▓▓▓▓▓
+Environment context (+1.9 pp)       ▓▓▓▓▓▓▓
+Doom loop detection (+1.4 pp)       ▓▓▓▓▓
+Meta automation (+0.5 pp)           ▓▓
 ```
 
-> 💡 **Further reading: Harness reuse and managed execution**: Beyond improving execution quality, a Harness can become a reusable engineering foundation. LangChain's Deep Agents combines filesystem, context management, and subagent capabilities, while Managed Deep Agents hosts the same Harness. See [12.7 LangChain Ecosystem 2026](../chapter_langchain/07_langchain_ecosystem_2026.md) for their division of responsibilities; the benchmark improvements above do not measure the managed product's effectiveness.
+> Deep Agents combines filesystem tools, context management, and subagents in a reusable harness. [LangSmith Managed Agents](https://docs.langchain.com/langsmith/python/managed-agents-overview) (beta) hosts that same harness. The benchmark above measures the harness changes in this case study. It tells us nothing about the effect of managed hosting. See [12.7 LangChain Ecosystem 2026](../chapter_langchain/07_langchain_ecosystem_2026.md) for the division of responsibilities.
 
 ---
 
@@ -753,7 +751,7 @@ These three cases collectively reveal several **universal principles** of Harnes
 
 [1] OPENAI ENGINEERING TEAM. Harness engineering: leveraging Codex in an engineering organization[EB/OL]. OpenAI Blog, 2026-02.
 
-[2] LANGCHAIN TEAM. From 52.8% to 66.5% on Terminal Bench 2.0: a harness engineering case study[EB/OL]. LangChain Blog, 2026-01.
+[2] LangChain. [Improving Deep Agents with Harness Engineering](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/). 2026-02-17.
 
 [3] STRIPE ENGINEERING. Minions: autonomous agents for technical debt reduction[EB/OL]. Stripe Engineering Blog, 2025-12.
 

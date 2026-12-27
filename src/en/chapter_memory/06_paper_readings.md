@@ -233,9 +233,45 @@ For example:
 
 ---
 
-## 📰 Latest Paper Briefs
+## Research reading {#-latest-paper-briefs}
 
-> 🗓️ This section is maintained by a daily automated update task. Last updated: **August 5, 2026**
+<!-- research-reading -->
+
+### When does a temporary preference expire?
+
+Lin usually likes a window seat. On Monday he asks for an aisle seat “just for this week”. Overwriting his usual choice gives the wrong answer next Monday. Keeping both statements raises a different question. Which one applies today?
+
+Keep the usual preference and record a dated exception that overrides it. Choose the aisle on Wednesday and the window next Monday. The paper separates relationships among stored facts from how they apply to a request. Test both sides of the expiry date for the same person.
+
+Further reading · [EvoMemState](https://arxiv.org/abs/2611.03743) (preprint)
+
+<details>
+<summary>Reading questions for 20 additional papers</summary>
+
+- [C3M: Cross-Session Multimodal Memory Maintenance for Long-Horizon Tasks](https://arxiv.org/abs/2609.29735) — What must be carried into a new session when the evidence includes an image?
+- [Just-in-Time Memory: Learning to Curate Task-Adaptive Memory for LLM Agents](https://arxiv.org/abs/2609.27334) — Should the same set of memories be loaded for every request?
+- [SpeakerMem-R1: Speaker-Centered Dual-Track Memory for Multi-Party Dialogue](https://arxiv.org/abs/2609.26780) — How would you detect a preference attributed to the wrong speaker?
+- [MoM: Memory of Memory](https://arxiv.org/abs/2609.25054) — What extra information about a memory helps later retrieval?
+- [Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents](https://arxiv.org/abs/2609.23986) — When can a cheap memory decision safely avoid a longer search?
+- [An Interpretable Memory Decision Controller for LLM Agents Based on Three-Signal Complementarity: Decoupling Confidence and Consistency](https://arxiv.org/abs/2609.22043) — After retrieval, what signals should determine how much to trust a memory?
+- [AutoViewMem: Self-Configuring Orthogonal Views for Conversational Long-Term Memory](https://arxiv.org/abs/2609.21940) — Which view of the same conversation helps answer a question about time?
+- [What Should an Agent Forget? Separating What Is Stored from What Is Used](https://arxiv.org/abs/2609.10263) — Can an assistant retain a fact without using it for the current task?
+- [MemForest: Efficient Agent Memory Management via EventTree Partitioning and Progressive Merging](https://arxiv.org/abs/2609.08273) — What detail can be lost when two branches of an event history merge?
+- [Continual Learning Mechanisms Compose for Long-Horizon Memorization](https://arxiv.org/abs/2609.06986) — Do two memory improvements still help when used together?
+- [Measuring How Persistent Memory Changes the Actions and Costs of Language Model Agents That Use Tools](https://arxiv.org/abs/2609.05441) — Does keeping memory change the action taken, the cost, or both?
+- [Does Your Agent's Memory Survive a Model Upgrade? A Controlled Study of Memory Portability](https://arxiv.org/abs/2609.05339) — How would you isolate the effect of changing the model while keeping its notes fixed?
+- [Compact-Memory LLM Agents via Online Max-Member Clustering and Atom-Aware Packing](https://arxiv.org/abs/2609.04915) — What unit of information should survive compression as a whole?
+- [The Memory Trust Gap: Reliance on Stale Evidence Across Model Scales in LLM Agents](https://arxiv.org/abs/2609.01852) — How often does an old record win over a newer correction?
+- [GraphMemix: Query-Aware Evidence Forests for Long-Term Multimodal Agent Memory](https://arxiv.org/abs/2608.26983) — Can you trace an answer back to both the image and the text that support it?
+- [Learning What to Share and What to Personalize: Hierarchical Strategy Co-Evolution for Agent Memory](https://arxiv.org/abs/2608.25329) — Which lessons should transfer across users, and which belong to one person?
+- [Recursive Experiential-Working Memory Evolution for Long-Horizon Agent Harnesses](https://arxiv.org/abs/2608.24876) — How does a lesson from a previous run affect the current working notes?
+- [The Retriever Should Remember: Experience-Amortized Reranking for Long-Term Agent Memory](https://arxiv.org/abs/2608.22767) — When does experience with past queries help reorder new results?
+- [Beyond Memory Majority: Latent-Source Reasoning for Multi-Agent Memory Arbitration](https://arxiv.org/abs/2608.19701) — Do several reports actually come from independent sources?
+- [QUMem: Personalized Memory for Query-Conditioned User-State Inference in LLM Agents](https://arxiv.org/abs/2608.16168) — How can two questions about the same person call for different facts?
+
+</details>
+
+---
 
 ### [ProactAgent: An Experienced-Driven Lifelong Agent Proactive Retrieval Framework (2026)](https://arxiv.org/abs/2604.20572)
 
@@ -487,7 +523,7 @@ For example:
 
 **Method**: MemIR proposes a **typed memory intermediate representation (typed memory IR)**, operationalizing source monitoring as structural constraints — writing long-term memory as grounded atomic units, strictly separating **raw evidence atoms, retrieval cue atoms, and assertion atoms**, with fact authorization limited to supported assertion atoms; then using multi-route atomic projections and provenance domain utilization to transform heterogeneous retrieval results into assertion-centered candidate bundles. See the comparison between existing methods and MemIR below:
 
-![MemIR: Existing Methods vs. MemTIR Typed Memory Comparison](../svg/chapter_memory_paper_2605.25869.png)
+![How MemIR uses typed memories to distinguish repeated mentions from distinct events](../svg/chapter_memory_paper_2605.25869.png)
 
 > Image source: MemIR paper (Source: 2026, arXiv:2605.25869)
 
@@ -559,7 +595,9 @@ For example:
 
 **Method**: This paper argues that user memory should be **programmable**. It proposes the UaC (User as Code) paradigm — storing user memory as **executable Python code**: user state is represented as typed Python objects, rules are encoded as functions, thereby unifying "representing the user" and "reasoning about the user" into the same interpreter-runnable medium. Two-stage pipeline: append-only log (never loses facts) → periodic structurization into typed code. See the benchmark comparison of six memory systems below:
 
-![Six Memory System Standard Benchmark Comparison](../svg/chapter_memory_paper_2606.16707.png)
+![UaC compared with six baselines on LoCoMo and LongMemEval](../svg/chapter_memory_paper_2606.16707.png)
+
+Pick one dataset first, then compare the seven bars in that panel. The two panels use different test questions.
 
 > Image source: UaC paper (Source: 2026, arXiv:2606.16707)
 

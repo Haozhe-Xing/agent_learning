@@ -1,10 +1,28 @@
 # 前言
 
-周五晚上，你问校园助手：“明早八点，图书馆开门吗？”它说开。第二天你走到门口，才发现公告写着“本周六九点开放”。
+学完这本书，你能做一个会调用工具的 **Agent（智能体）**。第 12 章里，你会用模拟订单做一个客服助手。你可以让它查书有没有发货，再问“我买的是哪本？”它还记得你问的是哪笔订单。
 
-你会先改哪一行代码？先别急着换模型。把助手查到的资料打印出来，看看它拿到的是平日作息表，还是这周刚发的通知。如果它看到了通知却没用上，再去查模型实际读到的消息。
+先试试自己当助手。周五晚上，有人问：“明早八点能进图书馆吗？”**用一句话回答，并说出依据。** 不用写代码。
+
+- 作息表上写着，每天早上八点开门。
+- 今天的新通知说，本周六推迟到九点开放。
+
+<details>
+<summary>看看你有没有把日期对上</summary>
+
+“明早八点还进不去。图书馆今天通知，本周六九点才开门。”周五的“明早”正好是周六，所以这条临时通知适用。
+
+</details>
+
+[第一次用 ChatGPT、Claude 和 Gemini](./getting_started/first_chat.md) 介绍了怎样在网页上提问、上传文档和核对图片中的信息。
+
+**[先读第 1.3 节的带伞小例子](./chapter_intro/03_architecture.md)**
+
+读完第 1.3 节开头的两段，试着说出助手已经查到了什么。如果你要在外面待到晚上，它还得查什么？能回答这两个问题，你就知道 Agent 怎样决定下一步做什么了。
 
 ## 从一次答错开始
+
+假如校园助手仍然回答“八点开门”，它在哪一步漏掉了通知？先看它查到了什么，再看它把哪些内容交给了模型。
 
 | 在程序里看到了什么 | 下一步可以试什么 |
 | --- | --- |
@@ -13,36 +31,22 @@
 | 代码里写了查开放时间的函数，运行记录里却找不到它的返回值 | [跟着一次工具调用读消息记录](./chapter_langchain/03_langchain_agents.md) |
 | 这次答对了，换个问法又错了 | [把两个问法都留作测试](./chapter_20_evaluation/01_evaluation_methods.md) |
 
-会读 Python 函数和字典，就可以动手做前几章的练习。已经写过小工具的话，可以直接看[编程助手的完整实现](./chapter_23_coding_agent/05_full_implementation.md)，找找它在哪一步决定调用工具，又在哪一步停下来。
-
 ## 如何使用这本书？
+
+从[第 1 章](./chapter_intro/README.md)可以了解 Agent 怎样接下任务、调用工具、根据结果继续行动。想先练习把问题问清楚，可以读[入门篇](./part1.md)。
 
 ![推荐学习路线](./svg/preface_learning_path.svg)
 
-如果你只是想先了解**大模型怎么用**，暂时不打算学习 Agent 开发、代码实战或底层原理，可以先只看 [第一部分：入门篇](./part1.md)。这一部分会用更适合零基础读者的方式，讲清楚大模型能做什么、怎么提问、如何选择工具，以及新手应该怎样开始使用。
+会读 Python 函数和字典，就能跟着[核心能力篇](./part2.md)试用工具。已经写过小工具的话，打开[编程助手的完整实现](./chapter_23_coding_agent/05_full_implementation.md)，找出它在什么情况下会再调用一次工具，什么时候会停下来。
 
-准备动手开发 Agent 时，可以从 [第二部分：核心能力篇](./part2.md) 找到工具调用、记忆、规划和自我改进的学习顺序。
+**回来继续学？** 试试这三项新练习。
 
-**每章结构**：
+- [同一天气工具，两种 API](./chapter_tools/02_function_calling.md)　删掉一座城市的返回值，观察助手何时应该停下来。
+- [人工审批与恢复](./chapter_langgraph/05_human_in_the_loop.md)　拒绝一次发信请求，检查队列里有没有多出邮件。
+- [多轮对话评分](./chapter_20_evaluation/06_agent_evaluation.md#dialogue-success)　移动两次失败的位置，看有几位学生能办完事。
 
-1. **概念讲解** —— 用通俗的语言和类比解释核心概念
-2. **架构图示** —— 用清晰的图表展示系统设计
-3. **代码实战** —— 运行配套示例，动手完成相关设计练习
-4. **练习挑战** —— 动手练习巩固所学
-5. **延伸阅读** —— 推荐论文和资源
+想读研究案例，可以从[搜索助手如何改进自己](./chapter_self_evolving/04_recursive_self_improvement.md#search-evolution)开始。
 
 ## 技术栈概览
 
-本书主要使用以下技术栈：
-
-- **编程语言**：Python 3.11+
-- **核心框架**：LangChain, LangGraph, OpenAI Agents SDK
-- **LLM 服务**：OpenAI API, Anthropic（Claude 系列）, 开源模型（Llama, Qwen 等）
-- **Agent 协议**：MCP（Model Context Protocol）, A2A（Agent-to-Agent）, ANP（Agent Network Protocol）
-- **向量数据库**：ChromaDB, FAISS
-- **Web 框架**：FastAPI
-- **其他工具**：Docker, Pydantic, asyncio, uv
-
----
-
-[从第一章开始读](./chapter_intro/README.md)
+写代码时再按例子准备环境。书中的 Python 示例使用 Python 3.11 或更高版本。不同项目会用到 LangChain、LangGraph、OpenAI Agents SDK 等框架，读第一章时都可以先跳过安装。

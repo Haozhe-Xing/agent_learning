@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven requests succeeded. How many students finished?</title>
+<style>
+* { box-sizing:border-box }
+body { background:#f3f6fb; color:#182e4d; font:16px/1.6 system-ui,sans-serif; margin:0 }
+main { max-width:904px; padding:26px 18px 48px; margin:auto }
+header, nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px }
+a { color:#2355a1; font-weight:600 }
+header, small { font-size:14px; color:#415a77 }
+h1 { font-size:clamp(24px,4vw,34px); line-height:1.25; margin:22px 0 10px }
+p { margin:10px 0; color:#334d69 }
+section { margin:22px 0; padding:22px; background:white; border:1px solid #d5dfea; border-radius:18px; box-shadow:0 5px 16px #19385b09 }
+.stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; padding-bottom:14px }
+output { font-size:26px; display:block; font-weight:700; font-variant-numeric:tabular-nums }
+.track { height:9px; background:#e7ecf5; border-radius:6px; overflow:hidden }
+.track i { display:block; height:100%; background:#3262bf }
+.track.teal i { background:#007766 }
+.student { display:grid; grid-template-columns:1fr repeat(3,1.4fr) 1fr; gap:9px; align-items:center; padding:12px 0; border-top:1px solid #e4ebf2 }
+button { min-height:46px; padding:8px; font:600 15px/1.4 system-ui,sans-serif; color:#174783; border-radius:9px; border:1px solid #c4d2e6; background:#ecf3fe; cursor:pointer }
+button[aria-pressed=true] { background:#dff6ed; color:#006350; border-color:#98d2c3 }
+button[aria-pressed=false] { background:#fff0df; color:#8b400b; border-color:#edc28b }
+button[aria-pressed=true]::before { content:"✓ " }
+button[aria-pressed=false]::before { content:"✕ " }
+button:hover { border-color:#24558b }
+button:focus-visible { outline:3px solid #386cdc; outline-offset:2px }
+.status { text-align:right; font-weight:650; color:#854209 }
+.complete { color:#006751 }
+nav { border-top:1px solid #e4ebf2; padding-top:15px; justify-content:flex-start }
+nav button { padding:9px 15px }
+#result { margin:16px 0 0; padding:14px; background:#f0f5fe; border-radius:10px }
+@media(max-width:710px){
+ main { padding:16px 12px 32px }
+ section { padding:14px }
+ .stats { gap:12px; font-size:14px }
+ .student { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+ .student strong { grid-column:1/3 }
+ .student button { grid-row:2; padding:5px 2px; height:100%; font-size:14px }
+ .status { grid-column:3; grid-row:1; font-size:14px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><a href="../chapter_20_evaluation/06_agent_evaluation.html#dialogue-success">← Back to evaluation</a><span>20.6 · Multi-turn evaluation</span></header>
+  <h1>Seven requests succeeded. How many students finished?</h1>
+  <p>Three students each make three requests. A row represents one conversation. A student finishes only if all three requests succeed. Select a cell to change its result.</p>
+  <section>
+    <div class="stats">
+      <div>Successful requests<output id="requests"></output><div class="track" aria-hidden="true"><i></i></div></div>
+      <div>Completed conversations<output id="dialogues"></output><div class="track teal" aria-hidden="true"><i></i></div></div>
+    </div>
+    <div id="board">
+      <div class="student">
+        <strong>Student A</strong>
+        <button type="button" aria-label="Student A · Find a room">Find a room</button>
+        <button type="button" aria-label="Student A · Check projector">Check projector</button>
+        <button type="button" aria-label="Student A · Draft booking">Draft booking</button>
+        <span class="status"></span>
+      </div>
+      <div class="student">
+        <strong>Student B</strong>
+        <button type="button" aria-label="Student B · Find a room">Find a room</button>
+        <button type="button" aria-label="Student B · Check projector">Check projector</button>
+        <button type="button" aria-label="Student B · Draft booking">Draft booking</button>
+        <span class="status"></span>
+      </div>
+      <div class="student">
+        <strong>Student C</strong>
+        <button type="button" aria-label="Student C · Find a room">Find a room</button>
+        <button type="button" aria-label="Student C · Check projector">Check projector</button>
+        <button type="button" aria-label="Student C · Draft booking">Draft booking</button>
+        <span class="status"></span>
+      </div>
+    </div>
+    <nav>
+      <button id="together">Move both failures to C</button>
+      <button id="reset">Reset</button>
+    </nav>
+    <p aria-live="polite" id="result"></p>
+  </section>
+  <p>Try keeping exactly six successes. Can you arrange them so nobody finishes? Can you make two students finish?</p>
+  <small>Illustrative data created for this book. Inspired by <a href="https://arxiv.org/abs/2611.14925">ToolTurns</a></small>
+</main>
+<script>
+const students = [...document.querySelectorAll('.student')]
+const buttons = [...document.querySelectorAll('.student button')]
+const tracks = document.querySelectorAll('.track i')
+function showScores() {
+  const ok = button => button.getAttribute('aria-pressed') === 'true'
+  const hits = buttons.filter(ok).length
+  let done = 0
+  for (const row of students) {
+    const complete = [...row.querySelectorAll('button')].every(ok)
+    if (complete) done++
+    const label = row.querySelector('.status')
+    label.classList.toggle('complete', complete)
+    label.textContent = complete ? 'Complete' : 'Incomplete'
+  }
+  document.getElementById('requests').textContent = hits + ' / 9'
+  document.getElementById('dialogues').textContent = done + ' / 3'
+  tracks[0].style.width = (100 * hits / 9) + '%'
+  tracks[1].style.width = (100 * done / 3) + '%'
+  document.getElementById('result').textContent = hits === 7
+    ? (done === 2 ? 'Both failures are in one row. The same seven successes now let two students finish.' : 'Two different rows have a failure. Seven requests succeeded, but just one student finished.')
+    : 'Successful requests: ' + hits + ' of 9. Students who finished: ' + done + ' of 3.'
+}
+function setFailures(indices) {
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(!indices.includes(i))))
+  showScores()
+}
+buttons.forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))
+  showScores()
+}))
+document.getElementById('together').onclick = () => setFailures([7, 8])
+document.getElementById('reset').onclick = () => setFailures([4, 8])
+setFailures([4, 8])
+</script>
+</body>
+</html>
