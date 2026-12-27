@@ -181,6 +181,8 @@ def develop(requirement: str, dev: Optional[Developer] = None,
     dev = dev or DeterministicDeveloper()
     ws = workspace_dir or tempfile.mkdtemp(prefix="devteam_")
     os.makedirs(ws, exist_ok=True)
+    if os.listdir(ws):
+        raise ValueError("Choose an empty workspace for each run")
     app = build_graph(dev)
     result = app.invoke({
         "original_requirement": requirement,

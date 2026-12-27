@@ -34,3 +34,6 @@ CLAUDE.md
 
 # 临时预览产物
 outputs/
+
+# Optional local download for the GAIA exercise in §20.2
+/gaia-scorer.py

@@ -156,6 +156,8 @@ The following are core academic papers referenced in this book, organized by tec
 | AgentVerse: Facilitating Multi-Agent Collaboration | Chen et al. | 2023 | 18.1 | [arXiv:2308.10848](https://arxiv.org/abs/2308.10848) |
 | Magentic-One: A Generalist Multi-Agent System | Fourney et al. (Microsoft) | 2024 | 18.6 | [arXiv:2411.04468](https://arxiv.org/abs/2411.04468) |
 | Multi-Agent Collaboration Mechanisms: A Survey of LLMs | Nguyen et al. | 2025 | 18.6 | [arXiv:2501.06322](https://arxiv.org/abs/2501.06322) |
+| LLM Agents: A Survey | Jungseob Lee | 2026 | Compare planning, tools and memory. What inputs does each capability need? | [Preprint v1](https://doi.org/10.20944/preprints202608.0265.v1) |
+| The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses for LLM Agents | Jungseob Lee and Chanjun Park | 2026 | Trace one tool call and identify who decides to continue, retry or stop | [SSRN working paper](https://doi.org/10.2139/ssrn.7186738) |
 
 ### Safety and Reliability
 

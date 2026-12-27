@@ -24,17 +24,17 @@ A data analysis Agent can adopt two fundamentally different architectures:
 
 In the pipeline the order is fixed. Even the resilient version repeats only the query step, with up to three executions in total. In the agent loop the model can choose a different tool or ask a follow-up question after seeing a result. That flexibility makes latency and cost harder to predict.
 
-The table uses illustrative workloads and prices for the basic pipeline. Each SQL correction adds a model call.
+Count the model calls in one request. The basic pipeline generates SQL first. It asks for insights and a summary only when the query returns data. In the resilient version each SQL correction costs one extra call.
 
 | Consideration | Pipeline | Agent Loop |
 |--------------|----------|------------|
-| Execution Steps | Fixed 6 steps | Uncertain (3–15 steps) |
-| LLM Calls | 3 times (Text-to-SQL + Insights + Report) | 5–10+ times |
-| Per-request Cost | ~USD 0.05 | ~USD 0.15–0.50 |
+| Steps | Six ordered stages on a complete run | The model chooses the next step or stops |
+| Model calls | Three for a complete report without corrections | Depends on tool choices, retries and the call limit |
+| Estimate cost | Measure input and output usage at each stage | Add the cost of each call along the actual path |
 | Debuggability | Each step output inspectable | Requires full trace |
 | Suitable Scenarios | Standard data analysis workflows | Open-ended exploratory analysis |
 
-> The "per-request cost" in the table above is an **example order-of-magnitude estimate**. Actual costs depend on the model, data volume, and provider billing. Use real usage data as the reference, not as a precise quote.
+> A successful query with no rows ends the basic run after one model call. If the resilient version needs two SQL corrections before getting rows and writing a complete report, it makes 1 + 2 + 2 = 5 calls.
 
 > 💡 **Practical Advice**: If your scenario requires autonomous Agent exploration (e.g., "help me find anomalies in the data"), consider building an Agent loop version using Chapter 13's LangGraph. The pipeline architecture is better suited for scenarios with clear workflows.
 
@@ -283,7 +283,7 @@ class ResilientDataAnalyst(SmartDataAnalyst):
 | Failed Step | Degradation Strategy | User Experience |
 |------------|---------------------|-----------------|
 | Text-to-SQL | Terminate and prompt | Ask user to rephrase |
-| SQL Execution | Self-correct, up to 3 attempts | Transparent retry, imperceptible |
+| SQL execution | At most three attempts including the first | Stop on denied access. Report a failed correction or a final query error |
 | Statistical Analysis | Skip | Report without statistical summary |
 | Chart Generation | Skip | Report without chart |
 | Insight Generation | Use default text | Report without AI insights |
@@ -461,8 +461,8 @@ After reading this chapter, close the book and answer the following questions in
 
 **Benefits of pipeline architecture in data analysis scenarios** (see the comparison table in 24.5):
 
-1. **Controllable cost**: Fixed six steps require only 3 LLM calls (Text-to-SQL, insight generation, report writing), about USD 0.05 per request; while Agent loops require 5–10+ calls, costing 3–10x more.
-2. **Predictable latency**: Fixed steps mean users roughly know how long to wait; Agent loops have an uncertain number of steps (3–15), and latency can spiral out of control.
+1. **Estimate cost per stage.** Measure SQL generation, insight generation and summarization separately, then account for retries.
+2. **Measure latency per stage.** Time each step to distinguish a slow query from a slow summary. For an agent loop, record which steps the model actually chose.
 3. **Easy to debug and troubleshoot**: The input and output of each step are clearly defined — you can see at a glance where a problem occurred; with Agent loops, you need to dig through the full execution trace to pinpoint issues.
 4. **Reliable and predictable**: Standard data analysis workflows naturally follow "query → statistics → chart → report," with clear steps — there's no need for the LLM to improvise.
 

@@ -179,85 +179,27 @@ def type_aware_match(pred_value: Any, true_value: Any) -> bool:
 
 ### Quasi-Exact Match Algorithm
 
-GAIA's evaluation uses a **quasi-exact match** algorithm — more lenient than strict string matching, but maintaining objectivity:
+Suppose the question asks for a city name alone and the reference is `Paris`. A reader can understand `The answer is Paris.`, but the leaderboard scorer rejects it. Extract the final answer before submitting it.
 
-```python
-import re
-import unicodedata
+[A fixed version of GAIA’s leaderboard scorer](https://huggingface.co/spaces/gaia-benchmark/leaderboard/blob/1349a17979f0aca0ee9c46cd7ec26eb2fb41102e/scorer.py) chooses a rule from the **reference answer**. A reference that parses as a number triggers numerical comparison. Otherwise a comma or semicolon indicates an ordered list. The remaining cases use normalized text.
 
-def quasi_exact_match(prediction: str, ground_truth: str) -> bool:
-    """
-    GAIA's quasi-exact match algorithm
-    
-    Core idea: Normalize both the prediction and the ground truth before
-    exact comparison, tolerating meaningless differences like case,
-    punctuation, and whitespace
-    """
-    
-    def normalize(text: str) -> str:
-        """Normalization"""
-        # Lowercase
-        text = text.lower().strip()
-        
-        # Unicode normalization (handles full-width/half-width, accents, etc.)
-        text = unicodedata.normalize("NFKD", text)
-        
-        # Remove punctuation (but keep decimal points and minus signs)
-        text = re.sub(r'[^\w\s\.\-]', '', text)
-        
-        # Collapse extra whitespace
-        text = re.sub(r'\s+', ' ', text)
-        
-        # Remove articles (English)
-        text = re.sub(r'\b(a|an|the)\b', '', text)
-        text = re.sub(r'\s+', ' ', text).strip()
-        
-        return text
-    
-    def normalize_number(text: str) -> str | None:
-        """Try to parse text into a standard numeric format"""
-        try:
-            # Remove thousands separators
-            cleaned = text.replace(",", "").replace(" ", "")
-            num = float(cleaned)
-            # If integer, return integer format
-            if num == int(num):
-                return str(int(num))
-            return f"{num:.6f}".rstrip('0').rstrip('.')
-        except ValueError:
-            return None
-    
-    # Normalized comparison
-    norm_pred = normalize(prediction)
-    norm_truth = normalize(ground_truth)
-    
-    if norm_pred == norm_truth:
-        return True
-    
-    # Numeric comparison
-    num_pred = normalize_number(prediction)
-    num_truth = normalize_number(ground_truth)
-    
-    if num_pred is not None and num_truth is not None:
-        return num_pred == num_truth
-    
-    # Containment (answer may be within a longer response)
-    if norm_truth in norm_pred:
-        # Ensure it's a complete match, not a substring
-        pattern = r'\b' + re.escape(norm_truth) + r'\b'
-        if re.search(pattern, norm_pred):
-            return True
-    
-    return False
+| Submitted answer | Reference | Result | Reason |
+| --- | --- | --- | --- |
+| `Paris` | `Paris` | Pass | Exact match |
+| `The answer is Paris.` | `Paris` | Fail | Extra words remain after removing spaces and punctuation |
+| `0.12345641` | `0.12345644` | Fail | The numbers differ even though they round to the same six decimal places |
+| `1,23` | `12,3` | Fail | The first items are 1 and 12 |
+| `sea gull` | `seagull` | Pass | Text comparison ignores spaces |
 
+These five practice cases are synthetic. To check them, review the scorer above and run the commands below from the repository root in a separate Python environment. The download and installation require network access. The local script checks the file digest before loading the scorer. It needs no model keys or dataset.
 
-# Tests
-print(quasi_exact_match("Paris", "paris"))                    # True: case
-print(quasi_exact_match("42,000", "42000"))                   # True: thousands separator
-print(quasi_exact_match("The answer is Paris.", "Paris"))     # True: containment
-print(quasi_exact_match("3.14", "3.14000"))                   # True: decimal precision
-print(quasi_exact_match("Beijing", "Shanghai"))               # False: different answers
+```bash
+python -m pip install numpy
+curl -fL 'https://huggingface.co/spaces/gaia-benchmark/leaderboard/resolve/1349a17979f0aca0ee9c46cd7ec26eb2fb41102e/scorer.py' -o gaia-scorer.py
+python examples/chapter20/gaia_fixtures.py gaia-scorer.py
 ```
+
+Use the same data split, answer extraction rule and scorer revision for both systems. Report any change to the rules, including a tolerance for numerical answers.
 
 ### GAIA's Multimodal Data Handling
 
@@ -891,7 +833,7 @@ class RegressionTracker:
 | Benchmark | Core Capability | Evaluation Method | Current SOTA |
 |-----------|----------------|------------------|-------------|
 | **BFCL** | Tool calling | AST matching algorithm | GPT-4o ~90% |
-| **GAIA** | General reasoning | Quasi-exact match | GPT-4o ~75% (L1) |
+| **GAIA** | General reasoning | Match by answer type | [Leaderboard by level](https://huggingface.co/spaces/gaia-benchmark/leaderboard) |
 | **AgentBench** | Comprehensive Agent | Task success rate | GPT-4o ~42% |
 | **WebArena** | Web operations | State checking | GPT-4o ~35% |
 | **SWE-bench** | Software engineering | Test pass rate | DeepSWE 59% |

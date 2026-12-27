@@ -158,6 +158,8 @@
 | AgentVerse: Facilitating Multi-Agent Collaboration | Chen et al. | 2023 | 18.1 | [arXiv:2308.10848](https://arxiv.org/abs/2308.10848) |
 | Magentic-One: A Generalist Multi-Agent System | Fourney et al. (Microsoft) | 2024 | 18.6 | [arXiv:2411.04468](https://arxiv.org/abs/2411.04468) |
 | Multi-Agent Collaboration Mechanisms: A Survey of LLMs | Nguyen et al. | 2025 | 18.6 | [arXiv:2501.06322](https://arxiv.org/abs/2501.06322) |
+| LLM Agents: A Survey | Jungseob Lee | 2026 | 对照规划、工具、记忆三章，找出每种能力需要哪些输入 | [预印本 v1](https://doi.org/10.20944/preprints202608.0265.v1) |
+| The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses for LLM Agents | Jungseob Lee、Chanjun Park | 2026 | 沿一次工具调用追踪谁决定继续、重试或停止 | [SSRN 工作论文](https://doi.org/10.2139/ssrn.7186738) |
 
 ### 安全与可靠性
 

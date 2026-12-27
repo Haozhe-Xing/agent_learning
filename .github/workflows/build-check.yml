@@ -63,6 +63,12 @@ jobs:
           python3 scripts/audit_research.py --check
           node tools/tests/reader.cjs
 
+      - name: Exercise bilingual retrieval, charts, reports and image routing offline
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lessons"
+          "$RUNNER_TEMP/lessons/bin/python" -m pip install 'matplotlib>=3.8,<4' 'numpy>=1.26,<3' 'pillow>=10,<14'
+          "$RUNNER_TEMP/lessons/bin/python" .github/checks/capstone_examples.py book
+
       - name: Check generated links and anchors in both editions
         run: |
           python3 -m unittest discover -s .github/checks -p 'test_book_links.py'
@@ -86,6 +92,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/approval"
           "$RUNNER_TEMP/approval/bin/python" -m pip install 'langgraph>=1.3,<2' 'pytest>=8,<10' 'ruff>=0.10,<1'
           "$RUNNER_TEMP/approval/bin/python" .github/checks/test_harness_gate.py
+          "$RUNNER_TEMP/approval/bin/python" -m pytest -q examples/dev_team
           "$RUNNER_TEMP/approval/bin/python" -m unittest discover -s examples/chapter13 -p 'test_email_approval.py'
 
       - name: Test the README exercise and coding workshop

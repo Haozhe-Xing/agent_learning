@@ -10,6 +10,8 @@ This project simulates a complete software development team with 6 roles: Produc
 
 The developer supplies both `app.py` and `app_test.py`. The tester runs pytest in a fresh workspace and reads its exit code. Imagine that `add(2, 3)` returns −1. Keep the expected value at 5. When the second attempt restores addition, the tester can authorize delivery. If all three attempts fail, the team retains the files and test output for human review. Neither the Dockerfile nor the README is produced. A pass on the third attempt still qualifies.
 
+An old Dockerfile could make a failed run look successful. By default, `develop` creates a fresh temporary directory. If you supply `workspace_dir`, use an empty directory or a new path.
+
 ![Six roles with a retry path from testing to development and a separate manual exit](../svg/chapter_18_multi_agent_05_dev_team_flow.svg)
 
 ### Running the team offline
@@ -21,7 +23,7 @@ python -m pytest -v
 python dev_team.py
 ```
 
-The six tests cover the graph and its routing decisions. Look at `iteration`, `test_passed` and `current_phase` in the returned state. The local developer generates the same addition and multiplication module every time. `ScriptedDeveloper` in the tests injects a mistake for a specified number of attempts. The optional `LLMDeveloper` is an extension point. Keep independent acceptance tests and isolate untrusted generated code before execution. The subprocess below is only for reviewed local fixtures.
+The tests cover the graph and its routing decisions. Look at `iteration`, `test_passed` and `current_phase` in the returned state. The local developer generates the same addition and multiplication module every time. `ScriptedDeveloper` in the tests injects a mistake for a specified number of attempts. The optional `LLMDeveloper` is an extension point. Keep independent acceptance tests and isolate untrusted generated code before execution. The subprocess below is only for reviewed local fixtures.
 
 ### Complete implementation
 

@@ -90,6 +90,10 @@ Use ISO dates or elapsed days. Values 0, 2 and 10 on days 0, 1 and 5 rise by 2 p
 
 ## Automatic Visualization
 
+Use two columns for this example, a label and a number. A pie chart can show each category’s share of one day’s sales. Bars help compare sales over seven days. For a line chart, sort the rows by date first.
+
+The automatic choice only considers the numbers of rows and columns. It may pick a pie chart for three rows. If the values include negatives or do not represent parts of a whole, set `chart_type="bar"` explicitly.
+
 ```python
 class ChartGenerator:
     """Chart generator (using matplotlib)"""
@@ -135,8 +139,8 @@ class ChartGenerator:
         import hashlib
         filename = hashlib.md5(title.encode()).hexdigest()[:8] + ".png"
         filepath = f"{self.output_dir}/{filename}"
-        plt.savefig(filepath, dpi=150, bbox_inches='tight')
-        plt.close()
+        fig.savefig(filepath, dpi=150, bbox_inches='tight')
+        plt.close(fig)
         
         return filepath
     
@@ -166,7 +170,9 @@ class ChartGenerator:
                 f'{val:,.0f}', ha='center', va='bottom', fontsize=9
             )
         
-        plt.xticks(rotation=45, ha='right')
+        for label in ax.get_xticklabels():
+            label.set_rotation(45)
+            label.set_ha('right')
     
     def _draw_line(self, ax, data, cols, title):
         """Draw line chart"""
@@ -178,7 +184,9 @@ class ChartGenerator:
         ax.set_title(title, fontsize=14)
         ax.set_xlabel(cols[0])
         ax.set_ylabel(cols[1])
-        plt.xticks(rotation=45, ha='right')
+        for label in ax.get_xticklabels():
+            label.set_rotation(45)
+            label.set_ha('right')
     
     def _draw_pie(self, ax, data, cols, title):
         """Draw pie chart"""

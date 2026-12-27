@@ -43,8 +43,10 @@ class HybridRetriever:
         documents = snapshot["documents"]
         if not documents or not all(isinstance(doc, str) and doc.strip() for doc in documents):
             raise ValueError("需要包含非空文本的集合")
+        if len(self.ids) != len(documents) or len(set(self.ids)) != len(self.ids):
+            raise ValueError("Expected one unique ID per passage")
         self.documents = documents
-
+        self.snapshot = dict(zip(self.ids, documents))
 
         # 初始化 BM25（基于词频的关键词检索）
         tokenized_docs = [list(jieba.cut(doc)) for doc in documents]
@@ -71,6 +73,8 @@ class HybridRetriever:
                 results["documents"][0],
                 results["distances"][0]
             ):
+                if doc_id not in self.snapshot or self.snapshot[doc_id] != doc:
+                    raise ValueError("Collection changed. Rebuild the keyword index")
                 scores[doc_id] = {
                     "document": doc,
                     "vector_score": 1 - dist
@@ -149,6 +153,8 @@ class HybridRetriever:
         
         return sorted_results[:n]
 ```
+
+**试改一条记录。** 向量索引和关键词索引都找到同一段公告时，结果中应该只有一行，分数相加。假如你更新了公告却忘了重建关键词索引，代码一旦发现命中的 ID 或正文和快照不符，就会停下来提醒你。它只能检查这次命中的段落，集合更新后仍要主动重建索引。
 
 ## 重排序（Reranking）
 

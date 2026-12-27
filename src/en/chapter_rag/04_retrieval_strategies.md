@@ -42,8 +42,10 @@ class HybridRetriever:
         documents = snapshot["documents"]
         if not documents or not all(isinstance(doc, str) and doc.strip() for doc in documents):
             raise ValueError("Expected a collection of nonempty passages")
+        if len(self.ids) != len(documents) or len(set(self.ids)) != len(self.ids):
+            raise ValueError("Expected one unique ID per passage")
         self.documents = documents
-
+        self.snapshot = dict(zip(self.ids, documents))
 
         # Initialize BM25 (term-frequency-based keyword retrieval)
         tokenized_docs = [doc.lower().split() for doc in documents]
@@ -70,6 +72,8 @@ class HybridRetriever:
                 results["documents"][0],
                 results["distances"][0]
             ):
+                if doc_id not in self.snapshot or self.snapshot[doc_id] != doc:
+                    raise ValueError("Collection changed. Rebuild the keyword index")
                 scores[doc_id] = {
                     "document": doc,
                     "vector_score": 1 - dist
@@ -148,6 +152,8 @@ class HybridRetriever:
         
         return sorted_results[:n]
 ```
+
+**Try changing one record.** When both searches find the same notice, you should see one row with both scores. Edit the notice without rebuilding the keyword index. If a vector hit has an unfamiliar ID or changed text, the retriever stops. It can check only the returned hits, so rebuild the index whenever the collection changes.
 
 ## Reranking
 

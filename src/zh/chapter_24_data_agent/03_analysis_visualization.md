@@ -92,7 +92,9 @@ class DataAnalyzer:
 
 ## 自动可视化
 
-有了统计结果，`ChartGenerator` 把它变成图表。关键设计是**图表类型由数据特征决定**（而非硬编码）——数值列画直方图、分类列画柱状图，让可视化适配数据，而不是反过来为每种图写死逻辑。
+下面用两列数据练习画图。第一列是标签，第二列是数值。把同一天各品类的销售额画成饼图，可以看出各品类的占比。比较七天的销量，柱状图更直观。按时间画折线图时，记得先把行按日期排序。
+
+自动选择只看行数和列数。比如只有三行数据，程序可能选饼图。若数值有负数，或这些数不代表同一个整体的各部分，请手动指定 `chart_type="bar"`。
 
 ```python
 class ChartGenerator:
@@ -142,8 +144,8 @@ class ChartGenerator:
         import hashlib
         filename = hashlib.md5(title.encode()).hexdigest()[:8] + ".png"
         filepath = f"{self.output_dir}/{filename}"
-        plt.savefig(filepath, dpi=150, bbox_inches='tight')
-        plt.close()
+        fig.savefig(filepath, dpi=150, bbox_inches='tight')
+        plt.close(fig)
         
         return filepath
     
@@ -173,7 +175,9 @@ class ChartGenerator:
                 f'{val:,.0f}', ha='center', va='bottom', fontsize=9
             )
         
-        plt.xticks(rotation=45, ha='right')
+        for label in ax.get_xticklabels():
+            label.set_rotation(45)
+            label.set_ha('right')
     
     def _draw_line(self, ax, data, cols, title):
         """绘制折线图"""
@@ -185,7 +189,9 @@ class ChartGenerator:
         ax.set_title(title, fontsize=14)
         ax.set_xlabel(cols[0])
         ax.set_ylabel(cols[1])
-        plt.xticks(rotation=45, ha='right')
+        for label in ax.get_xticklabels():
+            label.set_rotation(45)
+            label.set_ha('right')
     
     def _draw_pie(self, ax, data, cols, title):
         """绘制饼图"""
