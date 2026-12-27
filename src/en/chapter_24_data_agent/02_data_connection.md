@@ -47,40 +47,52 @@ First let the LLM determine which tables and columns are relevant to the questio
 ```python
 # Two-stage strategy example
 # Stage 1: Schema filtering
-filter_prompt = f"""The database has the following tables: {all_tables}
-User question: {question}
-Please list the table names needed to answer this question (JSON array format)"""
+import json
 
-relevant_tables = await llm.ainvoke(filter_prompt)
+async def make_sql_prompt(llm, all_tables, question, get_schemas_for):
+    filter_prompt = f"""The database has the following tables: {all_tables}
+    User question: {question}
+    Please list the table names needed to answer this question (JSON array format)"""
 
-# Stage 2: Generate SQL based on filtered Schema
-sql_prompt = f"""Generate SQL based on the following table structure:
-{get_schemas_for(relevant_tables)}
-Question: {question}"""
+    response = await llm.ainvoke(filter_prompt)
+    relevant_tables = json.loads(response.content)
+    if not isinstance(relevant_tables, list) or not relevant_tables or not all(
+        isinstance(t, str) and t in all_tables for t in relevant_tables
+    ):
+        raise ValueError("Expected known table names")
+
+    # Stage 2: Generate SQL based on filtered Schema
+    sql_prompt = f"""Generate SQL based on the following table structure:
+    {get_schemas_for(relevant_tables)}
+    Question: {question}"""
+    return sql_prompt
 ```
 
 **Strategy 3: Self-Correction**
 
 After generating SQL, execute it first. If there's an error, feed the error message back to the LLM for correction, retrying up to N times. This strategy significantly improves accuracy for complex queries.
 
+Pass the `TextToSQL.convert` method below as `generate_sql`. Three attempts allow the initial query and two corrections. Extract text from each message. Use the same read-only gate every time and stop on a permission denial.
+
 ```python
-async def text_to_sql_with_retry(question: str, max_retries: int = 3) -> str:
-    """Text-to-SQL with self-correction"""
+async def text_to_sql_with_retry(question, generate_sql, db, llm, max_attempts=3):
+    if max_attempts < 1:
+        raise ValueError("At least one attempt is required")
     sql = await generate_sql(question)
-    
-    for attempt in range(max_retries):
+    for attempt in range(1, max_attempts + 1):
         try:
-            results = db.execute_readonly(sql)
-            return sql  # Execution successful, return SQL
-        except Exception as e:
-            # Feed error back to LLM for correction
-            fix_prompt = f"""The previously generated SQL encountered an error:
-SQL: {sql}
-Error: {e}
-Please fix this SQL query."""
-            sql = await llm.ainvoke(fix_prompt)
-    
-    raise RuntimeError(f"SQL generation failed after {max_retries} retries")
+            db.execute_readonly(sql)
+            return sql
+        except PermissionError:
+            raise
+        except Exception as error:
+            if attempt == max_attempts:
+                raise RuntimeError(f"Query failed after {attempt} attempts") from error
+            prompt = f"Return only corrected SELECT text. SQL: {sql}\nError: {error}"
+            message = await llm.ainvoke(prompt)
+            if not isinstance(message.content, str) or not message.content.strip():
+                raise ValueError("Expected SQL text")
+            sql = message.content.strip()
 ```
 
 ---
@@ -235,6 +247,8 @@ class SafeDatabaseConnector:
 ## Natural Language to SQL (Text-to-SQL)
 
 ```python
+from db_connector import SafeDatabaseConnector
+
 class TextToSQL:
     """Natural language to SQL converter"""
     

@@ -113,7 +113,7 @@ class PlanAndExecuteAgent:
         ).choices[0].message.content
 ```
 
-> 📦 **完整代码见仓库** `examples/chapter05/plan_and_execute.py`，含 `_replan` 完整实现、调试日志、错误恢复。
+离线运行 `python3 examples/chapter05/plan_and_execute.py` 让首次查找失败，观察如何改查资料卡，保留后面的除法步骤。
 
 ### Plan-and-Execute 的三个关键设计
 
@@ -254,7 +254,7 @@ class AdaptiveReasoningAgent:
         ...
 ```
 
-> 📦 **完整代码见仓库** `examples/chapter05/adaptive_reasoning.py`，含多路径搜索的"对比+选择"逻辑。
+离线运行 `python3 examples/chapter05/adaptive_reasoning.py` 用整除和余数核对乘法候选，看看为什么近似值会被排除。
 
 ---
 
@@ -301,7 +301,7 @@ class MCTSReasoningAgent:
     # 完整代码见仓库
 ```
 
-> 📦 **完整代码见仓库** `examples/chapter05/mcts_agent.py`。
+离线运行 `python3 examples/chapter05/mcts_agent.py` 每步加 1 或 2，三步凑出 5。按访问次数选路径是一种启发式方法，不保证最优。
 
 ---
 

@@ -23,14 +23,15 @@ from autogen_agentchat.agents import CodeExecutorAgent, AssistantAgent
 from autogen_agentchat.teams import RoundRobinGroupChat
 from autogen_agentchat.conditions import TextMentionTermination
 
-code_executor = DockerCommandLineCodeExecutor(image="python:3.12-slim", timeout=60)
-executor_agent = CodeExecutorAgent("executor", code_executor=code_executor)
-coder = AssistantAgent("coder", system_message="Write Python, fix on error, say TERMINATE when done",
-                       model_client=model_client)
-async with code_executor:
-    team = RoundRobinGroupChat([coder, executor_agent],
-                               termination_condition=TextMentionTermination("TERMINATE"), max_turns=10)
-    await team.run(task="Download and analyze the iris dataset")
+async def run_team(model_client):
+    code_executor = DockerCommandLineCodeExecutor(image="python:3.12-slim", timeout=60)
+    executor_agent = CodeExecutorAgent("executor", code_executor=code_executor)
+    coder = AssistantAgent("coder", system_message="Write Python, fix on error, say TERMINATE when done",
+                           model_client=model_client)
+    async with code_executor:
+        team = RoundRobinGroupChat([coder, executor_agent],
+                                   termination_condition=TextMentionTermination("TERMINATE"), max_turns=10)
+        await team.run(task="Download and analyze the iris dataset")
 ```
 
 ## Group Chat Modes

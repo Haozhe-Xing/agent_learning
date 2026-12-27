@@ -26,6 +26,8 @@
 | 22.4 流式响应与并发处理 | 异步、信号量、队列 |
 | 22.5 实战：生产级 Agent 服务 | 完整部署流程 |
 
+继续学习 [22.6 模型推理服务化](./06_model_serving.md) · [22.7 Kubernetes 编排与 Serverless GPU](./07_k8s_serverless.md) · [22.8 长任务队列与成本治理](./08_task_queue_cost.md)
+
 ## 🔗 学习路径
 
 > **前置知识**：[第20章 Agent 的评估与优化](../chapter_20_evaluation/README.md)、[第21章 安全与可靠性](../chapter_21_security/README.md)

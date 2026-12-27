@@ -47,40 +47,52 @@ Schema Linking 是 Text-to-SQL 中最困难的环节。用户的表述与数据�
 ```python
 # 两阶段策略示例
 # 第一阶段：Schema 过滤
-filter_prompt = f"""数据库中有以下表：{all_tables}
-用户问题：{question}
-请列出回答这个问题需要用到的表名（JSON 数组格式）"""
+import json
 
-relevant_tables = await llm.ainvoke(filter_prompt)
+async def make_sql_prompt(llm, all_tables, question, get_schemas_for):
+    filter_prompt = f"""数据库中有以下表：{all_tables}
+    用户问题：{question}
+    请列出回答这个问题需要用到的表名（JSON 数组格式）"""
 
-# 第二阶段：基于筛选后的 Schema 生成 SQL
-sql_prompt = f"""基于以下表结构生成 SQL：
-{get_schemas_for(relevant_tables)}
-问题：{question}"""
+    response = await llm.ainvoke(filter_prompt)
+    relevant_tables = json.loads(response.content)
+    if not isinstance(relevant_tables, list) or not relevant_tables or not all(
+        isinstance(t, str) and t in all_tables for t in relevant_tables
+    ):
+        raise ValueError("请返回列表中的表名")
+
+    # 第二阶段：基于筛选后的 Schema 生成 SQL
+    sql_prompt = f"""基于以下表结构生成 SQL：
+    {get_schemas_for(relevant_tables)}
+    问题：{question}"""
+    return sql_prompt
 ```
 
 **策略三：Self-Correction（自我修正）**
 
 生成 SQL 后先执行，如果报错则将错误信息反馈给 LLM 进行修正，最多重试 N 次。这种策略显著提升了复杂查询的准确率。
 
+把下方 `TextToSQL.convert` 作为 `generate_sql` 传入。最多执行三次，含首次与两次修正。模型返回消息对象，要提取文本。每次执行都走同一个只读检查，权限拒绝直接停止。
+
 ```python
-async def text_to_sql_with_retry(question: str, max_retries: int = 3) -> str:
-    """带自我修正的 Text-to-SQL"""
+async def text_to_sql_with_retry(question, generate_sql, db, llm, max_attempts=3):
+    if max_attempts < 1:
+        raise ValueError("At least one attempt is required")
     sql = await generate_sql(question)
-    
-    for attempt in range(max_retries):
+    for attempt in range(1, max_attempts + 1):
         try:
-            results = db.execute_readonly(sql)
-            return sql  # 执行成功，返回 SQL
-        except Exception as e:
-            # 将错误反馈给 LLM 修正
-            fix_prompt = f"""之前生成的 SQL 执行出错：
-SQL: {sql}
-错误: {e}
-请修正这个 SQL 查询。"""
-            sql = await llm.ainvoke(fix_prompt)
-    
-    raise RuntimeError(f"SQL 生成失败，已重试 {max_retries} 次")
+            db.execute_readonly(sql)
+            return sql
+        except PermissionError:
+            raise
+        except Exception as error:
+            if attempt == max_attempts:
+                raise RuntimeError(f"Query failed after {attempt} attempts") from error
+            prompt = f"Return only corrected SELECT text. SQL: {sql}\nError: {error}"
+            message = await llm.ainvoke(prompt)
+            if not isinstance(message.content, str) or not message.content.strip():
+                raise ValueError("Expected SQL text")
+            sql = message.content.strip()
 ```
 
 ---
@@ -235,6 +247,8 @@ class SafeDatabaseConnector:
 ## 自然语言转 SQL（Text-to-SQL）
 
 ```python
+from db_connector import SafeDatabaseConnector
+
 class TextToSQL:
     """自然语言转 SQL"""
     

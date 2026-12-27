@@ -241,7 +241,9 @@ class ObservabilityPlugin(Plugin):
 class MyAgent:
     def run(self, task):
         # LLM 写死
-        response = openai.ChatCompletion.create(model='gpt-4.1', ...)
+        response = client.chat.completions.create(
+            model="gpt-4.1", messages=[{"role": "user", "content": task}]
+        )
         # DB 写死
         db = sqlite3.connect('local.db')
         # Tool 写死

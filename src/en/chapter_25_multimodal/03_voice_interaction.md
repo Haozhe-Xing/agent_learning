@@ -25,7 +25,7 @@ After audio recording is complete, perform speech recognition, LLM reasoning, an
 
 **Pattern 2: Full-Pipeline Streaming**
 
-Speech recognition transcribes while listening, LLM outputs while thinking, TTS synthesizes while playing — three stages execute in parallel pipeline. Latency can be reduced to 1–2 seconds, but implementation complexity is high. OpenAI's Realtime API uses this pattern.
+Speech recognition transcribes while listening, LLM outputs while thinking, TTS synthesizes while playing — three stages execute in parallel pipeline. Latency can be reduced to 1–2 seconds, but implementation complexity is high. A speech-to-speech model can also stream audio directly, as shown below.
 
 ---
 
@@ -187,7 +187,7 @@ class VoiceConversation:
 
 ## OpenAI Realtime API: Low-Latency Voice Interaction
 
-In late 2024, OpenAI launched the Realtime API <sup>[1]</sup>, supporting direct audio input/output (Audio-in, Audio-out), bypassing the traditional STT → LLM → TTS three-stage process and reducing end-to-end latency to sub-second levels.
+In late 2024, OpenAI launched the Realtime API <sup>[1]</sup>, supporting direct audio input/output (Audio-in, Audio-out), bypassing the traditional STT → LLM → TTS three-stage process with latency that depends on the network, turn detection and model response time.
 
 ### Core Features
 
@@ -196,84 +196,67 @@ In late 2024, OpenAI launched the Realtime API <sup>[1]</sup>, supporting direct
 - **Function Calling**: Even in voice mode, the Agent can call external tools
 - **Voice Activity Detection (VAD)**: Built-in endpoint detection, automatically determines when the user has finished speaking
 
-### Basic Connection Example
+### Read an Audio Event Offline
+
+The [preview API was retired](https://developers.openai.com/api/docs/deprecations). The [WebSocket API](https://developers.openai.com/api/docs/guides/realtime-websocket) configures audio under `session.audio`. This example covers connection setup and [incoming events](https://developers.openai.com/api/docs/guides/realtime-conversations/). The final two lines run offline. The base64 string `AAA=` represents two zero bytes, one silent 16-bit PCM sample.
 
 ```python
-import asyncio
-import websockets
-import json
 import base64
+import json
 
 class RealtimeVoiceAgent:
-    """Voice Agent based on OpenAI Realtime API"""
-    
-    REALTIME_URL = "wss://api.openai.com/v1/realtime?model=gpt-4o-realtime-preview"
-    
-    def __init__(self, api_key: str, instructions: str = "You are a friendly voice assistant"):
-        self.api_key = api_key
+    url = "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1"
+
+    def __init__(self, instructions):
         self.instructions = instructions
-    
-    async def connect(self):
-        """Establish WebSocket connection"""
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "OpenAI-Beta": "realtime=v1"
-        }
-        
-        async with websockets.connect(
-            self.REALTIME_URL, 
-            additional_headers=headers
-        ) as ws:
-            # Configure session
-            await ws.send(json.dumps({
-                "type": "session.update",
-                "session": {
-                    "instructions": self.instructions,
-                    "voice": "nova",
-                    "input_audio_format": "pcm16",
-                    "output_audio_format": "pcm16",
-                    "turn_detection": {
-                        "type": "server_vad",  # Server-side voice activity detection
-                        "threshold": 0.5,
-                        "silence_duration_ms": 500
-                    }
-                }
-            }))
-            
-            # Event handling loop
-            async for message in ws:
-                event = json.loads(message)
-                await self._handle_event(event)
-    
-    async def _handle_event(self, event: dict):
-        """Handle server-side events"""
-        event_type = event.get("type", "")
-        
-        if event_type == "response.audio.delta":
-            # Received audio chunk, can play immediately
-            audio_chunk = base64.b64decode(event["delta"])
-            await self._play_audio(audio_chunk)
-        
-        elif event_type == "response.text.delta":
-            # Received text chunk (for debugging)
-            print(event["delta"], end="", flush=True)
-        
-        elif event_type == "response.function_call_arguments.done":
-            # Agent requests tool call
-            await self._handle_tool_call(event)
-    
-    async def _play_audio(self, chunk: bytes):
-        """Play audio chunk (requires audio playback library integration)"""
-        # In actual implementation, use pyaudio or sounddevice
-        pass
-    
-    async def _handle_tool_call(self, event: dict):
-        """Handle tool calls"""
-        # Same logic as Function Calling in text mode
-        pass
+
+    def settings(self):
+        return {"type": "session.update", "session": {
+            "type": "realtime", "instructions": self.instructions,
+            "output_modalities": ["audio"],
+            "audio": {
+                "input": {
+                    "format": {"type": "audio/pcm", "rate": 24000},
+                    "turn_detection": {"type": "server_vad", "threshold": 0.5,
+                                       "silence_duration_ms": 500}
+                },
+                "output": {"format": {"type": "audio/pcm", "rate": 24000}}
+            }
+        }}
+
+    @staticmethod
+    def parse(event):
+        kind = event["type"]
+        if kind == "response.output_audio.delta":
+            return "audio", base64.b64decode(event["delta"], validate=True)
+        if kind == "response.output_audio_transcript.done":
+            return "transcript", event["transcript"]
+        if kind == "response.function_call_arguments.done":
+            return "review", (event["call_id"], event["name"], event["arguments"])
+        if kind == "error":
+            raise RuntimeError(event["error"]["message"])
+        return None
+
+    async def events(self, ws):
+        await ws.send(json.dumps(self.settings()))
+        async for message in ws:
+            item = self.parse(json.loads(message))
+            if item is not None:
+                yield item
+
+    async def connect(self, api_key):
+        from websockets.asyncio.client import connect
+        headers = {"Authorization": f"Bearer {api_key}"}
+        async with connect(self.url, additional_headers=headers) as ws:
+            async for item in self.events(ws):
+                yield item
+
+agent = RealtimeVoiceAgent("Give a short reply.")
+assert agent.parse({"type": "response.output_audio.delta",
+                    "delta": "AAA="}) == ("audio", bytes(2))
 ```
 
-> 💡 **Selection advice**: If your Agent needs "phone call-like" real-time voice interaction (e.g., customer service bots, voice assistants), the Realtime API currently provides the best experience. If you only occasionally need voice input/output (e.g., voice memos), the traditional STT + TTS approach is simpler and more controllable.
+The optional server-side `connect` adapter needs a client library with `websockets.asyncio`. A complete call also needs a concurrent input stream and a player that consumes the returned audio chunks in order. The completed transcript contains text. Tool events go to review without executing anything. For occasional voice notes the earlier staged approach is easier to debug.
 
 ---
 

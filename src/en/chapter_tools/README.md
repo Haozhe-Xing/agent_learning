@@ -21,11 +21,13 @@ After completing this chapter, you will be able to:
 
 | Section | Content | Difficulty |
 |---------|---------|-----------|
-| 4.1 Why Do Agents Need Tools? | The value and classification of tools | ⭐⭐ |
-| 4.2 Function Calling Mechanism Explained | The complete calling process | ⭐⭐⭐ |
-| 4.3 Designing and Implementing Custom Tools | Tool development best practices | ⭐⭐⭐ |
-| 4.4 Writing Effective Tool Descriptions | Help LLMs choose tools correctly | ⭐⭐ |
-| 4.5 Hands-on: Search Engine + Calculator Agent | Complete project implementation | ⭐⭐⭐⭐ |
+| 3.1 Why Do Agents Need Tools? | The value and classification of tools | ⭐⭐ |
+| 3.2 Function Calling Mechanism Explained | The complete calling process | ⭐⭐⭐ |
+| 3.3 Designing and Implementing Custom Tools | Tool development best practices | ⭐⭐⭐ |
+| 3.4 Writing Effective Tool Descriptions | Help LLMs choose tools correctly | ⭐⭐ |
+| 3.5 Hands-on: Search Engine + Calculator Agent | Complete project implementation | ⭐⭐⭐⭐ |
+
+Continue with [3.6 Paper Reading: Frontiers in Tool Learning](./06_paper_readings.md)
 
 ## ⏱️ Estimated Study Time
 
@@ -33,18 +35,18 @@ Approximately **90–120 minutes** (including hands-on exercises)
 
 ## 💡 Prerequisites
 
-- Completed environment setup and LLM fundamentals from Chapters 2–3
+- Completed environment setup in Appendix F and LLM fundamentals in Chapter 2
 - Familiar with basic OpenAI API calls
 - Familiar with Python function definitions and JSON data format
 
 ## 🔗 Learning Path
 
-> **Prerequisites**: [Chapter 2: Environment Setup](../chapter_setup/README.md), [Chapter 2: LLM Fundamentals](../chapter_llm/README.md)
+> **Prerequisites**: [Appendix F: Environment Setup](../chapter_setup/README.md), [Chapter 2: LLM Fundamentals](../chapter_llm/README.md)
 >
 > **Recommended Next Steps**:
 > - 👉 [Chapter 4: Memory Systems](../chapter_memory/README.md) — Give your Agent "memories"
 > - 👉 [Chapter 9: Skill Systems](../chapter_skill/README.md) — Upgrade from individual tools to complete skills
-> - 👉 [Chapter 17: Communication Protocols](../chapter_19_protocol/README.md) — Standardized tool protocols like MCP
+> - 👉 [Chapter 19: Communication Protocols](../chapter_19_protocol/README.md) — Standardized tool protocols like MCP
 
 ---
 

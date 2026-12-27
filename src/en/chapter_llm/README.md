@@ -26,15 +26,16 @@ After completing this chapter, you will be able to:
 
 | Section | Content | Difficulty |
 |---------|---------|-----------|
-| 3.1 How Does an LLM Work? | Intuitive understanding of Transformers, pre-training, and emergent abilities | ⭐⭐ |
-| 3.2 Prompt Engineering | System messages, role-playing, structured output | ⭐⭐ |
-| 3.3 Prompting Strategies | Zero-shot, Few-shot, CoT, ToT | ⭐⭐⭐ |
-| 3.4 Model API Basics | OpenAI SDK, open-source models, streaming | ⭐⭐ |
-| 3.5 Tokens & Model Parameters | Token counting, Temperature, Top-p, etc. | ⭐⭐ |
-| 3.6 Foundation Model Landscape | Industry landscape, model ecosystem (Kimi K2/K2.5, DeepSeek V4, Qwen3.5), Agent selection guide | ⭐⭐⭐ |
-| 3.7 Foundation Model Architecture | MHA→GQA→MLA, RoPE, SwiGLU, MoE, and 2026 breakthroughs: Hybrid Attention, Attention Residuals, MuonClip, Engram Memory | ⭐⭐⭐⭐ |
-| 3.8 SFT & RL Training Data Preparation | Data volume selection, quality evaluation, SFT data creation, RL reward function design, difficulty calibration and curriculum learning | ⭐⭐⭐ |
-| 3.9 Automatic Prompt Optimization | GEPA-style reflective prompt evolution, textual feedback, trace-driven mutation, Pareto selection, and practical Agent optimization workflows | ⭐⭐⭐⭐ |
+| 2.1 How Does an LLM Work? | Intuitive understanding of Transformers, pre-training, and emergent abilities | ⭐⭐ |
+| 2.2 Prompt Engineering | System messages, role-playing, structured output | ⭐⭐ |
+| 2.3 Prompting Strategies | Zero-shot, Few-shot, CoT, ToT | ⭐⭐⭐ |
+| 2.4 Model API Basics | OpenAI SDK, open-source models, streaming | ⭐⭐ |
+| 2.5 Tokens & Model Parameters | Token counting, Temperature, Top-p, etc. | ⭐⭐ |
+| 2.6 Foundation Model Landscape | Industry landscape, model ecosystem (Kimi K2/K2.5, DeepSeek V4, Qwen3.5), Agent selection guide | ⭐⭐⭐ |
+| 2.7 Foundation Model Architecture | MHA→GQA→MLA, RoPE, SwiGLU, MoE, and 2026 breakthroughs: Hybrid Attention, Attention Residuals, MuonClip, Engram Memory | ⭐⭐⭐⭐ |
+| 2.8 SFT & RL Training Data Preparation | Data volume selection, quality evaluation, SFT data creation, RL reward function design, difficulty calibration and curriculum learning | ⭐⭐⭐ |
+
+**Further practice** · [11.1 Automatic Prompt Optimization](../chapter_self_evolving/01_automatic_prompt_optimization.md) covers GEPA-style reflective prompt evolution, textual feedback, trace-driven mutation, Pareto selection, and practical Agent optimization workflows.
 
 ## Core Concepts at a Glance
 
@@ -53,7 +54,7 @@ Understanding LLMs is like understanding how an engine works — even if you don
 
 ## 🔗 Learning Path
 
-> **Prerequisites**: [Chapter 1: What is an Agent?](../chapter_intro/README.md), [Chapter 2: Development Environment Setup](../chapter_setup/README.md)
+> **Prerequisites**: [Chapter 1: What is an Agent?](../chapter_intro/README.md), [Appendix F: Development Environment Setup](../chapter_setup/README.md)
 >
 > **Recommended next steps**:
 > - 👉 [Chapter 3: Tool Calling](../chapter_tools/README.md) — The core capability of Agents

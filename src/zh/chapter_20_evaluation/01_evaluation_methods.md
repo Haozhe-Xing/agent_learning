@@ -1,27 +1,26 @@
 # 20.1 如何评估 Agent 的表现？
 
-> **本节目标**：理解 Agent 评估的基本思路，掌握常用的评估维度和方法。
+[第 6 章](../chapter_rag/01_rag_concepts.md)里，我们担心助手引用了另一家分馆的通知。现在做个小测试。今天是普通周六，主馆 18 点闭馆。两份回答都写了“18:00”，你会给同样的分数吗？
 
----
+- A 引用主馆的周六时间表，告诉你主馆 18 点闭馆。
+- B 引用东分馆的周六时间表，碰巧也给出了 18 点。
+
+![两次回答的时间和日期都对，B 的馆名和引用不对。](../svg/evaluation_evidence.svg)
+
+如果程序只检查回答里有没有“18:00”，两份答卷都会得满分。等东分馆更换时间表，B 就会答错。给测试集加一道**两馆闭馆时间不同**的题，可以把这个问题暴露出来。
 
 ## 为什么评估 Agent 很困难？
 
-![Agent 评估四大维度](../svg/chapter_20_evaluation_01_dimensions.svg)
+同一句正确答案，有时来自查对了通知，有时只是猜中。把每次运行的证据、工具调用和最终回答一起留给评审。先重复同一道题，看结果稳不稳定，再只换一个条件，例如把周六换成周日，检查回答是否跟着变。
 
-评估传统软件很简单——输入确定，输出确定，写几个单元测试就行。但 Agent 不一样：
+![从正确性、完整性、效率和安全性检查一次回答](../svg/chapter_20_evaluation_01_dimensions.svg)
 
-1. **输出不确定**：同样的输入，LLM 可能给出不同的回答
-2. **行为路径多样**：Agent 可能用不同的工具组合来完成同一个任务
-3. **质量是主观的**：回答是否"好"往往需要人类判断
-4. **端到端链路长**：从用户提问到最终回答，中间经历了多个步骤
-
-这就像评估一个员工——你不能只看他打了多少字，还要看他解决问题的质量、效率和创造性。
-
----
+下面的代码片段依次使用前面定义的数据类。给评审模型的示例假定它按约定返回字符串或 JSON。正式计分前还应校验字段和取值范围，把无效回复单独记录。
 
 ## 评估的四个核心维度
 
 ```python
+import json
 from dataclasses import dataclass, field
 from typing import Optional
 from enum import Enum
@@ -109,7 +108,10 @@ def evaluate_completeness(
 只回复 "是" 或 "否"。"""
         
         response = llm.invoke(check_prompt)
-        if "是" in response.content:
+        verdict = response.content.strip()
+        if verdict not in {"是", "否"}:
+            raise ValueError(f"无法判定评审结果 {verdict!r}")
+        if verdict == "是":
             covered.append(point)
         else:
             missed.append(point)
@@ -141,14 +143,18 @@ def evaluate_efficiency(
 ) -> EvalResult:
     """评估 Agent 的执行效率"""
     
-    start_time = time.time()
+    if min(max_steps, max_time, max_tokens) <= 0:
+        raise ValueError("Limits must be positive")
+    start_time = time.perf_counter()
     result, metrics = task_func(*args)  # 假设返回结果和指标
-    elapsed = time.time() - start_time
+    elapsed = time.perf_counter() - start_time
+    if min(metrics["steps"], metrics["tokens"]) < 0:
+        raise ValueError("Negative usage")
     
     # 综合评分
     time_score = max(0, 1.0 - elapsed / max_time)
-    step_score = max(0, 1.0 - metrics.get("steps", 0) / max_steps)
-    token_score = max(0, 1.0 - metrics.get("tokens", 0) / max_tokens)
+    step_score = max(0, 1.0 - metrics["steps"] / max_steps)
+    token_score = max(0, 1.0 - metrics["tokens"] / max_tokens)
     
     # 加权平均（时间和步骤更重要）
     score = 0.4 * time_score + 0.4 * step_score + 0.2 * token_score
@@ -236,6 +242,8 @@ class RuleBasedEvaluator:
     
     def add_rule(self, name: str, check_func, weight: float = 1.0):
         """添加评估规则"""
+        if weight <= 0:
+            raise ValueError("Use positive weights")
         self.rules.append({
             "name": name,
             "check": check_func,
@@ -255,6 +263,8 @@ class RuleBasedEvaluator:
             })
         
         total_weight = sum(r["weight"] for r in results)
+        if total_weight <= 0:
+            raise ValueError("Add a rule with positive weight")
         weighted_score = sum(
             r["weight"] for r in results if r["passed"]
         ) / total_weight
@@ -397,31 +407,15 @@ def create_eval_batch(
 
 ---
 
-## 评估方法对比
+## 该让谁来判分？
 
-| 方法 | 速度 | 成本 | 一致性 | 适用场景 |
-|------|------|------|--------|----------|
-| 基于规则 | ⚡ 最快 | 💰 最低 | ✅ 完全一致 | 格式检查、合规验证 |
-| LLM-as-Judge | 🏃 较快 | 💰💰 中等 | ⚠️ 较高 | 开放式质量评估 |
-| 人类评估 | 🐌 最慢 | 💰💰💰 最高 | ⚠️ 因人而异 | 高风险最终验证 |
+| 要核对的事 | 先用什么方法 | 容易漏掉什么 |
+| --- | --- | --- |
+| 时间格式、来源编号是否存在 | 规则检查 | 正确格式里也可能填着错误的值 |
+| 引文能否支持这句话 | 给评审模型同时看问题、证据和回答 | 不同措辞和答案顺序会影响判断，抽样交换顺序重测 |
+| 两份通知互相冲突，哪份优先 | 请熟悉资料的人复核并记下判据 | 若判据没有写下来，下一位评审很难复现决定 |
 
-> 💡 **最佳实践**：三种方法结合使用——先用规则快速筛选，再用 LLM 批量评估，最后用人类验证关键案例。
-
----
-
-## 小结
-
-| 概念 | 说明 |
-|------|------|
-| 评估难点 | 输出不确定性、路径多样性、质量主观性 |
-| 四个维度 | 正确性、完整性、效率、安全性 |
-| 规则评估 | 快速、一致，适合格式检查 |
-| LLM 评估 | 灵活、可规模化，适合语义评估 |
-| 人类评估 | 黄金标准，适合高风险验证 |
-
-> **下一节预告**：我们将学习业界常用的基准测试和评估指标，建立更系统的评估体系。
-
----
+**动手试试。** 给上面的完整性检查输入“不是”。如果写成 `"是" in verdict`，反对票也会变成赞成票。现在的写法只接受约定的两个词，遇到其他文字就报错。把它记为评审格式错误，和助手本身答错分开统计。
 
 ## 参考文献
 

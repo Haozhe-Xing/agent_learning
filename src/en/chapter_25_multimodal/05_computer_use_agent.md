@@ -32,181 +32,41 @@ This is fundamentally a **Perceive-Think-Act** loop — only here the perceptual
 
 ### Basic Usage
 
-Anthropic exposes Computer Use through a Beta API, centered on the `computer_20241022` tool:
+Match the model, tool and beta header using [Anthropic’s version table](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool). Replay only screenshots from an isolated exercise window. Give `send` the keyword interface of `client.beta.messages.create` and have it return two recorded replies in order. The `snapshot` callback returns only a local PNG encoded as Base64.
 
 ```python
-import anthropic
+computer_tool = dict(type="computer_20251124", name="computer",
+                     display_width_px=1280, display_height_px=720)
 
-client = anthropic.Anthropic()
-
-# Define the Computer Use tool
-computer_tool = {
-    "type": "computer_20241022",
-    "name": "computer",
-    "display_width_px": 1920,
-    "display_height_px": 1080,
-    "display_number": 1,
-}
-
-# Additional helper tools
-bash_tool = {
-    "type": "bash_20241022",
-    "name": "bash",
-}
-
-text_editor_tool = {
-    "type": "text_editor_20241022",
-    "name": "str_replace_based_editor",
-}
-
-
-def run_computer_use(task: str, max_steps: int = 20) -> list[dict]:
-    """Run a Computer Use Agent to execute a task
-
-    Args:
-        task: the user's natural-language instruction
-        max_steps: maximum number of steps (guards against infinite loops)
-    """
+def run_computer_use(task, send, snapshot, max_steps=5) -> dict:
     messages = [{"role": "user", "content": task}]
-    steps = []
-    
     for step in range(max_steps):
-        response = client.beta.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=1024,
-            tools=[computer_tool, bash_tool, text_editor_tool],
-            messages=messages,
-            betas=["computer-use-2025-01-24"],
-        )
-        
-        # Collect all tool calls
-        tool_calls = []
-        for block in response.content:
-            if block.type == "text":
-                print(f"🤖 Agent: {block.text}")
-            elif block.type == "tool_use":
-                tool_calls.append(block)
-                steps.append({
-                    "step": step + 1,
-                    "tool": block.name,
-                    "input": block.input
-                })
-        
-        if not tool_calls:
-            # The Agent believes the task is finished
-            break
-        
-        # Execute the tool calls and return the results
-        tool_results = []
-        for tool_call in tool_calls:
-            result = execute_tool_action(tool_call)
-            tool_results.append({
-                "type": "tool_result",
-                "tool_use_id": tool_call.id,
-                "content": result,
-            })
-        
-        # Update the conversation history
+        response = send(model="claude-sonnet-4-6", max_tokens=1024,
+                        tools=[computer_tool], messages=list(messages),
+                        betas=["computer-use-2025-11-24"])
+        calls = [b for b in response.content if b.type == "tool_use"]
+        if not calls:
+            text = " ".join(b.text for b in response.content if b.type == "text")
+            return {"status": "verify", "answer": text}
+        results = []
+        for call in calls:
+            if call.name != "computer" or call.input.get("action") != "screenshot":
+                return {"status": "manual"}
+            image = {"type": "image", "source": {"type": "base64",
+                     "media_type": "image/png", "data": snapshot()}}
+            results.append({"type": "tool_result", "tool_use_id": call.id, "content": [image]})
         messages.append({"role": "assistant", "content": response.content})
-        messages.append({"role": "user", "content": tool_results})
-    
-    return steps
-
-
-def execute_tool_action(tool_call) -> list[dict]:
-    """Execute a Computer Use tool call
-
-    In a real deployment you need to wire in actual screen control here:
-    - pyautogui / pynput to control the mouse and keyboard
-    - Pillow to capture the screen
-    - a sandboxed environment to run bash commands
-
-    What follows is the core logic of a simulated implementation.
-    """
-    action = tool_call.input
-    
-    if tool_call.name == "computer":
-        action_type = action.get("action")
-        
-        if action_type == "screenshot":
-            # Take a screenshot and return a base64-encoded image
-            import pyautogui
-            from PIL import Image
-            import io, base64
-            
-            screenshot = pyautogui.screenshot()
-            buffer = io.BytesIO()
-            screenshot.save(buffer, format="PNG")
-            img_b64 = base64.b64encode(buffer.getvalue()).decode()
-            
-            return [{
-                "type": "image",
-                "source": {
-                    "type": "base64",
-                    "media_type": "image/png",
-                    "data": img_b64,
-                }
-            }]
-        
-        elif action_type == "mouse_move":
-            x, y = action["coordinate"]
-            import pyautogui
-            pyautogui.moveTo(x, y)
-            return [{"type": "text", "text": f"Mouse moved to ({x}, {y})"}]
-        
-        elif action_type == "left_click":
-            x, y = action["coordinate"]
-            import pyautogui
-            pyautogui.click(x, y)
-            return [{"type": "text", "text": f"Left click at ({x}, {y})"}]
-        
-        elif action_type == "type":
-            text = action["text"]
-            import pyautogui
-            pyautogui.typewrite(text, interval=0.05)
-            return [{"type": "text", "text": f"Typed text: {text}"}]
-        
-        elif action_type == "key":
-            keys = action["key"]
-            import pyautogui
-            pyautogui.hotkey(*keys.split("+"))
-            return [{"type": "text", "text": f"Key press: {keys}"}]
-        
-        elif action_type == "scroll":
-            x, y = action.get("coordinate", (0, 0))
-            delta = action.get("delta", 1)
-            import pyautogui
-            pyautogui.scroll(delta, x, y)
-            return [{"type": "text", "text": f"Scrolled: delta={delta}"}]
-    
-    elif tool_call.name == "bash":
-        # Run a bash command inside the sandbox
-        import subprocess
-        cmd = action.get("command", "")
-        try:
-            result = subprocess.run(
-                cmd, shell=True, capture_output=True, 
-                text=True, timeout=30
-            )
-            output = result.stdout + result.stderr
-        except subprocess.TimeoutExpired:
-            output = "Command timed out after 30 seconds"
-        return [{"type": "text", "text": output}]
-    
-    return [{"type": "text", "text": "Unknown action"}]
-
-
-# Usage example
-steps = run_computer_use(
-    "Open a browser, search for 'latest AI papers April 2026', "
-    "and save the top 3 results to a file"
-)
-print(f"\nExecuted {len(steps)} actions in total")
+        messages.append({"role": "user", "content": results})
+    return {"status": "limit"}
 ```
+
+If a screenshot request has ID `toolu_1`, the next user message carries the same `tool_use_id`. Check the final text against the screenshot. For movement, clicks, typing, key presses or scrolling, validate window, coordinates, focus and expected changes in a simulator before allowing each action. Shell and editing tools require separate permissions and stay disabled here.
 
 ### Designing Safety Boundaries
 
 A Computer Use Agent carries far more risk than an ordinary text Agent — it can operate your computer directly. When deploying to production you **must** set strict safety boundaries:
+
+These keyword checks can flag risks. A clean match grants no permission. Require independent evidence of a trusted target region and stop when uncertain.
 
 ```python
 class SafeComputerUseAgent:
@@ -253,7 +113,7 @@ class SafeComputerUseAgent:
             if path.lower() in cmd_lower:
                 return False, f"Protected sensitive path: {path}"
         
-        return True, "OK"
+        return False, "Shell disabled in this exercise"
     
     def validate_click_target(self, x: int, y: int, 
                                screenshot_description: str) -> tuple[bool, str]:
@@ -272,7 +132,7 @@ class SafeComputerUseAgent:
         if any(kw in screenshot_description for kw in dangerous_keywords):
             return False, "Dangerous UI detected; human confirmation required"
         
-        return True, "OK"
+        return False, "Verify target in simulator first"
     
     def get_confirmation(self, action: str, detail: str) -> bool:
         """Ask for human confirmation on high-risk operations"""
@@ -284,39 +144,30 @@ class SafeComputerUseAgent:
 
 ---
 
-## OpenAI Operator / CUA Model
+## OpenAI Computer Use
 
-In January 2025 OpenAI launched the **CUA (Computer Using Agent)** model, competing with Anthropic's Computer Use. CUA's defining characteristic is that it is **specifically optimized for browser operation**:
+Operator was an early browser agent. In the [Responses API](https://developers.openai.com/api/docs/guides/tools-computer-use/), inspect each `computer_call` in `output`. One call may contain several actions. This replay permits screenshots only and pauses on pending checks or other actions. Match the result to its `call_id` and continue with `previous_response_id`.
 
 ```python
-from openai import OpenAI
-
-client = OpenAI()
-
-def run_cua_agent(task: str) -> str:
-    """Use the OpenAI CUA model to operate a browser
-    
-    The core API of the CUA model is response.action:
-    it returns structured operation instructions rather than free text.
-    """
-    response = client.responses.create(
-        model="computer-use-preview",
-        tools=[{
-            "type": "computer_use_preview",
-            "display_width": 1280,
-            "display_height": 720,
-            "environment": "browser",  # CUA focuses on browser scenarios
-        }],
-        input=[{
-            "role": "user",
-            "content": task
-        }]
-    )
-    
-    return response
+def run_cua_agent(task, send, snapshot, max_steps=5) -> dict:
+    request = {"input": task}
+    for step in range(max_steps):
+        response = send(model="gpt-6.2-sol", tools=[{"type": "computer"}], **request)
+        calls = [item for item in response.output if item.type == "computer_call"]
+        if not calls:
+            return {"status": "verify", "answer": response.output_text}
+        outputs = []
+        for call in calls:
+            if (getattr(call, "pending_safety_checks", None) or not call.actions
+                    or any(action.type != "screenshot" for action in call.actions)):
+                return {"status": "manual"}
+            outputs.append({"type": "computer_call_output", "call_id": call.call_id,
+                            "output": {"type": "computer_screenshot", "detail": "original",
+                                       "image_url": "data:image/png;base64," + snapshot()}})
+        request = {"previous_response_id": response.id, "input": outputs}
+    return {"status": "limit"}
 
 
-# Browser automation scenarios CUA is suited for
 CUA_BROWSER_TASKS = {
     "form filling": "Fill out a Google Form: name 'John Smith', email 'john@example.com'",
     "information extraction": "Open JD.com, search for 'mechanical keyboard', and extract the price and name of the top 5 products",
@@ -530,7 +381,7 @@ Action types:
 """
 
 # The OpenHands file-editing strategy (Search-Replace Pattern)
-SEARCH_REPLACE_EXAMPLE = """
+SEARCH_REPLACE_EXAMPLE = '''
 <<< SEARCH
  def calculate_sum(numbers):
      total = 0
@@ -542,7 +393,7 @@ SEARCH_REPLACE_EXAMPLE = """
      """Return the sum of all numbers in the list"""
      return sum(numbers)
 >>> REPLACE
-"""
+'''
 # This Search-Replace editing pattern is more robust than line-number editing
 # Claude Code adopts a similar editing strategy
 ```

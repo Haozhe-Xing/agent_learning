@@ -8,10 +8,10 @@
 
 | Mode | Command | For | Persistence | Isolation |
 |------|---------|-----|-------------|-----------|
-| **A. npx** | `npx @openclaw/cli onboard` | Try / demo | `~/.openclaw/` | None |
+| **A. npx** | `npx openclaw@2026.12.21 onboard` | Try / demo | `~/.openclaw/` | None |
 | **B. Install script** | `curl -fsSL openclaw.ai/install.sh \| bash` | Daily long-term use | Local | None |
 | **C. Source build** | `git clone` + `pnpm install` | Development / reading source | Local | None |
-| **D. Docker sandbox** | `docker run` | Production / isolation | Volume | ✅ |
+| **D. Docker gateway** | `docker compose` | Production / isolation | Volume | ✅ |
 
 ![Four deployment modes](../svg/chapter_openclaw_02_deploy_modes.svg)
 
@@ -20,17 +20,21 @@
 ## Mode A: npx (Try It Out)
 
 ```bash
-npx @openclaw/cli onboard
+npx openclaw@2026.12.21 --version
+npx openclaw@2026.12.21 onboard
 ```
 
-The wizard asks for: LLM provider, at least one channel, persona, language, timezone, self-evolving on/off. **Note**: npx pulls packages over the network each run — not for 24/7.
+This chapter uses [OpenClaw 2026.12.21](https://github.com/openclaw/openclaw/releases/tag/v2026.12.21). Its [installation guide](https://github.com/openclaw/openclaw/blob/v2026.12.21/docs/install/index.md) recommends Node.js 26. Check the version before starting the wizard. `npx` can reuse local packages and the npm cache. A missing version may need downloading.
+
+Onboarding configures model access, the gateway and optional channels. Prompts vary by release and earlier choices. The default [configuration](https://docs.openclaw.ai/gateway/configuration) lives in `~/.openclaw/openclaw.json` (JSON5). After installing the CLI, check `openclaw gateway status` and use `openclaw dashboard` to open the UI. Choose `openclaw onboard --install-daemon` for automatic startup. Skip the extra onboarding command if the installer ran it already.
 
 ## Mode B: Install Script (Recommended for Daily Use)
 
 ```bash
 # macOS / Linux / WSL2
 curl -fsSL https://openclaw.ai/install.sh | bash
-openclaw onboard
+# The installer can select a newer version and usually starts onboarding.
+openclaw --version
 
 # Windows (PowerShell)
 powershell -c "irm https://openclaw.ai/install.ps1 | iex"
@@ -41,29 +45,40 @@ Three update channels: `stable` (production) / `beta` / `dev`.
 ## Mode C: Source Build
 
 ```bash
-git clone https://github.com/openclaw/openclaw.git
-cd openclaw && corepack enable && pnpm install
-pnpm openclaw onboard
+git clone --branch v2026.12.21 https://github.com/openclaw/openclaw.git
+cd openclaw
+corepack enable
+pnpm install && pnpm build && pnpm ui:build
+pnpm add --global "openclaw@link:$PWD"
+openclaw onboard
 ```
+
+If you only want to read the source, stop after cloning. To run it, make sure Corepack is available, build the backend and UI, then link the CLI to this checkout.
 
 Source layout (per `main`): `src/` (agent / gateway / config / memory), `extensions/` (channel plugins), `skills/`, `packages/`.
 
-## Mode D: Docker Sandbox
+## Mode D: Run the Gateway with Docker Compose
+
+Follow the [Docker guide for this release](https://github.com/openclaw/openclaw/blob/v2026.12.21/docs/install/docker.md) in a separate practice directory. If you have the checkout from Mode C, start at `export` in its root. Review mounts and port bindings first and keep the dashboard local.
 
 ```bash
-docker pull ghcr.io/openclaw/openclaw:latest
-docker run -d --name openclaw \
-    -v ~/.openclaw:/home/node/.openclaw \
-    -v ~/workspace:/workspace \
-    -e ANTHROPIC_API_KEY=sk-... \
-    ghcr.io/openclaw/openclaw:latest gateway
+git clone --branch v2026.12.21 https://github.com/openclaw/openclaw.git
+cd openclaw
+export OPENCLAW_IMAGE="ghcr.io/openclaw/openclaw:2026.12.21"
+./scripts/docker/setup.sh
+docker compose ps
+docker compose logs --tail 50 openclaw-gateway
 ```
 
-> ⚠️ WhatsApp uses QR linking — session must persist in the volume, or re-scan after every restart.
+Setup runs onboarding, generates a gateway token and starts the gateway through Compose. Keep the local `.env` containing the token private. Check `docker compose ps` for service status.
+
+Persist the configuration directory (normally `~/.openclaw` on the host). A WhatsApp session stored only inside a removed container may need a new QR scan after recreation. Mount only the files needed for practice, read-only when possible. The gateway can still modify writable mounts. Configure tool sandboxing separately.
 
 ## Verify: `openclaw doctor`
 
-```bash
+The checklist below illustrates what to look for. Output varies by release.
+
+```text
 $ openclaw doctor
 ✓ Node.js / pnpm / API key / Config / Memory
 ✓ Channels: Telegram ● online / WhatsApp ○ not configured
@@ -76,7 +91,7 @@ $ openclaw doctor
 | Goal | Pick |
 |------|------|
 | 5-minute try | A (npx) |
-| Daily 24/7 | B + `pm2`/`launchd` daemon |
+| Daily 24/7 | B + `--install-daemon` |
 | Read source / modify | C (source) |
 | Team / production | D (Docker) |
 

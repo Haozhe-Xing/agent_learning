@@ -190,47 +190,37 @@ asyncio.run(async_stream_chat("解释一下什么是异步编程"))
 
 ## 错误处理：生产环境必备
 
+这里由应用负责重试，用 [SDK 的重试选项](https://github.com/openai/openai-python#retries)关掉内层重试。三次尝试包括首次请求。连续收到 429 时只等两次，分别等 1 秒、2 秒。400 表示应先检查请求，原样重发没有帮助。
+
 ```python
-from openai import OpenAI, RateLimitError, APIError, APITimeoutError
+from openai import OpenAI, APIStatusError, APIConnectionError, APITimeoutError
 import time
-import logging
 
-logger = logging.getLogger(__name__)
 
-def robust_chat(
-    message: str,
-    max_retries: int = 3,
-    retry_delay: float = 1.0
-) -> str:
-    """带重试机制的鲁棒调用"""
-    
-    for attempt in range(max_retries):
+def robust_chat(message, max_attempts=3, retry_delay=1.0, *, api=None, sleep=time.sleep):
+    if max_attempts < 1 or retry_delay < 0:
+        raise ValueError("Invalid retry policy")
+    api = (api or OpenAI()).with_options(max_retries=0)
+    for attempt in range(1, max_attempts + 1):
         try:
-            response = client.chat.completions.create(
-                model="gpt-4.1-mini",
-                messages=[{"role": "user", "content": message}],
-                timeout=30  # 30秒超时
-            )
+            response = api.chat.completions.create(
+                model="gpt-4.1-mini", timeout=30,
+                messages=[{"role": "user", "content": message}])
             return response.choices[0].message.content
-            
-        except RateLimitError as e:
-            # 触发速率限制，等待后重试
-            wait_time = retry_delay * (2 ** attempt)  # 指数退避
-            logger.warning(f"触发速率限制，{wait_time}秒后重试（第{attempt+1}次）")
-            time.sleep(wait_time)
-            
-        except APITimeoutError:
-            logger.warning(f"请求超时，重试中（第{attempt+1}次）")
-            time.sleep(retry_delay)
-            
-        except APIError as e:
-            if e.status_code >= 500:  # 服务器错误，可以重试
-                logger.error(f"API 服务器错误 {e.status_code}，重试中")
-                time.sleep(retry_delay)
-            else:  # 客户端错误（400等），不重试
+        except APITimeoutError as exc:
+            reason = "timeout"
+            cause = exc
+        except APIConnectionError as exc:
+            reason = "connection"
+            cause = exc
+        except APIStatusError as exc:
+            if exc.status_code != 429 and not 500 <= exc.status_code < 600:
                 raise
-    
-    raise RuntimeError(f"API 调用在 {max_retries} 次重试后仍然失败")
+            reason = f"HTTP {exc.status_code}"
+            cause = exc
+        if attempt == max_attempts:
+            raise RuntimeError(f"{reason} after {attempt} attempts") from cause
+        sleep(retry_delay * 2 ** (attempt - 1))
 
 # 使用示例
 try:

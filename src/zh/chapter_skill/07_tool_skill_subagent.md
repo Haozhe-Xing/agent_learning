@@ -2,7 +2,7 @@
 
 > 🎯 *"Tool 是手，Skill 是技能，Sub Agent 是团队成员——理解三者的关系，是设计好 Agent 架构的关键。"*
 
-在前面的章节中，我们分别学习了工具调用（第3章）、技能系统（第9章）和多 Agent 协作（第18章）。本节将它们放在一起，做一次**统一的对比和梳理**——帮你在实际开发中做出正确的架构选择。
+你已经学过工具调用和技能系统。本节先认识子代理，比较三者适合承担的任务。多个代理怎样分工协作，将在第 18 章展开。
 
 ![Tool · Skill · Sub Agent 三层能力抽象](../svg/chapter_skill_07_three_layers.svg)
 
@@ -190,7 +190,7 @@ class OverEngineeredSearchAgent:
 
 ```python
 # 反模式：一个"工具"里包含了太多逻辑
-def analyze_and_report(data_path, output_format, language, chart_type, ...):
+def analyze_and_report(data_path, output_format, language, chart_type):
     """这不是 Tool，应该是 Skill 或 Sub Agent！Tool 应该是单一职责的原子操作"""
     data = load(data_path)
     cleaned = clean_data(data)

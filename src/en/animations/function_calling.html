@@ -1010,7 +1010,7 @@ async function runDemo() {
   $('btnPlay').disabled = true;
 
   /* ── Step 1: Define Tools + Send Request ── */
-  setStep(1, 'Define Tools + Send Request',
+  setStep(1, 'Sketch · Define Tools + Send Request',
     'The app code packages the user message and tool definitions (JSON Schema) together and sends them to the LLM. The LLM understands each tool\'s purpose via the <code>description</code> field.');
 
   const msgUserInput = await addMsg(colUser, 'msg-user', '🗣️', 'User Input', 1, '#38bdf8',
@@ -1018,7 +1018,7 @@ async function runDemo() {
   await delay(400);
 
   const msgTools = await addMsg(colUser, 'msg-code', '📋', 'Tools Definition', null, null,
-    codeBlock(`[\n  {\n    "name": "get_weather",\n    "description": "Get real-time weather",\n    "strict": true,\n    "params": { "city": "string" }\n  },\n  {\n    "name": "send_email",\n    "description": "Send email (requires user confirmation)",\n    "strict": true,\n    "params": { "to": "str", "subject": "str" }\n  }\n]`));
+    codeBlock(`[\n  {\n    "name": "get_weather",\n    "description": "Get real-time weather",\n    "params": { "city": "string" }\n  },\n  {\n    "name": "send_email",\n    "description": "Send email (requires user confirmation)",\n    "params": { "to": "str", "subject": "str", "body": "str" }\n  }\n]`));
   await delay(600);
 
   // Arrow: User → LLM
@@ -1037,7 +1037,7 @@ async function runDemo() {
   await delay(500);
 
   const msgFuncCall1 = await addMsg(colLlm, 'msg-code', '📤', 'tool_calls Output', null, null,
-    codeBlock(`{\n  "name": "get_weather",\n  "arguments": {\n    "city": "Guangzhou"\n  }\n}`));
+    codeBlock(JSON.stringify({"id": "w1", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Guangzhou\"}"}}, null, 2)));
   await delay(600);
 
   // Arrow: LLM → Tool
@@ -1055,7 +1055,7 @@ async function runDemo() {
   await delay(700);
 
   const msgResult1 = await addMsg(colTool, 'msg-code', '✅', 'Returned Result', null, null,
-    codeBlock(`{\n  "city": "Guangzhou",\n  "temperature": "25°C",\n  "condition": "Light rain",\n  "humidity": "80%"\n}`));
+    codeBlock(JSON.stringify({"role": "tool", "tool_call_id": "w1", "content": "{\"city\": \"Guangzhou\", \"temperature\": \"25°C\", \"condition\": \"Light rain\", \"humidity\": \"80%\"}"}, null, 2)));
   await delay(600);
 
   // Arrow: Tool → LLM (result passback)
@@ -1072,7 +1072,7 @@ async function runDemo() {
   await delay(500);
 
   const msgFuncCall2 = await addMsg(colLlm, 'msg-code', '📤', 'tool_calls Output', null, null,
-    codeBlock(`{\n  "name": "send_email",\n  "arguments": {\n    "to": "xiaozhang@mail.com",\n    "subject": "Rain alert for Guangzhou",\n    "body": "Guangzhou today: Light rain, 25°C. Remember to bring an umbrella."\n  }\n}`));
+    codeBlock(JSON.stringify({"id": "m1", "type": "function", "function": {"name": "send_email", "arguments": "{\"to\": \"xiaozhang@example.com\", \"subject\": \"Rain alert for Guangzhou\", \"body\": \"Guangzhou today: Light rain, 25°C. Remember to bring an umbrella.\"}"}}, null, 2)));
   await delay(600);
 
   // Arrow: LLM → Tool (second time)
@@ -1082,11 +1082,11 @@ async function runDemo() {
 
   // Tool executes email
   await addMsg(colTool, 'msg-tool', '📧', 'Execute send_email(...)', 4, '#34d399',
-    'Sending email...', true);
+    'Confirmed in simulation. No email leaves this page.', true);
   await delay(600);
 
   const msgResult2 = await addMsg(colTool, 'msg-code', '✅', 'Returned Result', null, null,
-    codeBlock(`{\n  "status": "success",\n  "message_id": "MSG-12345"\n}`));
+    codeBlock(JSON.stringify({"role": "tool", "tool_call_id": "m1", "content": "{\"status\": \"success\", \"message_id\": \"MSG-12345\"}"}, null, 2)));
   await delay(600);
 
   // Arrow: Tool → LLM (second result)

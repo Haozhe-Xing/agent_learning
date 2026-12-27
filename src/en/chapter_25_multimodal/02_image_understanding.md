@@ -1,6 +1,6 @@
 # 25.2 Image Understanding and Generation
 
-> **Section Goal**: Master the techniques for analyzing images with GPT-4o and generating images with DALL-E, with a deep understanding of the capability boundaries and Prompt techniques for vision models.
+> **Section Goal**: Master the techniques for analyzing images with GPT-4o and generating images with GPT Image, with a deep understanding of the capability boundaries and Prompt techniques for vision models.
 
 ![Vision Model Capability Boundaries and Image Generation Techniques](../svg/chapter_25_multimodal_02_image.svg)
 
@@ -217,59 +217,43 @@ class VisionTool:
 
 ## Image Generation
 
-### Generating Images with DALL-E
+### Read the image data
+
+The older DALL·E endpoints have been [retired](https://developers.openai.com/api/docs/deprecations). In the [Images API](https://developers.openai.com/api/docs/guides/image-generation/), `b64_json` encodes the image itself as text. Generation returns a list of byte strings here. Editing one image returns one byte string. Check the PNG signature before saving the first result. A mask should match the input dimensions and use transparency to mark the region to edit.
 
 ```python
+import base64
+from contextlib import ExitStack
+
 class ImageGenerator:
-    """Image generation tool (based on DALL-E)"""
-    
-    def __init__(self):
-        self.client = OpenAI()
-    
-    def generate(
-        self,
-        prompt: str,
-        size: str = "1024x1024",
-        quality: str = "standard",
-        n: int = 1
-    ) -> list[str]:
-        """Generate images from a description"""
-        
-        response = self.client.images.generate(
-            model="dall-e-3",
-            prompt=prompt,
-            size=size,        # "1024x1024", "1792x1024", "1024x1792"
-            quality=quality,  # "standard" or "hd"
-            n=n
-        )
-        
-        return [img.url for img in response.data]
-    
-    def edit_image(
-        self,
-        image_path: str,
-        prompt: str,
-        mask_path: str = None
-    ) -> str:
-        """Edit an existing image"""
-        
-        with open(image_path, "rb") as f:
-            image_file = f.read()
-        
-        kwargs = {
-            "model": "dall-e-2",
-            "image": image_file,
-            "prompt": prompt,
-            "n": 1,
-            "size": "1024x1024"
-        }
-        
-        if mask_path:
-            with open(mask_path, "rb") as f:
-                kwargs["mask"] = f.read()
-        
-        response = self.client.images.edit(**kwargs)
-        return response.data[0].url
+    model = "gpt-image-2.5-sunburst"
+
+    def __init__(self, client):
+        self.client = client
+
+    @staticmethod
+    def decode(response) -> list[bytes]:
+        if not response.data:
+            raise ValueError("No images")
+        images = [base64.b64decode(item.b64_json, validate=True) for item in response.data]
+        if not all(image.startswith(b"\x89PNG\r\n\x1a\n") for image in images):
+            raise ValueError("Expected PNG")
+        return images
+
+    def generate(self, prompt, size="1024x1024", quality="auto", n=1) -> list[bytes]:
+        response = self.client.images.generate(model=self.model, prompt=prompt,
+                    size=size, quality=quality, n=n, output_format="png")
+        return self.decode(response)
+
+    def edit_image(self, image_path, prompt, mask_path=None) -> bytes:
+        with ExitStack() as files:
+            image = files.enter_context(open(image_path, "rb"))
+            extra = {}
+            if mask_path:
+                extra["mask"] = files.enter_context(open(mask_path, "rb"))
+            response = self.client.images.edit(model=self.model, image=image,
+                        prompt=prompt, output_format="png", **extra)
+        return self.decode(response)[0]
 ```
 
 ---
@@ -309,8 +293,8 @@ print(code)
 |---------|-----|-------------|
 | Image analysis | GPT-4o Vision | Understand image content, extract text |
 | Image comparison | GPT-4o Vision | Multiple image input, analyze similarities/differences |
-| Image generation | DALL-E 3 | Generate images from text descriptions |
-| Image editing | DALL-E 2 | Modify existing images |
+| Image generation | GPT Image | Generate images from text descriptions |
+| Image editing | GPT Image | Modify existing images |
 
 ---
 

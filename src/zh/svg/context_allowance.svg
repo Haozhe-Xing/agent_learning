@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-labelledby="title desc">
+<title id="title">同一个窗口，两种分配</title>
+<desc id="desc">700 + 200 + 124 = 700 + 144 + 180 = 1024</desc>
+<rect x="1" y="1" width="638" height="298" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<rect x="31" y="28" width="17" height="17" rx="4" fill="#2753c4" stroke="none" stroke-width="1.5"/>
+<text x="58" y="44" text-anchor="start" font-weight="600" font-size="20" fill="#142945">对话与指令</text>
+<rect x="229" y="28" width="17" height="17" rx="4" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<text x="256" y="44" text-anchor="start" font-weight="600" font-size="20" fill="#142945">笔记</text>
+<rect x="420" y="28" width="17" height="17" rx="4" fill="#057568" stroke="none" stroke-width="1.5"/>
+<text x="447" y="44" text-anchor="start" font-weight="600" font-size="20" fill="#142945">回答余量</text>
+<rect x="25" y="72" width="400.3" height="60" rx="8" fill="#2753c4" stroke="none" stroke-width="1.5"/>
+<text x="225.7" y="110" text-anchor="middle" font-weight="600" font-size="23" fill="#fff">700</text>
+<rect x="428.3" y="72" width="112.2" height="60" rx="8" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<text x="484.9" y="110" text-anchor="middle" font-weight="600" font-size="23" fill="#fff">200</text>
+<rect x="543.6" y="72" width="68.4" height="60" rx="8" fill="#057568" stroke="none" stroke-width="1.5"/>
+<text x="578.3" y="110" text-anchor="middle" font-weight="600" font-size="23" fill="#fff">124</text>
+<rect x="25" y="169" width="400.3" height="60" rx="8" fill="#2753c4" stroke="none" stroke-width="1.5"/>
+<text x="225.7" y="207" text-anchor="middle" font-weight="600" font-size="23" fill="#fff">700</text>
+<rect x="428.3" y="169" width="80.0" height="60" rx="8" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<text x="468.8" y="207" text-anchor="middle" font-weight="600" font-size="23" fill="#fff">144</text>
+<rect x="511.3" y="169" width="100.7" height="60" rx="8" fill="#057568" stroke="none" stroke-width="1.5"/>
+<text x="562.1" y="207" text-anchor="middle" font-weight="600" font-size="23" fill="#fff">180</text>
+<path d="M543 140l-33 20m3 -12l-3 12l13 1" stroke="#a74619" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<text x="320" y="272" text-anchor="middle" font-weight="600" font-size="21" fill="#142945">留出 180 个位置，笔记需少用 56 个。</text>
+</g>
+</svg>

@@ -26,13 +26,14 @@ GitHub 上 AutoGPT 的最早几次 commit 让人觉得（现在回看）几乎�
 
 ```python
 # AutoGPT 早期 main loop（简化复刻）
-while True:
-    response = llm(prompt=PROMPT_TEMPLATE.format(history=...))
-    action = parse(response)
-    if action.type == "finish":
-        return action.result
-    result = execute(action)
-    history.append((action, result))
+def run_agent(llm, parse, execute, prompt_template, history):
+    while True:
+        response = llm(prompt=prompt_template.format(history=history))
+        action = parse(response)
+        if action.type == "finish":
+            return action.result
+        result = execute(action)
+        history.append((action, result))
 ```
 
 但 2023 年 4 月那个时间点，**没人见过 Agent 自己执行 + 自己继续决策 + 试图长期跑下去** 的真实运行。

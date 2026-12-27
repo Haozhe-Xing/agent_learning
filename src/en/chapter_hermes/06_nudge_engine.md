@@ -1,6 +1,6 @@
 # 15.6 Nudge Engine & Cross-Session Learning
 
-> ☤ *"The smartest Agent isn't the fastest reactor — it's the one that proactively asks 'what did I learn?'"*
+This exercise continues the example in 15.4. The timer, thresholds and draft loader are our design choices. To stage skill writes through `skill_manage` in Hermes, enable `skills.write_approval`.
 
 ---
 

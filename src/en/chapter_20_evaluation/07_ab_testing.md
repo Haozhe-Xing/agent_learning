@@ -40,7 +40,6 @@ from dataclasses import dataclass, field
 from typing import Optional, Callable
 from enum import Enum
 
-from langchain_openai import ChatOpenAI
 from scipy import stats
 import numpy as np
 
@@ -101,6 +100,10 @@ class ABTestConfig:
 
 > ⚠️ **Honest note**: The `ABTestFramework` below is a **scaffold** — it is not tied to any specific Agent or fixed test set. To actually run it, you need to provide `agent_factory_a/b` (functions that produce real Agents) and a fixed `test_cases`. This book ships a **real, runnable** evaluation harness at `reference-agent/src/reference_agent/evaluation/harness.py` (based on a fixed JSONL task set, reproducible offline). We recommend implementing the A/B ideas here on top of that harness, rather than building another set of code that stays at the class-definition level.
 
+Run both variants on the same cases and subtract A from B. For tools, use Jaccard similarity, the size of the intersection divided by that of the union. An extra calculator call alongside the required search scores 1/2. Two empty sets score 1. Use `None` to request a text judgment instead. Report missing judgments and one-sided failures separately. Check for selection bias before interpreting complete pairs.
+
+The small example only demonstrates the flow. A two-sided paired t-test requires at least 30 complete pairs here and variation in the differences. Assume independent cases and an approximately normal sampling distribution of the mean difference. At 95% confidence, compare p with 0.05. A separate business rule requires a gain of at least 0.05 score units. Swapping A and B reverses the difference and preserves the two-sided p-value.
+
 ```python
 class ABTestFramework:
     """Agent A/B testing framework"""
@@ -119,6 +122,7 @@ class ABTestFramework:
         """
         self.agent_factory_a = agent_factory_a
         self.agent_factory_b = agent_factory_b
+        from langchain_openai import ChatOpenAI
         self.judge_llm = ChatOpenAI(model=judge_model, temperature=0)
 
     def run_test(
@@ -147,7 +151,8 @@ class ABTestFramework:
             results_b.append(run_b)
 
             # always evaluate both variants' outputs with the judge
-            self._judge_outputs(case, run_a, run_b)
+            if run_a.error is None and run_b.error is None:
+                self._judge_outputs(case, run_a, run_b)
 
         # statistical analysis
         analysis = self._analyze_results(results_a, results_b, config)
@@ -174,7 +179,7 @@ class ABTestFramework:
         start_time = time.time()
         try:
             agent = agent_factory()
-            result = agent.invoke(case.query)
+            result = agent.invoke(case.query) if hasattr(agent, "invoke") else agent(case.query)
 
             # extract result info
             output = ""
@@ -220,18 +225,14 @@ class ABTestFramework:
         """Evaluate both outputs using an LLM judge"""
 
         # check tool-call accuracy
-        if case.expected_tools:
-            run_a_tools = set(run_a.tools_called)
-            run_b_tools = set(run_b.tools_called)
+        if case.expected_tools is not None:
             expected = set(case.expected_tools)
+            for run in (run_a, run_b):
+                actual = set(run.tools_called)
+                union = actual | expected
+                run.judge_score = len(actual & expected) / len(union) if union else 1.0
+            return
 
-            # compute tool accuracy (Jaccard similarity)
-            if expected:
-                run_a.judge_score = len(run_a_tools & expected) / len(expected)
-                run_b.judge_score = len(run_b_tools & expected) / len(expected)
-                return
-
-        # evaluate output quality with an LLM judge
         prompt = f"""You are a professional AI output quality reviewer. Please evaluate the quality of the following two Agent answers.
 
 User question: {case.query}
@@ -250,112 +251,74 @@ Please score each answer from 0 to 10 and reply in JSON format:
     "reasoning": "brief explanation of the scoring"
 }}"""
 
-        response = self.judge_llm.invoke(prompt)
         try:
-            result = json.loads(response.content)
-            run_a.judge_score = result.get("score_a", 0) / 10.0
-            run_b.judge_score = result.get("score_b", 0) / 10.0
-        except json.JSONDecodeError:
-            run_a.judge_score = 0.5
-            run_b.judge_score = 0.5
+            result = json.loads(self.judge_llm.invoke(prompt).content)
+            scores = [result["score_a"], result["score_b"]]
+            if any(type(x) not in (int, float) or not 0 <= x <= 10 for x in scores):
+                raise ValueError("Invalid judge score")
+            run_a.judge_score, run_b.judge_score = (x / 10 for x in scores)
+        except Exception:
+            run_a.judge_score = run_b.judge_score = None
 
-    def _analyze_results(
-        self,
-        results_a: list[TestRun],
-        results_b: list[TestRun],
-        config: ABTestConfig
-    ) -> dict:
-        """Statistically analyze the test results"""
+    def _analyze_results(self, results_a, results_b, config):
+        pairs = list(zip(results_a, results_b, strict=True))
+        if any(a.test_case_id != b.test_case_id for a, b in pairs):
+            raise ValueError("Mismatched cases")
+        complete = [(a, b) for a, b in pairs if a.error is None and b.error is None]
+        scored = [(a, b) for a, b in complete
+                  if a.judge_score is not None and b.judge_score is not None]
 
-        # extract each metric's data
-        scores_a = [r.judge_score for r in results_a if r.judge_score is not None]
-        scores_b = [r.judge_score for r in results_b if r.judge_score is not None]
+        def compare(rows, key):
+            return self._compare_groups([getattr(a, key) for a, b in rows],
+                                        [getattr(b, key) for a, b in rows], config)
 
-        latencies_a = [r.latency for r in results_a if r.error is None]
-        latencies_b = [r.latency for r in results_b if r.error is None]
-
-        tokens_a = [r.tokens for r in results_a if r.error is None]
-        tokens_b = [r.tokens for r in results_b if r.error is None]
-
-        errors_a = sum(1 for r in results_a if r.error is not None)
-        errors_b = sum(1 for r in results_b if r.error is not None)
-
-        analysis = {
-            "quality": self._compare_groups(scores_a, scores_b, config),
-            "latency": self._compare_groups(latencies_a, latencies_b, config),
-            "token_usage": self._compare_groups(tokens_a, tokens_b, config),
-            "error_rates": {
-                "variant_a": errors_a / len(results_a) if results_a else 0,
-                "variant_b": errors_b / len(results_b) if results_b else 0,
-            },
-            "summary": {
-                "variant_a_avg_score": np.mean(scores_a) if scores_a else 0,
-                "variant_b_avg_score": np.mean(scores_b) if scores_b else 0,
-                "winner": self._determine_winner(scores_a, scores_b)
-            }
-        }
-
-        return analysis
-
-    def _compare_groups(
-        self,
-        group_a: list[float],
-        group_b: list[float],
-        config: ABTestConfig
-    ) -> dict:
-        """Compare the statistical significance of the two groups"""
-        if len(group_a) < 2 or len(group_b) < 2:
-            return {
-                "significant": False,
-                "p_value": None,
-                "note": "insufficient sample size"
-            }
-
-        # use Welch's t-test (does not assume equal variance)
-        t_stat, p_value = stats.ttest_ind(group_a, group_b, equal_var=False)
-
-        # Cohen's d effect size
-        pooled_std = np.sqrt(
-            (np.std(group_a, ddof=1)**2 + np.std(group_b, ddof=1)**2) / 2
-        )
-        cohens_d = (
-            (np.mean(group_a) - np.mean(group_b)) / pooled_std
-            if pooled_std > 0 else 0
-        )
-
-        alpha = 1 - config.confidence_level
-
+        quality = compare(scored, "judge_score")
+        n = len(pairs)
+        missing = len(complete) - len(scored)
         return {
-            "mean_a": float(np.mean(group_a)),
-            "mean_b": float(np.mean(group_b)),
-            "std_a": float(np.std(group_a, ddof=1)),
-            "std_b": float(np.std(group_b, ddof=1)),
-            "t_statistic": float(t_stat),
-            "p_value": float(p_value),
-            "significant": p_value < alpha,
-            "cohens_d": float(cohens_d),
-            "effect_size": (
-                "large" if abs(cohens_d) >= 0.8
-                else "medium" if abs(cohens_d) >= 0.5
-                else "small" if abs(cohens_d) >= 0.2
-                else "negligible"
-            )
+            "quality": quality,
+            "latency": compare(complete, "latency"),
+            "token_usage": compare(complete, "tokens"),
+            "error_rates": {
+                "variant_a": 1 - sum(a.error is None for a, b in pairs) / n if n else None,
+                "variant_b": 1 - sum(b.error is None for a, b in pairs) / n if n else None,
+            },
+            "one_sided_failures": [a.test_case_id for a, b in pairs
+                                   if (a.error is None) != (b.error is None)],
+            "judge_failures": missing,
+            "judge_failure_rate": missing / len(complete) if complete else None,
+            "summary": {
+                "variant_a_avg_score": quality["mean_a"],
+                "variant_b_avg_score": quality["mean_b"],
+                "winner": self._determine_winner(quality)
+            }
         }
+
+    def _compare_groups(self, group_a, group_b, config):
+        if len(group_a) != len(group_b):
+            raise ValueError("Unpaired scores")
+        n = len(group_a)
+        diff = np.asarray(group_b, dtype=float) - np.asarray(group_a, dtype=float)
+        out = dict(n=n, mean_a=float(np.mean(group_a)) if n else None,
+                   mean_b=float(np.mean(group_b)) if n else None,
+                   delta=float(np.mean(diff)) if n else None,
+                   p_value=None, significant=False, effect_size=None)
+        if n < max(2, config.min_sample_size):
+            return dict(out, note="insufficient pairs")
+        if np.allclose(diff, diff[0], rtol=0, atol=1e-12):
+            return dict(out, note="constant differences")
+        t, p = stats.ttest_rel(group_b, group_a, alternative="two-sided")
+        return dict(out, t_statistic=float(t), p_value=float(p),
+                    significant=bool(p < 1 - config.confidence_level),
+                    effect_size=float(diff.mean() / diff.std(ddof=1)))
 
     @staticmethod
-    def _determine_winner(
-        scores_a: list[float],
-        scores_b: list[float]
-    ) -> str:
-        """Determine the winning variant"""
-        if not scores_a or not scores_b:
+    def _determine_winner(quality, min_gain=0.05):
+        if not quality["significant"]:
             return "undetermined"
-        avg_a = np.mean(scores_a)
-        avg_b = np.mean(scores_b)
-        diff = abs(avg_a - avg_b)
-        if diff < 0.05:
-            return "tie (no significant difference)"
-        return "A" if avg_a > avg_b else "B"
+        if abs(quality["delta"]) < min_gain:
+            return "below practical threshold"
+        return "B" if quality["delta"] > 0 else "A"
 ```
 
 ### Example: Comparing Two Prompt Variants
@@ -455,8 +418,8 @@ framework = ABTestFramework(
 result = framework.run_test(test_cases, config)
 
 # output results
-print(f"Variant A average score: {result['analysis']['summary']['variant_a_avg_score']:.2f}")
-print(f"Variant B average score: {result['analysis']['summary']['variant_b_avg_score']:.2f}")
+print(f"Variant A average score: {result['analysis']['summary']['variant_a_avg_score']}")
+print(f"Variant B average score: {result['analysis']['summary']['variant_b_avg_score']}")
 print(f"Winner: {result['analysis']['summary']['winner']}")
 print(f"Quality difference significant: {result['analysis']['quality']['significant']}")
 print(f"Effect size: {result['analysis']['quality']['effect_size']}")
@@ -496,6 +459,8 @@ The core goal of regression testing: **make sure new changes don't break already
 > ⚠️ **Honest note**: `RegressionTestSuite` is also a **scaffold** — it defines the interfaces for "register a case / save a baseline / compare for regression", but the `expected_*` checks inside `register_test` and the semantic-similarity comparison require you to wire up a real Agent and a judgment backend to actually work. This book's `reference-agent/src/reference_agent/evaluation/harness.py` already provides a lighter, immediately `pytest`-reproducible judgment implementation (exact numeric scoring with `expected_number`), which you can use as a starting point for extending semantic/snapshot judging.
 
 ```python
+from langchain_openai import ChatOpenAI
+
 class RegressionTestSuite:
     """Agent regression test suite"""
 
@@ -861,8 +826,11 @@ class QualityGate:
         if ab_test_results:
             analysis = ab_test_results.get("analysis", {})
             quality = analysis.get("quality", {})
-            score_a = quality.get("mean_a", 0)
-            score_b = quality.get("mean_b", 0)
+            if quality.get("p_value") is None or analysis.get("judge_failures") or analysis.get("one_sided_failures"):
+                checks.append(dict(name="Paired evidence", value=quality.get("n", 0),
+                                   threshold=None, passed=False, message="Review incomplete pairs or test"))
+            score_a = quality.get("mean_a") or 0
+            score_b = quality.get("mean_b") or 0
 
             # B is the new version, A is the baseline
             regression = max(0, score_a - score_b)
@@ -883,7 +851,7 @@ class QualityGate:
             latency = analysis.get("latency", {})
             lat_a = latency.get("mean_a", 0)
             lat_b = latency.get("mean_b", 0)
-            if lat_a > 0:
+            if lat_a is not None and lat_a > 0:
                 latency_increase = (lat_b - lat_a) / lat_a
                 checks.append({
                     "name": "Latency increase ratio",
@@ -1012,8 +980,8 @@ Code change → CI/CD triggered
 | Concept | Description |
 |---------|-------------|
 | A/B testing | Compare two Agent variants on the same test set and test difference significance statistically |
-| Statistical significance | Use Welch's t-test to judge whether the difference is caused by random fluctuation |
-| Effect size | Cohen's d measures the practical meaning of the difference (small/medium/large) |
+| Statistical significance | Test within-case differences with a two-sided paired t-test |
+| Effect size | Divide the mean difference by its sample standard deviation. Check practical gain on the original scale. |
 | Regression testing | Ensure changes don't break existing capabilities; 4 strategies: snapshot / behavior / semantic / boundary |
 | Quality gate | Automated check in CI/CD that blocks the merge if it fails |
 | CI/CD integration | GitHub Actions runs evaluation automatically; results become a PR merge condition |

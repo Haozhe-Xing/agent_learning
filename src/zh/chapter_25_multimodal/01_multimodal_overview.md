@@ -54,7 +54,7 @@ MULTIMODAL_USE_CASES = {
 
 | 模型 | 文本理解 | 图像理解 | 图像生成 | 语音 |
 |------|---------|---------|---------|------|
-| GPT-4.1 | ✅ | ✅ | ✅（DALL-E） | ✅ |
+| GPT-4.1 | ✅ | ✅ | 另接 GPT Image 工具 | ✅ |
 | Claude 4 | ✅ | ✅ | ❌ | ❌ |
 | Gemini 3.1 Pro | ✅ | ✅ | ✅ | ✅ |
 | 通义千问 | ✅ | ✅ | ✅ | ✅ |
@@ -231,14 +231,16 @@ def analyze_image_tool(image_url: str, question: str = "描述图片内容") -> 
 
 @tool
 def generate_image_tool(prompt: str) -> str:
-    """根据文字描述生成图片。返回生成的图片URL。"""
+    """Generate a PNG and return the name of a new local file."""
+    import base64
+    from tempfile import NamedTemporaryFile
     response = client.images.generate(
-        model="dall-e-3",
-        prompt=prompt,
-        size="1024x1024",
-        n=1
+        model="gpt-image-2.5-sunburst", prompt=prompt, size="1024x1024", n=1
     )
-    return f"图片已生成：{response.data[0].url}"
+    data = base64.b64decode(response.data[0].b64_json, validate=True)
+    with NamedTemporaryFile(suffix=".png", delete=False) as image:
+        image.write(data)
+        return image.name
 
 @tool
 def transcribe_audio_tool(audio_path: str) -> str:

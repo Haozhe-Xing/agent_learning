@@ -1,37 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="520" height="320" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
-  </defs>
-  <rect width="520" height="320" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Naive RAG vs Agentic RAG</text>
-
-  <!-- Naive RAG -->
-  <rect x="16" y="46" width="488" height="44" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="30" y="64" font-size="11" font-weight="bold" fill="#b91c1c">Naive RAG (Fixed Pipeline)</text>
-  <text x="30" y="80" font-size="11" fill="#ef4444">Question → [Retrieve Top-K] → [Assemble Prompt] → [Generate] → Answer</text>
-
-  <!-- Agentic RAG -->
-  <rect x="16" y="102" width="488" height="202" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="260" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Agentic RAG (Thinking Detective)</text>
-
-  <rect x="160" y="128" width="200" height="24" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="260" y="145" text-anchor="middle" font-size="11" fill="#166534">Question</text>
-  <line x1="260" y1="152" x2="260" y2="164" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="80" y="166" width="360" height="24" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="260" y="183" text-anchor="middle" font-size="10" fill="#166534">"Do I need to search docs? Or do I already know the answer?"</text>
-  <line x1="260" y1="190" x2="260" y2="202" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="80" y="204" width="360" height="24" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="260" y="221" text-anchor="middle" font-size="10" fill="#166534">"What keywords to search? Is the original question good or needs rewriting?"</text>
-  <line x1="260" y1="228" x2="260" y2="240" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="80" y="242" width="360" height="24" rx="6" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
-  <text x="260" y="259" text-anchor="middle" font-size="10" fill="#a16207">Retrieve → "Is what I found enough to answer?" → If not, search from a different angle</text>
-  <line x1="260" y1="266" x2="260" y2="278" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="80" y="280" width="360" height="24" rx="6" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="260" y="297" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Final Answer (with citations, factually grounded)</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 382" width="660" height="382" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Do we need another search?</title><desc id="desc">The first search finds A and B. A narrower query finds C. Stop after three unanswered searches.</desc>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
+<rect width="660" height="382" rx="16" fill="#f4f7fb"/>
+<g font-family="system-ui, Arial, sans-serif">
+<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">Do we need another search?</text>
+<rect x="24" y="66" width="277" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="162.5" y="97" text-anchor="middle" fill="#954b12" font-size="19" font-weight="700">First search · A and B</text>
+<text x="162.5" y="126" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">No exam hours for Main</text>
+<rect x="359" y="66" width="277" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="497.5" y="97" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">Second search · C</text>
+<text x="497.5" y="126" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Add the branch to the query</text>
+<path d="M301 107 H350" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
+<text x="29" y="192" text-anchor="start" fill="#264c9f" font-size="19" font-weight="700">Check all the evidence after each search</text>
+<rect x="24" y="209" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="42" y="237" text-anchor="start" fill="#00695e" font-size="17" font-weight="700">Supported</text>
+<text x="205" y="237" text-anchor="start" fill="#173453" font-size="17" font-weight="500">C confirms that Main closes at 21:00.</text>
+<rect x="24" y="263" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="42" y="291" text-anchor="start" fill="#954b12" font-size="17" font-weight="700">Conflict</text>
+<text x="205" y="291" text-anchor="start" fill="#173453" font-size="17" font-weight="500">Stop and look for a correction.</text>
+<rect x="24" y="317" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="42" y="345" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">Missing</text>
+<text x="205" y="345" text-anchor="start" fill="#173453" font-size="17" font-weight="500">Try again. Stop after three searches.</text>
+</g></svg>

@@ -20,21 +20,36 @@ Character limits vary 30× — OpenClaw handles this with **auto-chunking** (spl
 
 ## Group Chat & DM Policies
 
-| Group policy | Meaning | Risk |
-|--------------|---------|------|
-| `open` | respond to all messages | high (spam) |
-| `mention_only` | respond only when `@`-mentioned | medium (recommended) |
-| `closed` | never speak in groups | low |
+For the Compose deployment in 14.2, run `docker compose run --rm openclaw-cli channels login` and follow the WhatsApp QR instructions. For a dedicated test number, merge this [WhatsApp example](https://docs.openclaw.ai/channels/whatsapp) into `~/.openclaw/openclaw.json`. The number is a placeholder. QR linking establishes the session. Access rules decide who may use it.
 
-| DM policy | Meaning |
-|-----------|---------|
-| `open` | respond to any number | risky |
-| `contacts` | only contacts | recommended |
-| `closed` | no response | |
+```json
+{
+  "channels": {
+    "whatsapp": {
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "+12025550123"
+      ],
+      "groupPolicy": "disabled"
+    }
+  }
+}
+```
+
+Group admission (`groupPolicy`) can be `disabled`, `allowlist` or `open`. A separate `requireMention` rule controls when to respond in admitted groups. A mention cannot reopen a disabled group.
+
+| dmPolicy | Who may send direct messages | Use case |
+|---|---|---|
+| `pairing` | Senders approved through pairing | Review each new contact |
+| `allowlist` | Numbers listed in `allowFrom` | Small trial |
+| `open` | Anyone, with an explicit wildcard | Public inbox, higher risk |
+| `disabled` | Nobody | Pause direct messages |
 
 ---
 
 ## Cross-Channel Identity
+
+**Design sketch for a custom application. Keep this YAML out of the OpenClaw JSON5 file.**
 
 ```yaml
 session:
@@ -52,16 +67,18 @@ When enabled, the same human's WhatsApp/Telegram/Signal conversations merge into
 
 WhatsApp uses QR linking (not a token), which means:
 
-1. Session must be persisted (Docker `-v`), or re-scan after restart;
-2. A watchdog process handles reconnection;
-3. `rate_limit` prevents ban (don't bind your main number).
+1. Persist session data so you can recreate the container without losing the pairing.
+2. Your application can monitor the connection and back off between retries.
+3. Rate limits can reduce bursts, but platform restrictions still apply. Use a test number.
+
+**Design sketch for a custom application. Keep this YAML out of the OpenClaw JSON5 file.**
 
 ```yaml
 channels:
   whatsapp:
-    phone: "+15550100"          # a spare number
-    dm_policy: contacts
-    group_policy: mention_only
+    phone: "+12025550100"          # a spare number
+    test_senders: ["+12025550123"]
+    accept_groups: false
     rate_limit: "3/m"
   watchdog:
     enabled: true
@@ -83,8 +100,8 @@ channels:
 | Topic | Key point |
 |-------|-----------|
 | Channels | 5 platforms (WhatsApp/Telegram/Discord/Slack/Signal) |
-| Group policy | open / mention_only / closed (recommend mention_only) |
-| DM policy | open / contacts / closed (recommend contacts) |
+| Group policy | Check admission and mentions separately |
+| DM policy | Use allowlist with allowFrom for a trial |
 | Cross-channel | `cross_channel_identity: true` merges one human's sessions |
 | Auto-chunking | split replies per platform limit |
 

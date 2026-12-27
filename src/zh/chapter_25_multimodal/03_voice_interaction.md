@@ -25,7 +25,7 @@
 
 **模式二：全链路流式（Streaming Pipeline）**
 
-语音识别边听边转、LLM 边想边输出、TTS 边合成边播放，三个环节并行流水线执行。延迟可降至 1-2 秒，但实现复杂度高。OpenAI 的 Realtime API 采用此模式。
+语音识别边听边转、LLM 边想边输出、TTS 边合成边播放，三个环节并行流水线执行。延迟可降至 1-2 秒，但实现复杂度高。下文还会介绍另一种选择，让语音模型直接接收和输出音频流。
 
 ---
 
@@ -187,7 +187,7 @@ class VoiceConversation:
 
 ## OpenAI Realtime API：低延迟语音交互
 
-2024 年底，OpenAI 推出了 Realtime API <sup>[1]</sup>，支持音频直接输入/输出（Audio-in, Audio-out），跳过了传统的 STT → LLM → TTS 三段式流程，将端到端延迟降低到亚秒级。
+2024 年底，OpenAI 推出了 Realtime API <sup>[1]</sup>，支持音频直接输入/输出（Audio-in, Audio-out），跳过了传统的 STT → LLM → TTS 三段式流程。实际延迟还取决于网络、停顿判断和模型响应时间。
 
 ### 核心特点
 
@@ -196,84 +196,67 @@ class VoiceConversation:
 - **函数调用（Function Calling）**：即使在语音模式下，Agent 也可以调用外部工具
 - **语音活动检测（VAD）**：内置端点检测，自动判断用户是否说完
 
-### 基础连接示例
+### 先离线读一条语音事件
+
+[旧预览接口已经停用](https://developers.openai.com/api/docs/deprecations)。新版 [WebSocket 接口](https://developers.openai.com/api/docs/guides/realtime-websocket)在 `session.audio` 下设置音频格式。下面只演示连接与[接收事件](https://developers.openai.com/api/docs/guides/realtime-conversations/)。最后两行不联网，可以直接试。`AAA=` 解码后是两个零字节，也就是一个静音的 16 位 PCM 样本。
 
 ```python
-import asyncio
-import websockets
-import json
 import base64
+import json
 
 class RealtimeVoiceAgent:
-    """基于 OpenAI Realtime API 的语音 Agent"""
-    
-    REALTIME_URL = "wss://api.openai.com/v1/realtime?model=gpt-4o-realtime-preview"
-    
-    def __init__(self, api_key: str, instructions: str = "你是一个友好的语音助手"):
-        self.api_key = api_key
+    url = "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1"
+
+    def __init__(self, instructions):
         self.instructions = instructions
-    
-    async def connect(self):
-        """建立 WebSocket 连接"""
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "OpenAI-Beta": "realtime=v1"
-        }
-        
-        async with websockets.connect(
-            self.REALTIME_URL, 
-            additional_headers=headers
-        ) as ws:
-            # 配置会话
-            await ws.send(json.dumps({
-                "type": "session.update",
-                "session": {
-                    "instructions": self.instructions,
-                    "voice": "nova",
-                    "input_audio_format": "pcm16",
-                    "output_audio_format": "pcm16",
-                    "turn_detection": {
-                        "type": "server_vad",  # 服务端语音活动检测
-                        "threshold": 0.5,
-                        "silence_duration_ms": 500
-                    }
-                }
-            }))
-            
-            # 事件处理循环
-            async for message in ws:
-                event = json.loads(message)
-                await self._handle_event(event)
-    
-    async def _handle_event(self, event: dict):
-        """处理服务端事件"""
-        event_type = event.get("type", "")
-        
-        if event_type == "response.audio.delta":
-            # 收到音频片段，可以立即播放
-            audio_chunk = base64.b64decode(event["delta"])
-            await self._play_audio(audio_chunk)
-        
-        elif event_type == "response.text.delta":
-            # 收到文本片段（调试用）
-            print(event["delta"], end="", flush=True)
-        
-        elif event_type == "response.function_call_arguments.done":
-            # Agent 请求调用工具
-            await self._handle_tool_call(event)
-    
-    async def _play_audio(self, chunk: bytes):
-        """播放音频片段（需要集成音频播放库）"""
-        # 实际实现中使用 pyaudio 或 sounddevice
-        pass
-    
-    async def _handle_tool_call(self, event: dict):
-        """处理工具调用"""
-        # 与文本模式的 Function Calling 逻辑一致
-        pass
+
+    def settings(self):
+        return {"type": "session.update", "session": {
+            "type": "realtime", "instructions": self.instructions,
+            "output_modalities": ["audio"],
+            "audio": {
+                "input": {
+                    "format": {"type": "audio/pcm", "rate": 24000},
+                    "turn_detection": {"type": "server_vad", "threshold": 0.5,
+                                       "silence_duration_ms": 500}
+                },
+                "output": {"format": {"type": "audio/pcm", "rate": 24000}}
+            }
+        }}
+
+    @staticmethod
+    def parse(event):
+        kind = event["type"]
+        if kind == "response.output_audio.delta":
+            return "audio", base64.b64decode(event["delta"], validate=True)
+        if kind == "response.output_audio_transcript.done":
+            return "transcript", event["transcript"]
+        if kind == "response.function_call_arguments.done":
+            return "review", (event["call_id"], event["name"], event["arguments"])
+        if kind == "error":
+            raise RuntimeError(event["error"]["message"])
+        return None
+
+    async def events(self, ws):
+        await ws.send(json.dumps(self.settings()))
+        async for message in ws:
+            item = self.parse(json.loads(message))
+            if item is not None:
+                yield item
+
+    async def connect(self, api_key):
+        from websockets.asyncio.client import connect
+        headers = {"Authorization": f"Bearer {api_key}"}
+        async with connect(self.url, additional_headers=headers) as ws:
+            async for item in self.events(ws):
+                yield item
+
+agent = RealtimeVoiceAgent("Give a short reply.")
+assert agent.parse({"type": "response.output_audio.delta",
+                    "delta": "AAA="}) == ("audio", bytes(2))
 ```
 
-> 💡 **选型建议**：如果你的 Agent 需要"像打电话一样"的实时语音交互（如客服机器人、语音助手），Realtime API 是目前体验最好的选择。如果只是偶尔需要语音输入/输出（如语音备忘录），传统的 STT + TTS 方案更简单可控。
+`connect` 是可选的服务端适配器，需要支持 `websockets.asyncio` 的客户端库。真正通话时，还需并行发送输入音频块，并把收到的音频按顺序送到播放器。转写完成事件含文本，不能用它替代音频块。工具事件只交给审核流程，本例不执行工具。偶尔录制语音备忘时，前面的分段方案更容易逐步调试。
 
 ---
 

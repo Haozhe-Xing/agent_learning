@@ -36,7 +36,7 @@ Approximately **120–150 minutes** (including hands-on exercises)
 
 ## 💡 Prerequisites
 
-- Completed Chapter 13 LangChain fundamentals
+- Completed Chapter 12 LangChain fundamentals
 - Basic understanding of directed graphs (nodes and edges)
 - Basic Python async programming (`async/await`)
 
@@ -45,7 +45,7 @@ Approximately **120–150 minutes** (including hands-on exercises)
 > **Prerequisites**: [Chapter 12 LangChain](../chapter_langchain/README.md)
 >
 > **Recommended Next**:
-> - 👉 [Chapter 16 Multi-Agent Collaboration](../chapter_18_multi_agent/README.md) — build multi-Agent systems with LangGraph
+> - 👉 [Chapter 18 Multi-Agent Collaboration](../chapter_18_multi_agent/README.md) — build multi-Agent systems with LangGraph
 > - 👉 [Chapters 21–23 Capstone Projects](../chapter_23_coding_agent/README.md) — apply LangGraph comprehensively in hands-on projects
 
 ---

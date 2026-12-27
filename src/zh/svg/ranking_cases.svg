@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 196" font-family="Arial,sans-serif" text-anchor="middle" font-size="17">
+<rect width="640" height="48" y="0" fill="#254864" rx="5"/>
+<text x="92" y="31" fill="white">输入顺序</text>
+<text x="242" y="31" fill="white">正确首项</text>
+<text x="376" y="31" fill="white">只看标签</text>
+<text x="539" y="31" fill="white">先分数，再标签</text>
+<rect width="640" height="48" y="49" fill="#f5f8fb" rx="5"/>
+<text x="92" y="80" fill="#1f344a">alpha 2, zeta 5</text>
+<text x="242" y="80" fill="#1f344a">zeta</text>
+<text x="376" y="80" fill="#93311f">alpha ×</text>
+<text x="539" y="80" fill="#116047">zeta ✓</text>
+<rect width="640" height="48" y="98" fill="#e7f1fa" rx="5"/>
+<text x="92" y="129" fill="#1f344a">zeta 5, alpha 5</text>
+<text x="242" y="129" fill="#1f344a">alpha</text>
+<text x="376" y="129" fill="#116047">alpha ✓</text>
+<text x="539" y="129" fill="#116047">alpha ✓</text>
+<rect width="640" height="48" y="147" fill="#f5f8fb" rx="5"/>
+<text x="92" y="178" fill="#1f344a">alpha 5, zeta 5</text>
+<text x="242" y="178" fill="#1f344a">alpha</text>
+<text x="376" y="178" fill="#116047">alpha ✓</text>
+<text x="539" y="178" fill="#116047">alpha ✓</text>
+</svg>

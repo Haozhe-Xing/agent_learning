@@ -1,25 +1,20 @@
 # 10.5 GRPO/GSPO: Group Relative Policy Optimization and Reward Function Design
 
-In [10.3 PPO: Proximal Policy Optimization](./03_ppo.md) and [10.4 DPO: Direct Preference Optimization](./04_dpo.md), we introduced the PPO and DPO policy optimization algorithms respectively. PPO requires an additional Critic model (large memory footprint), while DPO is simple but completely offline (it cannot explore new strategies).
+A model tries the same math problem eight times. Five answers earn 1 point each and three earn 0. If we measure each score relative to the group average, how many answers will have a positive score? Make a prediction before doing the arithmetic.
 
-**GRPO (Group Relative Policy Optimization)** [1] is an algorithm tailor-made by the DeepSeek team for large-model RL training. It replaces the Critic model with **within-group sampling comparison**, dramatically reducing resource consumption while retaining online exploration capability. **GSPO (Group Sequence Policy Optimization)** [10] is Alibaba's Qwen team's improvement on top of GRPO: by raising the optimization granularity from the token level to the sequence level, it solves the training stability problems of large-scale models (especially MoE architectures). This section also introduces the core driving force behind both algorithms — **reward function design** — because the reward function defines "what counts as good Agent behavior" and therefore directly determines training effectiveness.
+### 3.1 One question, one comparison group
 
----
+[The DPO example](./04_dpo.md) trains on existing preference pairs. Here the model generates fresh responses for scoring. In [a typical PPO setup](./03_ppo.md), a critic estimates the return from the current state. **Group Relative Policy Optimization (GRPO)** uses the mean reward of several answers to the same question as its baseline. This saves the work of fitting a separate critic and requires several samples per question.
 
-### 3.1 GRPO's Core Insight
+| Comparison | PPO with a critic | GRPO in this example |
+|---|---|---|
+| Baseline | Predicted return given the prefix | Mean reward for this question |
+| Source of uncertainty | Value prediction error | A noisy mean from a small group |
+| Resource costs | Training the critic | Generating, scoring and processing multiple responses |
 
-GRPO [1] is an algorithm tailor-made by the DeepSeek team for large-model RL training. Its core insight is:
+Peak memory depends on parameter sharing, optimizer state, sequence length and batch size. Compare measured peaks with the other settings held fixed. Later we'll compare token-level ratios with a single ratio per sequence (GSPO).
 
-> **PPO's Critic model is essentially just providing a "baseline" to reduce the variance of advantage estimation. For language models, there is a simpler way to obtain a baseline — sample multiple responses to the same question and use the within-group mean as the baseline.**
-
-This insight brings enormous practical value:
-
-| Dimension | PPO | GRPO | Improvement |
-|-----------|-----|------|-------------|
-| **Number of models** | Policy + Critic + Reference | Policy + Reference | **One fewer Critic** |
-| **Memory requirement** | ≈ 3× model size | ≈ 1.5× model size | **~50% savings** |
-| **Training stability** | Critic errors propagate to the Policy | No Critic error propagation | **More stable** |
-| **Hyperparameters** | Many (GAE λ, Critic lr, ...) | Few (clip ε, KL β, G) | **Easier to tune** |
+We use the outcome supervision variant in [DeepSeekMath, Section 4.1](https://arxiv.org/html/2402.03300v1#S4.SS1). Every token in one response receives the same advantage.
 
 ### 3.2 Within-Group Sampling and Normalization: Replacing the Critic with "Group Comparison"
 
@@ -45,57 +40,38 @@ Term-by-term interpretation:
 - $\hat{A}_i > 0$: the $i$-th response is better than the within-group average → it should be **reinforced**
 - $\hat{A}_i < 0$: the $i$-th response is worse than the within-group average → it should be **suppressed**
 
-**Statistical properties of normalization**:
+**Start with the mean.** The eight scores average $5/8=0.625$. We treat the eight scores as the whole group and divide by $G$ when computing the variance. The standard deviation is $\sqrt{15}/8\approx 0.4841$.
 
-1. **Zero mean**: $\sum_i \hat{A}_i \approx 0$ — half of the responses are reinforced, half are suppressed (relative comparison)
-2. **Unit variance**: $\text{Var}(\hat{A}_i) \approx 1$ — gradient magnitude is unaffected by the reward scale
+| Reward | Count | Reward minus mean | Advantage (rounded) |
+|---|---:|---:|---:|
+| 1 | 5 | +0.375 | +0.775 |
+| 0 | 3 | −0.625 | −1.291 |
 
-**Why can the within-group mean replace the Critic?** The core argument:
-- The Critic's role = provide a baseline → convert absolute rewards into relative advantages → reduce gradient variance
-- The within-group mean likewise provides a baseline → likewise converts absolute rewards into relative advantages → likewise reduces gradient variance
-- **Difference**: the Critic is a parameterized function approximator (it needs training and may carry estimation error); the within-group mean is a non-parametric statistic (no training needed, but it depends on sampling quality)
-- **Cost**: GRPO must sample $G$ responses per question (higher sampling cost), whereas PPO only needs 1
+Five advantages are positive and three are negative. The **deviations balance in total** because $5\times 0.375-3\times 0.625=0$. Zero mean allows unequal counts. Rounding each advantage before adding them introduces a small discrepancy.
+
+If all eight answers earn 1 point, every advantage is zero. Other groups and the KL term can still affect the update. The variance of the advantages is $(\sigma_r/(\sigma_r+\epsilon))^2$, close to 1 only when the standard deviation is large compared with the stabilizer.
 
 ```python
 import numpy as np
 
 def compute_grpo_advantages(rewards: list[float], eps: float = 1e-8) -> list[float]:
-    """
-    Compute GRPO within-group normalized advantages
-    
-    Args:
-        rewards: reward values of the G responses to the same question [r₁, r₂, ..., r_G]
-        eps: numerical stability constant
-    
-    Returns:
-        list of normalized advantage values [Â₁, Â₂, ..., Â_G]
-    
-    Properties:
-        - Σ Â_i ≈ 0 (zero mean)
-        - Var(Â_i) ≈ 1 (unit variance)
-    """
-    rewards = np.array(rewards, dtype=np.float64)
-    mu = rewards.mean()
-    sigma = rewards.std()
-    
-    if sigma < eps:
-        # All responses have the same reward → good and bad cannot be told apart → advantage is zero
-        return [0.0] * len(rewards)
-    
-    advantages = (rewards - mu) / (sigma + eps)
-    return advantages.tolist()
+    scores = np.asarray(rewards, dtype=float)
+    if scores.ndim != 1 or not scores.size or not np.isfinite(scores).all():
+        raise ValueError("Expected a nonempty vector of finite rewards")
+    if not np.isfinite(eps) or eps <= 0:
+        raise ValueError("eps must be positive and finite")
+    if np.all(scores == scores[0]):
+        return [0.0] * len(scores)
+    return ((scores - scores.mean()) / (scores.std(ddof=0) + eps)).tolist()
 
 
-# ── Example ──────────────────────────────────────────────────────────
-# Same math problem, the model generates 8 responses: 5 correct, 3 wrong
-rewards = [1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0]
+rewards = [1, 0, 1, 1, 0, 1, 0, 1]
 advantages = compute_grpo_advantages(rewards)
-
-print("Rewards:    ", rewards)
-print("Advantages: ", [f"{a:+.3f}" for a in advantages])
-# Correct answers (r=1.0) → advantage ≈ +0.667 → reinforce these reasoning paths
-# Wrong answers (r=0.0)   → advantage ≈ -1.333 → suppress these reasoning paths
-# Note: |negative advantage| > |positive advantage|; wrong answers are suppressed more strongly
+print([f"{a:+.3f}" for a in advantages])
+# +0.775, -1.291, +0.775, +0.775, -1.291, +0.775, -1.291, +0.775
+assert sum(a > 0 for a in advantages) == 5
+assert abs(sum(advantages)) < 1e-10
+assert compute_grpo_advantages([1] * 8) == [0.0] * 8
 ```
 
 ### 3.3 GRPO's Complete Objective Function
@@ -105,11 +81,10 @@ GRPO's optimization objective combines PPO's Clip mechanism with a KL divergence
 $$\mathcal{L}_{GRPO}(\theta) = -\frac{1}{G} \sum_{i=1}^{G} \frac{1}{|y_i|} \sum_{t=1}^{|y_i|} \left[ \min\left( \rho_{i,t} \hat{A}_i,\ \text{clip}\left(\rho_{i,t}, 1-\epsilon, 1+\epsilon \right) \hat{A}_i \right) - \beta \cdot \mathbb{D}_{KL}\left[\pi_\theta \| \pi_{ref}\right] \right]$$
 
 Term-by-term interpretation:
-
-- $\frac{1}{G} \sum_{i=1}^{G}$: average over the $G$ responses — every response contributes equally to the gradient
+- Average over tokens in each response, then over the $G$ responses. Each response gets the same outer weight, though its gradient can have a different magnitude.
 - $\frac{1}{|y_i|} \sum_{t=1}^{|y_i|}$: average over the tokens of the $i$-th response — prevents long responses from dominating the gradient (length normalization)
-- $\rho_{i,t} = \frac{\pi_\theta(y_{i,t} | x, y_{i,<t})}{\pi_{\theta_{old}}(y_{i,t} | x, y_{i,<t})}$: the importance sampling ratio of the $t$-th token of the $i$-th response
-- $\min(\rho_{i,t} \hat{A}_i, \text{clip}(\rho_{i,t}, ...) \hat{A}_i)$: the PPO Clip policy loss — inherited from PPO, prevents any single update step from being too large
+- Here $\epsilon$ is the clip width. Set it separately from the small constant used to avoid division by zero. With width 0.2, advantage 1 and ratio 1.5, the objective uses $\min(1.5,1.2)=1.2$. The ratio itself remains 1.5. With advantage −1, the minimum becomes $\min(-1.5,-1.2)=-1.5$.
+- The KL penalty measures drift from the reference policy. Its coefficient $\beta$ sets the strength of the penalty. See [Appendix E](../appendix/kl_divergence.md).
 - $\beta \cdot \mathbb{D}_{KL}[\pi_\theta \| \pi_{ref}]$: the KL divergence penalty — prevents the policy from drifting too far from the SFT model, avoiding reward hacking and language degeneration. For a detailed explanation of KL divergence, see [Appendix E: KL Divergence Explained](../appendix/kl_divergence.md)
 
 ### 3.4 GRPO Training Architecture and Workflow
@@ -118,9 +93,7 @@ Term-by-term interpretation:
 
 ![GRPO Single Training Iteration Workflow](../svg/chapter_agentic_rl_03_grpo_iteration.svg)
 
-> 🎬 **Interactive animation**: Get hands-on with the core GRPO process — G=8 within-group sampling, reward scoring, normalized advantage computation, and probability distribution updates — and build an intuition for the elegant idea of "replacing the Critic with group comparison."
->
-> <a href="../animations/grpo_sampling.html" target="_blank" style="display:inline-block;padding:8px 16px;background:#E91E63;color:white;border-radius:6px;text-decoration:none;font-weight:bold;">▶ Open the GRPO Within-Group Sampling Interactive Animation</a>
+**[Try changing the eight scores](../animations/grpo_sampling.html)**. Change five correct answers to seven, then make every score equal. Why does the last remaining mistake get a more negative advantage?
 
 ### 3.5 Complete GRPO Implementation with TRL
 
@@ -233,7 +206,7 @@ print("✅ GRPO training complete!")
 | Dimension | PPO | DPO | GRPO |
 |-----------|-----|-----|------|
 | **Models required** | Policy + Critic + Reference | Policy + Reference | Policy + Reference |
-| **Memory requirement** | ≈ 3× model size | ≈ 2× model size | ≈ 1.5× model size |
+| Additional costs | Fitting a critic | Preference pairs and reference scores | Multiple samples per prompt |
 | **Training data** | Online sampling + reward model | Offline preference pairs | Online sampling + reward function |
 | **Advantage estimation** | GAE (depends on the Critic) | None (implicit reward margin) | Within-group normalization (no Critic) |
 | **Update constraint** | Clip + KL | Implicit KL (via $\beta$) | Clip + KL |
@@ -242,8 +215,8 @@ print("✅ GRPO training complete!")
 
 | Dimension | PPO | DPO | GRPO |
 |-----------|-----|-----|------|
-| **Training stability** | Medium (Critic error propagation) | High (supervised learning) | High (no Critic error) |
-| **Number of hyperparameters** | Many (≥6) | Very few ($\beta$ only) | Few (≤4) |
+| Sources of error | Value estimates | Preference labels | Group sampling |
+| Example settings | GAE, critic learning rate | Preference loss scale | Group size, clip width |
 | **Data efficiency** | Low (needs online sampling) | High (offline reuse) | Medium (needs G× sampling) |
 | **Explorability** | Strong (online RL) | None (purely offline) | Strong (online RL) |
 | **Capability ceiling** | Can exceed the data | Limited by preference data quality | Can exceed the data |
@@ -1349,15 +1322,14 @@ Because GSPO averages at the sequence level before doing anything else, it **tol
 
 **1. What is GRPO's core insight? How does it replace the Critic model in PPO?**
 
-> **Key points**: GRPO's core insight is that the Critic in PPO essentially only provides a "baseline" that converts absolute rewards into relative advantages and thereby reduces gradient variance. For language models there is a simpler way to obtain that baseline: **sample G responses to the same question and use the within-group reward mean as the baseline**. This removes the training and storage of the Critic model entirely, saving roughly 50% of the memory.
+> Use the average reward of several samples for the same question as a baseline. This trades a separate critic for extra generation and scoring.
 
 **2. Write out the formula for GRPO's within-group normalized advantage function and explain its statistical properties.**
 
 > **Key points**:
 > - Formula: $\hat{A}_i = \frac{r_i - \mu_r}{\sigma_r + \epsilon}$, where $\mu_r$ is the mean reward of the G responses and $\sigma_r$ is the standard deviation
-> - **Zero mean**: $\sum_i \hat{A}_i \approx 0$; half the responses are reinforced and half suppressed (relative comparison, not absolute judgment)
-> - **Unit variance**: $\text{Var}(\hat{A}_i) \approx 1$; gradient magnitude is unaffected by the reward scale
-> - When all responses receive the same reward ($\sigma_r \approx 0$), every advantage is zero and no update happens
+> - Zero mean describes the sum of deviations. Five positive values balance three negative ones here.
+> - Variance is $(\sigma_r/(\sigma_r+\epsilon))^2$. A tie across the whole group gives zero variance and zero advantages. The KL term may still contribute a gradient.
 
 ### Deep Understanding
 
@@ -1366,47 +1338,26 @@ Because GSPO averages at the sequence level before doing anything else, it **tol
 > **Key points**:
 > - **Critic advantages**: it is a parameterized function approximator that can generalize to unseen states (theoretically more precise)
 > - **Critic disadvantages**: it needs extra training, carries estimation error, and that error propagates into the Policy update, increasing instability
-> - **Within-group mean advantages**: a non-parametric statistic, no training needed, no error propagation, simple to implement
-> - **Within-group mean disadvantages**: it depends on sampling quality. If G is too small (say G=2), the mean and standard deviation are poorly estimated; if the temperature is too low, the G responses are nearly identical, $\sigma_r \approx 0$, all advantages become zero and training stalls
-> - **Bottleneck scenarios**: extremely hard tasks (all responses wrong or all correct, so nothing can be distinguished) and insufficient sampling diversity
+> - Compute the group mean directly from the scores. It can vary considerably in small samples. With binary rewards, groups that are entirely right or entirely wrong provide no ranking signal.
 
 **4. What is the role of the $\frac{1}{|y_i|}$ length-normalization term in GRPO's objective function? What happens if it is removed?**
 
 > **Key points**:
-> - Length normalization prevents long responses from dominating the token-level sum — long responses have more tokens, and without normalization their gradient contribution far exceeds that of short responses
-> - Without it the model tends to generate longer responses (because longer responses contribute more gradient), and may even learn to pad with meaningless content to gain influence
-> - This is an engineering detail that is easy to overlook yet strongly affects training quality
+> Suppose two responses have 10 and 100 tokens, each with loss 0.2. Summing gives 2 and 20. Averaging gives 0.2 in both cases. Without length normalization longer sequences contribute more terms. The gradient of each term still matters.
 
 **5. GRPO inherits PPO's Clip mechanism and KL penalty. How do these two constraint mechanisms differ in target and granularity? Why are both needed?**
 
 > **Key points**:
-> - **Clip mechanism**: constrains the importance sampling ratio $\rho_{i,t}$ of an **individual token** to $[1-\epsilon, 1+\epsilon]$; it is a **local / per-token** constraint that prevents any single step from being too large
-> - **KL penalty**: constrains how far the **overall output distribution** $\pi_\theta$ has drifted from $\pi_{ref}$; it is a **global / policy-level** constraint that prevents excessive cumulative drift
-> - They complement each other: Clip keeps each step stable, but after many steps the policy may still drift far; the KL penalty constrains global drift but cannot control a sudden large single-step update
-> - Clip only: you can get "small updates every step but always in the same direction," causing slow drift (reward hacking)
-> - KL only: you can get "one huge step" that collapses the policy
+> Clipping limits the incentive to change a token probability further in one direction. The actual ratio to the sampling policy can lie outside the interval. The KL term penalizes drift from the reference policy across updates.
 
 **6. What is the trade-off in choosing group size G in GRPO? What goes wrong with G=2 and with G=64?**
 
 > **Key points**:
-> - **G too small (e.g., G=2)**:
->   - The mean and standard deviation are estimated very inaccurately, so the advantage function has high variance
->   - Only two responses to compare, giving very low resolution (you can only say which is better, not rank finely)
->   - Unstable training
-> - **G too large (e.g., G=64)**:
->   - Sampling becomes extremely expensive: 64 responses per question
->   - Heavy memory pressure
->   - But the statistics are estimated more accurately and training is more stable
-> - **The empirical range G=8~16** is the common choice, balancing statistical quality against compute cost
-> - DeepSeek-R1's practical experience used G=8
+> With G=2, tied binary rewards give no relative signal. Assuming independent answers with a 50% chance of success, the tie probability is 1/2 for two answers and 1/128 for eight. At G=64 we score 64 answers to each question, leaving room for fewer distinct questions under a fixed sampling budget.
 
-**7. What is the key impact of the temperature parameter on GRPO training? Why can "too low a temperature stall training completely"?**
+**7. What should you monitor when changing the sampling temperature?**
 
-> **Key points**:
-> - Temperature controls sampling diversity. GRPO's advantage function relies on **reward differences between the responses within a group** to produce a gradient signal
-> - **Temperature too low** (e.g., 0.1): the G responses are nearly identical → rewards are nearly identical → $\sigma_r \approx 0$ → all normalized advantages are zero → **zero gradient, training stalls completely**
-> - **Temperature too high** (e.g., 1.5+): the responses are too random → most of them are very poor → it becomes hard to sample high-quality responses as positive examples → low training efficiency
-> - **Recommended range 0.6~0.8**: enough diversity to tell good from bad, while most responses still have reasonable quality
+> Track the share of all-tied groups alongside accuracy. Low temperatures can yield duplicate answers. High temperatures can produce groups of failures. Look for enough variation to rank answers while retaining useful responses.
 
 ### Reward Function Design
 
@@ -1446,14 +1397,11 @@ Because GSPO averages at the sequence level before doing anything else, it **tol
 >
 > | Dimension | PPO | DPO | GRPO |
 > |-----------|-----|-----|------|
-> | Memory requirement | ≈3× (Policy+Critic+Ref) | ≈2× (Policy+Ref) | ≈1.5× (Policy+Ref) |
+> | Additional costs | Fitting a critic | Preference pairs and reference scores | Multiple samples per prompt |
 > | Online/offline | Online RL | Fully offline | Online RL |
 > | Capability ceiling | Can exceed the data | Limited by preference data quality | Can exceed the data |
 >
-> Pick **GRPO**:
-> 1. A 7B+ model makes memory a real concern, and GRPO saves about 50% compared with PPO
-> 2. "Discovering new reasoning strategies" requires online exploration, which rules out DPO
-> 3. DeepSeek-R1 has already proven GRPO's viability on large models
+> Try GRPO if you can reliably score new answers and afford repeated sampling. Compare peak memory and held-out accuracy with PPO at the same generation budget. Parameter count alone cannot decide this.
 
 **12. Describe the complete GRPO training workflow (from data preparation to policy update), noting the key components and computations at each step.**
 
@@ -1498,11 +1446,11 @@ Because GSPO averages at the sequence level before doing anything else, it **tol
 > |-----------|-----|-----|------|------|
 > | **Advantage estimation** | GAE recursion (depends on the Critic model) | No advantage function (implicit reward margin) | Within-group normalization (no Critic) | Within-group normalization (no Critic, same as GRPO) |
 > | **Online/offline** | Online RL (needs real-time sampling) | Fully offline (uses only existing preference data) | Online RL (G responses per question) | Online RL (same as GRPO) |
-> | **Memory requirement** | ≈3× model size (Policy+Critic+Ref) | ≈2× model size (Policy+Ref) | ≈1.5× model size (Policy+Ref) | ≈1.5× model size (same as GRPO) |
+> | Additional costs | Fitting a critic | Preference pairs and reference scores | Multiple samples per prompt | Multiple samples per prompt |
 > | **Capability ceiling** | Can exceed the data (online exploration) | Limited by preference data quality | Can exceed the data (online exploration) | Can exceed the data (online exploration) |
 >
 > **The chain of core differences**:
-> - PPO → GRPO: drop the Critic and replace it with within-group sampling → memory halved, fewer hyperparameters
+> - PPO → GRPO uses a group mean in place of a learned critic.
 > - PPO → DPO: drop the Critic + reward model + online sampling and turn it into supervised learning → simplest but capability-limited
 > - GRPO → GSPO: raise importance sampling from token level to sequence level → more stable training, especially good for MoE models
 
@@ -1513,7 +1461,7 @@ Because GSPO averages at the sequence level before doing anything else, it **tol
 > | Algorithm | KL Constraint Method | Concrete Form |
 > |-----------|---------------------|---------------|
 > | **PPO** | **Explicit KL penalty term** + Clip | $\mathcal{L} = \text{PPO-Clip}(\rho_t, A_t) + \beta \cdot D_{KL}(\pi_\theta \| \pi_{ref})$, KL added as an extra loss term with an adaptively tunable $\beta$ |
-> | **DPO** | **Implicit KL encoding** | The KL divergence is "absorbed" into the log-probability ratio $\log \frac{\pi_\theta}{\ pi_{ref}}$; no explicit KL computation is needed, but the $\beta$ parameter controls the strength of the implicit constraint |
+> | **DPO** | **Implicit KL encoding** | The KL divergence is "absorbed" into the log-probability ratio $\log \frac{\pi_\theta}{\pi_{ref}}$; no explicit KL computation is needed, but the $\beta$ parameter controls the strength of the implicit constraint |
 > | **GRPO** | **Explicit KL penalty term** + token-level Clip | Similar to PPO, but the Clip acts on each token's $\rho_{i,t}$, and the KL penalty is relative to the frozen $\pi_{ref}$ |
 > | **GSPO** | **Sequence-level Clip suffices** (explicit KL can be dropped) | Since $\rho_{seq}$ varies little by nature, sequence-level clipping ($\epsilon \approx 3\text{e-4}$) already constrains enough; the paper's experiments omit the explicit KL penalty term |
 >
@@ -1582,11 +1530,11 @@ Because GSPO averages at the sequence level before doing anything else, it **tol
 > | Evolution Step | Core Problem Solved | Price Paid |
 > |----------------|---------------------|------------|
 > | **PPO → DPO** | Removed the Critic, the reward model and online sampling, turning RL into supervised learning | Lost online exploration; capability is capped by the preference data |
-> | **PPO → GRPO** | Removed the Critic and replaced it with within-group sampling, halving memory | Must sample G responses per question, raising sampling cost |
+> | **PPO → GRPO** | A group mean replaces the critic | Multiple samples per question |
 > | **GRPO → GSPO** | Raised token-level importance sampling to the sequence level, eliminating high-variance noise and stabilizing MoE training | The hyperparameter ($\epsilon$) must be retuned to a much smaller magnitude |
 >
 > **Three major trends**:
-> 1. **Getting lighter**: PPO needs 4 models (Policy + Critic + Ref + Reward Model) → GRPO/GSPO need only 2 (Policy + Ref) → DPO also uses 2 but with the simplest architecture
+> 1. **Training costs** depend on how values and rewards are estimated and how responses are sampled. A math exercise might use a program to score answers.
 > 2. **Getting more practical**: from a general-purpose RL algorithm (PPO) to algorithms built specifically for large-model training (GRPO/GSPO), fitting language-model characteristics ever more closely (sequence-level rewards, large-scale sampling)
 > 3. **Optimizing granularity**: the granularity of importance sampling moved from "correct every token independently" (PPO/GRPO) to "one unified correction per sequence" (GSPO), which essentially acknowledges that **when the reward is sequence-level, token-level correction is not only redundant but harmful**
 

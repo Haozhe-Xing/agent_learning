@@ -640,29 +640,14 @@ RL's progress comes from **exploration** — the model needs to generate diverse
 
 </details>
 
-**Exercise 2 (Distinguish)**: A student says: "GRPO is just PPO with the Critic model deleted, so it must be weaker than PPO." Is that right? Explain, from the perspective of the **baseline**, the principle behind GRPO replacing the Critic with the within-group mean, and the price each approach pays. Then add: why does GRPO training "completely stall" if the sampling temperature is set too low (say 0.1)?
+**Exercise 2.** A student argues that GRPO must be weaker than PPO because it omits the critic. Compare the two baselines and their costs. What can go wrong at low sampling temperatures?
 
 <details>
 <summary>Reference answer</summary>
 
-**The statement is wrong.** "Deleting the Critic" does not mean "getting weaker" — GRPO simply implements the Critic's core function in a more resource-efficient way.
+A critic alone cannot decide which method works better. A common PPO setup trains a value model to estimate the return from a state. GRPO uses the mean reward for several answers to the same question, at the cost of repeated sampling.
 
-**What does the Critic actually do?**
-In PPO, the Critic has exactly one essential job: provide a **baseline** that converts "absolute reward" into "relative advantage", thereby reducing gradient variance. An analogy: scoring 85 on a test means nothing by itself — you have to compare it with the class average. If the average is 60 you did great (positive advantage); if the average is 90 you underperformed (negative advantage). The Critic is the model that "predicts the class average".
-
-**How does GRPO replace it?**
-GRPO's insight: if all we need is a baseline, then just **sample G answers for the same question and use the mean reward of those G answers as the baseline**:
-
-$$\hat{A}_i = \frac{r_i - \mu_r}{\sigma_r + \epsilon}$$
-
-Answers better than the group average get a positive advantage (reinforced); worse ones get a negative advantage (suppressed). This removes the need to train and store a Critic the same size as the main model, cutting GPU memory from roughly 3× model size down to about 1.5×.
-
-**The price each pays:**
-- The Critic is a "parameterized function approximator". In theory it generalizes to unseen states, but it needs extra training, carries estimation error, and that error propagates into policy updates, adding instability.
-- The within-group mean is a "non-parametric statistic". It needs no training and has no error propagation, but it **depends on sampling quality** — you need G extra samples per question (raising sampling cost), and if sampling diversity is insufficient, the baseline is inaccurate.
-
-**Why does a too-low temperature stall training?**
-All of GRPO's learning signal comes from "the reward differences among answers within a group". Temperature controls sampling randomness/diversity: if the temperature is too low (e.g., 0.1), the G answers generated for the same question are nearly identical → their rewards are nearly identical → the within-group standard deviation $\sigma_r \approx 0$ → all normalized advantages ≈ 0 → gradients are zero → parameters stop updating and training completely stalls. That is why this chapter recommends a temperature of 0.6–0.8: enough variation among answers to compare, without being so random that quality collapses.
+A low temperature can yield repeated answers. If all eight earn 1, subtracting their mean leaves eight zeros. This group supplies no relative reward signal, though other groups or the KL term may contribute gradients. [Change one answer to a mistake](../animations/grpo_sampling.html) and inspect the new advantages.
 
 </details>
 

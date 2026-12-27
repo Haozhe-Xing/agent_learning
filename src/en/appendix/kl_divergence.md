@@ -63,7 +63,9 @@ Suppose we have a 6-sided die, with true distribution $P$ and two model distribu
 
 Results:
 - $D_{KL}(P \| Q_1) = 0$ ($Q_1$ is identical to $P$, no information loss)
-- $D_{KL}(P \| Q_2) \approx 0.216$ bits ($Q_2$ deviates from the true distribution, causing information loss)
+- $D_{KL}(P \| Q_2) = \frac{\log_2(1/3) + 5\log_2(5/3)}{6} \approx 0.349978$ bits.
+
+The probability ratio is 1/3 for the first face and 5/3 for each of the other five. Average with weight 1/6 per face under P. Multiplying the bit value by ln 2 gives approximately 0.242586 nats.
 
 This tells us: **the skewed model $Q_2$ is "worse" than the uniform model $Q_1$** — using $Q_2$ to approximate the true distribution loses more information.
 
@@ -126,7 +128,9 @@ During RL training, the model continuously updates parameters to maximize reward
 
 The KL divergence penalty term acts as a "safety rope":
 
-$$D_{KL}(\pi_\theta \| \pi_{SFT}) = \mathbb{E}_{x \sim \mathcal{D}} \left[ \sum_{t} \pi_\theta(y_t \mid x, y_{<t}) \log \frac{\pi_\theta(y_t \mid x, y_{<t})}{\pi_{SFT}(y_t \mid x, y_{<t})} \right]$$
+$$D_{\mathrm{KL}} = \mathbb E_{x\sim\mathcal D,\;y\sim\pi_\theta(\cdot\mid x)}\left[\sum_t\log\frac{\pi_\theta(y_t\mid x,y_{<t})}{\pi_{\mathrm{SFT}}(y_t\mid x,y_{<t})}\right]$$
+
+Sample a prompt and then a complete response from the current policy. At each step compare the probabilities of the selected token under the same prefix. Sum the log ratios, then average over prompts and responses.
 
 - If the current policy $\pi_\theta$ has the same output distribution as the SFT policy $\pi_{SFT}$, $D_{KL} = 0$, no additional penalty
 - If the current policy deviates too far from the SFT policy, $D_{KL}$ increases, the penalty term in the loss function increases, "pulling" the policy back to a safe range
@@ -141,6 +145,7 @@ The hyperparameter $\beta$ controls the strength of the KL constraint:
 | **Smaller** (e.g., 0.001–0.01) | Free policy, allows large exploration | Late training, task has clear objective evaluation criteria |
 | **Adaptive** | Dynamically adjusted, keeps KL within target range | Commonly used in PPO |
 
+[Original GRPO](https://arxiv.org/pdf/2402.03300) includes an explicit KL penalty against the reference policy. [DAPO](https://arxiv.org/pdf/2503.14476) removes this term.
 In GRPO (Group Relative Policy Optimization), the specific implementation of KL penalty differs; see [10.5 GRPO: Group Relative Policy Optimization and Reward Function Design](../chapter_agentic_rl/05_grpo.md).
 
 ---

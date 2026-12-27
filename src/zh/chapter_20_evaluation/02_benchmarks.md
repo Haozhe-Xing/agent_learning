@@ -129,33 +129,32 @@ print(ast_match(
 
 BFCL 还处理了**类型等价**的问题：
 
+这里自定一份评分约定。单个数值允许误差，布尔值可和对应文字匹配。字符串允许外面包一层单元素列表。两边都是列表时忽略顺序，但保留元素类型和重复次数。因此 `[1]` 与 `["1"]` 不同。
+
 ```python
+from typing import Any
+
 def type_aware_match(pred_value: Any, true_value: Any) -> bool:
-    """
-    类型感知的参数值匹配
-    
-    处理常见的类型等价场景：
-    - 整数 1 和浮点数 1.0
-    - 字符串 "true" 和布尔值 True
-    - 单元素列表 ["a"] 和字符串 "a"
-    """
-    # 直接相等
-    if pred_value == true_value:
-        return True
-    
-    # 数值类型等价：1 == 1.0
-    if isinstance(pred_value, (int, float)) and isinstance(true_value, (int, float)):
-        return abs(float(pred_value) - float(true_value)) < 1e-6
-    
-    # 字符串 vs 布尔值："true" == True
-    if isinstance(pred_value, str) and isinstance(true_value, bool):
-        return pred_value.lower() == str(true_value).lower()
-    
-    # 列表 vs 集合：忽略顺序
-    if isinstance(pred_value, list) and isinstance(true_value, list):
-        return sorted(str(x) for x in pred_value) == sorted(str(x) for x in true_value)
-    
-    return False
+    a, b = pred_value, true_value
+    if isinstance(a, bool) or isinstance(b, bool):
+        if isinstance(b, bool):
+            a, b = b, a
+        return a is b or (isinstance(b, str) and b.lower() == str(a).lower())
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) < 1e-6
+    if isinstance(b, list) and not isinstance(a, list):
+        a, b = b, a
+    if isinstance(a, list):
+        if isinstance(b, str):
+            return len(a) == 1 and type(a[0]) is str and a[0] == b
+        if not isinstance(b, list) or len(a) != len(b):
+            return False
+        # Compare unordered lists, retaining duplicate counts and element types.
+        def key(x):
+            import json
+            return json.dumps(x, sort_keys=True, ensure_ascii=False)
+        return sorted(map(key, a)) == sorted(map(key, b))
+    return type(a) is type(b) and a == b
 ```
 
 ---
@@ -641,6 +640,10 @@ def compute_win_rate(
     answers_b: list[str],  # Agent B 的回答
 ) -> dict:
     """计算两个 Agent 的 Win Rate"""
+    if not len(questions) == len(answers_a) == len(answers_b):
+        raise ValueError("Each question needs one answer from each variant")
+    if not questions:
+        return dict(agent_a_win_rate=None, agent_b_win_rate=None, tie_rate=None)
     wins_a, wins_b, ties = 0, 0, 0
     
     for q, a, b in zip(questions, answers_a, answers_b):
@@ -720,6 +723,7 @@ class AgentBenchmarkRunner:
     
     def run(self) -> AgentMetrics:
         """运行所有测试用例"""
+        self.results.clear()
         metrics = AgentMetrics()
         
         latencies = []
@@ -731,6 +735,7 @@ class AgentBenchmarkRunner:
         correct = 0
         
         for case in self.test_cases:
+            status, matched = "error", False
             try:
                 start = time.time()
                 result = self.agent_func(
@@ -747,18 +752,21 @@ class AgentBenchmarkRunner:
                     result.get("answer", ""),
                     case["expected"]
                 ):
+                    matched = True
                     correct += 1
                 
+                status = "success"
                 successes += 1
                 
             except TimeoutError:
+                status = "timeout"
                 timeouts += 1
             except Exception:
                 errors += 1
             
             self.results.append({
                 "case": case["input"],
-                "status": "success" if successes else "error"
+                "status": status, "correct": matched
             })
         
         total = len(self.test_cases)

@@ -42,7 +42,6 @@ from dataclasses import dataclass, field
 from typing import Optional, Callable
 from enum import Enum
 
-from langchain_openai import ChatOpenAI
 from scipy import stats
 import numpy as np
 
@@ -103,6 +102,10 @@ class ABTestConfig:
 
 > ⚠️ **诚实说明**：下面的 `ABTestFramework` 是一个**脚手架**——它本身不绑定任何具体 Agent 或固定测试集。要真正跑起来，你需要提供 `agent_factory_a/b`（能产出真实 Agent 的函数）和一份固定的 `test_cases`。本书已随附一个**真实可运行**的评估基座 `reference-agent/src/reference_agent/evaluation/harness.py`（基于固定 JSONL 任务集、可离线复现），建议把这里的 A/B 思想落到那个基座上，而不是另起一套只停留在类定义层面的代码。
 
+同一道题分别交给 A、B，先算 B 减 A。工具题用 Jaccard 相似度，即交集大小除以并集大小。期望只搜索，实际还计算，得 1/2。两边都空得 1。`None` 表示这道题改由文字裁判评分。无法判分时报告缺失率，单侧失败另列。只对完整配对计算分差，缺失较多时须先检查选择偏差。
+
+下面的小样本只演示流程。至少取得 30 个有效配对且分差有变化，才做双侧配对 t 检验。假设各题独立，分差均值的抽样分布近似正态。95% 置信水平对应显著性水平 0.05。即便有统计证据，平均收益还须达到业务门槛 0.05 分才推荐切换。交换 A 和 B，分差反号，双侧 p 值不变。
+
 ```python
 class ABTestFramework:
     """Agent A/B 测试框架"""
@@ -121,6 +124,7 @@ class ABTestFramework:
         """
         self.agent_factory_a = agent_factory_a
         self.agent_factory_b = agent_factory_b
+        from langchain_openai import ChatOpenAI
         self.judge_llm = ChatOpenAI(model=judge_model, temperature=0)
 
     def run_test(
@@ -149,7 +153,8 @@ class ABTestFramework:
             results_b.append(run_b)
 
             # 始终用 Judge 评估两个变体的输出
-            self._judge_outputs(case, run_a, run_b)
+            if run_a.error is None and run_b.error is None:
+                self._judge_outputs(case, run_a, run_b)
 
         # 统计分析
         analysis = self._analyze_results(results_a, results_b, config)
@@ -176,7 +181,7 @@ class ABTestFramework:
         start_time = time.time()
         try:
             agent = agent_factory()
-            result = agent.invoke(case.query)
+            result = agent.invoke(case.query) if hasattr(agent, "invoke") else agent(case.query)
 
             # 提取结果信息
             output = ""
@@ -222,18 +227,14 @@ class ABTestFramework:
         """用 LLM Judge 评估两个输出"""
 
         # 检查工具调用准确性
-        if case.expected_tools:
-            run_a_tools = set(run_a.tools_called)
-            run_b_tools = set(run_b.tools_called)
+        if case.expected_tools is not None:
             expected = set(case.expected_tools)
+            for run in (run_a, run_b):
+                actual = set(run.tools_called)
+                union = actual | expected
+                run.judge_score = len(actual & expected) / len(union) if union else 1.0
+            return
 
-            # 计算工具准确率（Jaccard 相似度）
-            if expected:
-                run_a.judge_score = len(run_a_tools & expected) / len(expected)
-                run_b.judge_score = len(run_b_tools & expected) / len(expected)
-                return
-
-        # 用 LLM Judge 评估输出质量
         prompt = f"""你是一个专业的 AI 输出质量评审员。请评估以下两个 Agent 回答的质量。
 
 用户问题：{case.query}
@@ -252,112 +253,74 @@ class ABTestFramework:
     "reasoning": "简要说明评分理由"
 }}"""
 
-        response = self.judge_llm.invoke(prompt)
         try:
-            result = json.loads(response.content)
-            run_a.judge_score = result.get("score_a", 0) / 10.0
-            run_b.judge_score = result.get("score_b", 0) / 10.0
-        except json.JSONDecodeError:
-            run_a.judge_score = 0.5
-            run_b.judge_score = 0.5
+            result = json.loads(self.judge_llm.invoke(prompt).content)
+            scores = [result["score_a"], result["score_b"]]
+            if any(type(x) not in (int, float) or not 0 <= x <= 10 for x in scores):
+                raise ValueError("Invalid judge score")
+            run_a.judge_score, run_b.judge_score = (x / 10 for x in scores)
+        except Exception:
+            run_a.judge_score = run_b.judge_score = None
 
-    def _analyze_results(
-        self,
-        results_a: list[TestRun],
-        results_b: list[TestRun],
-        config: ABTestConfig
-    ) -> dict:
-        """统计分析测试结果"""
+    def _analyze_results(self, results_a, results_b, config):
+        pairs = list(zip(results_a, results_b, strict=True))
+        if any(a.test_case_id != b.test_case_id for a, b in pairs):
+            raise ValueError("Mismatched cases")
+        complete = [(a, b) for a, b in pairs if a.error is None and b.error is None]
+        scored = [(a, b) for a, b in complete
+                  if a.judge_score is not None and b.judge_score is not None]
 
-        # 提取各指标数据
-        scores_a = [r.judge_score for r in results_a if r.judge_score is not None]
-        scores_b = [r.judge_score for r in results_b if r.judge_score is not None]
+        def compare(rows, key):
+            return self._compare_groups([getattr(a, key) for a, b in rows],
+                                        [getattr(b, key) for a, b in rows], config)
 
-        latencies_a = [r.latency for r in results_a if r.error is None]
-        latencies_b = [r.latency for r in results_b if r.error is None]
-
-        tokens_a = [r.tokens for r in results_a if r.error is None]
-        tokens_b = [r.tokens for r in results_b if r.error is None]
-
-        errors_a = sum(1 for r in results_a if r.error is not None)
-        errors_b = sum(1 for r in results_b if r.error is not None)
-
-        analysis = {
-            "quality": self._compare_groups(scores_a, scores_b, config),
-            "latency": self._compare_groups(latencies_a, latencies_b, config),
-            "token_usage": self._compare_groups(tokens_a, tokens_b, config),
-            "error_rates": {
-                "variant_a": errors_a / len(results_a) if results_a else 0,
-                "variant_b": errors_b / len(results_b) if results_b else 0,
-            },
-            "summary": {
-                "variant_a_avg_score": np.mean(scores_a) if scores_a else 0,
-                "variant_b_avg_score": np.mean(scores_b) if scores_b else 0,
-                "winner": self._determine_winner(scores_a, scores_b)
-            }
-        }
-
-        return analysis
-
-    def _compare_groups(
-        self,
-        group_a: list[float],
-        group_b: list[float],
-        config: ABTestConfig
-    ) -> dict:
-        """对比两组数据的统计显著性"""
-        if len(group_a) < 2 or len(group_b) < 2:
-            return {
-                "significant": False,
-                "p_value": None,
-                "note": "样本量不足"
-            }
-
-        # 使用 Welch t-test（不假设等方差）
-        t_stat, p_value = stats.ttest_ind(group_a, group_b, equal_var=False)
-
-        # Cohen's d 效应量
-        pooled_std = np.sqrt(
-            (np.std(group_a, ddof=1)**2 + np.std(group_b, ddof=1)**2) / 2
-        )
-        cohens_d = (
-            (np.mean(group_a) - np.mean(group_b)) / pooled_std
-            if pooled_std > 0 else 0
-        )
-
-        alpha = 1 - config.confidence_level
-
+        quality = compare(scored, "judge_score")
+        n = len(pairs)
+        missing = len(complete) - len(scored)
         return {
-            "mean_a": float(np.mean(group_a)),
-            "mean_b": float(np.mean(group_b)),
-            "std_a": float(np.std(group_a, ddof=1)),
-            "std_b": float(np.std(group_b, ddof=1)),
-            "t_statistic": float(t_stat),
-            "p_value": float(p_value),
-            "significant": p_value < alpha,
-            "cohens_d": float(cohens_d),
-            "effect_size": (
-                "大" if abs(cohens_d) >= 0.8
-                else "中" if abs(cohens_d) >= 0.5
-                else "小" if abs(cohens_d) >= 0.2
-                else "可忽略"
-            )
+            "quality": quality,
+            "latency": compare(complete, "latency"),
+            "token_usage": compare(complete, "tokens"),
+            "error_rates": {
+                "variant_a": 1 - sum(a.error is None for a, b in pairs) / n if n else None,
+                "variant_b": 1 - sum(b.error is None for a, b in pairs) / n if n else None,
+            },
+            "one_sided_failures": [a.test_case_id for a, b in pairs
+                                   if (a.error is None) != (b.error is None)],
+            "judge_failures": missing,
+            "judge_failure_rate": missing / len(complete) if complete else None,
+            "summary": {
+                "variant_a_avg_score": quality["mean_a"],
+                "variant_b_avg_score": quality["mean_b"],
+                "winner": self._determine_winner(quality)
+            }
         }
+
+    def _compare_groups(self, group_a, group_b, config):
+        if len(group_a) != len(group_b):
+            raise ValueError("Unpaired scores")
+        n = len(group_a)
+        diff = np.asarray(group_b, dtype=float) - np.asarray(group_a, dtype=float)
+        out = dict(n=n, mean_a=float(np.mean(group_a)) if n else None,
+                   mean_b=float(np.mean(group_b)) if n else None,
+                   delta=float(np.mean(diff)) if n else None,
+                   p_value=None, significant=False, effect_size=None)
+        if n < max(2, config.min_sample_size):
+            return dict(out, note="insufficient pairs")
+        if np.allclose(diff, diff[0], rtol=0, atol=1e-12):
+            return dict(out, note="constant differences")
+        t, p = stats.ttest_rel(group_b, group_a, alternative="two-sided")
+        return dict(out, t_statistic=float(t), p_value=float(p),
+                    significant=bool(p < 1 - config.confidence_level),
+                    effect_size=float(diff.mean() / diff.std(ddof=1)))
 
     @staticmethod
-    def _determine_winner(
-        scores_a: list[float],
-        scores_b: list[float]
-    ) -> str:
-        """判定获胜变体"""
-        if not scores_a or not scores_b:
-            return "无法判定"
-        avg_a = np.mean(scores_a)
-        avg_b = np.mean(scores_b)
-        diff = abs(avg_a - avg_b)
-        if diff < 0.05:
-            return "平局（差异不显著）"
-        return "A" if avg_a > avg_b else "B"
+    def _determine_winner(quality, min_gain=0.05):
+        if not quality["significant"]:
+            return "undetermined"
+        if abs(quality["delta"]) < min_gain:
+            return "below practical threshold"
+        return "B" if quality["delta"] > 0 else "A"
 ```
 
 ### 使用示例：对比两个 Prompt 变体
@@ -457,8 +420,8 @@ framework = ABTestFramework(
 result = framework.run_test(test_cases, config)
 
 # 输出结果
-print(f"变体 A 平均分：{result['analysis']['summary']['variant_a_avg_score']:.2f}")
-print(f"变体 B 平均分：{result['analysis']['summary']['variant_b_avg_score']:.2f}")
+print(f"变体 A 平均分：{result['analysis']['summary']['variant_a_avg_score']}")
+print(f"变体 B 平均分：{result['analysis']['summary']['variant_b_avg_score']}")
 print(f"获胜者：{result['analysis']['summary']['winner']}")
 print(f"质量差异显著：{result['analysis']['quality']['significant']}")
 print(f"效应量：{result['analysis']['quality']['effect_size']}")
@@ -498,6 +461,8 @@ print(f"效应量：{result['analysis']['quality']['effect_size']}")
 > ⚠️ **诚实说明**：`RegressionTestSuite` 同样是**脚手架**——它定义了"注册用例 / 保存基线 / 回归比对"的接口，但 `register_test` 里的 `expected_*` 判定、语义相似度比对等都需要你接真实 Agent 与判定后端才能真正工作。本书的 `reference-agent/src/reference_agent/evaluation/harness.py` 已经给出了一个更轻量、可立即 `pytest` 复现的判定实现（字段 `expected_number` 核对最终数值），可作为你扩展语义/快照判定的起点。
 
 ```python
+from langchain_openai import ChatOpenAI
+
 class RegressionTestSuite:
     """Agent 回归测试套件"""
 
@@ -863,8 +828,11 @@ class QualityGate:
         if ab_test_results:
             analysis = ab_test_results.get("analysis", {})
             quality = analysis.get("quality", {})
-            score_a = quality.get("mean_a", 0)
-            score_b = quality.get("mean_b", 0)
+            if quality.get("p_value") is None or analysis.get("judge_failures") or analysis.get("one_sided_failures"):
+                checks.append(dict(name="Paired evidence", value=quality.get("n", 0),
+                                   threshold=None, passed=False, message="Review incomplete pairs or test"))
+            score_a = quality.get("mean_a") or 0
+            score_b = quality.get("mean_b") or 0
 
             # B 是新版本，A 是基线
             regression = max(0, score_a - score_b)
@@ -885,7 +853,7 @@ class QualityGate:
             latency = analysis.get("latency", {})
             lat_a = latency.get("mean_a", 0)
             lat_b = latency.get("mean_b", 0)
-            if lat_a > 0:
+            if lat_a is not None and lat_a > 0:
                 latency_increase = (lat_b - lat_a) / lat_a
                 checks.append({
                     "name": "延迟增加比例",
@@ -1014,8 +982,8 @@ if __name__ == "__main__":
 | 概念 | 说明 |
 |------|------|
 | A/B 测试 | 在相同测试集上对比两个 Agent 变体，统计检验差异显著性 |
-| 统计显著性 | 用 Welch t-test 判断差异是否由随机波动导致 |
-| 效应量 | Cohen's d 衡量差异的实际意义（小/中/大） |
+| 统计显著性 | 用双侧配对 t 检验分析同题分差 |
+| 效应量 | 配对效应量为平均分差除以分差的样本标准差，实际收益另看原始分差 |
 | 回归测试 | 确保修改不会破坏已有能力，4 种策略：快照/行为/语义/边界 |
 | 质量门禁 | CI/CD 中的自动化检查，不达标则阻止合并 |
 | CI/CD 集成 | GitHub Actions 自动运行评估，结果作为 PR 合并条件 |

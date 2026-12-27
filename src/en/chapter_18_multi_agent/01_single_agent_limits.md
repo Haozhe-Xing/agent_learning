@@ -293,7 +293,7 @@ The cost of multi-Agent:
 
 > 📖 **Want to dive deeper into the academic frontier of multi-Agent systems?** Read [18.6 Paper Readings: Frontier Research in Multi-Agent Systems](./06_paper_readings.md), covering in-depth analyses of core papers including MetaGPT, ChatDev, AutoGen, and AgentVerse.
 
-> 💡 **Further reading**: For specialized evaluation methods for multi-Agent systems (Agent-as-Judge, τ-bench, SWE-bench), see [18.6 Agent-Specific Evaluation Framework](../chapter_20_evaluation/06_agent_evaluation.md).
+> 💡 **Further reading**: For specialized evaluation methods for multi-Agent systems (Agent-as-Judge, τ-bench, SWE-bench), see [20.6 Agent-Specific Evaluation Framework](../chapter_20_evaluation/06_agent_evaluation.md).
 
 ---
 

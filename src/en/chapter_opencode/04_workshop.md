@@ -18,6 +18,13 @@ python3 -B check_ranking.py
 
 The last command should fail on a tie. The highest score wins, and for equal scores `alpha` should precede `zeta` regardless of input order. The script also checks an ordinary, non-tied case.
 
+Cover the last two columns. Which two rows would pass if we sorted only by label? What happens if you reverse the tied entries?
+
+![Expected winners are zeta, alpha, alpha. Sorting only by label incorrectly picks alpha in the first row.](../svg/ranking_cases.svg)
+
+Row 2 exposes the original tie bug. Row 1 catches the regression from sorting only by label. Row 3 reverses the tie. Once all three pass, compare the [automated check in Section 23.5](../chapter_23_coding_agent/05_full_implementation.md).
+
+
 ## Plan the fix, then edit only the implementation
 
 1. Start `opencode`, connect a model, and select **Plan** with `/agents`. Attach the two files and ask: “Why does the tie in `@check_ranking.py` fail? Point to the cause in `@ranking.py` and propose the smallest fix.”

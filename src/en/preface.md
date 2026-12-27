@@ -1,35 +1,25 @@
 # Preface
 
-> 🤖 *"The future belongs not to those who write code, but to those who can direct AI to write code. And Agent is the bridge connecting human intent with AI capability."*
+On Friday evening you ask your campus assistant, “Will the library be open at eight tomorrow morning?” It says yes. On Saturday you find a note on the locked door. The library opens at nine this weekend.
 
-## Why This Book?
+Where would you look for the bug? Print the documents the assistant found. Did it retrieve the regular timetable or the notice posted this week? If it found the notice, check the messages that actually reached the model.
 
-Since 2023, Large Language Models (LLMs) have sparked a technological revolution. But many people have found that simple "conversation" is far from enough — we need AI that can **make autonomous decisions, use tools, and complete complex tasks**. This is the purpose of **Agents (Intelligent Agents)**.
+## Follow one wrong answer
 
-However, learning resources for Agent development are scattered across various papers, blogs, and framework documentation, lacking a **systematic, beginner-friendly, and practice-oriented** learning path. This book is written to fill that gap.
+| What you find | What to try |
+| --- | --- |
+| The notice is from last semester. | [Filter by date and campus.](./chapter_rag/01_rag_concepts.md) |
+| The right notice came back, but its last paragraph got cut off. | [Work out how much room the request and reply need.](./chapter_llm/05_model_parameters.md) |
+| You wrote a function to look up hours, but its result never appeared in the conversation. | [Trace a tool call through the messages.](./chapter_langchain/03_langchain_agents.md) |
+| The answer changes when you rephrase the question. | [Keep both versions as test cases.](./chapter_20_evaluation/01_evaluation_methods.md) |
 
-## Who Is This Book For?
-
-- 🐍 **Developers with Python basics** who want to enter the AI Agent field
-- 🎓 **Students or researchers interested in LLMs** who want to understand the principles and implementation of Agents
-- 💼 **Product managers or tech leads** who want to understand the capability boundaries and application scenarios of Agents
-- 🔧 **People already using ChatGPT** and similar tools who want to understand and customize AI capabilities more deeply
-
-## Features of This Book
-
-| Feature | Description |
-|---------|-------------|
-| 📖 **Progressive Learning** | Starting from "What is an Agent?", gradually deepening into multi-agent systems, reinforcement learning training, and production deployment |
-| 🐍 **Python in Practice** | Practice with runnable examples and use the chapter snippets to explore extensions |
-| 🎨 **Rich Visuals** | Extensive architecture diagrams, flowcharts, and sequence diagrams to help understand concepts intuitively |
-| 🔨 **Project-Driven** | Run the [offline coding workshop](./chapter_23_coding_agent/05_full_implementation.md) from a failing test to a verified patch. The data and multimodal chapters guide you through assembling their components. |
-| 🌐 **Cutting-Edge** | Covers LangChain, LangGraph, MCP/A2A/ANP protocols, Context Engineering, Agentic-RL, and other latest technologies |
-| 📚 **Academic Tracing** | Each chapter includes authoritative paper citations and references, covering the complete academic spectrum from symbolic AI to LLM-driven approaches |
-| 📊 **Evaluation System** | In-depth breakdown of mainstream benchmarks including BFCL, GAIA, AgentBench, and SWE-bench |
+If you can read a Python function and look up a key in a dictionary, you can try the first few exercises. If you already build tools, open the [complete coding assistant](./chapter_23_coding_agent/05_full_implementation.md) and find the two decisions that govern its loop. When does it call a tool? When does it stop?
 
 ## How to Use This Book?
 
 ![Recommended Learning Path](./svg/preface_learning_path.svg)
+
+Start with [Part 1](./part1.md) for an introduction to using language models. Continue with [Part 2](./part2.md) to see how tools, memory, planning, and evaluation fit into Agent development.
 
 **Chapter Structure**:
 
@@ -53,4 +43,4 @@ This book primarily uses the following technology stack:
 
 ---
 
-*Ready? Let's embark on the Agent development journey together! 🚀*
+[Start with Chapter 1](./chapter_intro/README.md)

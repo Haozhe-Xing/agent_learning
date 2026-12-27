@@ -45,13 +45,13 @@
   <text x="305" y="116" font-family="system-ui, sans-serif" font-size="10" fill="#999">信息筛选</text>
   
   <text x="270" y="145" font-family="system-ui, sans-serif" font-size="10" fill="#666">🎯 优先级排序</text>
-  <text x="270" y="165" font-family="system-ui, sans-serif" font-size="10" fill="#666">💰 Token 预算分配</text>
+  <text x="270" y="165" font-family="system-ui, sans-serif" font-size="10" fill="#666">总输入 1024 − 256 = 768</text>
   <text x="270" y="185" font-family="system-ui, sans-serif" font-size="10" fill="#666">📈 相关性评分</text>
   <text x="270" y="205" font-family="system-ui, sans-serif" font-size="10" fill="#666">⏰ 时效性判断</text>
   <text x="270" y="225" font-family="system-ui, sans-serif" font-size="10" fill="#666">🗑️ 淘汰低优先级</text>
   
   <rect x="265" y="278" width="150" height="22" rx="4" fill="#fef9e7"/>
-  <text x="340" y="293" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#f39c12">按预算筛选最优子集</text>
+  <text x="340" y="293" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#f39c12">必选占 200，余量 ≤ 568</text>
   
   <!-- Arrow S1→S2 -->
   <line x1="435" y1="190" x2="465" y2="190" stroke="#4a90d9" stroke-width="2" marker-end="url(#arrow)"/>

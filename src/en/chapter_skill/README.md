@@ -30,14 +30,14 @@ After completing this chapter, you will be able to:
 
 | Section | Content | Difficulty |
 |---------|---------|------------|
-| 10.1 Skill System Overview | Skill vs Tool, three-layer skill architecture | ⭐⭐ |
-| 10.2 Skill Definition and Encapsulation | Three encapsulation methods with practice | ⭐⭐⭐ |
-| 10.3 Skill Learning and Acquisition | Voyager, CRAFT, autonomous skill evolution | ⭐⭐⭐ |
-| 10.4 Skill Discovery and Registration | A2A Skill declaration, dynamic discovery | ⭐⭐⭐ |
-| 10.5 Practice: Building a Reusable Skill System | Complete project implementation | ⭐⭐⭐⭐ |
-| 10.6 Paper Readings: Frontier Research in Skill Systems | Voyager, CRAFT and other paper readings | ⭐⭐⭐ |
-| 10.7 Tool, Skill, and Sub-Agent: Three-Layer Capability Abstraction | Three-layer capability model and collaboration patterns | ⭐⭐⭐ |
-| 10.8 The Skills Bible: Superpowers Engineering Practice Guide | obra/superpowers complete workflow | ⭐⭐⭐⭐ |
+| 9.1 Skill System Overview | Skill vs Tool, three-layer skill architecture | ⭐⭐ |
+| 9.2 Skill Definition and Encapsulation | Three encapsulation methods with practice | ⭐⭐⭐ |
+| 9.3 Skill Learning and Acquisition | Voyager, CRAFT, autonomous skill evolution | ⭐⭐⭐ |
+| 9.4 Skill Discovery and Registration | A2A Skill declaration, dynamic discovery | ⭐⭐⭐ |
+| 9.5 Practice: Building a Reusable Skill System | Complete project implementation | ⭐⭐⭐⭐ |
+| 9.6 Paper Readings: Frontier Research in Skill Systems | Voyager, CRAFT and other paper readings | ⭐⭐⭐ |
+| 9.7 Tool, Skill, and Sub-Agent: Three-Layer Capability Abstraction | Three-layer capability model and collaboration patterns | ⭐⭐⭐ |
+| 9.8 The Skills Bible: Superpowers Engineering Practice Guide | obra/superpowers complete workflow | ⭐⭐⭐⭐ |
 
 ## ⏱️ Estimated Study Time
 
@@ -45,7 +45,7 @@ Approximately **90–120 minutes** (including hands-on exercises)
 
 ## 💡 Prerequisites
 
-- Completed Chapter 4 (Tool Calling / Function Calling)
+- Completed Chapter 3 (Tool Calling / Function Calling)
 - Familiar with JSON Schema and Python decorators
 - Basic understanding of Agent workflows
 
@@ -54,8 +54,8 @@ Approximately **90–120 minutes** (including hands-on exercises)
 > **Prerequisites**: [Chapter 3 Tool Calling](../chapter_tools/README.md)
 >
 > **Recommended Next**:
-> - 👉 [Chapter 16 Multi-Agent Collaboration](../chapter_18_multi_agent/README.md) — sharing and discovering skills in multi-Agent systems
-> - 👉 [Chapter 17 Communication Protocols](../chapter_19_protocol/README.md) — skill declaration mechanisms in MCP/A2A
+> - 👉 [Chapter 18 Multi-Agent Collaboration](../chapter_18_multi_agent/README.md) — sharing and discovering skills in multi-Agent systems
+> - 👉 [Chapter 19 Communication Protocols](../chapter_19_protocol/README.md) — skill declaration mechanisms in MCP/A2A
 
 ---
 

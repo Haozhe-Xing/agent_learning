@@ -25,6 +25,8 @@
 | 19.4 Agent 间消息传递 | 消息传递与状态共享 | ⭐⭐⭐ |
 | 19.5 实战：基于 MCP 的工具集成 | 完整实现 | ⭐⭐⭐⭐ |
 
+继续学习 [19.6 框架补充：AutoGen（多 Agent 对话框架）](./06_autogen.md)
+
 ## 🔗 学习路径
 
 > **前置知识**：[第18章 多 Agent 协作](../chapter_18_multi_agent/README.md)、[第3章 工具调用（Tool Use / Function Calling）](../chapter_tools/README.md)

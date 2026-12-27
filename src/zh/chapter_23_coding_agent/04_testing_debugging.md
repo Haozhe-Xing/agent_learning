@@ -20,7 +20,7 @@ AI 编程助手在测试领域可以发挥三个层次的作用：
 
 ## 自动生成测试
 
-```python
+````python
 class TestGenerator:
     """自动测试生成器"""
     
@@ -89,13 +89,13 @@ class TestGenerator:
         response = await self.llm.ainvoke(prompt)
         import json
         return json.loads(response.content)
-```
+````
 
 ---
 
 ## Bug 定位与修复
 
-```python
+````python
 class BugFixer:
     """Bug 定位和修复器"""
     
@@ -157,7 +157,7 @@ class BugFixer:
 """
         response = await self.llm.ainvoke(prompt)
         return response.content.strip().split('\n')
-```
+````
 
 ---
 
@@ -230,7 +230,7 @@ best_practices = {
 | 自动修复 | 生成修复后的代码 |
 | 修复工作流 | 测试 → 诊断 → 修复 的闭环 |
 
-> 💡 **延伸阅读**：关于 Agent 的 A/B 测试框架与回归测试自动化，详见 [18.7 A/B 测试与回归测试自动化](../chapter_20_evaluation/07_ab_testing.md)。
+> 💡 **延伸阅读**：关于 Agent 的 A/B 测试框架与回归测试自动化，详见 [20.7 A/B 测试与回归测试自动化](../chapter_20_evaluation/07_ab_testing.md)。
 
 > **下一节预告**：最后，我们将所有组件整合为一个完整的 AI 编程助手。
 

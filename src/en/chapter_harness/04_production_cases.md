@@ -431,7 +431,7 @@ class ReasoningBudgetStrategy:
 
 #### Improvement 3: Environment Context Injection (Contribution: +1.9%)
 
-```python
+````python
 class EnvironmentContextInjector:
     """
     Inject environment context at startup.
@@ -474,7 +474,7 @@ class EnvironmentContextInjector:
 - Code formatting: `ruff format .`
 - Type checking: `mypy src/`
 """
-```
+````
 
 #### Improvement 4: Doom Loop Detection Middleware (Contribution: +1.4%)
 

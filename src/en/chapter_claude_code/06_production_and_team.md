@@ -67,7 +67,7 @@ An effective CLAUDE.md should cover five core dimensions:
 
 #### ③ Testing Standards (Commands That Must Run After Completion)
 
-```markdown
+````markdown
 ## After ANY Code Change, You Must Run
 ```bash
 pnpm test:unit          # Unit tests (<30 seconds)
@@ -79,7 +79,7 @@ When database changes are involved, additionally run:
 ```bash
 pnpm test:integration   # Integration tests (requires test database)
 ```
-```
+````
 
 #### ④ Known Risk Areas
 
@@ -211,7 +211,7 @@ Claude is an AI with comprehension abilities. Give it rules along with "why" —
 
 Below is a complete template optimized for TypeScript/Node.js projects:
 
-```markdown
+````markdown
 # CLAUDE.md — AI Working Standards
 _Last updated: 2026-04-01 | Applies to: All AI Agents working in this codebase_
 
@@ -281,7 +281,7 @@ pnpm type-check       # Type check
 ---
 
 _This file is maintained in sync with the codebase. Update immediately if you find outdated content._
-```
+````
 
 ---
 
@@ -466,9 +466,9 @@ Understanding the caching mechanism is key to cost reduction:
 
 | Model | Approximate Cost | Suitable Scenarios |
 |------|---------|---------|
-| Haiku | ~$0.25 | Simple tasks |
-| Sonnet | ~$3.00 | Daily development (recommended) |
-| Opus | ~$16.00 | Complex architecture design |
+| Haiku | ~USD 0.25 | Simple tasks |
+| Sonnet | ~USD 3.00 | Daily development (recommended) |
+| Opus | ~USD 16.00 | Complex architecture design |
 
 ### 3.4 Monitoring Usage
 
@@ -600,7 +600,7 @@ npm update -g @anthropic-ai/claude-code
 | **Context Management** | Three-tier Compression + Long-term Memory | Limited | Limited | Limited |
 | **Project Config File** | CLAUDE.md (auto-read) | None | Rules (manual config) | None |
 | **CI/CD Integration** | ✅ Headless Mode | Limited | ❌ | Limited |
-| **Pricing Model** | Per Token | Subscription ($19/mo) | Subscription ($20/mo) | Per Token |
+| **Pricing Model** | Per Token | Subscription (USD 19/mo) | Subscription (USD 20/mo) | Per Token |
 | **Offline Use** | ❌ | ❌ | ❌ | ✅ (local models) |
 | **Open Source** | ❌ (accidental leak) | ❌ | ❌ | ✅ |
 

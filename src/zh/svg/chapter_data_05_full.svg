@@ -17,7 +17,8 @@
   <line x1="140" y1="107" x2="158" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
 
   <rect x="160" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="205" y="112" text-anchor="middle" font-size="9" fill="white">执行查询</text>
+  <text x="205" y="104" text-anchor="middle" font-size="10" fill="white">执行查询</text>
+  <text x="205" y="118" text-anchor="middle" font-size="9" fill="white">增强版可修正 2 次</text>
   <line x1="250" y1="107" x2="268" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
 
   <rect x="270" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
@@ -36,7 +37,7 @@
   <text x="645" y="112" text-anchor="middle" font-size="9" fill="white">报告生成</text>
 
   <text x="50" y="155" font-size="10" fill="#2980b9">✅ 可预测、易调试、延迟可控</text>
-  <text x="400" y="155" font-size="10" fill="#e74c3c">❌ 灵活性有限、无法自我纠错</text>
+  <text x="400" y="155" font-size="11" fill="#9b481f">局部修正仅重复查询步骤，无法改动流程顺序</text>
 
   <!-- Agent循环 -->
   <rect x="30" y="180" width="740" height="155" rx="10" fill="#8e44ad" opacity="0.08" stroke="#8e44ad" stroke-width="2"/>

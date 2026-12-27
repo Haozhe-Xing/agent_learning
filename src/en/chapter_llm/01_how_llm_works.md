@@ -26,14 +26,13 @@ Model's internal probability distribution (Logits after Softmax):
 (The remaining 99,996 tokens in the vocabulary have negligible probability)
 ```
 
-The LLM samples a word from this probability distribution (e.g., "development"), then **appends this new word to the original input to form new context, and predicts the next word again**. This mechanism of using its own output as the next step's input is called **Autoregressive** generation. The long, flowing text you see is actually the accumulated result of hundreds or thousands of independent predictions.
+After choosing “development”, the model predicts the next token in a context that now includes “development”. Choosing “change” would give it a different context. Feeding each choice back into the next prediction is called **autoregressive generation**.
 
 ![LLM Token Prediction Diagram](../svg/chapter_llm_01_token_predict.svg)
 
-> **💡 Advanced Intuition: Temperature and Hallucination — Two Sides of the Same Coin**
-> The model doesn't always choose the highest-probability word (this is called Greedy Decoding). We can control the sampling strategy with the `Temperature` parameter.
-> * **T=0**: The model always picks the highest-probability word. Output is extremely stable — suitable for code generation and JSON extraction.
-> * **T>0.7**: Low-probability words get amplified weight. The model becomes highly creative and unpredictable — suitable for copywriting, but this "random walk" into low-probability territory is also why models are more prone to "hallucination."
+At each step the model scores candidate tokens. These scores are called **logits**. Greedy decoding picks a highest-scoring token. Sampling draws from probabilities obtained by dividing the scores by a positive temperature T and applying softmax. An API setting of T=0 typically requests greedy decoding. Never divide by zero.
+
+Will the rare option C become more likely at T=0.8? Suppose A, B and C have probabilities 0.6, 0.3 and 0.1 at T=1. The odds of C relative to A drop from 1/6 to $(1/6)^{1.25}$, about 0.106, at T=0.8 and to 1/36 at T=0.5. Lower temperatures concentrate the distribution. Values above 1 flatten it relative to the baseline. Even always picking A cannot guarantee that A is true.
 
 ## 2. Transformer: Attention Is All You Need
 

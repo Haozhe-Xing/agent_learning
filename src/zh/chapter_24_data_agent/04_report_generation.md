@@ -10,7 +10,7 @@
 
 `ReportGenerator` 是整个数据 Agent 的**最后一环**——把问题、查询、数据、统计、洞察、图表六样东西拼成一份人读得懂的报告。关键设计：**模板是结构化 Markdown，LLM 只负责"润色洞察"这一环，而非从头生成整份报告**——这样格式可控、可复现，即便 LLM 跑飞，也不至于整份报告乱掉。
 
-```python
+````python
 from datetime import datetime
 
 class ReportGenerator:
@@ -19,6 +19,13 @@ class ReportGenerator:
     def __init__(self, llm):
         self.llm = llm
     
+    async def generate_outline(self, question, stats) -> str:
+        prompt = f"Outline a report using headings only. Question: {question}\nStats: {stats}"
+        response = await self.llm.ainvoke(prompt)
+        if not isinstance(response.content, str):
+            raise ValueError("Expected outline text")
+        return response.content.strip()
+
     async def generate_report(
         self,
         question: str,
@@ -103,7 +110,7 @@ class ReportGenerator:
             f.write(report)
         
         return filename
-```
+````
 
 ---
 

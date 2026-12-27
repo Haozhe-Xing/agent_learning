@@ -169,7 +169,7 @@ class DataAnalysisAgent:
         - This structure info will serve as context when LLM generates SQL
         """
         schemas = {}
-        # Actual implementation in Section 21.2 SafeDatabaseConnector
+        # Actual implementation in Section 24.2 SafeDatabaseConnector
         return schemas
     
     async def analyze(self, request: AnalysisRequest) -> AnalysisResult:

@@ -86,7 +86,7 @@ class LayeredMemoryAgent:
     # _process_response / _search_archive) — see full implementation in the repo
 ```
 
-> 📦 **Full code (~250 lines) is available in the repo** at `examples/chapter04/layered_memory_agent.py`, including the auto memory extraction prompt, schemas for 3 memory management tools, and tool call dispatch logic.
+Run `python3 examples/chapter04/layered_memory_agent.py` offline. An explicit Remember request simulates extraction. Inspect the three tool schemas and watch the sixth note move the first one to the archive.
 
 ### Usage Example
 

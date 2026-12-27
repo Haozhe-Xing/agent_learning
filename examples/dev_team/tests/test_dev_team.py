@@ -8,8 +8,9 @@ from dev_team import (
 
 
 def test_offline_dev_team_passes_tests():
-    out = develop("用户管理系统", dev=DeterministicDeveloper())
+    out = develop("加法和乘法", dev=DeterministicDeveloper())
     assert out["test_passed"] is True, out["test_output"]
+    assert out["iteration"] == 1
     ws = out["workspace_dir"]
     # 角色真的写出了文件，而不是只返回文本
     assert os.path.exists(os.path.join(ws, "app.py"))
@@ -30,8 +31,34 @@ def test_route_delivers_when_passed():
     ) == "deliver"
 
 
-def test_route_delivers_at_cap():
+def test_route_escalates_failure_at_cap():
     # 即使测试没过，达到最大迭代次数也要停止循环（防止死循环）
     assert route_after_test(
         {"test_passed": False, "iteration": 3, "max_iterations": 3}
-    ) == "deliver"
+    ) == "manual"
+
+
+class ScriptedDeveloper(DeterministicDeveloper):
+    def __init__(self, failures):
+        self.remaining = failures
+
+    def develop(self, design, requirement):
+        code, tests = super().develop(design, requirement)
+        self.remaining -= 1
+        if self.remaining >= 0:
+            code = code.replace("a + b", "a - b")
+        return code, tests
+
+
+def test_retry_then_deliver(tmp_path):
+    out = develop("add and multiply", ScriptedDeveloper(1), str(tmp_path))
+    assert out["test_passed"] and out["iteration"] == 2
+    assert (tmp_path / "README.md").exists()
+
+
+def test_failed_run_stops_before_delivery(tmp_path):
+    out = develop("add and multiply", ScriptedDeveloper(3), str(tmp_path))
+    assert out["test_passed"] is False and out["iteration"] == 3
+    assert out["current_phase"] == "manual" and "failed" in out["test_output"]
+    assert not (tmp_path / "Dockerfile").exists()
+    assert not (tmp_path / "README.md").exists()

@@ -191,10 +191,10 @@ mkdir -p agent-rl-training && cd agent-rl-training
 python -m venv venv && source venv/bin/activate
 
 # 安装核心依赖（版本经过兼容性验证）
-pip install torch>=2.1.0
-pip install transformers>=4.40.0
-pip install peft>=0.10.0
-pip install trl>=0.12.0
+pip install "torch>=2.1.0"
+pip install "transformers>=4.40.0"
+pip install "peft>=0.10.0"
+pip install "trl>=0.12.0"
 pip install datasets accelerate bitsandbytes
 pip install wandb tensorboard          # 实验追踪（强烈推荐）
 ```
@@ -780,7 +780,7 @@ agent-rl-training/
 | **10.2 SFT + LoRA** | 监督微调、参数高效训练 | LoRA 以 <1% 的参数量实现接近全参数微调的效果 |
 | **10.3 PPO** | 策略梯度、重要性采样、优势函数、Clip 机制 | PPO 是 RLHF 的经典算法，但 Critic 导致显存占用 ≈ 3× |
 | **10.4 DPO** | 隐式奖励、Bradley-Terry 模型、闭式解 | DPO 将 RL 转化为监督学习，极简但无法在线探索 |
-| **10.5 GRPO + 奖励设计** | 组内比较、多维度奖励、奖励黑客防御 | GRPO 将显存需求从 3× 降至 1.5×；奖励函数是 RL 训练效果的决定性因素 |
+| **10.5 GRPO + 奖励设计** | 组内比较、多维度奖励、奖励黑客防御 | 比较同一问题的多条回答，留意整组同分的情形 |
 | **10.6 实战** | 完整 Pipeline、评估对比 | GSM8K 上：基座 ~40% → SFT ~50% → GRPO ~60% |
 
 Agentic-RL 代表了 LLM 应用的一个重要发展方向：**从"提示工程"到"训练优化"的范式转变**。随着算法的持续演进和计算成本的降低，这一技术将在越来越多的高价值 Agent 场景中发挥关键作用。

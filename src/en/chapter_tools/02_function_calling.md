@@ -10,7 +10,12 @@ The core idea is actually quite simple: we tell the model "what tools you have a
 
 ![Function Calling flow](../svg/chapter_tools_02_function_calling.svg)
 
-> 🎬 **Interactive Animation**: Watch the complete message-passing process between the user, LLM, and tool engine — including the full 5-step communication protocol for multi-turn tool calls, to understand how Function Calling transforms an LLM from "only talking" to "getting things done."
+> The animation sketches two rounds. Email delivery is simulated and would require separate confirmation. In this Chat Completions exchange, find the matching call IDs.
+
+```json
+[{"role":"assistant","tool_calls":[{"id":"w1","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Guangzhou\"}"}}]},
+ {"role":"tool","tool_call_id":"w1","content":"25 C, light rain"}]
+```
 >
 > <a href="../animations/function_calling.html" target="_blank" style="display:inline-block;padding:8px 16px;background:#9C27B0;color:white;border-radius:6px;text-decoration:none;font-weight:bold;">▶ Open Function Calling Interactive Animation</a>
 

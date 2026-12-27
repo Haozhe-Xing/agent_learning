@@ -800,7 +800,7 @@ python -m pytest                      # includes the evaluation tests; passes of
 2. **Score the final answer**: these arithmetic fixtures accept one numeric answer (such as `96`, `96.0`, or `The answer is 96.`). If the expected value is `96`, both `960` and a list of guesses fail. Other tasks need their own scoring rules.
 3. **Reports must be reproducible**: `pass_rate` plus a per-case `passed` flag can serve directly as a CI quality gate (see [section 20.7](./07_ab_testing.md)).
 
-> Want to see how "multi-dimensional Agent-as-Judge scoring" translates into real code? The `reviewer` node in `examples/dev_team/` from [section 18.5](../chapter_18_multi_agent/05_practice_dev_team.md) uses structured output to make quality judgments, following the same principles: executable verdicts and reproducible reports.
+> In [Section 18.5](../chapter_18_multi_agent/05_practice_dev_team.md), `tester` records the pytest output and exit status. Compare that evidence with a model’s written judgment. A favorable review alone cannot establish that the tests passed.
 
 
 ---

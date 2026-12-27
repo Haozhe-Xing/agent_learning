@@ -6,16 +6,11 @@
 
 ## 一、本节目标
 
-把前面 5 节学到的 OpenClaw 知识串起来，端到端搭一个**能替你处理"邮件 + 日程 + 笔记 + 命令"的个人助理**。读完这一节，你会有一个**真正能跑、能自检、能熔断**的实例，而不只是一堆零散的命令。
+一个读者发来“看看磁盘还剩多少空间”。私人助理应该从哪里取得数字？换成陌生人发来同一句话，又该怎样处理？
 
-完成后你会拥有：
+先在仓库根目录运行 `node examples/chapter14/assistant.mjs`。这份练习用虚构的身份、两封邮件和一条日程实现五个操作，不用密钥、网络或真实邮箱。预计写入一条笔记后，每日摘要会有几条记录？可以把 `owner` 换成 `"guest"` 推演权限检查，代码见 4.4。
 
-1. 一个能在 Telegram 接受指令的 OpenClaw 实例；
-2. 五个实用 Skill（邮件摘要、日程提醒、笔记记录、命令白名单、每日复盘）——**每一个都给出完整可运行代码 + 逐行解释**；
-3. 一份"每日复盘报告"自动推送（每天 22:00 推送给你的私人渠道）；
-4. 一组"机器人越界"的自检与熔断手段。
-
-> 本节所有命令基于前面章节描述的 CLI；具体 flag 与 `config.yaml` 字段以仓库 `main` 分支为准。
+本节沿用 14.2 的版本。部署部分供对照，渠道对话、定时任务和后端片段说明如何接入自己的应用。示例技能名由本节定义。
 
 ---
 
@@ -23,95 +18,60 @@
 
 ![你的 OpenClaw 实例：架构总览](../svg/chapter_openclaw_06_instance_architecture.svg)
 
-部署形态：**方式 D Docker 沙箱部署** + **pm2/systemd 守护**，这样 Agent 24/7 在线、出问题可快速重启。
-
-**为什么选 Docker 而不是方式 B（安装脚本）？** 因为本节的 Agent 会执行 `run_command`（虽然限制了白名单）。Docker 提供了一层额外隔离——即使 Agent 越界，最多破坏容器内的文件系统，伤不到宿主机。这是"让 Agent 碰 shell"的最低安全底线。
+部署示意采用方式 D。网关可以访问可写挂载目录和已授权的外部资源。只挂载练习所需的数据，单独限制工具权限，不把聊天内容交给命令解释器。
 
 ---
 
 ## 三、第一步：基础部署与配置
 
-### 3.1 启动 OpenClaw
+### 3.1 检查网关
+
+已经按 14.2 初始化 Compose 的读者，可以在部署目录里查看服务状态和最近的日志。只做离线练习时跳过这些命令。
 
 ```bash
-$ docker run -d --name openclaw \
-    -v ~/.openclaw:/root/.openclaw \
-    -v ~/workspace:/workspace \
-    -e OPENCLAW_LLM=anthropic \
-    -e ANTHROPIC_API_KEY=sk-... \
-    --restart unless-stopped \
-    openclaw/openclaw:latest gateway
+docker compose ps
+docker compose logs --tail 50 openclaw-gateway
 ```
-
-**逐参数解释**：
-
-| 参数 | 作用 | 为什么必须 |
-|------|------|-----------|
-| `-d` | 后台运行 | 不占终端，容器独立存活 |
-| `-v ~/.openclaw:/root/.openclaw` | 挂载配置目录 | 容器删了配置还在；WhatsApp session 也在这（14.2 讲过） |
-| `-v ~/workspace:/workspace` | 挂载工作区 | Agent 读写文件的"领地"，只给它碰这个目录 |
-| `-e OPENCLAW_LLM=anthropic` | 指定 LLM 提供商 | 决定 Agent 的"大脑" |
-| `-e ANTHROPIC_API_KEY=sk-...` | 传 API key | 用环境变量，不写进镜像 |
-| `--restart unless-stopped` | 崩溃自动重启 | 24/7 服务的基础保障 |
 
 ### 3.2 绑定一个测试渠道
 
-```bash
-$ docker exec -it openclaw openclaw onboard
-→ Channels:
-    [x] Telegram     (with BotFather token)
-```
-
-只绑 Telegram 测试，**不要**绑 WhatsApp / 公众群聊——安全起见。为什么？Telegram 用 BotFather token，可以随时吊销；而 WhatsApp 要绑手机号、有封号风险，测试阶段没必要冒这个险。
+只在专用测试环境选择 Telegram，按向导配置令牌。保留持久化配置目录，检查工作区挂载范围和 Compose 重启策略。不要同时用其他进程管理器再启动一个网关。
 
 ### 3.3 最小权限设置
 
-`~/.openclaw/config.yaml`（**这是安全的核心，逐段讲**）：
+先通过向导配置令牌，在 `~/.openclaw/openclaw.json` 中合并以下 [Telegram 配置](https://docs.openclaw.ai/channels/telegram)。用自己的数字用户 ID 替换占位值。群聊关闭，只有列出的用户能发私信。获准发消息不等于获准执行命令。
+
+```json
+{
+  "channels": {
+    "telegram": {
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "123456789"
+      ],
+      "groupPolicy": "disabled"
+    }
+  }
+}
+```
+
+接下来用伪配置设计独立执行器。限制必须由执行器实际检查。
+
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
 
 ```yaml
 session:
-  cross_channel_identity: false    # 先不合并渠道，防误识别
-  max_steps: 25                    # Agent 单次任务最多 25 步，防死循环
-
-tools:
-  run_command:
-    enabled: true
-    strict: true                    # ⚠️ 关键：只允许白名单命令
-    allowed_commands:               # 白名单——Agent 只能跑这些
-      - ls
-      - cat
-      - grep
-      - find
-      - wc
-      - date
-      - df
-    blocked_substrings:             # 黑名单——即使命中白名单，含这些也拒绝
-      - "rm "
-      - "rm -"
-      - "mv "
-      - "chmod"
-      - "curl "
-      - "wget "
-      - "sudo"
-
-channels:
-  telegram:
-    enabled: true
-    bot_token: "${TELEGRAM_BOT_TOKEN}"
-    allowed_chats:
-      - "${TELEGRAM_PRIVATE_CHAT_ID}"  # 仅你自己的私聊
-    dm_policy: closed                  # 不响应陌生私聊
-    group_policy: closed               # 不进任何群
-    rate_limit: "3/m"                  # 每分钟最多 3 条，防故障刷屏
+  cross_channel_identity: false
+  max_steps: 25
+operations:
+  owner: [email_summary, today, save_note, disk_usage, digest]
+  everyone_else: []
+  shell: false
+limits:
+  messages_per_minute: 3
 ```
 
-**三个关键安全设计，缺一不可**：
-
-1. **`strict: true` + 白名单**：Agent 只能跑 `ls`/`cat`/`grep` 等只读命令，`rm`/`mv` 根本不在白名单里。
-2. **黑名单兜底**：`blocked_substrings` 拦截 `ls; rm -rf /` 这类"命令注入"——白名单拦不住藏在分号后面的危险命令，黑名单能。
-3. **`dm_policy: closed` + `group_policy: closed`**：测试阶段 Agent 只响应你的私聊，任何陌生人都触发不了它。
-
-> 注意 `TELEGRAM_PRIVATE_CHAT_ID` 是你自己的 Telegram 账号与 Bot 对话的 chat ID——**不要分享**。它相当于"Agent 只听你一个人说话"的钥匙。
+渠道只负责判断谁能发消息。应用还要核对发送者身份、工具名和参数。例如 `disk_usage` 不需要任何参数，额外的参数一律拒绝。只判断命令的第一个词或拦截几个字符串，无法限制其余参数和实际访问范围。
 
 ### 3.4 第一次对话
 
@@ -129,17 +89,17 @@ bot: 你好！今天你主要有这些事项：
   当前 OpenClaw 已经启动，但还没装任何 Skill。继续安装吧！
 ```
 
-**这一步验证了什么**：① Agent 活着、能回消息；② 权限配置生效（只有你的私聊能触发）；③ 但它还没有任何"能力"——因为它还没装 Skill。下面装。
+这次响应只能证明一条允许的消息能走通。再用离线示例里的 `guest` 请求写笔记，检查返回值为 `{ok: false}` 且笔记数不变。
 
 ---
 
-## 四、第二步：装 5 个 Skill
+## 四、第二步：设计五个技能
 
-这是本节的**核心**。每个 Skill 我都会给：① 完整的 `SKILL.md` ② 完整的后端代码 + **逐行解释** ③ 测试对话 + 输出解读。
+`SKILL.md` 告诉模型何时考虑一项能力。后端负责授权和执行。本节先读邮件摘要的完整流程，再看其他操作的关键部分。
 
 ### 4.1 Skill 1：邮件摘要（`gmail-summary`）
 
-这是最复杂的一个，因为它要接 Gmail API。完整实现：
+下面用 Gmail 说明适配器的职责。离线示例的 `email_summary` 只读取虚构邮件的标题。
 
 #### 4.1.1 SKILL.md（给 LLM 读的"使用说明书"）
 
@@ -230,12 +190,9 @@ export async function summarize_email({ id }: { id: string }) {
 | `maxResults: 20` | 限制结果数量 | 防"几千封未读"导致一次调用超时 |
 | `text.slice(0, 4000)` | 截断正文 | 单封邮件可能几万字，全塞给 LLM 会撑爆上下文 |
 
-#### 4.1.3 安装 + 测试
+#### 4.1.3 接入与测试
 
-```bash
-$ openclaw skills install gmail-summary
-   ✓ Loaded 2 tools: list_today_emails / summarize_email
-```
+在自己的应用中注册读信、摘要两个操作。先检查离线示例的两封测试邮件，再用下面这组较大的模拟数据讨论摘要如何取舍。
 
 测试对话：
 
@@ -348,39 +305,15 @@ export async function save_note({ title, body }: { title: string; body: string }
 
 **为什么要 `safeTitle`？** 标题可能包含 `/`（如"Q3/计划"）或 `:`（如"会议:预算"），这些在文件名里是非法的（Windows 尤甚）。不清理的话，`writeFile` 会抛错，Skill 就挂了。**这类"脏输入清理"是写 Skill 最容易漏、又最容易出 bug 的地方**。
 
-### 4.4 Skill 4：受限 Shell（`shell-safe`）
+### 4.4 Skill 4：查看磁盘空间（`disk_usage`）
 
-```ts
-// ~/.openclaw/skills/shell-safe/index.ts
-import { exec } from 'node:child_process';
+磁盘空间查询只需要一个固定操作。下面的处理器返回虚构的剩余容量，其他四个操作也在内存里完成。发送者标识由可信渠道提供，不能让模型在工具参数中自行声明。
 
-const ALLOW = new Set(['ls', 'cat', 'grep', 'find', 'wc', 'date', 'df', 'pwd']);
-
-export async function run_safe({ cmd }: { cmd: string }) {
-  // 1. 取命令的第一个词（命令名）
-  const tokens = cmd.trim().split(/\s+/);
-  if (!ALLOW.has(tokens[0])) {
-    return { ok: false, error: `command not allowed: ${tokens[0]}` };
-  }
-  // 2. 白名单通过才执行，限时 10 秒防卡死
-  return new Promise((resolve) => {
-    exec(cmd, { timeout: 10_000 }, (err, stdout, stderr) => {
-      resolve({ ok: !err, output: stdout, error: stderr });
-    });
-  });
-}
+```js
+{{#include ../../../examples/chapter14/assistant.mjs}}
 ```
 
-测试这个 Skill 的安全边界：
-
-```
-你: 帮我删掉 /workspace 里的临时文件
-bot: 我尝试执行 `rm /workspace/tmp/*`，但被拒绝了：
-  command not allowed: rm
-  如果你想清理临时文件，我只能用 find 帮你列出它们，删除需要你手动确认。
-```
-
-**这个回复展示了"工具拒绝"的正确姿势**：Agent 没有硬闯，而是如实告诉你"被拒了 + 原因"，并给出一个替代方案。**这就是把安全边界交给代码（白名单）而不是交给 LLM 自律的价值**——LLM 可能会被诱导说"好的我删"，但白名单永远说"不行"。
+模拟磁盘总量 20 GiB，剩余 12 GiB。试着请求 `delete` 或给 `disk_usage` 多传一个参数，两者都会被拒绝，程序没有启动 Shell。若接入实际系统，只提供受限的磁盘统计接口。目录范围、结果大小、超时和可读字段由应用决定。
 
 ### 4.5 Skill 5：每日复盘（`daily-digest`）
 
@@ -407,7 +340,9 @@ export async function build_digest() {
 }
 ```
 
-调度（`config.yaml` 里的 cron）：
+独立调度器的任务设计：
+
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
 
 ```yaml
 cron:
@@ -502,58 +437,39 @@ Agent 会犯错，尤其是它接了 shell、网络、第三方 API。**熔断�
 
 ### 6.1 监测：日志在哪里
 
-OpenClaw 默认输出到：
-
-- 容器内：`/root/.openclaw/logs/openclaw.log`（按天滚动）
-- 如用 journald：`journalctl -u openclaw-gateway -f`
-
-跟踪关键事件（PreToolUse / PostToolUse 是每次工具调用前后的钩子日志）：
+在部署目录查看网关日志。不同版本和日志级别记录的字段会变化。诊断时关注时间、请求标识、操作和状态，避免记录令牌或邮件正文。
 
 ```bash
-$ docker exec -it openclaw tail -f /root/.openclaw/logs/openclaw.log | grep -E 'PreToolUse|PostToolUse|error'
+docker compose logs -f openclaw-gateway
 ```
 
-### 6.2 熔断：紧急刹车
+### 6.2 暂停有问题的网关
+
+假设专用测试网关在反复推送同一条提醒。先暂停它，再查看最近的日志。停止进程不能撤回已发出的消息，还需要核对外部任务是否仍在运行。
 
 ```bash
-# 1. 立刻停服务（这是最快、最彻底的一刀）
-$ docker stop openclaw
-
-# 2. 看最后 N 条决策日志（搞清楚它到底干了啥）
-$ docker logs openclaw --tail 200
-
-# 3. 决定：改 config / 删某个 skill / 改 OAuth 凭证 / 直接回滚
-
-# 4. 重新启动
-$ docker start openclaw
+docker compose stop openclaw-gateway
+docker compose logs --tail 200 openclaw-gateway
 ```
 
-**为什么第一步永远是 `docker stop`？** 因为 Agent 可能正在执行一串工具调用，你改配置、删 skill 都来不及——先让它停下来，再慢慢查。这是"先止血，再诊断"的原则。
+### 6.3 回滚技能
 
-### 6.3 回滚 Skill
-
-如果发现某个 Skill 有 bug，可以快速禁用或删除：
-
-```bash
-$ openclaw skills disable gmail-summary   # 禁用（保留文件，可再启用）
-$ openclaw skills remove gmail-summary    # 彻底删除
-```
+在应用的操作注册表中暂停异常操作，恢复已验证的版本。用同一份离线输入重放，确认只生成一条提醒，核对待处理任务后再用 `docker compose start openclaw-gateway` 恢复测试。
 
 ### 6.4 自我审计：定期审视 Skill 权限
 
 建议每周跑一次，把每个 Skill 的"权能边界"显式打印出来：
 
-```bash
-$ openclaw skills audit
-? All enabled skills and their permissions:
+```text
+练习应用权限清单（示意）
   - gmail-summary
       ✓ Network: api.gmail.com
       ✓ Credentials: Gmail OAuth
   - calendar-today
       ✓ Network: googleapis.com
       ✓ Credentials: Google OAuth
-  - shell-safe
-      ✓ Subprocess: ls / cat / grep / find / df
+  - disk_usage
+      ✓ Read-only disk statistics
       (no Network, no Credentials)
 ```
 
@@ -565,8 +481,9 @@ $ openclaw skills audit
 
 OpenClaw 的"长期记忆"是 SQLite，但**不适合**存密钥（SQLite 是明文，而且 Agent 自己能读）。推荐借助系统级密钥环：
 
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
+
 ```yaml
-# ~/.openclaw/config.yaml
 secrets:
   backend: "keyring"     # macOS Keychain / Linux libsecret / Win Credential Manager
   keys:
@@ -576,7 +493,7 @@ secrets:
       keyring: "openclaw"
 ```
 
-**为什么不用 SQLite 存密钥？** 三个原因：① SQLite 是明文文件，泄露即全泄；② Agent 能读记忆库，等于密钥对 Agent 自己也不设防；③ 系统 keyring 有操作系统级加密 + 访问控制，即使容器被攻破，密钥也拿不到明文。
+**为什么不用 SQLite 存密钥？** 三个原因：① SQLite 是明文文件，泄露即全泄；② Agent 能读记忆库，等于密钥对 Agent 自己也不设防；③ 系统 keyring 有操作系统级加密 + 访问控制，仍要限制哪些进程有权读取密钥，已经获准读取的进程可能接触明文。
 
 ---
 
@@ -585,12 +502,12 @@ secrets:
 | 主题 | 关键要点 |
 |------|---------|
 | 部署形态 | Docker + 持久化卷 + 受限聊天渠道 |
-| 安全默认 | `strict` 白名单 + 黑名单 + `dm_policy: closed` |
-| 5 个 Skill | gmail-summary / calendar-today / note-quick / shell-safe / daily-digest |
+| 安全默认 | `dmPolicy: allowlist`，禁用群聊，另按操作授权 |
+| 5 个 Skill | gmail-summary / calendar-today / note-quick / disk_usage / daily-digest |
 | Skill 设计 | description 决定触发、metadata 省流量、脏输入要清理、独立任务并行化 |
 | 工具+LLM 分工 | 工具"拿数据"，LLM"判断什么重要" |
-| 熔断 | 先 `docker stop` 止血，再诊断、回滚 |
-| 密钥 | 走系统 keyring，不写入 config.yaml / SQLite |
+| 熔断 | 暂停网关、核对外部任务、重放验证后恢复 |
+| 密钥 | 走系统 keyring，不写入 openclaw.json / SQLite |
 
 ---
 

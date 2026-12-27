@@ -34,13 +34,13 @@ Approximately **120–150 minutes** (including hands-on exercises)
 
 ## 💡 Prerequisites
 
-- Completed Chapters 4–7 (core capabilities: tool calling, memory, planning, RAG)
-- LangChain installed (see Chapter 2)
+- Completed Chapters 3–6 (core capabilities: tool calling, memory, planning, RAG)
+- LangChain installed (see Appendix F)
 - Basic understanding of Python decorators and asynchronous programming
 
 ## 🔗 Learning Path
 
-> **Prerequisites**: [Chapters 4–7 Core Capabilities](../chapter_tools/README.md)
+> **Prerequisites**: [Chapters 3–6 Core Capabilities](../chapter_tools/README.md)
 >
 > **Recommended Next**:
 > - 👉 [Chapter 13 LangGraph](../chapter_langgraph/README.md) — upgrade from linear Chains to graph structures

@@ -14,7 +14,7 @@
 
 在深入代码之前，先理解问题的本质。对话每多一轮，所有"之前的消息 + 当前消息"都会重新发给 LLM 计算一次。Token 消耗随轮次线性增长，单次对话成本可能从几厘涨到几毛。
 
-> 💡 **粗略估算**：一次 50 轮的技术支持对话，每轮平均 500 token，总输入 ≈ 50 × 500 = 25,000 token。即便用 `gpt-4.1-mini`，成本也在 $0.005 量级；用 `gpt-4.1` 则接近 $0.07。如果是客服场景每天几千次对话，这笔费用必须严格控制。
+> 💡 **粗略估算**：一次 50 轮的技术支持对话，每轮平均 500 token，总输入 ≈ 50 × 500 = 25,000 token。即便用 `gpt-4.1-mini`，成本也在 USD 0.005 量级；用 `gpt-4.1` 则接近 USD 0.07。如果是客服场景每天几千次对话，这笔费用必须严格控制。
 
 三种策略就是为这个问题设计的"成本-记忆完整性"权衡点。
 
@@ -66,39 +66,32 @@ class ConversationHistory:
 
 ## 策略二：滑动窗口
 
-**核心思想**：只保留最近 N 轮对话，丢弃更早的记录。类似于人类的短期记忆容量限制（心理学中"7±2"法则）。
+把新问题单独放在桌上。历史有 U1、A1，现在收到 U2，`max_turns=1` 允许保留一轮**已经完成的**对话。装得下就带上 U1、A1，装不下就只发系统消息和 U2。中间的工具请求和结果随整轮进出。连必选内容也放不下时，先请用户缩短输入。
+
+下面按序列化文本估算，实际接口还需为消息封装和输出预留空间。
 
 ```python
+{{#include ../../../examples/chapter04/window.py}}
+
+import tiktoken
+
+
 class SlidingWindowMemory:
-    """只保留最近 N 轮；system_prompt 始终保留。"""
-
-    def __init__(self, system_prompt: str = "", max_turns: int = 10,
-                 max_tokens: int = 8000, model: str = "gpt-4.1-mini"):
-        self.system_prompt = system_prompt
-        self.max_turns = max_turns
-        self.max_tokens = max_tokens
+    def __init__(self, system_prompt="", max_turns=10, max_tokens=8000,
+                 model="gpt-4.1-mini"):
+        self.model = model
+        self.max_turns, self.max_tokens = max_turns, max_tokens
         self.encoding = tiktoken.encoding_for_model(model)
-        self.all_messages: list[dict] = []   # 完整历史（不传给 LLM）
+        self.all_messages = [{"role": "system", "content": system_prompt}] if system_prompt else []
 
-    def _count(self, msgs: list[dict]) -> int:
-        return sum(len(self.encoding.encode(m.get("content", ""))) for m in msgs)
-
-    def _window(self) -> list[dict]:
-        result = [{"role": "system", "content": self.system_prompt}] if self.system_prompt else []
-        recent = self.all_messages[-(self.max_turns * 2):]
-        # 双重保障：轮数 + token 数，任一超限就继续截
-        while recent and self._count(result + recent) > self.max_tokens:
-            recent = recent[2:]   # 每次移除最早一轮
-        return result + recent
-
-    def chat(self, user_message: str) -> str:
-        self.all_messages.append({"role": "user", "content": user_message})
-        window = self._window()
-        resp = client.chat.completions.create(
-            model="gpt-4.1-mini", messages=window
-        )
-        reply = resp.choices[0].message.content
-        self.all_messages.append({"role": "assistant", "content": reply})
+    def chat(self, user_message):
+        current = {"role": "user", "content": user_message}
+        window = pack(self.all_messages + [current],
+                      lambda text: len(self.encoding.encode_ordinary(text)),
+                      self.max_tokens, self.max_turns)
+        response = client.chat.completions.create(model=self.model, messages=window)
+        reply = response.choices[0].message.content
+        self.all_messages.extend([current, {"role": "assistant", "content": reply}])
         return reply
 ```
 

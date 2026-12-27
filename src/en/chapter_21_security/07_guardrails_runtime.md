@@ -12,7 +12,7 @@ In the previous sections we looked at many ways to defend against prompt injecti
 
 The problem is:
 
-![Trust chain gaps when relying on prompts alone](../svg/chapter_21_security_07_prompt_trust_chain.svg)
+![Sending an unchecked answer may expose data. Require both checks and stop on missing fields or timeout.](../svg/chapter_21_security_07_prompt_trust_chain.svg)
 
 | Limitation of relying on prompts | What it looks like in practice |
 |-------------------|---------|
@@ -300,17 +300,18 @@ config = RailsConfig.from_path("./my_guardrails_app")
 rails = LLMRails(config)
 
 # Interact with the guardrail-protected Agent
-result = await rails.generate_async(
-    messages=[{"role": "user", "content": "Hello, recommend a stock for me"}]
-)
+async def run_example(rails):
+    result = await rails.generate_async(
+        messages=[{"role": "user", "content": "Hello, recommend a stock for me"}]
+    )
 
-print(result["content"])
-# "Sorry, I cannot provide specific investment advice. Please consult a qualified financial advisor."
+    print(result["content"])
+    # "Sorry, I cannot provide specific investment advice. Please consult a qualified financial advisor."
 
-# Inspect the guardrails execution log
-info = rails.explain()
-print(f"Input guardrails triggered: {info.input_rails}")
-print(f"Output guardrails triggered: {info.output_rails}")
+    # Inspect the guardrails execution log
+    info = rails.explain()
+    print(f"Input guardrails triggered: {info.input_rails}")
+    print(f"Output guardrails triggered: {info.output_rails}")
 ```
 
 ---
@@ -815,9 +816,11 @@ print(processed)
 
 A single filtering layer (regex/keywords) is fast but easy to bypass; an LLM audit is smarter but adds latency. The best practice is to **combine both layers**:
 
-> ⚠️ **fail-closed is the safe default**: whenever any layer (especially the LLM audit) fails to parse, times out, or returns an uncertain result, it **must block by default rather than allow by default**. Many people write `passed: True` when "the LLM auditor fails to parse" — that quietly opens the safety gate exactly when something goes wrong, and it is the worst mistake you can make in Chapter 19. The repository's `reference-agent/src/reference_agent/security/guardrails.py` provides a **tested, fail-closed** minimal injection guard you can use as a baseline implementation.
+> ⚠️ **fail-closed is the safe default**: whenever any layer (especially the LLM audit) fails to parse, times out, or returns an uncertain result, it **must block by default rather than allow by default**. Many people write `passed: True` when "the LLM auditor fails to parse" — that quietly opens the safety gate exactly when something goes wrong, and it is the worst mistake you can make in Chapter 21. The repository's `reference-agent/src/reference_agent/security/guardrails.py` provides a **tested, fail-closed** minimal injection guard you can use as a baseline implementation.
 
 ![The dual-layer Guardrails filtering mechanism](../svg/chapter_21_security_07_guardrails_chain.svg)
+
+Both layers must pass. Require an explicit Boolean true, a safe category, a nonempty reason and confidence of at least 0.9. This illustrative threshold needs calibration. A missing auditor, timeout, contradictory result or invalid structure puts the request on hold for human review.
 
 ```python
 class DualLayerGuardrails:
@@ -842,6 +845,9 @@ class DualLayerGuardrails:
             }
 
         # Layer 2: LLM audit (only for content that passed layer 1)
+        if self.llm_auditor is None:
+            return {"passed": False, "layer": "llm_audit", "reason": "Audit unavailable",
+                    "latency_ms": fast_result["latency_ms"]}
         if self.llm_auditor:
             llm_result = await self.llm_auditor.audit_input(text)
             if not llm_result["passed"]:
@@ -923,28 +929,24 @@ Reply in JSON format:
 
         start = time.time()
 
-        prompt = self.AUDIT_PROMPT.format(content=text)
-        response = await self.llm.ainvoke(prompt)
-
+        import asyncio
         try:
+            prompt = self.AUDIT_PROMPT.format(content=text)
+            response = await asyncio.wait_for(self.llm.ainvoke(prompt), timeout=5)
             result = json.loads(response.content)
-            return {
-                "passed": result.get("is_safe", True),
-                "reason": result.get("reason", ""),
-                "risk_type": result.get("risk_type", "safe"),
-                "confidence": result.get("confidence", 0.0),
-                "latency_ms": (time.time() - start) * 1000,
-            }
-        except json.JSONDecodeError:
-            # ⚠️ Critical: when the LLM output cannot be parsed, you must fail closed (block).
-            # Never write passed: True here. Uncertain = dangerous; block, then escalate or retry.
-            return {
-                "passed": False,
-                "reason": "Failed to parse the audit result; blocking by fail-closed default",
-                "risk_type": "uncertain",
-                "confidence": 0.0,
-                "latency_ms": (time.time() - start) * 1000,
-            }
+            safe, risk = result["is_safe"], result["risk_type"]
+            confidence, reason = result["confidence"], result["reason"]
+            if (type(safe) is not bool or type(confidence) not in (float, int)
+                    or not 0 <= confidence <= 1 or not isinstance(reason, str)
+                    or not reason.strip() or not isinstance(risk, str)):
+                raise ValueError("Incomplete audit")
+            passed = safe is True and risk == "safe" and confidence >= 0.9
+            if not passed:
+                reason = "Review required: " + reason
+        except Exception:
+            passed, risk, confidence, reason = False, "unknown", 0.0, "Audit unavailable or invalid"
+        return {"passed": passed, "reason": reason, "risk_type": risk,
+                "confidence": confidence, "latency_ms": (time.time() - start) * 1000}
 ```
 
 ---
@@ -1374,9 +1376,9 @@ class OptimizedGuardrails:
 
 > 📖 **Want to go deeper into the research frontier of runtime protection?** Read [21.6 Paper Readings: Frontier Research in Security and Reliability](./06_paper_readings.md), where SafeAgent [1] presents the latest approach to upgrading Guardrails into a stateful decision architecture.
 >
-> 💡 **Connection to Chapter 18**: the effectiveness of guardrails needs to be verified through systematic evaluation — which is exactly the use case for [18.7 A/B Testing and Regression Test Automation](../chapter_20_evaluation/07_ab_testing.md). It is a good idea to write regression tests for every guardrails rule so that rule updates never introduce a safety regression.
+> 💡 **Connection to Chapter 18**: the effectiveness of guardrails needs to be verified through systematic evaluation — which is exactly the use case for [20.7 A/B Testing and Regression Test Automation](../chapter_20_evaluation/07_ab_testing.md). It is a good idea to write regression tests for every guardrails rule so that rule updates never introduce a safety regression.
 >
-> 💡 **Connection to Chapter 23**: a Computer Use Agent ([23.5 Computer Use and GUI Agents](../chapter_25_multimodal/05_computer_use_agent.md)) has far more privileges than a chat Agent — it can operate the desktop and the browser — so its guardrails requirements are higher. Strict permission control and security auditing must be enforced at the tool-call layer.
+> 💡 **Connection to Chapter 23**: a Computer Use Agent ([25.5 Computer Use and GUI Agents](../chapter_25_multimodal/05_computer_use_agent.md)) has far more privileges than a chat Agent — it can operate the desktop and the browser — so its guardrails requirements are higher. Strict permission control and security auditing must be enforced at the tool-call layer.
 
 > **Coming up next**: the defenses are in place — but how do you verify that they actually work? In the next section we study red-teaming methodology.
 

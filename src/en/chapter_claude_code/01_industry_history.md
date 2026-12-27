@@ -22,13 +22,14 @@ This section traces that lineage — from AutoGPT and BabyAGI in 2023 to Claude 
 
 ```python
 # AutoGPT's early main loop (simplified reconstruction)
-while True:
-    response = llm(prompt=PROMPT_TEMPLATE.format(history=...))
-    action = parse(response)
-    if action.type == "finish":
-        return action.result
-    result = execute(action)
-    history.append((action, result))
+def run_agent(llm, parse, execute, prompt_template, history):
+    while True:
+        response = llm(prompt=prompt_template.format(history=history))
+        action = parse(response)
+        if action.type == "finish":
+            return action.result
+        result = execute(action)
+        history.append((action, result))
 ```
 
 ### The paradigm legacy
@@ -114,7 +115,7 @@ Claude Code didn't adopt AutoGen's code, but inherited its ideas: role-based age
 AutoGPT   OpenHands   MCP       OpenClaw   Claude Code
 BabyAGI   Aider       protocol  Hermes     DeepSeek Harness
    │          │          │         │            │
-   └────── 留下了 "Agent Loop + 工具 + 状态 + 沙箱" 四大支柱 ──────┘
+   └────── Shared building blocks: an agent loop, tools, state and a sandbox ──────┘
 ```
 
 **Key takeaways:**

@@ -476,15 +476,15 @@ For **locally deployed open-source models** (Llama, Qwen, DeepSeek, etc.), you c
 
 ### Principle: Enforcing Constraints at the Token Generation Layer
 
-To understand constrained decoding, first review the LLM generation process (see Chapter 3): at each step, the model outputs a **probability distribution over the vocabulary** (logits), then selects the next token through a sampling strategy (top-p, temperature, etc.).
+Recall the three candidates in Section 2.1. Logits are scores. Softmax converts them into probabilities. Suppose A, B and C have probabilities 0.6, 0.3 and 0.1, but the JSON grammar only allows A and B here.
 
-The core idea of constrained decoding is: **before sampling, based on the currently generated text and JSON Schema rules, force all illegal tokens' probabilities to −∞ (i.e., probability 0 after softmax).** The model still does normal forward inference, but only legal tokens can be sampled.
+Set the score of C to negative infinity **before** softmax. Its probability becomes zero. Renormalizing the remaining weights gives 0.6/0.9 and 0.3/0.9, or 2/3 and 1/3. If no candidate is valid, stop and report a constraint conflict.
 
 This process can be understood in three steps:
 
 **Step 1: Compile JSON Schema into a Finite State Machine (FSM)**
 
-JSON Schema defines all possible shapes of valid JSON. For example, `{"age": int, "name": str}` can be expanded into a series of states:
+For this example, use a simple schema without recursion. Decoders support different subsets of JSON Schema, and recursive nesting generally needs a stack. For example, `{"age": int, "name": str}` can be expanded into a series of states:
 
 ```
 State 0: expecting "{"

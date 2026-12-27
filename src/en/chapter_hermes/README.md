@@ -33,7 +33,7 @@ This chapter:
 | 15.4 Core: Self-Evolving Skills Loop | skill distillation, DSPy/GEPA offline iteration | How "Agent writes its own skills" works |
 | 15.5 Three-Layer Memory | long-term / working / episodic, FTS5 + LLM summary | Cross-session memory design |
 | 15.6 Nudge Engine & Cross-Session Learning | active reflection, Honcho user modeling, cron | Make the Agent proactively ask "what to remember" |
-| 15.7 Borrowing the Philosophy | closed loop, model-agnostic, runs on $5 VPS | Bring Hermes' philosophy to your system |
+| 15.7 Borrowing the Philosophy | closed loop, model-agnostic, runs on USD 5 VPS | Bring Hermes' philosophy to your system |
 
 ---
 

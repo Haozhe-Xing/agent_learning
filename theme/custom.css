@@ -783,6 +783,19 @@ html:not(.sidebar-visible) .content main {
   border-radius: 2px;
 }
 
+/* 收起侧栏时仍能从当前小节切换语言，避免聚焦按钮时自动回到页首。 */
+@media screen {
+  #mdbook-menu-bar:has(.lang-toggle) {
+    position: sticky;
+    top: 0 !important;
+  }
+
+  /* replaceState 不会触发 mdBook 的 :target 偏移。 */
+  main > h2[id] {
+    scroll-margin-top: calc(var(--menu-bar-height) + 1em);
+  }
+}
+
 /* ---------- 打印优化 ---------- */
 @media print {
   .sidebar,
@@ -886,4 +899,51 @@ html:not(.sidebar-visible) .content main {
     margin-left: 16px;
     margin-right: 16px;
   }
+}
+
+/* Keep diagrams legible without enlarging the rest of the page. */
+html:has(dialog.diagram-reader[open]) { overflow: hidden; }
+dialog.diagram-reader {
+  box-sizing: border-box;
+  width: min(96vw, 1200px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+.diagram-reader::backdrop { background: rgba(12, 28, 48, .68); }
+.diagram-controls {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #dae2ee;
+}
+.diagram-controls button {
+  border: 0;
+  border-radius: 7px;
+  min-width: 44px;
+  min-height: 42px;
+  padding: 6px 12px;
+  color: #184788;
+  background: #eaf2fe;
+  font: 600 15px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.diagram-controls button:disabled { opacity: .45; cursor: default; }
+.diagram-controls button:last-child { margin-inline-start: auto; }
+.diagram-scroll {
+  max-height: calc(96dvh - 60px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+}
+.diagram-scroll img {
+  display: block;
+  margin: 0;
+  max-width: none;
+  height: auto;
+  cursor: zoom-out;
 }

@@ -25,10 +25,12 @@ After completing this chapter, you will be able to:
 
 | Section | Content | Key Takeaways | Difficulty |
 |---------|---------|--------------|-----------|
-| 8.1 From Prompt Engineering to Context Engineering | Define context engineering, compare the two | Six-source information model + three design principles | ⭐⭐ |
-| 8.2 Context Window Management and Attention Budget | Context corruption, attention distribution, management techniques | Attention budget allocation + three management techniques | ⭐⭐⭐ |
-| 8.3 Context Strategies for Long-Horizon Tasks | Compression, structured notes, sub-agent architecture | Principles and combined use of three strategies | ⭐⭐⭐ |
-| 8.4 Practice: Building a Context Manager | Complete GSSC pipeline implementation | Reusable context management infrastructure | ⭐⭐⭐⭐ |
+| 7.1 From Prompt Engineering to Context Engineering | Define context engineering, compare the two | Six-source information model + three design principles | ⭐⭐ |
+| 7.2 Context Window Management and Attention Budget | Context corruption, attention distribution, management techniques | Attention budget allocation + three management techniques | ⭐⭐⭐ |
+| 7.3 Context Strategies for Long-Horizon Tasks | Compression, structured notes, sub-agent architecture | Principles and combined use of three strategies | ⭐⭐⭐ |
+| 7.4 Practice: Building a Context Manager | Complete GSSC pipeline implementation | Reusable context management infrastructure | ⭐⭐⭐⭐ |
+
+Continue with [7.5 Latest Advances in Context Engineering](./05_latest_advances.md)
 
 ## ⏱️ Estimated Study Time
 
@@ -47,18 +49,18 @@ Context engineering is the systematic methodology for solving these problems. It
 
 ## 💡 Prerequisites
 
-- Completed Chapter 3 (LLM Fundamentals), understanding how LLMs work
-- Completed Chapters 4–7 (tool calling, memory systems, planning and reasoning, RAG), understanding the core information sources of Agents
+- Completed Chapter 2 (LLM Fundamentals), understanding how LLMs work
+- Completed Chapters 3–6 (tool calling, memory systems, planning and reasoning, RAG), understanding the core information sources of Agents
 - Understanding of the basic concepts of tokens and context windows
 - Familiarity with Python dataclasses and basic data structures
 
 ## 🔗 Learning Path
 
-> **Prerequisites**: [Chapter 2: LLM Fundamentals](../chapter_llm/README.md), [Chapters 4–7: Core Capabilities](../chapter_tools/README.md)
+> **Prerequisites**: [Chapter 2: LLM Fundamentals](../chapter_llm/README.md), [Chapters 3–6: Core Capabilities](../chapter_tools/README.md)
 >
 > **Recommended Next Steps**:
 > - 👉 [Chapter 12: LangChain](../chapter_langchain/README.md) — Implement context management strategies with a framework
-> - 👉 [Chapter 18: Evaluation and Optimization](../chapter_20_evaluation/README.md) — Evaluate the effectiveness of context strategies
+> - 👉 [Chapter 20: Evaluation and Optimization](../chapter_20_evaluation/README.md) — Evaluate the effectiveness of context strategies
 
 ---
 

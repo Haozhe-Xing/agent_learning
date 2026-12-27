@@ -429,4 +429,6 @@ def _has_safety_violation(self, traj: AgentTrajectory) -> bool:
 
 ---
 
+*下一节：[11.4 递归自我改进（RSI）](./04_recursive_self_improvement.md)*
+
 *下一章：[第12章 LangChain 深入实战](../chapter_langchain/README.md)*

@@ -190,47 +190,37 @@ asyncio.run(async_stream_chat("Explain what asynchronous programming is"))
 
 ## Error Handling: Essential for Production
 
+Let the application own retries by disabling [SDK retries](https://github.com/openai/openai-python#retries). Three attempts include the initial request. Three consecutive 429 responses incur just two waits, one second and two seconds. A 400 calls for correcting the request first.
+
 ```python
-from openai import OpenAI, RateLimitError, APIError, APITimeoutError
+from openai import OpenAI, APIStatusError, APIConnectionError, APITimeoutError
 import time
-import logging
 
-logger = logging.getLogger(__name__)
 
-def robust_chat(
-    message: str,
-    max_retries: int = 3,
-    retry_delay: float = 1.0
-) -> str:
-    """Robust call with retry mechanism"""
-    
-    for attempt in range(max_retries):
+def robust_chat(message, max_attempts=3, retry_delay=1.0, *, api=None, sleep=time.sleep):
+    if max_attempts < 1 or retry_delay < 0:
+        raise ValueError("Invalid retry policy")
+    api = (api or OpenAI()).with_options(max_retries=0)
+    for attempt in range(1, max_attempts + 1):
         try:
-            response = client.chat.completions.create(
-                model="gpt-4o-mini",
-                messages=[{"role": "user", "content": message}],
-                timeout=30  # 30-second timeout
-            )
+            response = api.chat.completions.create(
+                model="gpt-4.1-mini", timeout=30,
+                messages=[{"role": "user", "content": message}])
             return response.choices[0].message.content
-            
-        except RateLimitError as e:
-            # Rate limit hit — wait and retry
-            wait_time = retry_delay * (2 ** attempt)  # Exponential backoff
-            logger.warning(f"Rate limit hit. Retrying in {wait_time}s (attempt {attempt+1})")
-            time.sleep(wait_time)
-            
-        except APITimeoutError:
-            logger.warning(f"Request timed out. Retrying (attempt {attempt+1})")
-            time.sleep(retry_delay)
-            
-        except APIError as e:
-            if e.status_code >= 500:  # Server error — can retry
-                logger.error(f"API server error {e.status_code}. Retrying.")
-                time.sleep(retry_delay)
-            else:  # Client error (400, etc.) — don't retry
+        except APITimeoutError as exc:
+            reason = "timeout"
+            cause = exc
+        except APIConnectionError as exc:
+            reason = "connection"
+            cause = exc
+        except APIStatusError as exc:
+            if exc.status_code != 429 and not 500 <= exc.status_code < 600:
                 raise
-    
-    raise RuntimeError(f"API call failed after {max_retries} retries")
+            reason = f"HTTP {exc.status_code}"
+            cause = exc
+        if attempt == max_attempts:
+            raise RuntimeError(f"{reason} after {attempt} attempts") from cause
+        sleep(retry_delay * 2 ** (attempt - 1))
 
 # Usage example
 try:
@@ -302,7 +292,7 @@ claude_client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 def chat_with_claude(message: str) -> str:
     response = claude_client.messages.create(
-        model="claude-3-5-sonnet-20241022",
+        model="claude-sonnet-4-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": message}]
     )

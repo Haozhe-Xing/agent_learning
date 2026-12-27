@@ -429,4 +429,6 @@ Key points:
 
 ---
 
+*Next section: [11.4 Recursive Self-Improvement (RSI)](./04_recursive_self_improvement.md)*
+
 *Next chapter: [Chapter 12: LangChain In-Depth](../chapter_langchain/README.md)*

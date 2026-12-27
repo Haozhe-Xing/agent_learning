@@ -4,6 +4,8 @@
 
 用官方 Python SDK v2 在进程内连接一个服务器。示例通过 `server/discover` 探测协议版本，列出工具，再调用 `add`。进程内传输便于在 CI 里验证完整调用，无需启动网络服务或配置模型密钥。
 
+本例的进程内连接适合测试。[标准传输](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)包括 stdio 和 Streamable HTTP。后者可用 SSE 返回流式结果。WebSocket 需要另做适配。
+
 ```bash
 python -m pip install "mcp>=2,<3"
 python examples/chapter19/mcp_demo.py

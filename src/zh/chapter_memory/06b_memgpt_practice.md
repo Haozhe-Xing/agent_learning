@@ -86,7 +86,7 @@ class LayeredMemoryAgent:
     # _process_response / _search_archive）见仓库完整实现
 ```
 
-> 📦 **完整代码（约 250 行）见仓库** `examples/chapter04/layered_memory_agent.py`，含自动记忆提取 prompt、3 个记忆管理工具的 schema、工具调用分发逻辑。
+离线练习 `python3 examples/chapter04/layered_memory_agent.py` 用显式的 Remember 请求模拟提取，列出三个工具的参数并演示第六条笔记如何挤出第一条。
 
 ### 使用示例
 

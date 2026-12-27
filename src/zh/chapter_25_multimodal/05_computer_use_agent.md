@@ -32,180 +32,41 @@ Computer Use Agent 的工作方式与人操作计算机的流程几乎一致：
 
 ### 基础调用
 
-Anthropic 的 Computer Use 通过 Beta API 提供，核心是 `computer_20241022` 工具：
+按 [Anthropic 工具版本表](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)把模型、工具、Beta 标头配成一组。这里只重放隔离练习窗口的截图。`send` 接收与 `client.beta.messages.create` 相同的关键字参数，练习时让它依次返回两条预录响应。`snapshot` 只返回本地 PNG 的 Base64 字符串。
 
 ```python
-import anthropic
+computer_tool = dict(type="computer_20251124", name="computer",
+                     display_width_px=1280, display_height_px=720)
 
-client = anthropic.Anthropic()
-
-# 定义 Computer Use 工具
-computer_tool = {
-    "type": "computer_20241022",
-    "name": "computer",
-    "display_width_px": 1920,
-    "display_height_px": 1080,
-    "display_number": 1,
-}
-
-# 其他辅助工具
-bash_tool = {
-    "type": "bash_20241022",
-    "name": "bash",
-}
-
-text_editor_tool = {
-    "type": "text_editor_20241022",
-    "name": "str_replace_based_editor",
-}
-
-
-def run_computer_use(task: str, max_steps: int = 20) -> list[dict]:
-    """运行 Computer Use Agent 执行任务
-    
-    Args:
-        task: 用户的自然语言指令
-        max_steps: 最大执行步数（防止无限循环）
-    """
+def run_computer_use(task, send, snapshot, max_steps=5) -> dict:
     messages = [{"role": "user", "content": task}]
-    steps = []
-    
     for step in range(max_steps):
-        response = client.beta.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=1024,
-            tools=[computer_tool, bash_tool, text_editor_tool],
-            messages=messages,
-            betas=["computer-use-2025-01-24"],
-        )
-        
-        # 收集所有工具调用
-        tool_calls = []
-        for block in response.content:
-            if block.type == "text":
-                print(f"🤖 Agent: {block.text}")
-            elif block.type == "tool_use":
-                tool_calls.append(block)
-                steps.append({
-                    "step": step + 1,
-                    "tool": block.name,
-                    "input": block.input
-                })
-        
-        if not tool_calls:
-            # Agent 认为任务已完成
-            break
-        
-        # 执行工具调用并返回结果
-        tool_results = []
-        for tool_call in tool_calls:
-            result = execute_tool_action(tool_call)
-            tool_results.append({
-                "type": "tool_result",
-                "tool_use_id": tool_call.id,
-                "content": result,
-            })
-        
-        # 更新对话历史
+        response = send(model="claude-sonnet-4-6", max_tokens=1024,
+                        tools=[computer_tool], messages=list(messages),
+                        betas=["computer-use-2025-11-24"])
+        calls = [b for b in response.content if b.type == "tool_use"]
+        if not calls:
+            text = " ".join(b.text for b in response.content if b.type == "text")
+            return {"status": "verify", "answer": text}
+        results = []
+        for call in calls:
+            if call.name != "computer" or call.input.get("action") != "screenshot":
+                return {"status": "manual"}
+            image = {"type": "image", "source": {"type": "base64",
+                     "media_type": "image/png", "data": snapshot()}}
+            results.append({"type": "tool_result", "tool_use_id": call.id, "content": [image]})
         messages.append({"role": "assistant", "content": response.content})
-        messages.append({"role": "user", "content": tool_results})
-    
-    return steps
-
-
-def execute_tool_action(tool_call) -> list[dict]:
-    """执行 Computer Use 工具调用
-    
-    在实际部署中，这里需要集成真实的屏幕控制：
-    - pyautogui / pynput 控制鼠标键盘
-    - Pillow 截取屏幕
-    - 在沙箱环境中执行 bash 命令
-    
-    以下为模拟实现的核心逻辑。
-    """
-    action = tool_call.input
-    
-    if tool_call.name == "computer":
-        action_type = action.get("action")
-        
-        if action_type == "screenshot":
-            # 截屏并返回 base64 编码的图像
-            import pyautogui
-            from PIL import Image
-            import io, base64
-            
-            screenshot = pyautogui.screenshot()
-            buffer = io.BytesIO()
-            screenshot.save(buffer, format="PNG")
-            img_b64 = base64.b64encode(buffer.getvalue()).decode()
-            
-            return [{
-                "type": "image",
-                "source": {
-                    "type": "base64",
-                    "media_type": "image/png",
-                    "data": img_b64,
-                }
-            }]
-        
-        elif action_type == "mouse_move":
-            x, y = action["coordinate"]
-            import pyautogui
-            pyautogui.moveTo(x, y)
-            return [{"type": "text", "text": f"鼠标移动到 ({x}, {y})"}]
-        
-        elif action_type == "left_click":
-            x, y = action["coordinate"]
-            import pyautogui
-            pyautogui.click(x, y)
-            return [{"type": "text", "text": f"左键点击 ({x}, {y})"}]
-        
-        elif action_type == "type":
-            text = action["text"]
-            import pyautogui
-            pyautogui.typewrite(text, interval=0.05)
-            return [{"type": "text", "text": f"输入文字: {text}"}]
-        
-        elif action_type == "key":
-            keys = action["key"]
-            import pyautogui
-            pyautogui.hotkey(*keys.split("+"))
-            return [{"type": "text", "text": f"按键: {keys}"}]
-        
-        elif action_type == "scroll":
-            x, y = action.get("coordinate", (0, 0))
-            delta = action.get("delta", 1)
-            import pyautogui
-            pyautogui.scroll(delta, x, y)
-            return [{"type": "text", "text": f"滚动: delta={delta}"}]
-    
-    elif tool_call.name == "bash":
-        # 在沙箱中执行 bash 命令
-        import subprocess
-        cmd = action.get("command", "")
-        try:
-            result = subprocess.run(
-                cmd, shell=True, capture_output=True, 
-                text=True, timeout=30
-            )
-            output = result.stdout + result.stderr
-        except subprocess.TimeoutExpired:
-            output = "Command timed out after 30 seconds"
-        return [{"type": "text", "text": output}]
-    
-    return [{"type": "text", "text": "Unknown action"}]
-
-
-# 使用示例
-steps = run_computer_use(
-    "打开浏览器，搜索'2026年4月最新AI论文'，并把前3个结果保存到文件中"
-)
-print(f"\n总共执行了 {len(steps)} 步操作")
+        messages.append({"role": "user", "content": results})
+    return {"status": "limit"}
 ```
+
+例如工具请求 `toolu_1` 要求截图，下一条用户消息的 `tool_use_id` 也应是 `toolu_1`。返回文字后要与截图核对。模型说“已完成”只表示需要核验。若扩展到移动、点击、输入、按键或滚动，应在隔离模拟器中逐项验证窗口、坐标、焦点和预期变化。键盘与命令行工具有独立权限，本例不开放它们。
 
 ### 安全边界设计
 
 Computer Use Agent 的安全风险远高于普通文本 Agent——它可以直接操作你的计算机。生产环境部署时**必须**设置严格的安全边界：
+
+下面的关键词检查只能提示风险。没有命中关键词也不构成授权。坐标还必须落在可信控件区域，无法确认就停止。
 
 ```python
 class SafeComputerUseAgent:
@@ -252,7 +113,7 @@ class SafeComputerUseAgent:
             if path.lower() in cmd_lower:
                 return False, f"敏感路径被保护: {path}"
         
-        return True, "OK"
+        return False, "Shell disabled in this exercise"
     
     def validate_click_target(self, x: int, y: int, 
                                screenshot_description: str) -> tuple[bool, str]:
@@ -270,7 +131,7 @@ class SafeComputerUseAgent:
         if any(kw in screenshot_description for kw in dangerous_keywords):
             return False, "检测到危险操作界面，需要人工确认"
         
-        return True, "OK"
+        return False, "Verify target in simulator first"
     
     def get_confirmation(self, action: str, detail: str) -> bool:
         """对高风险操作请求人工确认"""
@@ -282,39 +143,30 @@ class SafeComputerUseAgent:
 
 ---
 
-## OpenAI Operator / CUA 模型
+## OpenAI 的 Computer Use
 
-OpenAI 在 2025 年 1 月推出了 **CUA（Computer Using Agent）** 模型，与 Anthropic 的 Computer Use 形成竞争。CUA 的核心特点是**专门针对浏览器操作优化**：
+Operator 是早期浏览器操作产品。现在按 [Responses API](https://developers.openai.com/api/docs/guides/tools-computer-use/) 的 `output` 逐项读取 `computer_call`。一次调用里可能有多个动作。以下回放只接受截图，遇到待确认请求或其他动作就暂停。把结果的 `call_id` 与原请求配对，用 `previous_response_id` 延续对话。
 
 ```python
-from openai import OpenAI
-
-client = OpenAI()
-
-def run_cua_agent(task: str) -> str:
-    """使用 OpenAI CUA 模型操作浏览器
-    
-    CUA 模型的核心 API 是 response.action，
-    它返回结构化的操作指令而非自由文本。
-    """
-    response = client.responses.create(
-        model="computer-use-preview",
-        tools=[{
-            "type": "computer_use_preview",
-            "display_width": 1280,
-            "display_height": 720,
-            "environment": "browser",  # CUA 专注浏览器场景
-        }],
-        input=[{
-            "role": "user",
-            "content": task
-        }]
-    )
-    
-    return response
+def run_cua_agent(task, send, snapshot, max_steps=5) -> dict:
+    request = {"input": task}
+    for step in range(max_steps):
+        response = send(model="gpt-6.2-sol", tools=[{"type": "computer"}], **request)
+        calls = [item for item in response.output if item.type == "computer_call"]
+        if not calls:
+            return {"status": "verify", "answer": response.output_text}
+        outputs = []
+        for call in calls:
+            if (getattr(call, "pending_safety_checks", None) or not call.actions
+                    or any(action.type != "screenshot" for action in call.actions)):
+                return {"status": "manual"}
+            outputs.append({"type": "computer_call_output", "call_id": call.call_id,
+                            "output": {"type": "computer_screenshot", "detail": "original",
+                                       "image_url": "data:image/png;base64," + snapshot()}})
+        request = {"previous_response_id": response.id, "input": outputs}
+    return {"status": "limit"}
 
 
-# CUA 适用的浏览器自动化场景
 CUA_BROWSER_TASKS = {
     "网页填写": "在 Google Forms 中填写问卷，姓名填'张三'，邮箱填'zhang@example.com'",
     "信息提取": "打开京东搜索'机械键盘'，提取前5个商品的价格和名称",
@@ -528,7 +380,7 @@ Action 类型：
 """
 
 # OpenHands 的文件编辑策略（Search-Replace Pattern）
-SEARCH_REPLACE_EXAMPLE = """
+SEARCH_REPLACE_EXAMPLE = '''
 <<< SEARCH
  def calculate_sum(numbers):
      total = 0
@@ -540,7 +392,7 @@ SEARCH_REPLACE_EXAMPLE = """
      """计算列表中所有数字的总和"""
      return sum(numbers)
 >>> REPLACE
-"""
+'''
 # 这种 Search-Replace 编辑模式比行号编辑更鲁棒
 # Claude Code 也采用了类似的编辑策略
 ```

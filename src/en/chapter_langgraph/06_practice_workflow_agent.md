@@ -30,7 +30,16 @@ from langchain_core.messages import HumanMessage
 from typing import TypedDict, Optional, List
 import json
 
-llm = ChatOpenAI(model="gpt-4o")
+from pydantic import BaseModel, Field
+
+llm = ChatOpenAI(model="gpt-4.1")
+
+class ContentReview(BaseModel):
+    score: int = Field(ge=1, le=10, strict=True)
+    issues: list[str]
+    suggestions: list[str]
+
+review_llm = llm.with_structured_output(ContentReview)
 
 class ContentState(TypedDict):
     topic: str
@@ -41,6 +50,8 @@ class ContentState(TypedDict):
     review_feedback: Optional[str]
     quality_score: int
     revision_count: int
+    review_count: int
+    status: str
     final_content: Optional[str]
 
 def analyze_topic(state: ContentState) -> dict:
@@ -71,7 +82,7 @@ def generate_outline(state: ContentState) -> dict:
     """Generate article outline"""
     response = llm.invoke([HumanMessage(
         content=f"Generate a 5-section outline for an article on '{state['topic']}' targeting {state['target_audience']}. "
-                f"Return only the section titles, one per line, without numbering."
+                f"Use these key points: {state['outline']}. Return only the section titles, one per line, without numbering."
     )])
     # Parse the LLM's outline content
     lines = [line.strip() for line in response.content.strip().split('\n') if line.strip()]
@@ -97,31 +108,13 @@ Topic: {state['topic']}"""
     return {"content": response.content}
 
 def review_content(state: ContentState) -> dict:
-    """Quality review"""
-    response = llm.invoke([HumanMessage(
-        content=f"""Review the quality of the following article (score 1–10):
-
-{state.get('content', '')[:500]}...
-
-Return JSON: {{"score": 8, "issues": ["issue1"], "suggestions": ["suggestion1"]}}"""
+    review = review_llm.invoke([HumanMessage(
+        content=f"Review the full article on a 1–10 scale and suggest edits.\n{state['content']}"
     )])
-    
-    try:
-        import re
-        json_match = re.search(r'\{.*\}', response.content, re.DOTALL)
-        if json_match:
-            result = json.loads(json_match.group())
-            score = result.get("score", 7)
-            feedback = "\n".join(result.get("suggestions", []))
-        else:
-            score, feedback = 7, "Content needs improvement"
-    except:
-        score, feedback = 7, "Review complete"
-    
     return {
-        "quality_score": score,
-        "review_feedback": feedback,
-        "revision_count": state.get("revision_count", 0) + 1
+        "quality_score": review.score,
+        "review_feedback": "\n".join(review.suggestions),
+        "review_count": state.get("review_count", 0) + 1
     }
 
 def revise_content(state: ContentState) -> dict:
@@ -130,16 +123,18 @@ def revise_content(state: ContentState) -> dict:
         content=f"""Revise the article based on the following suggestions:
 
 Current content:
-{state.get('content', '')[:1000]}
+{state['content']}
 
 Improvement suggestions:
 {state.get('review_feedback', '')}"""
     )])
-    return {"content": response.content}
+    return {"content": response.content, "revision_count": state["revision_count"] + 1}
 
 def finalize(state: ContentState) -> dict:
     """Final processing"""
-    return {"final_content": state.get("content", "")}
+    if state["quality_score"] < 8:
+        return {"status": "manual", "final_content": None}
+    return {"status": "passed", "final_content": state["content"]}
 
 def route_after_review(state: ContentState) -> str:
     """Routing: quality score determines whether to revise"""
@@ -181,24 +176,26 @@ result = app.invoke({
     "content": None,
     "review_feedback": None,
     "quality_score": 0,
-    "revision_count": 0,
+    "revision_count": 0, "review_count": 0, "status": "draft",
     "final_content": None
 })
 
 print(f"Quality score: {result['quality_score']}/10")
 print(f"Revisions: {result['revision_count']}")
-print(f"\nFinal content (first 500 chars):\n{result['final_content'][:500]}")
+print(result["status"], (result["final_content"] or "")[:500])
 ```
 
 ### Code Walkthrough
 
 The code above has a few design points worth noting:
 
+With LangGraph installed, run `python3 examples/chapter13/content_workflow.py` from the repository root. This offline graph uses a scripted reviewer. Scores [8], [7, 8] and [7, 7, 8] require zero, one and two revisions respectively. Three scores of 7 still mean only two revisions. The draft goes to manual review and has no approved output.
+
 **Routing function `route_after_review`**: This is the core of loop control. It checks two conditions simultaneously: quality score ≥ 8 (acceptable) or revision count ≥ 2 (limit reached). Either condition being met ends the loop. This "dual safeguard" prevents infinite iteration caused by the model never being satisfied with its own work.
 
 **Data passing between nodes**: Each node function only returns the state fields that need to be updated, not the entire state. LangGraph automatically merges the return value into the current state. For example, `write_content` only returns `{"content": response.content}` and doesn't need to worry about other fields like `topic` or `outline`.
 
-**Fault-tolerant parsing of LLM output**: Both `review_content` and `analyze_topic` use regular expressions to extract JSON from LLM responses, with fallback values provided. This is because LLMs sometimes don't strictly follow the specified format (they may add explanatory text before or after the JSON), and we need to tolerate this uncertainty.
+**Invalid responses**. Topic analysis can fall back to a simple outline. A score controls whether the article can be released, so the reviewer requires a validated integer from 1 to 10. If validation fails, stop and send the draft to a person. Only a completed revision increments `revision_count`.
 
 ## Summary
 

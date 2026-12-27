@@ -1,38 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
-  <rect width="560" height="180" rx="12" fill="#f8f9fa"/>
-  <!-- Root node -->
-  <rect x="20" y="70" width="130" height="40" rx="8" fill="#2c3e50"/>
-  <text x="85" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Document QA Agent</text>
-  <text x="85" y="102" text-anchor="middle" font-size="10" fill="#bdc3c7">System Architecture</text>
-  <!-- Trunk -->
-  <line x1="150" y1="90" x2="190" y2="90" stroke="#7f8c8d" stroke-width="2"/>
-  <line x1="190" y1="28" x2="190" y2="152" stroke="#7f8c8d" stroke-width="2"/>
-  <line x1="190" y1="28" x2="220" y2="28" stroke="#7f8c8d" stroke-width="2"/>
-  <line x1="190" y1="76" x2="220" y2="76" stroke="#7f8c8d" stroke-width="2"/>
-  <line x1="190" y1="124" x2="220" y2="124" stroke="#7f8c8d" stroke-width="2"/>
-  <line x1="190" y1="152" x2="220" y2="152" stroke="#7f8c8d" stroke-width="2"/>
-
-  <!-- Branch 1 -->
-  <rect x="220" y="14" width="320" height="28" rx="6" fill="#3498db" opacity="0.15"/>
-  <rect x="220" y="14" width="4" height="28" rx="2" fill="#3498db"/>
-  <text x="236" y="28" font-size="12" font-weight="bold" fill="#2980b9">📁 Document Management</text>
-  <text x="236" y="38" font-size="10" fill="#7f8c8d">Add / delete / update documents</text>
-
-  <!-- Branch 2 -->
-  <rect x="220" y="62" width="320" height="28" rx="6" fill="#9b59b6" opacity="0.15"/>
-  <rect x="220" y="62" width="4" height="28" rx="2" fill="#9b59b6"/>
-  <text x="236" y="76" font-size="12" font-weight="bold" fill="#8e44ad">🔍 Intelligent Retrieval</text>
-  <text x="236" y="86" font-size="10" fill="#7f8c8d">Semantic search · Vector similarity matching</text>
-
-  <!-- Branch 3 -->
-  <rect x="220" y="110" width="320" height="28" rx="6" fill="#27ae60" opacity="0.15"/>
-  <rect x="220" y="110" width="4" height="28" rx="2" fill="#27ae60"/>
-  <text x="236" y="124" font-size="12" font-weight="bold" fill="#27ae60">💬 Answer Generation</text>
-  <text x="236" y="134" font-size="10" fill="#7f8c8d">Based on retrieved content · LLM generates answer</text>
-
-  <!-- Branch 4 -->
-  <rect x="220" y="138" width="320" height="28" rx="6" fill="#e67e22" opacity="0.15"/>
-  <rect x="220" y="138" width="4" height="28" rx="2" fill="#e67e22"/>
-  <text x="236" y="152" font-size="12" font-weight="bold" fill="#e67e22">📌 Source Citation</text>
-  <text x="236" y="162" font-size="10" fill="#7f8c8d">Each answer annotated with source document</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 344" width="660" height="344" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Keep the evidence beside the answer</title><desc id="desc">Store each notice once. Retrieve three candidates and verify the date and branch in C.</desc>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
+<rect width="660" height="344" rx="16" fill="#f4f7fb"/>
+<g font-family="system-ui, Arial, sans-serif">
+<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">Keep the evidence beside the answer</text>
+<rect x="23" y="65" width="263" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="154.5" y="96" text-anchor="middle" fill="#264c9f" font-size="19" font-weight="700">Update the index</text>
+<text x="154.5" y="125" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">A#0   ·   B#0   ·   C#0</text>
+<rect x="368" y="65" width="268" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="502.0" y="96" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">Retrieve up to three</text>
+<text x="502.0" y="125" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Keep IDs and passages</text>
+<path d="M286 106 H359" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
+<path d="M502 147 V176" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
+<rect x="23" y="183" width="613" height="138" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="45" y="216" text-anchor="start" fill="#264c9f" font-size="19" font-weight="700">Source   [C#0]  Main · May 16 · Closes at 21:00</text>
+<text x="45" y="258" text-anchor="start" fill="#173453" font-size="18" font-weight="500">Question   Is Main open at 19:00 that day?</text>
+<text x="45" y="299" text-anchor="start" fill="#00695e" font-size="19" font-weight="700">Answer   Yes. It closes at 21:00 [C#0].</text>
+</g></svg>

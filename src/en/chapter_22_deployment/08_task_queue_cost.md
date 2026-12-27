@@ -14,6 +14,8 @@ A single Agent request may take minutes to complete — multi-step reasoning, to
 
 The solution is an **asynchronous task queue** — submit the Agent request as a task to the queue, and Workers consume and execute it asynchronously.
 
+![The gateway queues a job. Workers reuse its business key and verify uncertain delivery before retrying.](../svg/chapter_22_deployment_08_task_queue_arch.svg)
+
 ---
 
 ## Task Queue Solution Comparison
@@ -655,123 +657,14 @@ Tokens are the core cost unit of any LLM application. An uncontrolled Agent can 
 
 ### Layered Budget System
 
+The final model has an 8,192-token request cap. Reserve up to 4,096 output tokens for a complex task and 1,024 otherwise. With 100 input tokens a balance of 4,196 admits the large model. At 4,195 try the small one. Apply the returned output limit when calling the model. Account for classification separately. Underestimates can still cause overruns, so record actual usage.
+
+Threads share a single locked manager. Multiple processes need a common ledger. In the [Redis transaction](https://redis.io/docs/latest/develop/using-commands/transactions/) version, watch the ledger before reading it. On conflict, reread and recheck every limit. This small example uses a single key. At scale, plan partitioning, persistence and archival. Keep unsettled records and IDs covering the entire retry horizon.
+
+Save this as `token_budget.py` beside `token_estimator.py` and `model_router.py`.
+
 ```python
-# token_budget.py
-import redis
-import json
-from datetime import datetime, timedelta
-from dataclasses import dataclass
-from enum import Enum
-
-
-class BudgetScope(Enum):
-    PER_REQUEST = "per_request"     # cap per single request
-    PER_SESSION = "per_session"     # cap per single session
-    PER_USER = "per_user"           # per-user daily budget
-    GLOBAL = "global"               # global daily budget
-
-
-@dataclass
-class BudgetConfig:
-    """Token budget configuration"""
-    per_request_limit: int = 4096       # at most 4K tokens per request
-    per_session_limit: int = 32768      # at most 32K tokens per session
-    per_user_daily_limit: int = 100000  # 100K tokens per user per day
-    global_daily_limit: int = 10000000  # 10M tokens globally per day
-    warn_threshold: float = 0.8         # warn at 80% usage
-
-
-class TokenBudgetManager:
-    """Token budget manager"""
-
-    def __init__(self, redis_client: redis.Redis,
-                 config: BudgetConfig = None):
-        self.redis = redis_client
-        self.config = config or BudgetConfig()
-
-    def check_and_reserve(self, user_id: str, session_id: str,
-                          estimated_tokens: int) -> tuple[bool, str]:
-        """
-        Check and reserve the Token budget.
-        Returns: (allowed, reason)
-        """
-        # 1. Check the per-request limit
-        if estimated_tokens > self.config.per_request_limit:
-            return False, (
-                f"Estimated {estimated_tokens} tokens for this request "
-                f"exceeds the limit {self.config.per_request_limit}"
-            )
-
-        # 2. Check the session budget
-        session_key = f"budget:session:{session_id}"
-        session_used = int(self.redis.get(session_key) or 0)
-        if session_used + estimated_tokens > self.config.per_session_limit:
-            remaining = self.config.per_session_limit - session_used
-            return False, (
-                f"Insufficient session Token budget: used {session_used}, "
-                f"remaining {remaining}, need {estimated_tokens}"
-            )
-
-        # 3. Check the per-user daily budget
-        user_key = f"budget:user:{user_id}:{datetime.now().strftime('%Y%m%d')}"
-        user_used = int(self.redis.get(user_key) or 0)
-        if user_used + estimated_tokens > self.config.per_user_daily_limit:
-            remaining = self.config.per_user_daily_limit - user_used
-            return False, f"User daily Token budget exceeded, remaining {remaining}"
-
-        # 4. Check the global daily budget
-        global_key = f"budget:global:{datetime.now().strftime('%Y%m%d')}"
-        global_used = int(self.redis.get(global_key) or 0)
-        if global_used + estimated_tokens > self.config.global_daily_limit:
-            return False, "Global Token budget exceeded, please retry later"
-
-        # Reserve the budget
-        pipe = self.redis.pipeline()
-        pipe.incrby(session_key, estimated_tokens)
-        pipe.expire(session_key, 3600)  # session expires in 1 hour
-        pipe.incrby(user_key, estimated_tokens)
-        pipe.expire(user_key, 86400)    # user budget expires in 24 hours
-        pipe.incrby(global_key, estimated_tokens)
-        pipe.expire(global_key, 86400)
-        pipe.execute()
-
-        return True, "OK"
-
-    def record_actual_usage(self, user_id: str, session_id: str,
-                           actual_tokens: int, estimated_tokens: int):
-        """
-        Record the actual usage (which may differ from the estimate).
-        If actual > estimated, deduct the difference;
-        if actual < estimated, refund the difference.
-        """
-        diff = actual_tokens - estimated_tokens
-        if diff == 0:
-            return
-
-        # Adjust each budget counter
-        pipe = self.redis.pipeline()
-        session_key = f"budget:session:{session_id}"
-        user_key = f"budget:user:{user_id}:{datetime.now().strftime('%Y%m%d')}"
-        global_key = f"budget:global:{datetime.now().strftime('%Y%m%d')}"
-
-        pipe.incrby(session_key, diff)
-        pipe.incrby(user_key, diff)
-        pipe.incrby(global_key, diff)
-        pipe.execute()
-
-    def get_usage_report(self, user_id: str) -> dict:
-        """Get the user's usage report"""
-        user_key = f"budget:user:{user_id}:{datetime.now().strftime('%Y%m%d')}"
-        used = int(self.redis.get(user_key) or 0)
-        limit = self.config.per_user_daily_limit
-
-        return {
-            "user_id": user_id,
-            "daily_used": used,
-            "daily_limit": limit,
-            "remaining": limit - used,
-            "usage_percent": round(used / limit * 100, 1),
-        }
+{{#include ../../../examples/chapter22/token_budget.py}}
 ```
 
 ### Token Usage Estimation
@@ -780,6 +673,7 @@ Estimate Token usage before sending the request, to avoid blindly burning the bu
 
 ```python
 # token_estimator.py
+import json
 import tiktoken
 
 
@@ -798,7 +692,7 @@ class TokenEstimator:
         for msg in messages:
             # ~4 tokens of formatting overhead per message
             total += 4
-            total += len(self.encoding.encode(msg.get("content", "")))
+            total += len(self.encoding.encode(msg.get("content") or ""))
             total += len(self.encoding.encode(msg.get("role", "")))
 
             # Extra overhead for tool definitions
@@ -827,7 +721,8 @@ Combine the budget with task complexity to decide dynamically whether to use the
 ```python
 # model_router.py
 from openai import OpenAI
-from token_budget import TokenBudgetManager, TokenEstimator
+from token_budget import TokenBudgetManager
+from token_estimator import TokenEstimator
 from typing import Optional
 import json
 
@@ -864,7 +759,7 @@ class CostAwareModelRouter:
 Return only 'simple' or 'complex'."""
 
     async def route(self, user_id: str, session_id: str,
-                    messages: list[dict]) -> tuple[str, Optional[dict]]:
+                    messages: list[dict], request_id: str) -> tuple[Optional[str], dict]:
         """
         Route to the appropriate model.
         Returns: (model_id, budget_check_result)
@@ -895,7 +790,7 @@ Return only 'simple' or 'complex'."""
 
         # Step 4: budget check
         allowed, reason = self.budget.check_and_reserve(
-            user_id, session_id, estimated
+            user_id, session_id, estimated, request_id
         )
 
         if not allowed:
@@ -907,7 +802,7 @@ Return only 'simple' or 'complex'."""
                     messages, expected_response_tokens=1024
                 )
                 allowed, reason = self.budget.check_and_reserve(
-                    user_id, session_id, estimated
+                    user_id, session_id, estimated, request_id
                 )
 
             if not allowed:
@@ -917,6 +812,8 @@ Return only 'simple' or 'complex'."""
             "model_tier": model_tier,
             "estimated_tokens": estimated,
             "budget_ok": allowed,
+            "request_id": request_id,
+            "max_output_tokens": 4096 if model_tier == "large" else 1024,
         }
 
     def calculate_cost(self, model_id: str, input_tokens: int,
@@ -1104,6 +1001,7 @@ class CostMonitor:
 
 ```python
 # cost_api.py
+import json
 from fastapi import APIRouter, Depends
 from cost_monitor import CostMonitor, CostRecord
 from token_budget import TokenBudgetManager
@@ -1190,11 +1088,11 @@ groups:
 
 ## Caveats and Best Practices
 
-1. **Task idempotency**: An Agent task may execute multiple times due to retries. Make sure tool calls (sending email, writing to a database) are idempotent:
+1. Trace the limits of this duplicate suppression example.
 
 ```python
-def send_email_idempotent(to: str, subject: str, body: str, idempotency_key: str):
-    """Idempotent email sending"""
+def send_with_marker(to: str, subject: str, body: str, idempotency_key: str):
+    """A marker can suppress some duplicates"""
     # Check whether it was already sent
     if redis.get(f"email_sent:{idempotency_key}"):
         return {"status": "already_sent"}
@@ -1207,7 +1105,7 @@ def send_email_idempotent(to: str, subject: str, body: str, idempotency_key: str
     return result
 ```
 
-2. **Budget reservation vs. actual consumption**: `check_and_reserve` reserves based on an estimate; the actual consumption may differ. Always call `record_actual_usage` after the request completes to correct the difference, otherwise the budget will drift over time.
+2. **Budget reservation vs. actual consumption**: `check_and_reserve` reserves based on an estimate; the actual consumption may differ. Always call `record_actual_usage(request_id, actual_tokens)` after the request completes to correct the difference, otherwise the budget will drift over time.
 
 3. **Temporal's long waits**: If a workflow needs to wait for human approval, do not use `time.sleep` — Temporal supports native `workflow.wait_condition`, which can wait hours or even days without consuming compute resources.
 
@@ -1247,19 +1145,19 @@ def send_alert_dedup(alert_type: str, message: str, dedup_window: int = 300):
 
 After reading this chapter, close the book and answer the questions in your own words first, then expand the reference answers to check.
 
-**Exercise 1 (Concept)**: Section 22.1 ("The Five Unique Challenges of Agent Deployment") lists "side effects of tool calls" as one of them. Pick that item and explain why it makes "failure retries" dangerous, and describe how this chapter (19.8) solves the problem.
+**Exercise 1 (Concept)**: Section 22.1 ("The Five Unique Challenges of Agent Deployment") lists "side effects of tool calls" as one of them. Pick that item and explain why it makes "failure retries" dangerous, and describe how this chapter (22.8) solves the problem.
 
 <details>
 <summary>Reference answer</summary>
 
-**Why "side effects of tool calls" make retries dangerous** (see 19.1, 19.8):
+**Why "side effects of tool calls" make retries dangerous** (see 22.1, 22.8):
 
-Traditional web APIs are mostly "read" operations — retrying on failure is harmless, it just queries the database again. But an Agent produces **real side effects on the outside world**: sending email, transferring money, writing to a database, placing an order. These are "write" operations. If a request fails right after "the email was sent but success wasn't returned", the system retries as usual and **sends the same email again** — the user gets two copies and is charged twice. In other words, the retry mechanism itself backfires in side-effect scenarios.
+Reading delivery status twice is harmless. Sending mail twice changes the recipient’s inbox. If the service delivered the message but the worker missed its receipt, a retry could deliver a second copy.
 
-**Solution: Idempotency**. The core idea is to assign a unique "idempotency key" to every side-effecting operation; before executing, check "has this key's operation already been done?" — if yes, return the previous result instead of repeating. The example in 19.8:
+Trace this counterexample. Which repeats can the marker prevent? What could another worker do between reading the marker, sending the message and writing the marker?
 
 ```python
-def send_email_idempotent(to, subject, body, idempotency_key):
+def send_with_marker(to, subject, body, idempotency_key):
     # Check first whether this key was already sent
     if redis.get(f"email_sent:{idempotency_key}"):
         return {"status": "already_sent"}   # already sent, return without resending
@@ -1268,7 +1166,14 @@ def send_email_idempotent(to, subject, body, idempotency_key):
     return result
 ```
 
-No matter how many times the task is retried, the email is truly sent only once. That is why this chapter emphasizes: "tool calls must be idempotent to prevent side effects from retries".
+| Event order | Result |
+|---|---|
+| Two workers read no marker, then both send before either writes | Two deliveries are possible |
+| A crash follows delivery, or the marker expires after 86,400 seconds | A retry may resend |
+| Usage is 90 of 100 and two workers each request 8 | The first reaches 98 and the second is refused |
+| Reserve 8 before midnight and settle 5 tomorrow | The reservation ID locates yesterday’s keys. Subtract 3 there only. |
+
+Use a stable business idempotency key across retries and the delivery service. The service must persist the operation and return the earlier result for an identical key and payload. Reconcile uncertain results before retrying and seek human review if verification is impossible. The marker alone cannot guarantee one delivery.
 
 </details>
 
@@ -1277,7 +1182,7 @@ No matter how many times the task is retried, the email is truly sent only once.
 <details>
 <summary>Reference answer</summary>
 
-This view ignores that the two have **different positioning** (see the comparison table in 19.8):
+This view ignores that the two have **different positioning** (see the comparison table in 22.8):
 
 - **Celery is a "task queue"**: it excels at relatively independent, linear tasks of the form "submit a task → Worker executes → return result", at most simple chaining or fan-out via chain/group.
 - **Temporal is a "workflow orchestration engine"**: it manages the entire multi-step process as a **stateful workflow** — state is persisted automatically, each step (Activity) can be retried independently on failure, conditional branches are supported, and it can "wait for a long time".
@@ -1290,7 +1195,7 @@ The key here is "waiting for human approval may take hours/days". Handling this 
 
 </details>
 
-**Exercise 3 (Hands-on)**: The Token budget in 19.8 is "layered" (per-request / per-session / per-user / global). Implement a **simplified** budget-check function `can_proceed(user_id, estimated_tokens)` that handles only the "per-user daily budget" layer: use a plain dictionary to simulate storage and reject when the daily limit is exceeded. Then explain: why should this counter use Redis rather than a Python dictionary in production?
+**Exercise 3 (Hands-on)**: The Token budget in 22.8 is "layered" (per-request / per-session / per-user / global). Implement a **simplified** budget-check function `can_proceed(user_id, estimated_tokens)` that handles only the "per-user daily budget" layer: use a plain dictionary to simulate storage and reject when the daily limit is exceeded. Then explain: why should this counter use Redis rather than a Python dictionary in production?
 
 <details>
 <summary>Reference answer</summary>
@@ -1332,12 +1237,10 @@ print(budget.can_proceed("user_B", 600))   # (True, 'OK')  different users don't
 
 **Why production should use Redis instead of a Python dictionary**:
 
-1. **Shared across processes / instances**: a production Agent service usually runs multiple workers and multiple Pods (horizontal scaling, covered in 19.1 and 19.7). A Python dictionary is **in-process** — each instance keeps its own count, so instance B has no idea what instance A's user spent; the budget becomes meaningless. Redis is the **single shared** counter across all instances.
-2. **Atomic operations prevent concurrency bugs**: when a user sends several requests at once, the "read used → add → write back" steps are not atomic on their own; two requests may both read the old value and both think the budget is fine, causing overspend. Redis `INCRBY` is atomic and naturally avoids this race.
-3. **Automatic expiration**: the chapter uses `expire(key, 86400)` to auto-reset the counter after 24 hours, implementing the "daily" reset. A Python dictionary needs hand-written cleanup logic and is prone to memory leaks.
-4. **Survives restarts**: after a restart, the Python dictionary is cleared and the budget is "reset", letting users bypass the limit; Redis persists its data, so the count survives restarts.
-
-That is why this chapter's `TokenBudgetManager` uses a Redis pipeline + incrby + expire — precisely to satisfy these four requirements: shared, atomic, auto-expiring, and persistent.
+1. **Shared across processes / instances**: a production Agent service usually runs multiple workers and multiple Pods (horizontal scaling, covered in 22.1 and 22.7). A Python dictionary is **in-process** — each instance keeps its own count, so instance B has no idea what instance A's user spent; the budget becomes meaningless. Redis is the **single shared** counter across all instances.
+2. An atomic `INCRBY` cannot protect an earlier balance read. Check and reserve in one transaction.
+3. Bucket by UTC date and retain original keys. Expiry alone cannot implement calendar accounting.
+4. Configure persistence, recovery and reconciliation to limit loss on restart.
 
 </details>
 

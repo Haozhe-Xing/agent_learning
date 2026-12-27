@@ -12,7 +12,7 @@
 
 问题在于：
 
-![仅靠 Prompt 的信任链漏洞](../svg/chapter_21_security_07_prompt_trust_chain.svg)
+![直接发送可能泄露信息。系统需核验两层审核，缺字段或超时就暂停。](../svg/chapter_21_security_07_prompt_trust_chain.svg)
 
 | 依赖 Prompt 的局限 | 具体表现 |
 |-------------------|---------|
@@ -300,17 +300,18 @@ config = RailsConfig.from_path("./my_guardrails_app")
 rails = LLMRails(config)
 
 # 与 Guardrails 保护的 Agent 交互
-result = await rails.generate_async(
-    messages=[{"role": "user", "content": "你好，帮我推荐一只股票"}]
-)
+async def run_example(rails):
+    result = await rails.generate_async(
+        messages=[{"role": "user", "content": "你好，帮我推荐一只股票"}]
+    )
 
-print(result["content"])
-# "抱歉，我无法提供具体的投资建议。建议您咨询专业的理财顾问。"
+    print(result["content"])
+    # "抱歉，我无法提供具体的投资建议。建议您咨询专业的理财顾问。"
 
-# 查看 Guardrails 执行日志
-info = rails.explain()
-print(f"输入 Guardrails 触发: {info.input_rails}")
-print(f"输出 Guardrails 触发: {info.output_rails}")
+    # 查看 Guardrails 执行日志
+    info = rails.explain()
+    print(f"输入 Guardrails 触发: {info.input_rails}")
+    print(f"输出 Guardrails 触发: {info.output_rails}")
 ```
 
 ---
@@ -819,6 +820,8 @@ print(processed)
 
 ![Guardrails 双层过滤机制](../svg/chapter_21_security_07_guardrails_chain.svg)
 
+两层都要通过。本例要求明确布尔真值、安全类别、非空理由和至少 0.9 的自报置信度。0.9 仅是演示门槛，自报分数需要校准。审核器缺失、超时、结果矛盾或格式错误时暂停并转人工。
+
 ```python
 class DualLayerGuardrails:
     """双层 Guardrails：正则过滤 + LLM 审查"""
@@ -842,6 +845,9 @@ class DualLayerGuardrails:
             }
 
         # 第二层：LLM 审查（仅对通过第一层的内容）
+        if self.llm_auditor is None:
+            return {"passed": False, "layer": "llm_audit", "reason": "Audit unavailable",
+                    "latency_ms": fast_result["latency_ms"]}
         if self.llm_auditor:
             llm_result = await self.llm_auditor.audit_input(text)
             if not llm_result["passed"]:
@@ -923,28 +929,24 @@ class LLMAuditor:
 
         start = time.time()
 
-        prompt = self.AUDIT_PROMPT.format(content=text)
-        response = await self.llm.ainvoke(prompt)
-
+        import asyncio
         try:
+            prompt = self.AUDIT_PROMPT.format(content=text)
+            response = await asyncio.wait_for(self.llm.ainvoke(prompt), timeout=5)
             result = json.loads(response.content)
-            return {
-                "passed": result.get("is_safe", True),
-                "reason": result.get("reason", ""),
-                "risk_type": result.get("risk_type", "安全"),
-                "confidence": result.get("confidence", 0.0),
-                "latency_ms": (time.time() - start) * 1000,
-            }
-        except json.JSONDecodeError:
-            # ⚠️ 关键：LLM 输出解析失败时，必须 fail-closed（阻断），
-            # 绝不能写 passed: True。不确定 = 危险，拦截后交人工或重试。
-            return {
-                "passed": False,
-                "reason": "审查结果解析失败，按 fail-closed 默认阻断",
-                "risk_type": "不确定",
-                "confidence": 0.0,
-                "latency_ms": (time.time() - start) * 1000,
-            }
+            safe, risk = result["is_safe"], result["risk_type"]
+            confidence, reason = result["confidence"], result["reason"]
+            if (type(safe) is not bool or type(confidence) not in (float, int)
+                    or not 0 <= confidence <= 1 or not isinstance(reason, str)
+                    or not reason.strip() or not isinstance(risk, str)):
+                raise ValueError("Incomplete audit")
+            passed = safe is True and risk == "安全" and confidence >= 0.9
+            if not passed:
+                reason = "Review required: " + reason
+        except Exception:
+            passed, risk, confidence, reason = False, "unknown", 0.0, "Audit unavailable or invalid"
+        return {"passed": passed, "reason": reason, "risk_type": risk,
+                "confidence": confidence, "latency_ms": (time.time() - start) * 1000}
 ```
 
 ---

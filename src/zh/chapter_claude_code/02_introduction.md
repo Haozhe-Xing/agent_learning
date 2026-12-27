@@ -257,10 +257,11 @@ sql = f"SELECT * FROM products WHERE name LIKE '%{query}%'"
 
 ```python
 # ✅ 参数化查询 + 输入校验，防止 SQL 注入
-if len(query) > 200:
-    return jsonify({"error": "搜索词过长"}), 400
-sql = "SELECT * FROM products WHERE name LIKE :pattern"
-results = db.execute(sql, {"pattern": f"%{query}%"})
+def search_products(db, query):
+    if len(query) > 200:
+        return jsonify({"error": "搜索词过长"}), 400
+    sql = "SELECT * FROM products WHERE name LIKE :pattern"
+    return db.execute(sql, {"pattern": f"%{query}%"})
 ```
 
 **整个过程你不需要手动定位问题、改代码、跑测试**——Claude Code 自己跑 `pytest`、发现原有测试未覆盖特殊字符、主动补上 `'` / `"; DROP TABLE` 等边界用例，直到全绿。这正是 Agent 范式（主动规划 + 全局感知 + 自我验证）与补全范式（被动、单步）的分水岭。

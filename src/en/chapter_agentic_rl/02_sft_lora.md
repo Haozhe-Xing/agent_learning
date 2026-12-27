@@ -186,8 +186,8 @@ total_compression = total_lora_params / total_params  # ≈ 0.21%
 ### Environment Dependencies
 
 ```bash
-pip install torch>=2.1.0 transformers>=4.40.0 peft>=0.10.0
-pip install trl>=0.12.0 datasets accelerate bitsandbytes
+pip install "torch>=2.1.0" "transformers>=4.40.0" "peft>=0.10.0"
+pip install "trl>=0.12.0" datasets accelerate bitsandbytes
 ```
 
 ### Step 1: Build Training Dataset
@@ -205,8 +205,8 @@ def build_agent_sft_dataset() -> Dataset:
     """
     Build Agent SFT training dataset
     
-    Each sample contains a complete multi-turn dialogue trajectory:
-    System prompt → User question → Assistant reasoning + tool call → Tool result → Final answer
+    These two examples stop at the first tool request. A full multi-turn
+    example would continue with the tool result and the final answer.
     """
     examples = [
         {
@@ -247,7 +247,7 @@ def format_to_chatml(example: dict) -> dict:
         "When solving problems, first write your reasoning in <think> tags, and use <tool_call> tags when tools are needed.\n"
         "<|im_end|>\n"
         f"<|im_start|>user\n{example['instruction']}\n<|im_end|>\n"
-        f"\<|im_start|\>assistant\n{example['output']}\n<|im_end|>"
+        f"<|im_start|>assistant\n{example['output']}\n<|im_end|>"
     )
     return {"text": text}
 
@@ -487,7 +487,7 @@ memory_optimizations = [
 
 ## SFT Graduation Criteria: When to Transition from SFT to RL?
 
-In [Section 12.1](./01_agentic_rl_overview.md) we learned that Agentic-RL follows the **SFT → RL** two-phase paradigm. But a key practical question is: **to what extent should SFT training proceed before it can "graduate" and enter the RL phase?**
+In [Section 10.1](./01_agentic_rl_overview.md) we learned that Agentic-RL follows the **SFT → RL** two-phase paradigm. But a key practical question is: **to what extent should SFT training proceed before it can "graduate" and enter the RL phase?**
 
 This is not a question that can be answered by intuition — entering RL too early means the model's basic format is still unstable, making RL exploration extremely inefficient; **entering RL too late means the model overfits the SFT data, diversity is lost, and RL also cannot explore effectively**. Both situations lead to poor final performance.
 

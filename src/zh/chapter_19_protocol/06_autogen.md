@@ -36,16 +36,17 @@ from autogen_agentchat.agents import CodeExecutorAgent, AssistantAgent
 from autogen_agentchat.teams import RoundRobinGroupChat
 from autogen_agentchat.conditions import TextMentionTermination
 
-code_executor = DockerCommandLineCodeExecutor(image="python:3.12-slim", timeout=60)
-executor_agent = CodeExecutorAgent("代码执行器", code_executor=code_executor)
-coder = AssistantAgent("程序员", system_message="写 Python，出错就改，完成说 TERMINATE",
-                       model_client=model_client)
+async def run_team(model_client):
+    code_executor = DockerCommandLineCodeExecutor(image="python:3.12-slim", timeout=60)
+    executor_agent = CodeExecutorAgent("代码执行器", code_executor=code_executor)
+    coder = AssistantAgent("程序员", system_message="写 Python，出错就改，完成说 TERMINATE",
+                           model_client=model_client)
 
-async with code_executor:
-    team = RoundRobinGroupChat([coder, executor_agent],
-                               termination_condition=TextMentionTermination("TERMINATE"),
-                               max_turns=10)
-    await team.run(task="下载并分析 iris 数据集，绘制特征分布图")
+    async with code_executor:
+        team = RoundRobinGroupChat([coder, executor_agent],
+                                   termination_condition=TextMentionTermination("TERMINATE"),
+                                   max_turns=10)
+        await team.run(task="下载并分析 iris 数据集，绘制特征分布图")
 ```
 
 > 💡 **核心理解**：代码执行让 AutoGen 从"对话系统"变成"能交付结果的编程 Agent"。它在自动化软件开发、数据分析、自动化测试场景里几乎是唯一选择——因为"让 Agent 真正运行代码"是它独有的能力。

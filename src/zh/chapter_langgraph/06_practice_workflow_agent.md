@@ -13,6 +13,8 @@
 `ContentState` 体现一条重要原则：**状态应包含工作流每个阶段所需的数据，以及控制流程走向的元数据**。`quality_score` 与 `revision_count` 是控制循环的关键——前者决定是否需要修改，后者防止无限循环。
 
 ```python
+from typing import TypedDict
+from langchain_core.messages import HumanMessage
 from langgraph.graph import StateGraph, END, START
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
@@ -20,7 +22,7 @@ from pydantic import BaseModel, Field
 llm = ChatOpenAI(model="gpt-4.1")
 
 class ContentReview(BaseModel):
-    score: int = Field(description="质量评分，1-10")
+    score: int = Field(ge=1, le=10, strict=True, description="质量评分，1-10")
     issues: list[str] = Field(description="发现的问题")
     suggestions: list[str] = Field(description="改进建议")
 
@@ -29,7 +31,8 @@ review_llm = llm.with_structured_output(ContentReview)  # 结构化输出，协�
 QUALITY_PASS_SCORE = 8   # 质量达标线（需用评测校准，非写死就够）
 MAX_REVISIONS = 2
 
-class ContentState(TypedDict):
+class ContentState(TypedDict, total=False):
+    final_content: str
     topic: str
     target_audience: str
     word_count: int
@@ -38,19 +41,23 @@ class ContentState(TypedDict):
     review_feedback: str
     quality_score: int
     revision_count: int
+    review_count: int
+    status: str
 
 def analyze_topic(s): return {"outline": analyze_llm.invoke(...).key_points}
 def generate_outline(s): ...          # 基于分析生成大纲
 def write_content(s): ...             # 按大纲撰写正文
-def review_content(s):                # 返回 score / review_feedback / revision_count+1
-    r = review_llm.invoke([HumanMessage(f"审查：\n{s['content'][:800]}")])
+def review_content(s):                # 返回 score / review_feedback / review_count+1
+    r = review_llm.invoke([HumanMessage(f"审查：\n{s['content']}")])
     return {"quality_score": r.score, "review_feedback": "\n".join(r.suggestions),
-            "revision_count": s.get("revision_count", 0) + 1}
-def revise_content(s): ...            # 按建议修改
+            "review_count": s.get("review_count", 0) + 1}
+def revise_content(s):
+    updated = llm.invoke([HumanMessage(f"按建议修改：{s['review_feedback']}\n{s['content']}")])
+    return {"content": updated.content, "revision_count": s.get("revision_count", 0) + 1}
 
 def route_after_review(s) -> str:
     """双重保障：达标 或 达修改上限，任一满足即结束循环"""
-    if s["quality_score"] >= QUALITY_PASS_SCORE or s["revision_count"] >= MAX_REVISIONS:
+    if s["quality_score"] >= QUALITY_PASS_SCORE or s.get("revision_count", 0) >= MAX_REVISIONS:
         return "finalize"
     return "revise"
 
@@ -60,7 +67,10 @@ graph.add_node("outline", generate_outline)
 graph.add_node("write", write_content)
 graph.add_node("review", review_content)
 graph.add_node("revise", revise_content)
-graph.add_node("finalize", lambda s: {"final_content": s["content"]})
+graph.add_node("finalize", lambda s: (
+    {"status": "passed", "final_content": s["content"]}
+    if s["quality_score"] >= QUALITY_PASS_SCORE else {"status": "manual"}
+))
 graph.add_edge(START, "analyze")
 graph.add_edge("analyze", "outline")
 graph.add_edge("outline", "write")
@@ -72,7 +82,7 @@ graph.add_edge("finalize", END)
 app = graph.compile()
 ```
 
-> 📌 完整可运行代码（含各节点实现）见本书配套仓库 `examples/`。本节重在"图如何表达线性+循环混合流程"这一套路。
+以上片段省略了前三个生成节点。未能取得有效评分时，停止并交给人工复核，不能虚构一个分数触发修改。安装 LangGraph 后，在仓库根目录运行 `python3 examples/chapter13/content_workflow.py`。离线版用固定草稿和评分替代模型。第一次就得 8 分时，审查一次，修改零次。依次得 7、8 分要改一次，7、7、8 分要改两次。连续三次 7 分也只改两次，草稿标为 `manual`，留给人工复核。
 
 ## 三个值得记牢的设计点
 

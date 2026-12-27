@@ -4,7 +4,7 @@
 
 ## 没有记忆的 Agent：重复劳动的痛苦
 
-```python
+```text
 # 没有记忆的 Agent 对话示例
 user: "我叫张伟，是一名 Python 开发工程师"
 agent: "你好！有什么可以帮你的？"

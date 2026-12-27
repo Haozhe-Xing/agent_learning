@@ -1,76 +1,39 @@
-# Chapter 25: Project Practice: Multimodal Agent
+# Chapter 25: Build a Multimodal Agent
 
-> 🎨 *"The real world speaks more than words — images, audio, and video are all languages an Agent needs to understand."*
-
----
+A student sends a screenshot of a Python error and asks out loud, “How do I fix this?” The screenshot shows the traceback. The recording tells you what the student wants. Your assistant needs both to answer the question.
 
 ## 🎓 Learning Objectives
 
-After completing this chapter, you will be able to:
+You will practice six skills in this project.
 
-- ✅ Understand the capability boundaries and application scenarios of multimodal Agents
-- ✅ Master integration patterns for vision understanding and image analysis
-- ✅ Integrate speech input/output with an Agent
-- ✅ Build a multimodal personal assistant with image and voice capabilities
-- ✅ Understand the core architecture and safety practices of Computer Use / GUI Agents
-- ✅ Master implementation methods for video understanding and multimodal RAG
-
-## ⏱️ Estimated Learning Time
-
-Approximately **150–180 minutes** (capstone project)
-
-## 💡 Prerequisites
-
-- Complete all chapters from Part I to Part V
-- Understand base64 encoding and multipart HTTP requests
-
----
-
-## Chapter Overview
-
-In previous chapters, all the Agents we built only processed text. But in the real world, information exists in many forms — users might send a screenshot asking "how do I fix this error," or say "help me analyze this chart." Multimodal Agents can understand and generate multiple types of content, greatly expanding application scenarios. This chapter will guide you to build a multimodal personal assistant from scratch that can handle text, images, and audio simultaneously.
-
-## Chapter Goals
-
-After completing this chapter, you will be able to:
-
-- ✅ Understand the core capabilities and application scenarios of multimodal models
-- ✅ Implement image understanding and analysis with GPT-4.1
-- ✅ Implement image generation with DALL-E
-- ✅ Integrate speech recognition (STT) and text-to-speech (TTS)
-- ✅ Build a complete multimodal personal assistant Agent
-- ✅ Understand Computer Use / GUI Agent architecture and safety practices
-- ✅ Implement video understanding and multimodal RAG
+- Explain which tasks a multimodal model can handle and where it can make mistakes.
+- Analyze an image with a vision model and generate a new image with GPT Image.
+- Turn speech into text (STT) and read a response aloud with text-to-speech (TTS).
+- Combine these tools in a personal assistant that handles text, images and speech.
+- Explain how an agent interacts with a graphical user interface (GUI) and where to require user confirmation.
+- Analyze video frames and retrieve relevant text and images using multimodal retrieval-augmented generation (RAG).
 
 ## Chapter Structure
+
+Build the assistant in stages. First, test image and audio inputs separately. In Section 25.4, pass both the screenshot and the recording to `process()` in the same input dictionary, using the `image` and `audio` keys. The last two sections explore how an agent can act on a screen and search across video, images and text.
 
 | Section | Content | Difficulty |
 |---------|---------|-----------|
 | 25.1 Multimodal Capabilities Overview | Capabilities and application scenarios of multimodal models | ⭐⭐ |
-| 25.2 Image Understanding and Generation | GPT-4.1 analyzes images, DALL-E generates images | ⭐⭐⭐ |
+| 25.2 Image Understanding and Generation | Analyze images with a vision model and generate images with GPT Image | ⭐⭐⭐ |
 | 25.3 Voice Interaction Integration | Speech recognition and text-to-speech | ⭐⭐⭐ |
 | 25.4 Practice: Multimodal Personal Assistant | Build a complete multimodal Agent | ⭐⭐⭐⭐ |
 | 25.5 Computer Use and GUI Agents | Let Agents operate computers and browsers | ⭐⭐⭐⭐ |
 | 25.6 Video Understanding and Multimodal RAG | Video analysis and hybrid image-text retrieval | ⭐⭐⭐⭐ |
 
-## ⏱️ Estimated Learning Time
-
-Approximately **90–120 minutes** (including hands-on exercises)
-
-## 💡 Prerequisites
-
-- Completed Agent development basics from previous chapters
-- Familiar with basic OpenAI API usage (including Vision and Audio APIs)
-- Python async programming basics (`async/await`)
-
 ## 🔗 Learning Path
 
 > **Core Prerequisites**: [Chapter 3: Tool Use / Function Calling](../chapter_tools/README.md), [Chapter 13: LangGraph](../chapter_langgraph/README.md)
-> Recommended but not required: [Chapter 18: Agent Evaluation and Optimization](../chapter_20_evaluation/README.md)
+> Recommended but not required: [Chapter 20: Agent Evaluation and Optimization](../chapter_20_evaluation/README.md)
 >
 > **Related Projects**:
-> - 🔨 [Chapter 21: AI Coding Assistant](../chapter_23_coding_agent/README.md)
-> - 📊 [Chapter 22: Data Analysis Agent](../chapter_24_data_agent/README.md)
+> - 🔨 [Chapter 23: AI Coding Assistant](../chapter_23_coding_agent/README.md)
+> - 📊 [Chapter 24: Data Analysis Agent](../chapter_24_data_agent/README.md)
 
 ---
 

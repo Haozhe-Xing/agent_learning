@@ -41,6 +41,6 @@
   <text x="270" y="298" text-anchor="middle" font-size="10" fill="#e8daef">yes → end | no → back to ① screenshot</text>
   <path d="M 120 284 L 90 284 L 90 144 L 60 144" fill="none" stroke="#8e44ad" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
 
-  <text x="270" y="338" text-anchor="middle" font-size="10" fill="#2c3e50" font-style="italic">essence: Perceive → Think → Act loop; input is screenshot, output is mouse/keyboard events</text>
-  <text x="270" y="354" text-anchor="middle" font-size="9" fill="#7f8c8d" font-style="italic">safety: every action is constrained by sandbox + permission (never let it really "delete files")</text>
+  <text x="270" y="338" text-anchor="middle" font-size="12" fill="#8a4313">Step limit reached → stop and retain the trace</text>
+  <text x="270" y="354" text-anchor="middle" font-size="12" fill="#8a4313">Unverified result or unclear permission → pause for review</text>
 </svg>

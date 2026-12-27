@@ -40,9 +40,9 @@ MCP 是 Anthropic 主导的开放协议，让 AI 模型以标准化方式调用�
 
 ### 1.2 配置 MCP 服务器
 
-MCP 通过配置文件注册，支持两种级别：**项目级**（`.mcp.json`，提交 git，团队共享）与**用户级**（settings.json，个人私有）。核心约定是**敏感凭证绝不硬编码**，一律用 `${ENV_VAR}` 引用环境变量：
+按 [Claude Code 的 MCP 作用域](https://code.claude.com/docs/en/mcp)选择配置。`project` 在仓库根目录的 `.mcp.json` 共享，`local` 只对本人当前项目生效，`user` 对本人所有项目生效。后两者都保存在 `~/.claude.json`。`settings.json` 用于其他设置，如 Hooks。共享配置只引用环境变量。
 
-```json
+```jsonc
 // .mcp.json（放在项目根目录，提交 git）
 {
   "mcpServers": {
@@ -88,14 +88,14 @@ $ claude
 
 ### 1.4 自建 MCP 服务器（关键骨架）
 
-当内置服务器不够用时，可用 `fastmcp` 库快速封装内部 API。关键只在于 `@app.tool()` 装饰器与一份 `.mcp.json` 注册：
+本例和 19.5 一样使用官方 Python SDK v2 的 `MCPServer`。以下是接口设计片段。练习时用本地固定响应代替内部服务，不提交令牌。
 
 ```python
 # internal_api_mcp.py —— 把公司内部 REST API 封装成 MCP 工具
 import os, httpx
-from mcp.server import FastMCP
+from mcp.server import MCPServer
 
-app = FastMCP("internal-company-tools")
+app = MCPServer("internal-company-tools")
 API_TOKEN = os.environ["INTERNAL_API_TOKEN"]
 HEADERS = {"Authorization": f"Bearer {API_TOKEN}"}
 

@@ -20,6 +20,7 @@ The code below demonstrates this — we generate vector embeddings for three tex
 import chromadb
 from openai import OpenAI
 import json
+import uuid
 import datetime
 from typing import Optional
 
@@ -60,6 +61,8 @@ print(f"Similarity (semantically different): {sim_1_3:.4f}")  # should be < 0.5
 ```
 
 ## Building a Memory System with ChromaDB
+
+Each user has a separate collection. Combine [metadata conditions](https://docs.trychroma.com/docs/querying-collections/metadata-filtering) and surface errors without dropping filters. Run `python3 examples/chapter04/long_term_memory.py` offline to explore filtering, updating and deleting with hand-written vectors. Opposite vectors have similarity −1.
 
 With the concept of vector embeddings in place, we can build a complete long-term memory system. [ChromaDB](https://www.trychroma.com/) is a lightweight open-source vector database that supports persistent storage and semantic retrieval — ideal for local development and prototyping.
 
@@ -158,30 +161,17 @@ class LongTermMemory:
         Returns:
             List of relevant memories, sorted by similarity
         """
-        query_embedding = self._embed(query)
-        
-        # Build filter conditions
-        where = {"user_id": self.user_id}
-        if memory_type:
-            where["type"] = memory_type
-        if min_importance > 1:
-            where["importance"] = {"$gte": min_importance}
-        
-        try:
-            results = self.collection.query(
-                query_embeddings=[query_embedding],
-                n_results=min(n_results, self.collection.count()),
-                where=where,
-                include=["documents", "metadatas", "distances"]
-            )
-        except Exception:
-            # If not enough results
-            results = self.collection.query(
-                query_embeddings=[query_embedding],
-                n_results=max(1, self.collection.count()),
-                include=["documents", "metadatas", "distances"]
-            )
-        
+        limit = min(n_results, self.collection.count())
+        if limit <= 0:
+            return []
+        clauses = [{"user_id": self.user_id}, {"importance": {"$gte": min_importance}}]
+        if memory_type is not None:
+            clauses.append({"type": memory_type})
+        results = self.collection.query(
+            query_embeddings=[self._embed(query)],
+            n_results=limit, where={"$and": clauses},
+            include=["documents", "metadatas", "distances"]
+        )
         memories = []
         if results["documents"] and results["documents"][0]:
             for i, (doc, meta, dist) in enumerate(zip(
@@ -194,7 +184,7 @@ class LongTermMemory:
                     "type": meta.get("type"),
                     "importance": meta.get("importance"),
                     "created_at": meta.get("created_at"),
-                    "relevance": 1 - dist  # convert to similarity (0-1)
+                    "relevance": 1 - dist  # cosine similarity in [-1, 1]
                 })
         
         return memories
@@ -203,7 +193,7 @@ class LongTermMemory:
         """Get all memories"""
         where = {"user_id": self.user_id}
         if memory_type:
-            where["type"] = memory_type
+            where = {"$and": [where, {"type": memory_type}]}
         
         if self.collection.count() == 0:
             return []

@@ -86,76 +86,33 @@ class ConversationHistory:
 
 The problem with full retention is obvious: as the number of conversation turns increases, token consumption grows linearly. When a conversation exceeds 50 turns, the conversation history alone may occupy tens of thousands of tokens.
 
-**Sliding window** is the most intuitive solution — only keep the most recent N turns of conversation and discard earlier records. This is analogous to the capacity limit of human short-term memory (the famous "7±2" rule in psychology).
+Keep the new question separate. With U1 and A1 in history and U2 just arriving, `max_turns=1` allows one **completed** turn in addition to U2. Keep both U1 and A1 if they fit, otherwise send just the system message and U2. Tool calls and results travel with their turn. If even the required messages overflow, ask for shorter input.
 
-The implementation below has two truncation dimensions: `max_turns` (maximum number of turns) and `max_tokens` (maximum token count). This dual safeguard is important — sometimes a single turn contains very long code, and turn count alone cannot effectively control token consumption. The `_get_window_messages` method first truncates by turn count, then checks whether the token count exceeds the limit, and if so, further removes the earliest turns.
-
-Note that `system_prompt` is always retained and does not participate in truncation — this is because the system prompt defines the Agent's role and behavior, and losing it would cause the Agent to "lose its identity."
+Here we estimate tokens from serialized messages. Allow extra room for the endpoint’s message framing and its answer.
 
 ```python
-class SlidingWindowMemory:
-    """Sliding window conversation manager: only keeps the most recent N turns"""
-    
-    def __init__(
-        self,
-        system_prompt: str = None,
-        max_turns: int = 10,       # Maximum turns to retain
-        max_tokens: int = 8000,    # Maximum token count
-        model: str = "gpt-4o-mini"
-    ):
-        self.model = model
-        self.max_turns = max_turns
-        self.max_tokens = max_tokens
-        self.system_prompt = system_prompt
-        self.all_messages: list[dict] = []  # Complete history (not sent to LLM)
-        
-        self.encoding = tiktoken.encoding_for_model(model)
-    
-    def _count_tokens(self, messages: list[dict]) -> int:
-        """Calculate total token count for a list of messages"""
-        total = 0
-        for msg in messages:
-            total += len(self.encoding.encode(msg.get("content", "")))
-        return total
-    
-    def _get_window_messages(self) -> list[dict]:
-        """Get messages within the sliding window"""
-        # System prompt is always retained
-        result = []
-        if self.system_prompt:
-            result.append({"role": "system", "content": self.system_prompt})
-        
-        # Only take the most recent max_turns * 2 messages (each turn = user + assistant)
-        recent = self.all_messages[-(self.max_turns * 2):]
-        
-        # If token count exceeds limit, truncate further
-        while recent and self._count_tokens(result + recent) > self.max_tokens:
-            recent = recent[2:]  # Remove the earliest turn (2 messages) each time
-        
-        return result + recent
-    
-    def chat(self, user_message: str) -> str:
-        """Chat using the sliding window"""
-        self.all_messages.append({"role": "user", "content": user_message})
-        
-        # Use messages within the window
-        window_messages = self._get_window_messages()
-        
-        response = client.chat.completions.create(
-            model=self.model,
-            messages=window_messages
-        )
-        
-        reply = response.choices[0].message.content
-        self.all_messages.append({"role": "assistant", "content": reply})
-        
-        # Display window info
-        print(f"[Memory] Total history: {len(self.all_messages)} messages | "
-              f"Window in use: {len(window_messages)} messages | "
-              f"Window tokens: {self._count_tokens(window_messages)}")
-        
-        return reply
+{{#include ../../../examples/chapter04/window.py}}
 
+import tiktoken
+
+
+class SlidingWindowMemory:
+    def __init__(self, system_prompt="", max_turns=10, max_tokens=8000,
+                 model="gpt-4.1-mini"):
+        self.model = model
+        self.max_turns, self.max_tokens = max_turns, max_tokens
+        self.encoding = tiktoken.encoding_for_model(model)
+        self.all_messages = [{"role": "system", "content": system_prompt}] if system_prompt else []
+
+    def chat(self, user_message):
+        current = {"role": "user", "content": user_message}
+        window = pack(self.all_messages + [current],
+                      lambda text: len(self.encoding.encode_ordinary(text)),
+                      self.max_tokens, self.max_turns)
+        response = client.chat.completions.create(model=self.model, messages=window)
+        reply = response.choices[0].message.content
+        self.all_messages.extend([current, {"role": "assistant", "content": reply}])
+        return reply
 # Test
 memory = SlidingWindowMemory(
     system_prompt="You are a programming assistant",

@@ -1,12 +1,14 @@
 # 1.3 Agent 架构：感知-思考-行动循环
 
-> 📖 *"智能并非静态的权重矩阵，而是系统在复杂环境中，通过高频循环交互展现出的动态适应过程。"*
+## 1. 先走一遍感知、思考和行动
 
-## 1. 核心循环的数学形式化与 MDP 抽象
+你问：“北京今天需要带伞吗？”目前只有问题，还没有天气数据。先猜下一步，直接给建议，还是查询天气？
 
-在剖析具体的代码架构之前，我们需要从系统控制论和算法原理的视角，重新审视 Agent 的运行机制。Agent 的运行绝非单向的 DAG（有向无环图）流水线，而是一个不断重复的**反馈控制回路（Feedback Control Loop）**。
+查天气是第一轮的行动。工具返回“北京，晴，15°C”，这条结果就是第二轮的观察。现在可以说“目前晴，暂时用不上雨伞”。如果要在外面待到晚上，还需要查晚间的降雨预报。动画里还要决定是否发送提醒，你可以在工具返回时暂停，先自己判断。
 
-在经典强化学习中，这被定义为智能体与环境的交互。在大语言模型（LLM）的语境下，我们将其精炼为 **感知-思考-行动（Observe-Think-Act, OTA）循环**。我们可以将其形式化为一个部分可观测马尔可夫决策过程（POMDP）的变体。
+这三个阶段称为 **Perceive–Think–Act（PTA）**。公式中的 Observe 也表示感知，有些资料把同一过程写作 OTA。与一次走完的有向无环图（DAG）相比，这个流程能用行动的反馈决定下一步。看不到环境的全部状态时，可以借用部分可观测马尔可夫决策过程（POMDP）描述这个反馈回路。
+
+### 把刚才的两轮写成符号
 
 假设当前为第 $t$ 个时间步，整个闭环的数学与逻辑表达如下：
 
@@ -20,7 +22,7 @@
 
    $$T_t, P_t = \text{LLM\_Policy}(O_t \mid S_{t-1})$$
 
-   核心大模型（大脑）结合最新的观察结果 $O_t$ 与历史记忆上下文 $S_{t-1}$，进行自回归解码。生成内部逻辑推理拓扑 $T_t$（Thought，即隐变量寻优过程）和下一步的局部最优行动计划 $P_t$。
+   模型结合观察和历史状态，判断还缺什么信息。这里用 $T_t$ 表示判断过程，用 $P_t$ 表示下一步计划。第一轮计划是查天气。
 
 3. **行动 (Act - $A_t$):**
 
@@ -36,13 +38,13 @@
 
 ![Agent感知-思考-行动循环](../svg/chapter_intro_03_loop.svg)
 
-> 🎬 **交互式动画**：想亲眼看看 OTA 循环如何运转？点击下方链接打开交互式演示，观察感知、思考、行动三个阶段的完整流转过程。
+> 🎬 **交互式动画**：想亲眼看看 PTA 循环如何运转？点击下方链接打开交互式演示，观察感知、思考、行动三个阶段的完整流转过程。
 >
-> <a href="../animations/pta_cycle.html" target="_blank" style="display:inline-block;padding:8px 16px;background:#4CAF50;color:white;border-radius:6px;text-decoration:none;font-weight:bold;">▶ 打开 OTA 循环交互动画</a>
+> <a href="../animations/pta_cycle.html" target="_blank" style="display:inline-block;padding:8px 16px;background:#4CAF50;color:white;border-radius:6px;text-decoration:none;font-weight:bold;">▶ 打开 PTA 循环交互动画</a>
 
 ---
 
-## 2. 深度拆解：OTA 循环的工程实现壁垒
+## 2. 深度拆解：PTA 循环的工程实现壁垒
 
 要构建一个工业级的 Agent，单纯依靠拼接 API 是远远不够的，开发者必须深入这三个阶段的底层架构。
 
@@ -121,17 +123,17 @@
 该 Agent 的循环日志将展现出极其专业的诊断逻辑：
 
 ```text
-🔄 --- [OTA Loop 1/12] ---
+🔄 --- [PTA Loop 1/12] ---
 🧠 [Thought] 我需要先确认大盘数据的下滑幅度，以及主要影响的流量特征。我将查询今日各策略组的 pCVR 数据。
 🦾 [Action Decision] -> query_pctr_cvr_metrics({"experiment_group": "multimodal_exp_v2", "metric": "pCVR"})
 📊 [Observation] 返回结果：相比对照组，实验组 pCVR 下滑 14.2%，主要集中在长尾冷启动视频类别。
 
-🔄 --- [OTA Loop 2/12] ---
+🔄 --- [PTA Loop 2/12] ---
 🧠 [Thought] 既然问题出在长尾视频，这可能是因为多模态 Embedding 融合阶段对稀疏特征的表达能力不足，或者内容推荐过于同质化导致了用户的审美疲劳。我需要查询冷启动阶段的特征分布相似度。
 🦾 [Action Decision] -> analyze_multimodal_embeddings({"target_category": "long_tail_video"})
 📊 [Observation] 返回结果：实验组召回列表的内容 Embedding 余弦相似度均值达到 0.89，表明内容高度同质化。
 
-🔄 --- [OTA Loop 3/12] ---
+🔄 --- [PTA Loop 3/12] ---
 🧠 [Thought] 明确了原因。多模态语义捕捉能力过强，导致对相同特征的内容进行了过度推荐，引发了严重的防疲劳机制缺失。我可以输出诊断报告了。
 🦾 [Action Decision] -> Finish({"final_report": "诊断完毕。下滑原因为多模态推荐过度拟合，引发用户疲劳。建议在 SE_Logit 或重排层增加多样性惩罚项 (Anti-fatigue penalty)。"})
 ```
@@ -140,7 +142,7 @@
 
 ## 4. 工业级暗礁：循环失控与系统级护栏 (Guardrails)
 
-在真实的线上业务中，环境充满噪声，Agent 极易陷入 **“循环崩溃”**。一个成熟的架构必须在 OTA 循环外部署多层“护栏”：
+在真实的线上业务中，环境充满噪声，Agent 极易陷入 **“循环崩溃”**。一个成熟的架构必须在 PTA 循环外部署多层“护栏”：
 
 1. **无限死循环（Infinite Looping）：**
    * *现象：* Agent 陷入逻辑死锁。例如：*“尝试读取表 A -> 表 A 不存在 -> 再次尝试读取表 A”*。
@@ -158,7 +160,7 @@
 
 ![本节核心要点总结](../svg/chapter_intro_03_summary.svg)
 
-| OTA 阶段 | 系统职责 | 工程化挑战与技术防线 |
+| PTA 阶段 | 系统职责 | 工程化挑战与技术防线 |
 | :--- | :--- | :--- |
 | **感知 (Observe)** | 从高维、噪声环境中提取有效状态表征 | 数据防截断、多路特征聚合、JSON 结构体清洗 |
 | **思考 (Think)** | 状态流转评估、多步目标寻优与规划 | Prompt 工程、ReAct 模板、ToT 剪枝机制、反思记忆注入 |

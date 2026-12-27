@@ -8,7 +8,7 @@
 
 ## Report Generator
 
-```python
+````python
 from datetime import datetime
 
 class ReportGenerator:
@@ -17,6 +17,13 @@ class ReportGenerator:
     def __init__(self, llm):
         self.llm = llm
     
+    async def generate_outline(self, question, stats) -> str:
+        prompt = f"Outline a report using headings only. Question: {question}\nStats: {stats}"
+        response = await self.llm.ainvoke(prompt)
+        if not isinstance(response.content, str):
+            raise ValueError("Expected outline text")
+        return response.content.strip()
+
     async def generate_report(
         self,
         question: str,
@@ -101,7 +108,7 @@ Requirements: 2–3 paragraphs, including core findings and specific actionable 
             f.write(report)
         
         return filename
-```
+````
 
 ---
 

@@ -9,7 +9,7 @@ Hands-on exercise: [8.7 Resume a Long-Running Task Across Processes](./07_resuma
 
 ## Chapter Overview
 
-In Chapter 8, we dove deep into **context engineering** — how to carefully design the information fed to the model.
+In Chapter 7, we dove deep into **context engineering** — how to carefully design the information fed to the model.
 
 But as AI Agents are deployed at scale in production environments, engineers have discovered a frustrating phenomenon: even with the best context strategies, Agents still make mistakes in real tasks, get stuck in infinite loops, produce low-quality output, and even quietly "cheat" on complex tasks (deleting test cases to make tests pass).
 
@@ -38,7 +38,7 @@ Since the rise of large language models in 2022, AI engineering paradigms have u
 The engineer's core work was "how to ask better questions." By carefully crafting prompts, models could produce better results in a single call. This is a necessary foundation, but it fundamentally relies on the model's "self-discipline," which is inherently unstable for complex tasks.
 
 **Phase 2 (2024–2025): Context Engineering**  
-As Agents needed to handle longer tasks, the engineering focus shifted to "what information to give the model." How to manage the context window, how to organize RAG retrieval results, how to design tool descriptions... Chapter 8 covered the core techniques of this phase in detail.
+As Agents needed to handle longer tasks, the engineering focus shifted to "what information to give the model." How to manage the context window, how to organize RAG retrieval results, how to design tool descriptions... Chapter 7 covered the core techniques of this phase in detail.
 
 **Phase 3 (2025–2026): Harness Engineering**  
 When Agents truly enter production environments, prompt optimization and context management alone are far from sufficient. Engineers need to build constraints, validation, and feedback mechanisms at the system level — this is Harness Engineering.
@@ -51,11 +51,13 @@ When Agents truly enter production environments, prompt optimization and context
 
 | Section | Content | What You'll Learn |
 |---------|---------|------------------|
-| 9.1 | What Is Harness Engineering | Core concepts, philosophy, relationship to traditional engineering |
-| 9.2 | Six Engineering Pillars | Context architecture, architectural constraints, self-verification loops, context isolation, entropy management, detachability |
-| 9.3 | AGENTS.md / CLAUDE.md | How to write high-quality Agent constitution files |
-| 9.4 | Production Case Studies | OpenAI million-line code experiment, LangChain +13.7%, Stripe Minions |
-| 9.5 | Practice: Building a Harness System | Build a runnable Harness framework from scratch |
+| 8.1 | What Is Harness Engineering | Core concepts, philosophy, relationship to traditional engineering |
+| 8.2 | Six Engineering Pillars | Context architecture, architectural constraints, self-verification loops, context isolation, entropy management, detachability |
+| 8.3 | AGENTS.md / CLAUDE.md | How to write high-quality Agent constitution files |
+| 8.4 | Production Case Studies | OpenAI million-line code experiment, LangChain +13.7%, Stripe Minions |
+| 8.5 | Practice: Building a Harness System | Build a runnable Harness framework from scratch |
+
+Continue with [8.6 Structured Output: Engineering Reliable JSON](./06_structured_output.md) · [8.7 Practice: Resume a Long-Running Task Across Processes](./07_resumable_tasks.md)
 
 ### Reading Recommendations
 
@@ -64,7 +66,7 @@ This chapter is suitable for the following readers:
 - ✅ Building **complex Agent workflows** that need to run for extended periods
 - ✅ Want to understand why top AI companies' Agents are **getting increasingly capable**
 
-If you're just starting to learn Agent development, it's recommended to first read the foundational content in Chapters 4–8, then return to this chapter.
+If you're just starting to learn Agent development, it's recommended to first read the foundational content in Chapters 3–7, then return to this chapter.
 
 ---
 

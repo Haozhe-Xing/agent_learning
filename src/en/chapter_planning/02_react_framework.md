@@ -4,7 +4,7 @@ ReAct (Reasoning + Acting) is one of the most important frameworks in Agent deve
 
 > 📄 **Paper Background**: Before ReAct, LLM reasoning (Chain-of-Thought) and action (tool calling) were two separate research directions. CoT made models "able to think" but "unable to act" — reasoning couldn't access external information; while tool calling made models "able to act" but "unable to think" — blindly executing without explaining the rationale. ReAct's core insight is: **reasoning provides direction for action, action provides evidence for reasoning, and the two must alternate to solve complex problems.**
 >
-> Experiments in the paper across multiple tasks confirmed this: on HotpotQA (multi-hop QA), ReAct improved accuracy by about 6 percentage points over pure CoT, because CoT can only rely on the model's existing knowledge while ReAct can retrieve up-to-date facts via search. On ALFWorld (interactive text games), ReAct improved by 34 percentage points over pure action (Act-only), because explicit reasoning helped the Agent avoid blind trial-and-error.
+> In the [ReAct paper](https://arxiv.org/pdf/2210.03629), HotpotQA exact match was 27.4% for ReAct and 29.4% for CoT. ReAct with a fallback to self-consistent CoT reached 35.1%. On ALFWorld, ReAct averaged 57% success across six trials and peaked at 71%. Act peaked at 45%, giving a best-to-best difference of 26 percentage points.
 
 ## The Core Idea of ReAct
 
@@ -192,9 +192,8 @@ def search(query: str) -> str:
 def calculate(expression: str) -> str:
     """Calculate a mathematical expression"""
     try:
-        safe_dict = {k: getattr(math, k) for k in dir(math) if not k.startswith('_')}
-        # ⚠️ Security warning: eval() has security risks; use safe alternatives like simpleeval in production
-        result = eval(expression, {"__builtins__": {}}, safe_dict)
+        from examples.chapter03.search_calc_agent import calculate as arithmetic
+        result = arithmetic(expression)
         return f"{expression} = {result}"
     except Exception as e:
         return f"Calculation error: {e}"

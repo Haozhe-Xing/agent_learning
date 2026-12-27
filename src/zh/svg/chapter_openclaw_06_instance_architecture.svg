@@ -49,7 +49,7 @@
   <text x="200" y="281" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Toolbox（内置工具）</text>
 
   <!-- Tool list -->
-  <text x="200" y="316" text-anchor="middle" font-size="10" fill="#7f8c8d">read_file · shell · web · memory · send_message</text>
+  <text x="200" y="316" text-anchor="middle" font-size="10" fill="#7f8c8d">email_summary · today · save_note · digest</text>
 
   <!-- Skills list on right -->
   <text x="480" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">5 个 Skill：</text>
@@ -60,7 +60,7 @@
   <rect x="380" y="322" width="200" height="26" rx="6" fill="#8e44ad"/>
   <text x="480" y="340" text-anchor="middle" font-size="10" fill="white">note-quick（快速笔记）</text>
   <rect x="380" y="352" width="200" height="26" rx="6" fill="#8e44ad"/>
-  <text x="480" y="370" text-anchor="middle" font-size="10" fill="white">shell-safe（受限 shell 白名单）</text>
+  <text x="480" y="370" text-anchor="middle" font-size="10" fill="white">disk_usage（固定只读操作）</text>
   <rect x="380" y="382" width="200" height="26" rx="6" fill="#8e44ad"/>
   <text x="480" y="400" text-anchor="middle" font-size="10" fill="white">daily-digest（22:00 自动推送）</text>
 

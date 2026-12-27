@@ -1,569 +1,127 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAG 工作流程 — 检索增强生成</title>
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪份通知能回答问题？</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    overflow-x: hidden;
-    padding-bottom: 40px;
-  }
-
-  h1 {
-    margin: 28px 0 6px;
-    font-size: 26px;
-    background: linear-gradient(135deg, #f97316, #eab308, #22d3ee);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 2px;
-  }
-  .subtitle { color: #94a3b8; font-size: 13px; margin-bottom: 16px; }
-
-  .controls {
-    display: flex; gap: 10px; margin-bottom: 14px;
-  }
-  .btn {
-    padding: 7px 20px; border: none; border-radius: 8px;
-    font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
-  }
-  .btn-primary { background: linear-gradient(135deg, #f97316, #eab308); color: #1e1b4b; }
-  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(249,115,22,0.3); }
-  .btn-secondary { background: #334155; color: #e2e8f0; }
-  .btn-secondary:hover { background: #475569; }
-
-  /* ── 流水线 ── */
-  .pipeline {
-    width: 840px;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-  }
-
-  /* ── 阶段 ── */
-  .stage {
-    display: flex;
-    align-items: stretch;
-    min-height: 90px;
-    opacity: 0.3;
-    transition: opacity 0.5s, transform 0.4s;
-    transform: translateX(-10px);
-  }
-  .stage.active {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  .stage.done {
-    opacity: 0.7;
-    transform: translateX(0);
-  }
-
-  .stage-num {
-    width: 50px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 16px;
-    position: relative;
-  }
-  .stage-num .num {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 14px;
-    z-index: 2;
-    transition: all 0.4s;
-  }
-  .stage-num .line {
-    flex: 1;
-    width: 2px;
-    background: #334155;
-    margin-top: 4px;
-  }
-  .stage:last-child .stage-num .line { display: none; }
-
-  .stage-content {
-    flex: 1;
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin: 4px 0;
-    transition: border-color 0.4s, box-shadow 0.4s;
-  }
-  .stage.active .stage-content {
-    box-shadow: 0 0 20px rgba(0,0,0,0.3);
-  }
-
-  .stage-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .stage-title .emoji { font-size: 18px; }
-  .stage-desc {
-    font-size: 12px;
-    color: #94a3b8;
-    line-height: 1.6;
-    margin-bottom: 8px;
-  }
-
-  /* ── 可视化区域 ── */
-  .visual {
-    background: #0f172a;
-    border-radius: 8px;
-    padding: 12px;
-    min-height: 50px;
-    overflow: hidden;
-    transition: max-height 0.5s ease;
-  }
-
-  /* 文档块 */
-  .doc-chunks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .chunk {
-    padding: 6px 10px;
-    background: #1e293b;
-    border: 1px solid #475569;
-    border-radius: 6px;
-    font-size: 11px;
-    transition: all 0.3s;
-    max-width: 180px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  .chunk.highlight {
-    border-color: #f97316;
-    background: rgba(249,115,22,0.15);
-    color: #fb923c;
-  }
-  .chunk.matched {
-    border-color: #22d3ee;
-    background: rgba(34,211,238,0.12);
-    color: #22d3ee;
-  }
-
-  /* 向量点 */
-  .vector-space {
-    position: relative;
-    height: 160px;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .vec-dot {
-    position: absolute;
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: #475569;
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    opacity: 0;
-  }
-  .vec-dot.show { opacity: 1; }
-  .vec-dot.query { background: #f97316; width: 14px; height: 14px; box-shadow: 0 0 10px rgba(249,115,22,0.6); z-index:5; }
-  .vec-dot.near { background: #22d3ee; box-shadow: 0 0 8px rgba(34,211,238,0.5); }
-  .vec-label {
-    position: absolute;
-    font-size: 9px;
-    color: #94a3b8;
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  .vec-line {
-    position: absolute;
-    height: 1px;
-    background: #f97316;
-    transform-origin: left center;
-    opacity: 0;
-    transition: opacity 0.5s;
-    z-index: 3;
-  }
-  .vec-line.show { opacity: 0.6; }
-
-  /* Prompt 构建 */
-  .prompt-build {
-    font-family: 'SF Mono', Menlo, monospace;
-    font-size: 11px;
-    line-height: 1.8;
-    color: #94a3b8;
-  }
-  .prompt-build .p-section {
-    margin: 4px 0;
-    padding: 6px 10px;
-    border-radius: 6px;
-    opacity: 0;
-    transform: translateY(5px);
-    transition: all 0.4s;
-  }
-  .prompt-build .p-section.show { opacity: 1; transform: translateY(0); }
-  .p-system { background: rgba(139,92,246,0.1); border-left: 3px solid #8b5cf6; }
-  .p-context { background: rgba(34,211,238,0.1); border-left: 3px solid #22d3ee; }
-  .p-query { background: rgba(249,115,22,0.1); border-left: 3px solid #f97316; }
-
-  /* 生成回答 */
-  .answer-gen {
-    font-size: 13px;
-    line-height: 1.8;
-    color: #e2e8f0;
-  }
-  .answer-gen .token {
-    display: inline;
-    opacity: 0;
-    transition: opacity 0.15s;
-  }
-  .answer-gen .token.show { opacity: 1; }
-  .answer-gen .cite {
-    color: #22d3ee;
-    font-size: 11px;
-    vertical-align: super;
-  }
-
-  /* ── 颜色方案 ── */
-  .c1 .stage-num .num { background: #7c2d12; color: #fb923c; }
-  .c1.active .stage-content { border-color: #fb923c; }
-  .c2 .stage-num .num { background: #3b0764; color: #c084fc; }
-  .c2.active .stage-content { border-color: #c084fc; }
-  .c3 .stage-num .num { background: #164e63; color: #22d3ee; }
-  .c3.active .stage-content { border-color: #22d3ee; }
-  .c4 .stage-num .num { background: #713f12; color: #fbbf24; }
-  .c4.active .stage-content { border-color: #fbbf24; }
-  .c5 .stage-num .num { background: #14532d; color: #4ade80; }
-  .c5.active .stage-content { border-color: #4ade80; }
-  .c6 .stage-num .num { background: #831843; color: #f472b6; }
-  .c6.active .stage-content { border-color: #f472b6; }
-
-  /* 连接箭头 */
-  .arrow-down {
-    text-align: center;
-    color: #475569;
-    font-size: 18px;
-    margin: -2px 0;
-    padding-left: 50px;
-    transition: color 0.4s;
-  }
-  .arrow-down.active { color: #94a3b8; }
+*{box-sizing:border-box}
+body{margin:auto;padding:24px 18px 45px;max-width:870px;color:#142b45;background:#f3f6fa;font:16px/1.55 system-ui,sans-serif}
+h1{font-size:clamp(24px,4vw,33px);line-height:1.2;margin:12px 0}
+h2{font-size:19px;margin:0 0 12px}
+small{font-weight:650;color:#42618a}
+p{margin:10px 0}
+section{background:white;border:1px solid #d9e2ed;border-radius:15px;padding:21px;margin:18px 0}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+article{padding:12px;border:1px solid #c8d6e6;border-radius:10px;display:flex;flex-direction:column;gap:4px}
+article b{color:#2851aa}
+.score{font-variant-numeric:tabular-nums;color:#375473}
+.selected{background:#ebf4ff;border-color:#6b8ec8}
+.result{font-weight:650;color:#075f53}
+#chart{max-width:340px;width:100%;margin:auto;display:block}
+#chart text{font:700 15px system-ui,sans-serif;fill:#15334e}
+#choose{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+button{min-height:44px;padding:9px 15px;border:1px solid #ced8e9;border-radius:9px;background:#fff;color:#204e9d;font:600 15px system-ui;cursor:pointer}
+button[aria-pressed=true],#next{color:#fff;background:#214e9e;border-color:#214e9e}
+button:disabled{opacity:.55;cursor:default}
+footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#reset{margin-left:auto}
+#conclusion{background:#e5f5f1;color:#005e51;padding:15px;border-radius:10px;font-weight:650}
+#chart line.guide{stroke:#d2ddea;stroke-width:1.2}
+#chart line.match{stroke:#2b5db3;stroke-width:2.4;stroke-dasharray:5 3}
+@media(prefers-reduced-motion:no-preference){.match{animation:trace .5s ease-out}@keyframes trace{from{stroke-dashoffset:60;opacity:0}}}
+@media(max-width:600px){#cards{grid-template-columns:1fr} section{padding:14px}article{padding:9px 12px;gap:0}footer button{padding:8px 11px}}
 </style>
-</head>
-<body>
-
-<h1>📚 RAG 工作流程：从文档到精准回答</h1>
-<p class="subtitle">检索增强生成 (Retrieval-Augmented Generation) — 完整流水线动画</p>
-
-<div class="controls">
-  <button class="btn btn-primary" id="btnStart">▶ 开始演示</button>
-  <button class="btn btn-secondary" id="btnReset">↻ 重置</button>
+<small>6.1　检索增强生成　/　离线实验</small>
+<h1>哪份通知能回答问题？</h1>
+<p>考试周周六，主馆几点关门？先看三条短通知，猜猜哪条能作证。</p>
+<section>
+<h2 id="stage" aria-live="polite"></h2>
+<div id="cards"></div>
+<div id="plot" hidden>
+<svg id="chart" viewBox="0 0 310 220" role="img" aria-labelledby="chartTitle">
+<title id="chartTitle">查询 Q 位于原点。A 最近，B 次之，C 最远。</title>
+<g id="guides"></g><g id="lines"></g><g id="markers"></g>
+</svg>
+<p>图中横纵轴每格都代表 10 个单位。坐标为教学设定，使用欧氏距离，越小越近。这里没有调用嵌入模型。</p>
 </div>
-
-<div class="pipeline" id="pipeline">
-
-  <!-- Stage 1: 文档加载与分块 -->
-  <div class="stage c1" id="s1">
-    <div class="stage-num"><div class="num">1</div><div class="line"></div></div>
-    <div class="stage-content">
-      <div class="stage-title"><span class="emoji">📄</span> 文档加载与分块 (Chunking)</div>
-      <div class="stage-desc">将长文档切分为语义完整的文本块，每块 200-500 tokens，相邻块有 10-20% 重叠</div>
-      <div class="visual">
-        <div class="doc-chunks" id="chunks1"></div>
-      </div>
-    </div>
-  </div>
-  <div class="arrow-down" id="a1">↓</div>
-
-  <!-- Stage 2: 向量化 -->
-  <div class="stage c2" id="s2">
-    <div class="stage-num"><div class="num">2</div><div class="line"></div></div>
-    <div class="stage-content">
-      <div class="stage-title"><span class="emoji">🔢</span> 向量化 (Embedding)</div>
-      <div class="stage-desc">通过 Embedding 模型将每个文本块转为高维向量（如 1536 维），语义相近的文本在向量空间中距离更近</div>
-      <div class="visual">
-        <div class="vector-space" id="vecSpace"></div>
-      </div>
-    </div>
-  </div>
-  <div class="arrow-down" id="a2">↓</div>
-
-  <!-- Stage 3: 用户查询向量化 -->
-  <div class="stage c3" id="s3">
-    <div class="stage-num"><div class="num">3</div><div class="line"></div></div>
-    <div class="stage-content">
-      <div class="stage-title"><span class="emoji">🔍</span> 查询向量化 + 相似度搜索</div>
-      <div class="stage-desc">用户问题: <strong>"Python 在 AI 领域有什么应用？"</strong> → 向量化 → 在向量空间中找最近的 Top-K 个块</div>
-      <div class="visual">
-        <div class="doc-chunks" id="chunks3"></div>
-      </div>
-    </div>
-  </div>
-  <div class="arrow-down" id="a3">↓</div>
-
-  <!-- Stage 4: Prompt 构建 -->
-  <div class="stage c4" id="s4">
-    <div class="stage-num"><div class="num">4</div><div class="line"></div></div>
-    <div class="stage-content">
-      <div class="stage-title"><span class="emoji">🧩</span> Prompt 组装</div>
-      <div class="stage-desc">将检索到的文本块注入 System Prompt，构建完整的增强上下文</div>
-      <div class="visual">
-        <div class="prompt-build" id="promptBuild">
-          <div class="p-section p-system" id="ps1">[System] 你是一个专业助手，请基于以下参考资料回答问题。</div>
-          <div class="p-section p-context" id="ps2">[Context] Chunk 3: "Python 在人工智能领域应用广泛，包括机器学习（TensorFlow, PyTorch）、自然语言处理（Transformers）、计算机视觉（OpenCV）..."<br>Chunk 7: "Python 的 scikit-learn 库提供了丰富的传统 ML 算法..."</div>
-          <div class="p-section p-query" id="ps3">[User] Python 在 AI 领域有什么应用？</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="arrow-down" id="a4">↓</div>
-
-  <!-- Stage 5: LLM 生成 -->
-  <div class="stage c5" id="s5">
-    <div class="stage-num"><div class="num">5</div><div class="line"></div></div>
-    <div class="stage-content">
-      <div class="stage-title"><span class="emoji">🤖</span> LLM 生成回答</div>
-      <div class="stage-desc">大模型基于增强上下文生成回答，确保内容有据可依、减少幻觉</div>
-      <div class="visual">
-        <div class="answer-gen" id="answerGen"></div>
-      </div>
-    </div>
-  </div>
-
+<div id="choose" hidden>
+<span>最多取几条？</span>
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
 </div>
-
+<p id="hint"></p>
+<div id="conclusion" aria-live="polite" hidden></div>
+</section>
+<footer><button id="back">上一步</button><button id="next">下一步</button><button id="reset">重置</button></footer>
 <script>
-const chunkTexts = [
-  "Python 是由 Guido van Rossum 创建的...",
-  "Python 的设计哲学强调代码的可读性...",
-  "Python 在人工智能领域应用广泛，包括...",
-  "Python 支持多种编程范式，如面向对象...",
-  "Python 的标准库提供了丰富的模块...",
-  "Python 在 Web 开发中广泛使用...",
-  "Python 的 scikit-learn 库提供了 ML...",
-  "Python 社区活跃，PIP 生态丰富...",
-  "Python 在数据科学中使用 Pandas...",
-  "Python 的 asyncio 支持异步编程..."
-];
-
-const matchedIndices = [2, 6, 8]; // AI 相关的 chunks
-
-// 向量空间中的点位置（模拟）
-const vecPositions = [
-  {x:120, y:45,  label:'Chunk 1 (创建者)'},
-  {x:100, y:70,  label:'Chunk 2 (设计哲学)'},
-  {x:520, y:35,  label:'Chunk 3 (AI应用)'},   // matched
-  {x:280, y:110, label:'Chunk 4 (编程范式)'},
-  {x:200, y:90,  label:'Chunk 5 (标准库)'},
-  {x:60,  y:125, label:'Chunk 6 (Web开发)'},
-  {x:550, y:70,  label:'Chunk 7 (ML库)'},     // matched
-  {x:310, y:50,  label:'Chunk 8 (社区)'},
-  {x:480, y:100, label:'Chunk 9 (数据科学)'},  // matched
-  {x:180, y:30,  label:'Chunk 10 (异步)'}
-];
-
-const queryVec = {x: 510, y: 55};
-
-const answerTokens = [
-  'Python', ' 在', ' AI', ' 领域', '有', '广泛', '应用', '，',
-  '主要', '包括', '：\n\n',
-  '1. ', '**机器学习**', '：通过', ' TensorFlow', '、', 'PyTorch', ' 等框架', '构建', '深度学习模型',
-  '<span class="cite">[Chunk 3]</span>', '。\n',
-  '2. ', '**传统ML**', '：scikit-learn', ' 提供', '分类', '、回归', '、聚类', '等算法',
-  '<span class="cite">[Chunk 7]</span>', '。\n',
-  '3. ', '**数据分析**', '：Pandas', ' 是', '数据科学', '的核心工具',
-  '<span class="cite">[Chunk 9]</span>', '。\n',
-  '4. ', '**NLP**', '：Transformers', ' 库', '让', '文本处理', '变得', '简单高效', '。\n',
-  '5. ', '**计算机视觉**', '：OpenCV', ' 处理', '图像', '和视频', '。'
-];
-
-const stages = ['s1','s2','s3','s4','s5'];
-const arrows = ['a1','a2','a3','a4'];
-let running = false;
-
-function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-function reset() {
-  running = false;
-  stages.forEach(id => {
-    const el = document.getElementById(id);
-    el.classList.remove('active', 'done');
-  });
-  arrows.forEach(id => document.getElementById(id).classList.remove('active'));
-  document.getElementById('chunks1').innerHTML = '';
-  document.getElementById('vecSpace').innerHTML = '';
-  document.getElementById('chunks3').innerHTML = '';
-  ['ps1','ps2','ps3'].forEach(id => document.getElementById(id).classList.remove('show'));
-  document.getElementById('answerGen').innerHTML = '';
+const titles = ['保留通知的出处', '把通知放到图上', '按距离选出候选', '核对馆名和日期', '用原文回答']
+const hints = ['每份通知只有一句话，作为一块存入索引。', 'Q 代表问题，坐标为 (0, 0)。哪一点离 Q 最近？', '从 Q 到 A 的距离为 √(10² + 20²) ≈ 22.36。先取两条，C 还会传到下一步吗？', '只核对入选的通知。地点和时段都要匹配。', '改变候选条数。为什么距离最远的通知反而决定了答案？']
+const notices = [
+  {id:'A', x:10, y:20, main:true, exam:false, hour:'18:00'},
+  {id:'B', x:40, y:-15, main:false, exam:true, hour:'20:00'},
+  {id:'C', x:-30, y:-45, main:true, exam:true, hour:'21:00'}
+]
+const el = id => document.getElementById(id)
+const row = (parent,tag,text,cls='') => {
+  const node = document.createElement(tag)
+  node.className = cls
+  node.textContent = text
+  parent.append(node)
 }
-
-async function runStage1() {
-  const container = document.getElementById('chunks1');
-  for (let i = 0; i < chunkTexts.length; i++) {
-    if (!running) return;
-    const el = document.createElement('div');
-    el.className = 'chunk';
-    el.textContent = `Chunk ${i+1}: ${chunkTexts[i]}`;
-    el.style.opacity = '0';
-    el.style.transform = 'scale(0.8)';
-    container.appendChild(el);
-    await delay(120);
-    el.style.opacity = '1';
-    el.style.transform = 'scale(1)';
-  }
-  await delay(500);
-  // 高亮 AI 相关的块
-  const chunks = container.children;
-  matchedIndices.forEach(i => chunks[i].classList.add('highlight'));
-  await delay(400);
+const X = x => 145 + x * 2.5
+const Y = y => 80 - y * 2.5
+const svg = (group,kind,attrs,text='') => {
+  const shape = document.createElementNS('http://www.w3.org/2000/svg',kind)
+  for (const [key,val] of Object.entries(attrs)) shape.setAttribute(key,val)
+  shape.textContent = text
+  el(group).append(shape)
 }
-
-async function runStage2() {
-  const space = document.getElementById('vecSpace');
-  // 放置向量点
-  for (let i = 0; i < vecPositions.length; i++) {
-    if (!running) return;
-    const v = vecPositions[i];
-    const dot = document.createElement('div');
-    dot.className = 'vec-dot';
-    dot.style.left = v.x + 'px';
-    dot.style.top = v.y + 'px';
-    dot.id = `vd${i}`;
-    space.appendChild(dot);
-
-    const lbl = document.createElement('div');
-    lbl.className = 'vec-label';
-    lbl.style.left = (v.x + 12) + 'px';
-    lbl.style.top = (v.y - 2) + 'px';
-    lbl.textContent = v.label;
-    space.appendChild(lbl);
-
-    await delay(100);
-    dot.classList.add('show');
-  }
-  await delay(600);
+for (let i=-5;i<=5;i++) svg('guides','line',{x1:X(i*10),x2:X(i*10),y1:5,y2:205,class:'guide'})
+for (let i=-5;i<=3;i++) svg('guides','line',{x1:20,x2:270,y1:Y(i*10),y2:Y(i*10),class:'guide'})
+for (const dot of [...notices,{id:'Q',x:0,y:0}]) {
+  const x=X(dot.x), y=Y(dot.y)
+  svg('markers','circle',{cx:x,cy:y,r:6,fill:dot.id==='Q'?'#b84c00':'#214e9e'})
+  svg('markers','text',{x:x+9,y:y-6},dot.id)
 }
-
-async function runStage3() {
-  const space = document.getElementById('vecSpace');
-  // 添加查询向量
-  const qDot = document.createElement('div');
-  qDot.className = 'vec-dot query';
-  qDot.style.left = queryVec.x + 'px';
-  qDot.style.top = queryVec.y + 'px';
-  space.appendChild(qDot);
-
-  const qLbl = document.createElement('div');
-  qLbl.className = 'vec-label';
-  qLbl.style.left = (queryVec.x + 16) + 'px';
-  qLbl.style.top = (queryVec.y - 2) + 'px';
-  qLbl.textContent = '🔍 Query';
-  qLbl.style.color = '#f97316';
-  qLbl.style.fontWeight = '700';
-  space.appendChild(qLbl);
-
-  await delay(200);
-  qDot.classList.add('show');
-  await delay(500);
-
-  // 画连线到匹配的点
-  for (const idx of matchedIndices) {
-    if (!running) return;
-    const v = vecPositions[idx];
-    const dx = v.x - queryVec.x;
-    const dy = v.y - queryVec.y;
-    const len = Math.sqrt(dx*dx + dy*dy);
-    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-
-    const line = document.createElement('div');
-    line.className = 'vec-line';
-    line.style.left = (queryVec.x + 7) + 'px';
-    line.style.top = (queryVec.y + 7) + 'px';
-    line.style.width = len + 'px';
-    line.style.transform = `rotate(${angle}deg)`;
-    space.appendChild(line);
-    await delay(200);
-    line.classList.add('show');
-
-    // 高亮匹配点
-    const dot = document.getElementById(`vd${idx}`);
-    if (dot) dot.classList.add('near');
-    await delay(300);
+const ordered = notices.map(d => ({...d, distance:Math.hypot(d.x,d.y)})).sort((a,b)=>a.distance-b.distance)
+let step=0, k=2
+function render() {
+  el('stage').textContent = (step+1) + ' / 5　' + titles[step]
+  el('hint').textContent = hints[step]
+  el('plot').hidden = step===0
+  el('choose').style.display = step>=2?'flex':'none'
+  el('choose').hidden = step<2
+  el('cards').replaceChildren()
+  el('lines').replaceChildren()
+  const included = ordered.slice(0,k)
+  for (const [i,d] of ordered.entries()) {
+    const selected = step>=2 && i<k
+    const card = document.createElement('article')
+    if (selected) {
+      card.className = 'selected'
+      svg('lines','line',{x1:X(0),y1:Y(0),x2:X(d.x),y2:Y(d.y),class:'match'})
+    }
+    row(card,'b',d.id+' · '+(d.main?'主馆':'东分馆'))
+    row(card,'span',(d.exam?'考试周周六':'常规周六')+' · '+d.hour)
+    if(step>=1) row(card,'span','('+d.x+', '+d.y+')','score')
+    if(step>=2) {
+      row(card,'span','距离 '+d.distance.toFixed(2),'score')
+      let status=selected?'入选':'未入选'
+      if(selected && step>=3) status=!d.main?'馆名不符':!d.exam?'时段不符':'两项都符合'
+      row(card,'span',status,'result')
+    }
+    el('cards').append(card)
   }
-
-  // 显示匹配的 chunks
-  const container = document.getElementById('chunks3');
-  for (const idx of matchedIndices) {
-    const el = document.createElement('div');
-    el.className = 'chunk matched';
-    el.textContent = `✓ Chunk ${idx+1}: ${chunkTexts[idx]} (相似度: ${(0.85 + Math.random()*0.1).toFixed(3)})`;
-    el.style.opacity = '0';
-    container.appendChild(el);
-    await delay(200);
-    el.style.opacity = '1';
-  }
-  await delay(400);
+  const match=included.find(d=>d.main && d.exam)
+  el('conclusion').hidden=step!==4
+  el('conclusion').textContent=step!==4?'':match?'主馆考试周周六闭馆时间为 '+match.hour+' ['+match.id+']':'缺少主馆考试周周六的通知，无法确认。'
+  for(const button of document.querySelectorAll('[data-k]')) button.setAttribute('aria-pressed',Number(button.dataset.k)===k)
+  el('back').disabled=step===0
+  el('next').disabled=step===4
 }
-
-async function runStage4() {
-  const ids = ['ps1','ps2','ps3'];
-  for (const id of ids) {
-    if (!running) return;
-    document.getElementById(id).classList.add('show');
-    await delay(600);
-  }
-  await delay(400);
-}
-
-async function runStage5() {
-  const container = document.getElementById('answerGen');
-  for (const token of answerTokens) {
-    if (!running) return;
-    const span = document.createElement('span');
-    span.className = 'token';
-    span.innerHTML = token.replace(/\n/g, '<br>');
-    container.appendChild(span);
-    await delay(60);
-    span.classList.add('show');
-  }
-}
-
-async function run() {
-  const runners = [runStage1, runStage2, runStage3, runStage4, runStage5];
-  for (let i = 0; i < runners.length; i++) {
-    if (!running) return;
-    const el = document.getElementById(stages[i]);
-    // 标记之前的为 done
-    if (i > 0) document.getElementById(stages[i-1]).classList.remove('active');
-    if (i > 0) document.getElementById(stages[i-1]).classList.add('done');
-    el.classList.add('active');
-    if (i > 0) document.getElementById(arrows[i-1]).classList.add('active');
-
-    await runners[i]();
-    await delay(800);
-  }
-}
-
-document.getElementById('btnStart').onclick = () => {
-  if (running) return;
-  reset();
-  running = true;
-  run();
-};
-document.getElementById('btnReset').onclick = reset;
+el('next').onclick=()=>{step=Math.min(4,step+1);render()}
+el('back').onclick=()=>{step=Math.max(0,step-1);render()}
+el('reset').onclick=()=>{step=0;k=2;render()}
+for(const b of document.querySelectorAll('[data-k]')) b.onclick=()=>{k=Number(b.dataset.k);render()}
+render()
 </script>
-</body>
 </html>

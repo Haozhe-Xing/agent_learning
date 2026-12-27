@@ -369,21 +369,21 @@
     <span class="icon">👁️</span>
     <span class="name">Perceive</span>
     <span class="name-en">Perceive</span>
-    <div class="desc">O_t = Observe(E_t, A_{t-1})<br>观察环境 + 获取反馈</div>
+    <div class="desc">O_t = Observe(E_t, A_{t-1})<br>Read the latest feedback</div>
   </div>
 
   <div class="phase phase-think" id="phaseThink">
     <span class="icon">🧠</span>
     <span class="name">Think</span>
     <span class="name-en">Think</span>
-    <div class="desc">T_t, P_t = LLM(O_t | S_{t-1})<br>推理 + 生成行动计划</div>
+    <div class="desc">T_t, P_t = LLM(O_t | S_{t-1})<br>Plan the next action</div>
   </div>
 
   <div class="phase phase-act" id="phaseAct">
     <span class="icon">⚡</span>
     <span class="name">Act</span>
     <span class="name-en">Act</span>
-    <div class="desc">A_t = Execute(P_t)<br>执行工具 → 改变环境</div>
+    <div class="desc">A_t = Execute(P_t)<br>Use a tool and update the environment</div>
   </div>
 
   <!-- Environment Panel -->

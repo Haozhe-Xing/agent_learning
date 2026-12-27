@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 321" width="640" height="321" role="img" aria-labelledby="title desc">
+<title id="title">Which messages record a tool call?</title>
+<desc id="desc">Question, proposed call, tool result and final answer.</desc>
+<rect x="1" y="1" width="638" height="319" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<path d="M56 54v74" stroke="#c9d6e7" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="56" cy="51" r="18" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="56" y="58" text-anchor="middle" font-weight="600" font-size="19" fill="#fff">1</text>
+<text x="94" y="59" text-anchor="start" font-weight="660" font-size="20" fill="#546883">User</text>
+<rect x="211" y="24" width="385" height="54" rx="11" fill="#eff3f9" stroke="none" stroke-width="1.5"/>
+<text x="232" y="59" text-anchor="start" font-weight="640" font-size="22" fill="#546883">12 + 8 = ?</text>
+<path d="M56 126v74" stroke="#c9d6e7" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="56" cy="123" r="18" fill="#2753c4" stroke="none" stroke-width="2"/>
+<text x="56" y="130" text-anchor="middle" font-weight="600" font-size="19" fill="#fff">2</text>
+<text x="94" y="131" text-anchor="start" font-weight="660" font-size="20" fill="#2753c4">Model</text>
+<rect x="211" y="96" width="385" height="54" rx="11" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="232" y="131" text-anchor="start" font-weight="640" font-size="22" fill="#2753c4">add(a=12, b=8)</text>
+<path d="M56 198v74" stroke="#c9d6e7" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="56" cy="195" r="18" fill="#057568" stroke="none" stroke-width="2"/>
+<text x="56" y="202" text-anchor="middle" font-weight="600" font-size="19" fill="#fff">3</text>
+<text x="94" y="203" text-anchor="start" font-weight="660" font-size="20" fill="#057568">Tool</text>
+<rect x="211" y="168" width="385" height="54" rx="11" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<text x="232" y="203" text-anchor="start" font-weight="640" font-size="22" fill="#057568">20</text>
+<circle cx="56" cy="267" r="18" fill="#546883" stroke="none" stroke-width="2"/>
+<text x="56" y="274" text-anchor="middle" font-weight="600" font-size="19" fill="#fff">4</text>
+<text x="94" y="275" text-anchor="start" font-weight="660" font-size="20" fill="#546883">Model</text>
+<rect x="211" y="240" width="385" height="54" rx="11" fill="#eff3f9" stroke="none" stroke-width="1.5"/>
+<text x="232" y="275" text-anchor="start" font-weight="640" font-size="22" fill="#546883">The sum is 20.</text>
+</g>
+</svg>

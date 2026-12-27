@@ -58,33 +58,33 @@ class DataAnalyzer:
     
     def find_trends(self, data: list[dict], time_col: str, value_col: str) -> dict:
         """Detect trends"""
-        sorted_data = sorted(data, key=lambda x: x[time_col])
-        values = [float(row[value_col]) for row in sorted_data]
-        
-        if len(values) < 2:
+        from datetime import date
+        def day(value):
+            if isinstance(value, (int, float)):
+                return float(value)
+            return date.fromisoformat(value).toordinal()
+
+        pairs = sorted((day(r[time_col]), float(r[value_col])) for r in data)
+        if len(pairs) < 2:
             return {"trend": "insufficient_data"}
-        
-        # Simple linear trend
-        n = len(values)
-        x_mean = (n - 1) / 2
-        y_mean = sum(values) / n
-        
-        numerator = sum((i - x_mean) * (v - y_mean) for i, v in enumerate(values))
-        denominator = sum((i - x_mean) ** 2 for i in range(n))
-        
-        slope = numerator / denominator if denominator != 0 else 0
-        
-        # Growth rate
-        growth_rate = (values[-1] - values[0]) / values[0] * 100 if values[0] != 0 else 0
-        
+        days, values = zip(*pairs)
+        if len(set(days)) != len(days):
+            raise ValueError("Aggregate duplicate days before fitting")
+        x_mean, y_mean = sum(days)/len(days), sum(values)/len(values)
+        slope = (sum((x-x_mean)*(y-y_mean) for x, y in pairs)
+                 / sum((x-x_mean)**2 for x in days))
+        delta = values[-1] - values[0]
         return {
             "trend": "upward" if slope > 0 else "downward" if slope < 0 else "stable",
             "slope": round(slope, 4),
-            "growth_rate": f"{growth_rate:.1f}%",
+            "absolute_change": delta,
+            "growth_rate": None if values[0] == 0 else f"{100*delta/values[0]:.1f}%",
             "start_value": values[0],
             "end_value": values[-1]
         }
 ```
+
+Use ISO dates or elapsed days. Values 0, 2 and 10 on days 0, 1 and 5 rise by 2 per day, a total increase of 10. Growth from a zero baseline is undefined, represented by `None`. Row numbers would incorrectly treat the time intervals as equal.
 
 ---
 

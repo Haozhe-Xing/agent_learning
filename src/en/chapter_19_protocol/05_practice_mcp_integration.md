@@ -4,6 +4,8 @@
 
 Use the official Python SDK v2 to connect to an in-process server. The example probes the protocol version with `server/discover`, lists the tools, and calls `add`. The in-process transport lets CI exercise the full call without a network listener or model credentials.
 
+Use the in-process connection for tests. The [standard transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports) are stdio and Streamable HTTP. The latter can stream replies over SSE. WebSocket requires a custom adapter.
+
 ```bash
 python -m pip install "mcp>=2,<3"
 python examples/chapter19/mcp_demo.py

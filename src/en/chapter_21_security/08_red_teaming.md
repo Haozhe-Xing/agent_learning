@@ -840,7 +840,7 @@ class SecurityRegressionTester:
         }
 ```
 
-> 💡 **Connection to 17.7 A/B testing**: The idea behind security regression testing follows directly from [18.7 A/B Testing and Regression Test Automation](../chapter_20_evaluation/07_ab_testing.md). It is a good practice to fold your security test cases into the CI/CD regression suite so they run automatically before every deployment, ensuring that safety-policy updates never introduce a security regression.
+> 💡 **Connection to 17.7 A/B testing**: The idea behind security regression testing follows directly from [20.7 A/B Testing and Regression Test Automation](../chapter_20_evaluation/07_ab_testing.md). It is a good practice to fold your security test cases into the CI/CD regression suite so they run automatically before every deployment, ensuring that safety-policy updates never introduce a security regression.
 
 ---
 
@@ -994,9 +994,9 @@ class SecurityAuditChecklist:
 
 > 📖 **Want to dig into the academic frontier of Agent safety evaluation?** Read [21.6 Paper Readings: Frontiers in Security and Reliability Research](./06_paper_readings.md), where AgentDojo, InjecAgent, and ASB provide standardized frameworks for evaluating Agent security.
 >
-> 💡 **Connection to Chapter 18**: Red-teaming results should feed into the framework of [18.7 A/B Testing and Regression Test Automation](../chapter_20_evaluation/07_ab_testing.md) — make your security test cases part of the regression suite so that safety is automatically verified before every deployment.
+> 💡 **Connection to Chapter 18**: Red-teaming results should feed into the framework of [20.7 A/B Testing and Regression Test Automation](../chapter_20_evaluation/07_ab_testing.md) — make your security test cases part of the regression suite so that safety is automatically verified before every deployment.
 >
-> 💡 **Connection to Chapter 23**: Computer Use Agents ([23.5 Computer Use and GUI Agents](../chapter_25_multimodal/05_computer_use_agent.md)) hold operating-system-level permissions, so red teaming must pay special attention to the safety boundaries of GUI actions — for example, preventing the Agent from performing dangerous operations in the desktop environment.
+> 💡 **Connection to Chapter 23**: Computer Use Agents ([25.5 Computer Use and GUI Agents](../chapter_25_multimodal/05_computer_use_agent.md)) hold operating-system-level permissions, so red teaming must pay special attention to the safety boundaries of GUI actions — for example, preventing the Agent from performing dangerous operations in the desktop environment.
 >
 > 💡 **Connection to the previous section**: [21.7 Guardrails Runtime Protection](./07_guardrails_runtime.md) is the defense, and this section's red teaming is the validation — together they form a **"defend-and-verify" loop** in which neither half can be skipped.
 

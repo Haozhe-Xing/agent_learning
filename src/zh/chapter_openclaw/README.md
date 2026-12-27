@@ -26,7 +26,7 @@ OpenClaw 是 Peter Steinberger 在 2025 年 12 月以一个周末项目的形式
 | 小节 | 内容 | 你将学到 |
 |------|------|---------|
 | 14.1 OpenClaw 全景：从 Clawdbot 到 OpenClaw 的演变 | 项目起源、命名史、核心定位、与 Claude Code / Hermes / DeepSeek Harness 的边界 | 建立 OpenClaw 在 Harness 谱系中的坐标 |
-| 14.2 安装与四种部署方式 | `npx @openclaw/cli` 一键、官方安装脚本、git 源码、Docker 沙箱化运行 | 在 macOS / Linux / Windows 上线 |
+| 14.2 安装与四种部署方式 | `npx openclaw@2026.12.21` 一键、官方安装脚本、git 源码、Docker 沙箱化运行 | 在 macOS / Linux / Windows 上线 |
 | 14.3 架构深度解析：Gateway / Agent Loop / Skills | 四层架构、消息流转、插件系统、状态管理 | 读懂 OpenClaw 的工程骨架 |
 | 14.4 多渠道路由：WhatsApp / Telegram / Discord / Slack / Signal | 渠道适配器、消息解析、权限分级、跨渠道人格一致 | 让 Agent 接管所有聊天入口 |
 | 14.5 Skills 与插件生态：ClawHub 与社区贡献 | Skill 文件结构、ClawHub 技能市场、社区改写分支（Rust/Go/Zig 版） | 找到、定制、发布 OpenClaw 技能 |

@@ -16,7 +16,15 @@ The cost of running an Agent comes primarily from three areas:
 | Vector database | Embedding computation + retrieval queries | 10–20% |
 | Infrastructure | Servers, storage, networking | 10–20% |
 
-A simple calculation: if your Agent consumes an average of 5,000 tokens per conversation (input + output) using GPT-4o, the cost is approximately $0.02. Processing 10,000 conversations per day results in a monthly cost of about $6,000.
+Use these standard-tier rates from the [GPT-4.1 announcement](https://openai.com/index/gpt-4-1/) and the [GPT-5 model page](https://developers.openai.com/api/docs/models/gpt-5), checked on 2026-12-26. Units are USD per million tokens. The cost shares and possible savings here are planning assumptions.
+
+| Model | Input | Cached input | Output |
+|---|---:|---:|---:|
+| gpt-4.1 | 2.00 | 0.50 | 8.00 |
+| gpt-4.1-mini | 0.40 | 0.10 | 1.60 |
+| gpt-5 | 1.25 | 0.125 | 10.00 |
+
+A total of 5,000 tokens alone cannot determine cost. With GPT-4.1, 4,000 uncached input and 1,000 output tokens cost (4,000 × 2 + 1,000 × 8) / 1,000,000 = USD 0.016. At 10,000 calls per day for 30 days that is USD 4,800. The tracker groups calls by UTC day and month and retains lifetime totals per model.
 
 ---
 
@@ -33,11 +41,11 @@ class SmartRouter:
     def __init__(self):
         # Fast, cheap model for simple tasks
         self.fast_model = ChatOpenAI(
-            model="gpt-4o-mini", temperature=0
+            model="gpt-4.1-mini", temperature=0
         )
         # Powerful model for complex tasks
         self.power_model = ChatOpenAI(
-            model="gpt-4o", temperature=0
+            model="gpt-4.1", temperature=0
         )
     
     def classify_complexity(self, question: str) -> str:
@@ -71,9 +79,9 @@ class SmartRouter:
         complexity = self.classify_complexity(question)
         
         if complexity == "simple":
-            return self.fast_model    # ~$0.15/1M tokens
+            return self.fast_model    # ~$0.40/1M tokens
         else:
-            return self.power_model   # ~$2.50/1M tokens
+            return self.power_model   # ~$2.00/1M tokens
 
 # Usage example
 router = SmartRouter()
@@ -179,6 +187,7 @@ class SemanticCache:
 Reduce the number of tokens sent to the LLM without losing key information:
 
 ```python
+# Run from the repo root with a new question last. Charge summaries to both limits.
 class PromptCompressor:
     """Prompt compressor"""
     
@@ -188,35 +197,19 @@ class PromptCompressor:
         max_messages: int = 10,
         max_tokens: int = 2000
     ) -> list[dict]:
-        """Compress conversation history"""
-        if len(messages) <= max_messages:
-            return messages
-        
-        # Strategy: keep the beginning and end, compress the middle
-        # 1. Always keep system messages
-        system_msgs = [m for m in messages if m["role"] == "system"]
-        
-        # 2. Keep the most recent messages
-        recent = messages[-max_messages:]
-        
-        # 3. Compress the middle messages into a summary
-        middle = messages[len(system_msgs):-max_messages]
-        if middle:
-            summary = self._summarize_messages(middle)
-            summary_msg = {
-                "role": "system",
-                "content": f"[Summary of previous conversation: {summary}]"
-            }
-            return system_msgs + [summary_msg] + recent
-        
-        return system_msgs + recent
+        from examples.chapter04.window import pack
+        import tiktoken
+        enc = tiktoken.get_encoding("o200k_base")
+        return pack(messages, lambda s: len(enc.encode_ordinary(s)), max_tokens,
+                    max_turns=max_messages, max_messages=max_messages,
+                    summarize=self._summarize_messages)
     
     def _summarize_messages(self, messages: list[dict]) -> str:
         """Compress multiple messages into a summary"""
         topics = set()
         for msg in messages:
             # Extract keywords as topics
-            content = msg.get("content", "")
+            content = msg.get("content") or ""
             if len(content) > 20:
                 topics.add(content[:50] + "...")
         
@@ -251,13 +244,13 @@ from collections import defaultdict
 class CostTracker:
     """API call cost tracker"""
     
-    # Pricing per model (per million tokens, March 2026 data; check official pricing for updates)
     PRICING = {
-        "gpt-4o":      {"input": 2.50, "output": 10.00},
-        "gpt-4o-mini": {"input": 0.15, "output": 0.60},
-        "gpt-5":       {"input": 10.00, "output": 30.00},
+        "gpt-4.1": (2.00, 0.50, 8.00),
+        "gpt-4.1-mini": (0.40, 0.10, 1.60),
+        "gpt-5": (1.25, 0.125, 10.00),
     }
-    
+    by_day: dict = field(default_factory=lambda: defaultdict(float))
+    by_month: dict = field(default_factory=lambda: defaultdict(float))
     daily_budget: float = 50.0    # Daily budget (USD)
     monthly_budget: float = 1000.0
     
@@ -269,24 +262,22 @@ class CostTracker:
         lambda: {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost": 0.0}
     ))
     
-    def record_call(
-        self,
-        model: str,
-        input_tokens: int,
-        output_tokens: int
-    ) -> dict:
-        """Record an API call"""
-        pricing = self.PRICING.get(model, {"input": 5.0, "output": 15.0})
-        
-        cost = (
-            input_tokens * pricing["input"] / 1_000_000 +
-            output_tokens * pricing["output"] / 1_000_000
-        )
-        
-        self.daily_cost += cost
-        self.monthly_cost += cost
-        
-        # Update model-level statistics
+    def record_call(self, model, input_tokens, output_tokens, cached=0, at=None):
+        from datetime import datetime, timezone
+        if not 0 <= cached <= input_tokens or output_tokens < 0:
+            raise ValueError("Invalid usage")
+        at = at or datetime.now(timezone.utc)
+        if at.tzinfo is None:
+            raise ValueError("Use a timezone-aware timestamp")
+        day = at.astimezone(timezone.utc).date().isoformat()
+        ordinary, hit, output = self.PRICING[model]
+        cost = ((input_tokens - cached) * ordinary + cached * hit
+                + output_tokens * output) / 1_000_000
+        self.by_day[day] += cost
+        self.by_month[day[:7]] += cost
+        self.daily_cost = self.by_day[day]
+        self.monthly_cost = self.by_month[day[:7]]
+        self.call_log.append((day, model, cost))
         usage = self.model_usage[model]
         usage["calls"] += 1
         usage["input_tokens"] += input_tokens

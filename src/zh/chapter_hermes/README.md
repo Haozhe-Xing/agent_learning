@@ -36,7 +36,7 @@ Hermes 和 OpenClaw 共享大量底层思想（都基于 Node + TypeScript 生�
 | 15.4 核心：Self-Evolving Skills 闭环 | 技能自动提炼、DSPy/GEPA 离线迭代、`~/.hermes/skills/` 目录 | 理解"Agent 自己写技能"的工程实现 |
 | 15.5 三层记忆系统 | 长期语义 / 工作记忆 / 情景日志、FTS5 全文检索、LLM 摘要 | 掌握跨会话长期记忆的设计模式 |
 | 15.6 Nudge Engine 与跨会话学习 | 主动反思、用户建模、Honcho dialectic、cron 调度 | 让 Agent 主动问你"还有什么该记住" |
-| 15.7 借鉴哲学：从 Hermes 学到的"自进化"工程原则 | 闭环而非插件、模型无关 + 任何后端、能跑在 $5 VPS 上 | 把 Hermes 的设计哲学搬回自己的系统 |
+| 15.7 借鉴哲学：从 Hermes 学到的"自进化"工程原则 | 闭环而非插件、模型无关 + 任何后端、能跑在 USD 5 VPS 上 | 把 Hermes 的设计哲学搬回自己的系统 |
 
 ---
 

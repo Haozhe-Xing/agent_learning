@@ -175,119 +175,95 @@ print(result["final_output"])
 
 ## Self-Correction: Detecting and Fixing Errors
 
-```python
-def self_correcting_code_generator(requirement: str) -> str:
-    """
-    Self-correcting code generator.
-    Generate code → auto-test → detect errors → fix → repeat.
-    """
-    import subprocess
-    import tempfile
-    import os
-    
-    max_attempts = 3
-    
-    for attempt in range(max_attempts):
-        print(f"\n[Attempt {attempt + 1}]")
-        
-        # Generate code
-        response = client.chat.completions.create(
-            model="gpt-4o",
-            messages=[
-                {
-                    "role": "user",
-                    "content": f"""
-Write Python code to fulfill the following requirement:
-{requirement}
+Given a sequence of integers, compute the average of the even values. Return `0` when there are no even values. The initial candidate averages every value. A failed test reports the input, expected result, and actual result, giving the repair rule the evidence it needs to identify that odd values are included.
 
-Requirements:
-1. Code must be directly runnable (include complete test cases)
-2. Add test code at the end under if __name__ == '__main__':
-3. Return only pure Python code, no Markdown formatting
-"""
-                }
-            ]
-        )
-        
-        code = response.choices[0].message.content
-        
-        # Clean up code (remove possible markdown markers)
-        if "```python" in code:
-            code = code.split("```python")[1].split("```")[0].strip()
-        elif "```" in code:
-            code = code.split("```")[1].split("```")[0].strip()
-        
-        # Test the code
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.py', 
-                                          delete=False, encoding='utf-8') as f:
-            f.write(code)
-            tmp_file = f.name
-        
-        try:
-            result = subprocess.run(
-                ["python", tmp_file],
-                capture_output=True,
-                text=True,
-                timeout=10
-            )
-            
-            if result.returncode == 0:
-                print(f"✅ Code ran successfully!")
-                os.unlink(tmp_file)
-                return code
-            else:
-                error = result.stderr
-                print(f"❌ Runtime error: {error[:200]}")
-                
-                # Fix the error
-                fix_response = client.chat.completions.create(
-                    model="gpt-4o",
-                    messages=[
-                        {
-                            "role": "user",
-                            "content": f"""The following code has an error. Please fix it:
+This Python 3.10+ example runs offline. A candidate can choose only from the predefined strategies. The expected values come from the tests. The loop makes the proposed repair its next candidate and accepts it after it passes the development cases and an independent regression set.
 
-Code:
 ```python
-{code}
+from dataclasses import dataclass
+from enum import Enum
+
+
+class Strategy(Enum):
+    ALL_VALUES = "all values"
+    EVEN_VALUES = "even values"
+
+
+@dataclass(frozen=True)
+class Feedback:
+    values: tuple[int, ...]
+    expected: float
+    actual: float
+
+
+def average(values: tuple[int, ...], strategy: Strategy) -> float:
+    selected = values
+    if strategy is Strategy.EVEN_VALUES:
+        selected = tuple(value for value in values if value % 2 == 0)
+    return sum(selected) / len(selected) if selected else 0.0
+
+
+def first_failure(strategy: Strategy, cases) -> Feedback | None:
+    for values, expected in cases:
+        actual = average(values, strategy)
+        if actual != expected:
+            return Feedback(values, expected, actual)
+    return None
+
+
+def propose_repair(strategy: Strategy, feedback: Feedback) -> Strategy:
+    if strategy is Strategy.ALL_VALUES and any(value % 2 for value in feedback.values):
+        return Strategy.EVEN_VALUES
+    return strategy
+
+
+DEVELOPMENT = (((2, 3, 6), 4.0), ((3, 5), 0.0), ((), 0.0))
+REGRESSION = (((-6, -2, 3), -4.0), ((0, 1), 0.0))
+
+
+def reflect(initial: Strategy, max_checks: int = 2) -> Strategy | None:
+    candidate = initial
+    for check in range(1, max_checks + 1):
+        feedback = first_failure(candidate, DEVELOPMENT)
+        if feedback is None:
+            regression = first_failure(candidate, REGRESSION)
+            if regression is None:
+                print(f"Check {check}: {candidate.value} passed both test sets")
+                return candidate
+            print(f"Check {check}: regression failed: {regression}")
+            return None
+
+        print(f"Check {check}: {candidate.value} failed: {feedback}")
+        if check == max_checks:
+            break
+        repaired = propose_repair(candidate, feedback)
+        if repaired is candidate:
+            break
+        candidate = repaired
+
+    return None
+
+
+if __name__ == "__main__":
+    accepted = reflect(Strategy.ALL_VALUES)
+    assert accepted is Strategy.EVEN_VALUES
+
+    unverified = reflect(Strategy.ALL_VALUES, max_checks=1)
+    assert unverified is None
 ```
 
-Error message:
-{error}
+On the first check, `(2, 3, 6)` should produce `4.0`. The initial strategy produces about `3.67`. The repair rule uses the failing input to find an odd value and switches to `EVEN_VALUES`. The second check evaluates the repaired strategy, including regression cases for negative even numbers and `0`.
 
-Please return the complete fixed Python code (no Markdown formatting):"""
-                        }
-                    ]
-                )
-                code = fix_response.choices[0].message.content
-                if "```python" in code:
-                    code = code.split("```python")[1].split("```")[0].strip()
-        
-        except subprocess.TimeoutExpired:
-            print("❌ Code execution timed out")
-        finally:
-            try:
-                os.unlink(tmp_file)
-            except:
-                pass
-    
-    return f"# Unable to generate code meeting requirements (after {max_attempts} attempts)\n" + code
-
-# Test
-code = self_correcting_code_generator(
-    "Implement a function that calculates the average of all even numbers in a list, returning 0 if there are no even numbers"
-)
-print(code)
-```
+The second call allows one check. After the initial failure, the budget leaves no check for the repaired candidate, so the function returns `None`. To inspect the rejection path, temporarily change the filter in `average` to `value >= 0 and value % 2 == 0`. Development cases still pass. The regression case `(-6, -2, 3)` catches the missing negative evens, and the example's acceptance assertion fails.
 
 ---
 
 ## Summary
 
 The value of reflection mechanisms:
-- **Quality assurance**: multi-round evaluation ensures output meets criteria
-- **Automatic error correction**: detects and fixes errors without human intervention
-- **Continuous improvement**: each reflection round brings the output closer to the goal
+- **Quality checks** evaluate the current candidate against explicit criteria and detect failures the tests cover.
+- **Automatic error correction** uses the failing input, expected result, and actual result to propose a repair and verify it.
+- **Iterative improvement** accepts a candidate after verification and stops when the budget runs out or the repair rule has no new candidate.
 - **Use cases**: code generation, content writing, complex analysis
 
 > 📖 **Want to dive deeper into the academic frontiers of reflection and self-correction?** Read [5.7 Paper Readings: Frontiers in Planning and Reasoning](./06_paper_readings.md), covering in-depth analyses of Reflexion, Self-Refine, CRITIC, and more, as well as the boundaries and limitations of self-correction.

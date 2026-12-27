@@ -53,7 +53,7 @@ Production systems usually start with L1 and L2: first teach the Agent to "remem
 
 A Self-Evolution Agent is not a fixed architecture proposed by a single paper; it is the convergence of multiple research lines: **reflection-based learning, output self-correction, tool-assisted critique, lifelong skill-library learning, automatic Agent-system design, and self-modifying codebases**. Understanding this body of work clarifies exactly which level "self-evolution" can occur at.
 
-> 📎 **Division of labor with 11.1**: This section strings these works together from the perspective of "self-evolution levels (L1–L4)"; among them, Reflexion and Voyager were already explained in detail from the perspective of "Prompt/Skill optimization methods" in the "Skill Auto-Evolution" subsection of [Section 12.1](./01_automatic_prompt_optimization.md) (with diagrams and a customer-service example). The two sections are complementary in perspective; here we only locate them by level and do not repeat the implementation details.
+> 📎 **Division of labor with 11.1**: This section strings these works together from the perspective of "self-evolution levels (L1–L4)"; among them, Reflexion and Voyager were already explained in detail from the perspective of "Prompt/Skill optimization methods" in the "Skill Auto-Evolution" subsection of [Section 11.1](./01_automatic_prompt_optimization.md) (with diagrams and a customer-service example). The two sections are complementary in perspective; here we only locate them by level and do not repeat the implementation details.
 
 ### Reflexion (NeurIPS 2023): Turning Reward Signals into Verbal Memory
 
@@ -427,7 +427,7 @@ A practical rule is:
 
 ## 11.2.8 The Relationship Between Self-Evolution and the Agentic Data Flywheel
 
-The Self-Evolution Agent and the [data flywheel in Section 12.3](./03_data_flywheel.md) are not two independent concepts, but the same closed loop expressed at different levels.
+The Self-Evolution Agent and the [data flywheel in Section 11.3](./03_data_flywheel.md) are not two independent concepts, but the same closed loop expressed at different levels.
 
 | Perspective | Self-Evolution Agent | Agentic Data Flywheel |
 |-------------|----------------------|-----------------------|
@@ -569,7 +569,7 @@ AutoSkill answers the most introductory question at this level: **where do Skill
 
 ![The number of Skills extracted by AutoSkill on each subset of WildChat (counts only, no performance metrics)](../svg/chapter_agentic_rl_selfevo_img04.png)
 
-**Its soft spot precisely points out the common ailment of the whole level**: although the evaluation dataset used **WildChat-1M**, the paper only counts "how many Skills were extracted", **without any end-to-end performance metric**. That is, it proves "can automatically accumulate Skills and the library does not explode", but does not prove "these Skills actually make the Agent stronger". **Missing evaluation** is the most common and most fatal shortcoming of the entire R2 level — the contributions of CoEvoSkills and SkillOpt later are largely filling this hole.
+Read the last column first. AutoSkill extracted 400 skills from Chinese conversations and 631 from English ones in the GPT-3.5 subsets. The corresponding GPT-4 counts were 224 and 603. Now check the second column. The English GPT-4 subset had 5,211 conversations, compared with 1,145 in Chinese. Counts alone cannot tell us how useful the skills are. To measure their effect, try the same agent on the same unseen tasks with and without the library and compare success rates. CoEvoSkills and SkillOpt revisit this question below.
 
 #### EvoSkill: Turning "Failure" into a "New Skill"
 

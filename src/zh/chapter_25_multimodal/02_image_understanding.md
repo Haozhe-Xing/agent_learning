@@ -1,6 +1,6 @@
 # 25.2 图像理解与生成
 
-> **本节目标**：掌握用 GPT-4.1 分析图像和用 DALL-E 生成图像的技术，深入理解视觉模型的能力边界与 Prompt 技巧。
+> **本节目标**：掌握用 GPT-4.1 分析图像和用 GPT Image 生成图像的技术，深入理解视觉模型的能力边界与 Prompt 技巧。
 
 ![视觉模型能力边界与图像生成技术](../svg/chapter_25_multimodal_02_image.svg)
 
@@ -22,7 +22,7 @@
 | **专业领域识别** | ⭐⭐⭐ | 医学影像、电路图 | 准确率不足以替代专业人员 |
 | **多图推理** | ⭐⭐⭐⭐ | 前后对比、找不同 | 超过 4 张图时注意力分散 |
 
-> ⚠️ **关键认知**：视觉模型是"看得见但不一定看得准"的助手。在构建 Agent 时，对于精确计数、空间测量、专业诊断等场景，应将模型输出视为"参考意见"而非"确定事实"，必要时引入人类确认环节（参考第 12 章 Human-in-the-Loop 模式）。
+> ⚠️ **关键认知**：视觉模型是"看得见但不一定看得准"的助手。在构建 Agent 时，对于精确计数、空间测量、专业诊断等场景，应将模型输出视为"参考意见"而非"确定事实"，必要时引入人类确认环节（参考第 13 章 Human-in-the-Loop 模式）。
 
 ### 多轮视觉对话
 
@@ -217,59 +217,43 @@ class VisionTool:
 
 ## 图像生成
 
-### 使用 DALL-E 生成图像
+### 从响应中取出图片
+
+旧版 DALL·E 接口已经[停用](https://developers.openai.com/api/docs/deprecations)。用 [Images API](https://developers.openai.com/api/docs/guides/image-generation/) 时，`b64_json` 是以文字编码的图像数据。下方生成操作返回字节串列表，编辑一张图时直接返回字节串。把第一张写入新的 PNG 文件前可先检查头八个字节。蒙版应与输入图同尺寸，透明区域提示需要编辑的位置。
 
 ```python
+import base64
+from contextlib import ExitStack
+
 class ImageGenerator:
-    """图像生成工具（基于 DALL-E）"""
-    
-    def __init__(self):
-        self.client = OpenAI()
-    
-    def generate(
-        self,
-        prompt: str,
-        size: str = "1024x1024",
-        quality: str = "standard",
-        n: int = 1
-    ) -> list[str]:
-        """根据描述生成图像"""
-        
-        response = self.client.images.generate(
-            model="dall-e-3",
-            prompt=prompt,
-            size=size,        # "1024x1024", "1792x1024", "1024x1792"
-            quality=quality,  # "standard" 或 "hd"
-            n=n
-        )
-        
-        return [img.url for img in response.data]
-    
-    def edit_image(
-        self,
-        image_path: str,
-        prompt: str,
-        mask_path: str = None
-    ) -> str:
-        """编辑已有图像"""
-        
-        with open(image_path, "rb") as f:
-            image_file = f.read()
-        
-        kwargs = {
-            "model": "dall-e-2",
-            "image": image_file,
-            "prompt": prompt,
-            "n": 1,
-            "size": "1024x1024"
-        }
-        
-        if mask_path:
-            with open(mask_path, "rb") as f:
-                kwargs["mask"] = f.read()
-        
-        response = self.client.images.edit(**kwargs)
-        return response.data[0].url
+    model = "gpt-image-2.5-sunburst"
+
+    def __init__(self, client):
+        self.client = client
+
+    @staticmethod
+    def decode(response) -> list[bytes]:
+        if not response.data:
+            raise ValueError("No images")
+        images = [base64.b64decode(item.b64_json, validate=True) for item in response.data]
+        if not all(image.startswith(b"\x89PNG\r\n\x1a\n") for image in images):
+            raise ValueError("Expected PNG")
+        return images
+
+    def generate(self, prompt, size="1024x1024", quality="auto", n=1) -> list[bytes]:
+        response = self.client.images.generate(model=self.model, prompt=prompt,
+                    size=size, quality=quality, n=n, output_format="png")
+        return self.decode(response)
+
+    def edit_image(self, image_path, prompt, mask_path=None) -> bytes:
+        with ExitStack() as files:
+            image = files.enter_context(open(image_path, "rb"))
+            extra = {}
+            if mask_path:
+                extra["mask"] = files.enter_context(open(mask_path, "rb"))
+            response = self.client.images.edit(model=self.model, image=image,
+                        prompt=prompt, output_format="png", **extra)
+        return self.decode(response)[0]
 ```
 
 ---
@@ -309,8 +293,8 @@ print(code)
 |------|-----|------|
 | 图像分析 | GPT-4.1 Vision | 理解图片内容、提取文字 |
 | 图片比较 | GPT-4.1 Vision | 多图输入，分析异同 |
-| 图像生成 | DALL-E 3 | 根据文字描述生成图片 |
-| 图像编辑 | DALL-E 2 | 修改已有图片 |
+| 图像生成 | GPT Image | 根据文字描述生成图片 |
+| 图像编辑 | GPT Image | 修改已有图片 |
 
 ---
 

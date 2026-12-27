@@ -169,7 +169,7 @@ class DataAnalysisAgent:
         - 这些结构信息将作为 LLM 生成 SQL 时的上下文
         """
         schemas = {}
-        # 实际实现见 21.2 节 SafeDatabaseConnector
+        # 实际实现见 24.2 节 SafeDatabaseConnector
         return schemas
     
     async def analyze(self, request: AnalysisRequest) -> AnalysisResult:

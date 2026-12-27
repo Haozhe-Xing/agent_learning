@@ -13,8 +13,9 @@ This chapter breaks "self-evolution" down from shallow to deep into four levels:
 | 11.1 | Automatic Prompt Optimization | From handcrafted prompts to automatic search/reflection evolution: APE, OPRO, DSPy, TextGrad, GEPA |
 | 11.2 | Self-Evolution Agent | Self-improvement closed-loop architecture, engineering deployment path, frontier research panorama, the three-role perspective, and the underrated "summarizer" |
 | 11.3 | Agentic Data Flywheel | A continuous self-reinforcing loop of trajectory collection → quality filtering → reward labeling → training iteration |
+| 11.4 | [Recursive Self-Improvement (RSI)](./04_recursive_self_improvement.md) | Use the evaluated version in the next round of improvement and measure the loop's gains |
 
-**Progression path**: evolve "prompts" → evolve "the entire system behavior and frontier capabilities" → build a "continuous data flywheel". From Prompt-level evolution in 11.1, to the system-level closed loop and research frontier in 11.2, to the engineered continuous iteration system in 11.3 — each layer goes deeper.
+**Progression path**: evolve "prompts" → evolve "the entire system behavior and frontier capabilities" → build a "continuous data flywheel". From Prompt-level evolution in 11.1, to the system-level closed loop and research frontier in 11.2, to the engineered continuous iteration system in 11.3 — each layer goes deeper. Section 11.4 traces how each accepted change influences the way the next round finds improvements.
 
 ---
 

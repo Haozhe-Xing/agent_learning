@@ -27,21 +27,23 @@ Agent security and reliability involves five aspects: prompt injection defense, 
 | 21.5 Controllability and Alignment of Agent Behavior | Behavioral boundaries, rejection policies |
 | 21.6 Paper Readings: Frontier Research in Security and Reliability | Academic frontiers |
 
+Continue with [21.7 Guardrails Runtime Protection](./07_guardrails_runtime.md) · [21.8 Red Teaming Methodology](./08_red_teaming.md)
+
 ## ⏱️ Estimated Study Time
 
 Approximately **90–120 minutes**
 
 ## 💡 Prerequisites
 
-- Completed Chapter 21 (Evaluation and Optimization)
+- Completed Chapter 20 (Evaluation and Optimization)
 - Familiarity with common web security concepts (such as injection attacks) is helpful
 
 ## 🔗 Learning Path
 
-> **Prerequisites**: [Chapter 18: Evaluation and Optimization](../chapter_20_evaluation/README.md)
+> **Prerequisites**: [Chapter 20: Evaluation and Optimization](../chapter_20_evaluation/README.md)
 >
 > **Recommended next steps**:
-> - 👉 [Chapter 20: Deployment and Production](../chapter_22_deployment/README.md) — Practice security strategies in deployment
+> - 👉 [Chapter 22: Deployment and Production](../chapter_22_deployment/README.md) — Practice security strategies in deployment
 > - 👉 [Chapters 21–23: Comprehensive Projects](../chapter_23_coding_agent/README.md) — Apply security practices in real projects
 
 ---

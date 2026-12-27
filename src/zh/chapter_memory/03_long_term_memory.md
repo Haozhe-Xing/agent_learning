@@ -18,6 +18,7 @@
 
 ```python
 import chromadb
+from datetime import datetime
 from openai import OpenAI
 import numpy as np
 
@@ -81,16 +82,15 @@ class LongTermMemory:
     def search(self, query: str, n: int = 5,
                type: str | None = None, min_importance: int = 1) -> list[dict]:
         """按查询语义找最相关的记忆。"""
-        where = {"user_id": self.user_id}
-        if type:
-            where["type"] = type
-        if min_importance > 1:
-            where["importance"] = {"$gte": min_importance}
-
+        limit = min(n, self.collection.count())
+        if limit <= 0:
+            return []
+        clauses = [{"user_id": self.user_id}, {"importance": {"$gte": min_importance}}]
+        if type is not None:
+            clauses.append({"type": type})
         results = self.collection.query(
             query_embeddings=[get_embedding(query)],
-            n_results=min(n, self.collection.count()),
-            where=where,
+            n_results=limit, where={"$and": clauses},
             include=["documents", "metadatas", "distances"]
         )
         return [
@@ -102,7 +102,7 @@ class LongTermMemory:
         ]
 ```
 
-> 📦 **完整代码（含 `format_for_prompt`、`get_all`、`update`、`delete` 等工程化方法）见仓库** `examples/chapter04/long_term_memory.py`。
+这里按用户分集合，检索还要同时满足[元数据条件](https://docs.trychroma.com/docs/querying-collections/metadata-filtering)。查询失败应报告错误，不能撤掉条件重查。离线运行 `python3 examples/chapter04/long_term_memory.py`，用手写向量练习筛选、更新和删除。相反方向的相似度是 −1。
 
 ### 三个设计决策
 

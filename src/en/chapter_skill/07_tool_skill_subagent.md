@@ -2,7 +2,7 @@
 
 > 🎯 *"Tools are hands, Skills are abilities, Sub Agents are team members — understanding the relationship between the three is key to designing good Agent architectures."*
 
-In previous chapters, we learned about tool calling (Chapter 3), skill systems (Chapter 9), and multi-Agent collaboration (Chapter 16). This section brings them together for a **unified comparison and review** — helping you make the right architectural choices in real development.
+You have worked with tools and skills. Here we add subagents and compare the kinds of tasks each can handle. Chapter 18 explores how several agents divide and coordinate their work.
 
 ![Tool · Skill · Sub Agent Three-Layer Capability Abstraction](../svg/chapter_skill_07_three_layers.svg)
 
@@ -215,7 +215,7 @@ class OverEngineeredSearchAgent:
 
 ```python
 # Anti-pattern: a "tool" containing too much logic
-def analyze_and_report(data_path, output_format, language, chart_type, ...):
+def analyze_and_report(data_path, output_format, language, chart_type):
     """This is not a Tool — it should be a Skill or Sub Agent! Tools should be atomic operations with single responsibility"""
     data = load(data_path)
     cleaned = clean_data(data)
@@ -285,4 +285,4 @@ The three layers of abstraction are closely related to the communication protoco
 
 ---
 
-*Related chapters: [Chapter 3 Tool Calling](../chapter_tools/README.md) · [Chapter 9 Skill System](./README.md) · [Chapter 16 Multi-Agent Collaboration](../chapter_18_multi_agent/README.md) · [Chapter 17 Agent Communication Protocols](../chapter_19_protocol/README.md)*
+*Related chapters: [Chapter 3 Tool Calling](../chapter_tools/README.md) · [Chapter 9 Skill System](./README.md) · [Chapter 18 Multi-Agent Collaboration](../chapter_18_multi_agent/README.md) · [Chapter 19 Agent Communication Protocols](../chapter_19_protocol/README.md)*

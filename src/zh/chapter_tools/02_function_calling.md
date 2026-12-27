@@ -22,7 +22,12 @@
 
 ![Function Calling 流程](../svg/chapter_tools_02_function_calling.svg)
 
-> 🎬 **交互式动画**：观看用户、LLM 和工具引擎之间的消息传递全过程——包含多轮工具调用的完整通信协议。
+> 动画用简图展示两轮调用。邮件步骤只做模拟，真实发送前要单独确认。下面是一轮 Chat Completions 消息的关键字段，注意两处相同的调用标识。
+
+```json
+[{"role":"assistant","tool_calls":[{"id":"w1","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Guangzhou\"}"}}]},
+ {"role":"tool","tool_call_id":"w1","content":"25 C, light rain"}]
+```
 >
 > <a href="../animations/function_calling.html" target="_blank" style="display:inline-block;padding:8px 16px;background:#9C27B0;color:white;border-radius:6px;text-decoration:none;font-weight:bold;">▶ 打开 Function Calling 交互动画</a>
 

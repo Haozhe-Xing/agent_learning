@@ -1,13 +1,7 @@
-"""多 Agent 软件开发团队（可运行版）。
-
-与"只让每个角色用 LLM 吐一段文字"的演示有本质区别：
-- 开发工程师把代码真正写到磁盘（app.py + app_test.py）
-- 测试工程师用 pytest 真正跑测试并收集结果
-- 测试不通过就回到开发工程师重试（测试驱动的闭环）
-
-为了让图"不依赖 API key 也能跑、也能测"，代码生成器（Developer）是可
-注入的：默认用 DeterministicDeveloper 写出一份已知正确的模块；真实场景
-再换成调用 LLM 的实现（见参考底座 reference-agent）。
+"""离线开发团队。开发节点生成源码和测试，测试节点运行 pytest。
+Offline development team. The developer writes the module and tests.
+Only a successful pytest run leads to packaging and documentation.
+The local developer can be replaced with a scripted fixture for retry tests.
 """
 from __future__ import annotations
 
@@ -23,12 +17,12 @@ from langgraph.graph import START, END, StateGraph
 
 class DevState(TypedDict):
     original_requirement: str
-    workspace_dir: str            # 各角色把产物写到这个目录
+    workspace_dir: str            # Shared output directory / 产物目录
     product_spec: Optional[str]
     technical_design: Optional[str]
     implementation: Optional[str]
-    test_output: Optional[str]    # pytest 的真实输出（不是"假装通过"）
-    test_passed: Optional[bool]   # 测试是否通过（客观判据）
+    test_output: Optional[str]    # Captured pytest output / 测试日志
+    test_passed: Optional[bool]   # True for exit code 0 / 退出码为 0
     deployment_config: Optional[str]
     documentation: Optional[str]
     current_phase: str
@@ -37,12 +31,12 @@ class DevState(TypedDict):
 
 
 class Developer(Protocol):
-    """代码生成器：输入设计，输出 (源码, 测试源码)。"""
+    """Return module and test source. 返回源码和测试。"""
     def develop(self, design: str, requirement: str) -> tuple[str, str]: ...
 
 
 class DeterministicDeveloper:
-    """离线开发者：写出一份已知能通过测试的模块，保证图可跑可测。"""
+    """Return a known-good example. 离线生成已知正确的样例。"""
 
     def develop(self, design: str, requirement: str) -> tuple[str, str]:
         code = (
@@ -66,7 +60,7 @@ class DeterministicDeveloper:
 
 
 class LLMDeveloper:
-    """真实开发者：调用 LLM 生成代码与测试（需注入 llm 与解析逻辑）。"""
+    """Optional model adapter. 模型适配器，留作扩展。"""
 
     def __init__(self, llm):
         self.llm = llm
@@ -74,7 +68,7 @@ class LLMDeveloper:
     def develop(self, design: str, requirement: str) -> tuple[str, str]:
         # 把 design + requirement 交给 LLM，从返回中解析出 code / test_code。
         raise NotImplementedError(
-            "注入你的代码生成提示与解析；离线演示用 DeterministicDeveloper"
+            "Implement the adapter or use DeterministicDeveloper for the offline demo."
         )
 
 
@@ -82,18 +76,18 @@ class LLMDeveloper:
 
 def product_manager(state: DevState) -> dict:
     spec = (
-        f"# 产品规格\n\n需求：{state['original_requirement']}\n\n"
-        "- 用户故事：作为用户，我希望进行加、减、乘运算\n"
-        "- 验收标准：add / multiply 计算结果正确\n"
+        f"# Product spec / 产品规格\n\nRequest / 需求：{state['original_requirement']}\n\n"
+        "- Support addition and multiplication. 支持加法和乘法。\n"
+        "- Acceptance / 验收标准：add / multiply 计算结果正确\n"
     )
     return {"product_spec": spec, "current_phase": "product_manager"}
 
 
 def architect(state: DevState) -> dict:
     design = (
-        "# 技术方案\n\n- 语言：Python\n"
-        "- 模块：app.py 暴露 add / multiply\n"
-        "- 测试：app_test.py 用 pytest 覆盖\n"
+        "# Design / 技术方案\n\n- Language / 语言：Python\n"
+        "- Module / 模块：app.py (add, multiply)\n"
+        "- Tests / 测试：app_test.py (pytest)\n"
     )
     return {"technical_design": design, "current_phase": "architect"}
 
@@ -140,8 +134,8 @@ def devops(state: DevState) -> dict:
 
 def docs(state: DevState) -> dict:
     readme = (
-        "# 自动生成的项目\n\n由多 Agent 开发团队产出。\n\n"
-        "## 测试\n\n```bash\npytest -q\n```\n"
+        "# Generated project / 自动生成的项目\n\n由多 Agent 开发团队产出。\n\n"
+        "## Tests / 测试\n\n```bash\npytest -q\n```\n"
     )
     with open(os.path.join(state["workspace_dir"], "README.md"), "w", encoding="utf-8") as f:
         f.write(readme)
@@ -149,12 +143,12 @@ def docs(state: DevState) -> dict:
 
 
 def route_after_test(state: DevState) -> str:
-    """测试通过后交付；未通过且未达上限则回到开发重试。"""
+    """Deliver on pass. Retry within the limit, otherwise hand off. 失败达上限转人工。"""
     passed = state.get("test_passed")
     hit_cap = state.get("iteration", 0) >= state.get("max_iterations", 3)
-    if passed or hit_cap:
+    if passed is True:
         return "deliver"
-    return "fix"
+    return "manual" if hit_cap else "fix"
 
 
 def build_graph(dev: Developer):
@@ -165,6 +159,8 @@ def build_graph(dev: Developer):
     g.add_node("tester", tester)
     g.add_node("devops", devops)
     g.add_node("docs", docs)
+    g.add_node("manual", lambda state: {"current_phase": "manual"})
+    g.add_edge("manual", END)
 
     g.add_edge(START, "product_manager")
     g.add_edge("product_manager", "architect")
@@ -173,6 +169,7 @@ def build_graph(dev: Developer):
     g.add_conditional_edges("tester", route_after_test, {
         "deliver": "devops",
         "fix": "developer",
+        "manual": "manual",
     })
     g.add_edge("devops", "docs")
     g.add_edge("docs", END)
@@ -203,7 +200,7 @@ def develop(requirement: str, dev: Optional[Developer] = None,
 
 
 if __name__ == "__main__":
-    out = develop("用户管理系统：注册、登录、信息修改")
-    print("测试通过：", out["test_passed"])
-    print("产物目录：", out["workspace_dir"])
+    out = develop("Add and multiply / 实现加法和乘法")
+    print("Tests passed / 测试通过：", out["test_passed"])
+    print("Workspace / 产物目录：", out["workspace_dir"])
     print(out["test_output"])

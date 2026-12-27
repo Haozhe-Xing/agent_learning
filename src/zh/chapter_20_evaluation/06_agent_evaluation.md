@@ -800,7 +800,7 @@ python -m pytest                      # 含 evaluation 测试，离线通过
 2. **核对最终答案**：这些算术用例接受一个数值，例如 `96`、`96.0` 或“计算结果是 96。”。如果预期值为 `96`，回答 `960` 或列出多个候选数字都会判错。其他任务需要单独设计判定规则。
 3. **报告要可复现**：`pass_rate` + 每条 `passed` 标志，可直接作为 CI 质量门禁（见 [20.7 节](./07_ab_testing.md)）。
 
-> 想看"多维度 Agent-as-Judge 评分"如何落到真实代码：[18.5 节](../chapter_18_multi_agent/05_practice_dev_team.md)中 `examples/dev_team/` 的 `reviewer` 节点用结构化输出做质量判定，同样遵循"判定可执行、报告可复现"的原则。
+> [18.5 的团队案例](../chapter_18_multi_agent/05_practice_dev_team.md)提供了另一种可复查的判据。`tester` 记录 pytest 的退出码和输出。即使文本评语很高，也要单独核对测试是否通过。
 
 
 ---

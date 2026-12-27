@@ -21,11 +21,13 @@ After completing this chapter, you will be able to:
 
 | Section | Content | Difficulty |
 |---------|---------|-----------|
-| 5.1 Why Do Agents Need Memory? | The value and challenges of memory | ⭐⭐ |
-| 5.2 Short-Term Memory: Conversation History Management | Sliding window, summary compression | ⭐⭐ |
-| 5.3 Long-Term Memory: Vector Databases | ChromaDB, similarity search | ⭐⭐⭐ |
-| 5.4 Working Memory: Scratchpad Pattern | Recording the reasoning process | ⭐⭐⭐ |
-| 5.5 Hands-on: Personal Assistant with Memory | Complete system implementation | ⭐⭐⭐⭐ |
+| 4.1 Why Do Agents Need Memory? | The value and challenges of memory | ⭐⭐ |
+| 4.2 Short-Term Memory: Conversation History Management | Sliding window, summary compression | ⭐⭐ |
+| 4.3 Long-Term Memory: Vector Databases | ChromaDB, similarity search | ⭐⭐⭐ |
+| 4.4 Working Memory: Scratchpad Pattern | Recording the reasoning process | ⭐⭐⭐ |
+| 4.5 Hands-on: Personal Assistant with Memory | Complete system implementation | ⭐⭐⭐⭐ |
+
+Continue with [4.6 Paper Reading: Frontiers in Memory Systems](./06_paper_readings.md) · [4.7 Practice: MemGPT/Letta Memory Architecture](./06b_memgpt_practice.md)
 
 ## ⏱️ Estimated Study Time
 
@@ -33,7 +35,7 @@ Approximately **90–120 minutes** (including hands-on exercises)
 
 ## 💡 Prerequisites
 
-- Completed Chapter 4 (Tool Calling)
+- Completed Chapter 3 (Tool Calling)
 - Familiar with Python lists and dictionary operations
 - Intuitive understanding of "vectors" (no linear algebra background required)
 

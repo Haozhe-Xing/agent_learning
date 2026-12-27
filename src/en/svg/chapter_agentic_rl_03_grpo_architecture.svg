@@ -5,16 +5,16 @@
     </marker>
   </defs>
   <rect width="520" height="310" fill="#f8f9fa" rx="12"/>
-  <text x="260" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">GRPO Training Architecture (VRAM ≈ 1.5× Model Size)</text>
+  <text x="260" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">GRPO compares answers to one question</text>
 
   <!-- Policy Model -->
   <rect x="100" y="48" width="140" height="60" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="170" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">Policy Model (7B+)</text>
+  <text x="170" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">Policy Model</text>
   <text x="170" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">Requires training ✏️</text>
 
   <!-- Reference Model -->
   <rect x="290" y="48" width="140" height="60" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="360" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">Reference Model (7B+)</text>
+  <text x="360" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">Reference Model</text>
   <text x="360" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Frozen 🔒</text>
 
   <!-- No Critic badge -->
@@ -69,7 +69,7 @@
 
   <!-- Group normalization -->
   <rect x="90" y="242" width="260" height="28" rx="8" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="220" y="261" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9b59b6">Group Normalization → Â_i = (r_i - μ_r) / σ_r</text>
+  <text x="220" y="261" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9b59b6">Group Normalization → Â_i = (r_i - μ_r) / (σ_r + ε)</text>
 
   <!-- Arrow to update -->
   <path d="M 220 272 L 220 290" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>

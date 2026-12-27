@@ -12,17 +12,15 @@
 
 | 模型 | 输入价格 (/1M tokens) | 输出价格 (/1M tokens) | 推理能力 | 速度 |
 |------|----------------------|----------------------|----------|------|
-| gpt-4.1 | $2.00 | $8.00 | 强 | 中 |
-| gpt-4.1-mini | $0.40 | $1.60 | 中 | 快 |
-| gpt-4.1-nano | $0.10 | $0.40 | 基础 | 最快 |
+| gpt-4.1 | USD 2.00 | USD 8.00 | 强 | 中 |
+| gpt-4.1-mini | USD 0.40 | USD 1.60 | 中 | 快 |
+| gpt-4.1-nano | USD 0.10 | USD 0.40 | 基础 | 最快 |
 
-假设一个 Agent 每天处理 10,000 次请求：
+先假设每天 10000 次请求，每次输入 1000、输出 1000 个词元，无缓存，每月按 30 天计。暂不计路由器本身的费用。
 
-- **全部用 gpt-4.1**：约 $100/天，月成本 $3,000
-- **智能路由（70% 小模型 + 30% 大模型）**：约 $40/天，月成本 $1,200
-- **节省**：每月 $1,800，年节省 $21,600
-
-> 💡 **关键洞察**：生产环境中，大部分请求是简单任务（FAQ、格式转换、信息提取），只有少数需要深度推理。智能路由可以把大模型"留给真正需要它的场景"。
+- 全部使用 GPT-4.1，每次 0.01 美元，每天 100 美元，每月 3000 美元。
+- 将 70% 交给 nano，30% 交给 GPT-4.1，每天 7000 × 0.0005 + 3000 × 0.01 = 33.50 美元，每月 1005 美元。
+- 每月省 1995 美元。能否采用还要检查小模型的任务成功率。
 
 ---
 
@@ -71,7 +69,6 @@
 import json
 from dataclasses import dataclass, field
 from typing import Optional
-from langchain_openai import ChatOpenAI
 
 
 @dataclass
@@ -81,7 +78,7 @@ class ModelProfile:
     input_cost_per_mtok: float     # 每百万输入 Token 的成本
     output_cost_per_mtok: float    # 每百万输出 Token 的成本
     avg_latency_ms: float          # 平均延迟（毫秒）
-    quality_score: float           # 质量评分（0-1，基于基准测试）
+    quality_score: float  # Illustrative score, 0 to 1
 
 
 @dataclass
@@ -118,6 +115,27 @@ MODELS = {
         quality_score=0.72
     ),
 }
+
+
+import math
+
+def validate_ratios(ratios):
+    if (any(not 0 <= r <= 1 for r in ratios.values())
+            or not math.isclose(sum(ratios.values()), 1, rel_tol=0, abs_tol=1e-10)):
+        raise ValueError("Shares must sum to one")
+    total = sum(ratios.values())
+    return {name: r / total for name, r in ratios.items()}
+
+
+def allocate(volume, ratios):
+    if type(volume) is not int or volume < 0:
+        raise ValueError("Expected a nonnegative count")
+    shares = {k: volume * v for k, v in validate_ratios(ratios).items()}
+    counts = {k: int(v) for k, v in shares.items()}
+    order = sorted(counts, key=lambda k: counts[k] - shares[k])
+    for k in order[:volume - sum(counts.values())]:
+        counts[k] += 1
+    return counts
 
 
 class CostQualityAnalyzer:
@@ -190,29 +208,14 @@ class CostQualityAnalyzer:
         routing_ratios: dict[str, float]
     ) -> dict:
         """分析路由策略的总成本和质量"""
-        total_cost = 0
-        weighted_quality = 0
+        ratios = validate_ratios(routing_ratios)
         total_volume = sum(t.daily_volume for t in tasks)
-
-        for task in tasks:
-            task_volume_ratio = task.daily_volume / total_volume
-
-            for model_name, ratio in routing_ratios.items():
-                model = self.models[model_name]
-                volume = task.daily_volume * ratio
-                adjusted_task = TaskProfile(
-                    name=task.name,
-                    avg_input_tokens=task.avg_input_tokens,
-                    avg_output_tokens=task.avg_output_tokens,
-                    daily_volume=int(volume),
-                    quality_requirement=task.quality_requirement
-                )
-                cost = self.calculate_cost(model, adjusted_task)
-                total_cost += cost
-                weighted_quality += model.quality_score * volume
-
-        weighted_quality /= total_volume if total_volume > 0 else 1
-
+        if any(min(t.daily_volume, t.avg_input_tokens, t.avg_output_tokens) < 0 for t in tasks):
+            raise ValueError("Negative volume or usage")
+        total_cost = sum(self.calculate_cost(self.models[name], t) * share
+                         for name, share in ratios.items() for t in tasks)
+        weighted_quality = (sum(self.models[k].quality_score * v for k, v in ratios.items())
+                            if total_volume else None)
         return {
             "daily_cost": total_cost,
             "monthly_cost": total_cost * 30,
@@ -276,17 +279,20 @@ print("-" * 55)
 
 for name, ratios in strategies.items():
     result = analyzer.analyze_routing(tasks, ratios)
+    if not result["monthly_cost"]:
+        print(name, "N/A")
+        continue
     cost_eff = result["weighted_quality"] / (result["monthly_cost"] / 1000)
-    print(f"{name:<12} ${result['monthly_cost']:<11,.0f} {result['weighted_quality']:<13.2f} {cost_eff:.2f}")
+    print(f"{name:<12} ${result['monthly_cost']:<11,.2f} {result['weighted_quality']:<13.3f} {cost_eff:.2f}")
 ```
 
 | 策略 | 月成本 | 加权质量 | 性价比 |
 |------|--------|----------|--------|
-| 全部大模型 | ~$3,600 | 0.95 | 0.26 |
-| 全部中模型 | ~$720 | 0.85 | 1.18 |
-| 智能路由 | ~$1,080 | 0.86 | 0.80 |
+| 全部大模型 | USD 636.00 | 0.950 | 1.49 |
+| 全部中模型 | USD 127.20 | 0.850 | 6.68 |
+| 按 40% / 40% / 20% 分流 | USD 190.80 | 0.818 | 4.29 |
 
-> ⚠️ **注意**：智能路由的质量略低于全部用大模型，但成本降低约 70%。关键在于找到"质量损失可接受、成本节省显著"的平衡点。
+每天输入 460 万、输出 150 万。全大模型月费为 (4.6 × 2 + 1.5 × 8) × 30。混合策略比它节省 70%，却比全中模型贵 63.60 美元，假设质量分还低 0.032。这里的质量分和延迟仅作模拟，性价比按质量分除以千美元月费计算。每类任务按相同比例分配，不能保证每个任务都达到质量线。估算时一条请求可按两个 0.5 加权。实际派单时 `allocate` 先向下取整，再把余数按小数部分从大到小补齐，同余数按输入顺序。零请求无质量分。
 
 ---
 
@@ -351,6 +357,9 @@ class StaticRouter:
 用一个小的 LLM 来判断任务复杂度：
 
 ```python
+import json
+from langchain_openai import ChatOpenAI
+
 class LLMRouter:
     """基于 LLM 的动态路由器"""
 
@@ -397,7 +406,7 @@ class LLMRouter:
                 "complexity": "medium",
                 "confidence": 0.0,
                 "reasoning": "路由解析失败，使用默认模型",
-                "router_cost": 0
+                "router_cost": self._estimate_router_cost(query)
             }
 
     def _estimate_router_cost(self, query: str) -> float:
@@ -552,31 +561,14 @@ class RouterTrainingDataGenerator:
 | 方法 | 成本 | 准确率 | 延迟 | 可维护性 |
 |------|------|--------|------|----------|
 | 静态规则 | 零 | 60-70% | 0ms | 低（规则膨胀） |
-| LLM 路由 | $0.001/次 | 85-90% | 200-500ms | 高 |
+| LLM 路由 | USD 0.001/次 | 85-90% | 200-500ms | 高 |
 | 训练路由模型 | 训练成本 | 80-88% | <10ms | 中（需定期重训） |
 
 ---
 
-## 路由器实现：去重与交叉引用
+## 路由决策从哪里来
 
-> ⚠️ **诚实说明**：旧版这一节在"智能路由器完整实现""级联路由实现"两个小节里，给出了 `SmartRouter` / `CascadeRouter` 共 400+ 行的完整代码。但**路由器的真实、可运行实现已经在第 20 章《部署与运维》的 06_model_serving 中给出**（`StaticRouter` / `LLMRouter` / `CascadeRouter`，含降级与成本追踪）。把同一套代码在两个章节各写一遍，既冗余又容易版本漂移，属于"重复凑篇幅"。
-
-> 本节是"模型路由**评估**"，重点是**如何判断一个路由策略好不好**，而不是再实现一遍路由器。因此这里只保留路由策略的**选型对比**与**评估指标体系**，路由器的具体代码请直接复用第 20 章。
-
-### 三种路由策略的选型对比（评估视角）
-
-| 策略 | 实现位置 | 适用评估场景 | 主要评估指标 |
-|------|----------|--------------|--------------|
-| 静态规则路由 | 第 20 章 `StaticRouter` | 任务类型可枚举、成本敏感 | 覆盖率、错误路由率 |
-| LLM 动态路由 | 第 20 章 `LLMRouter` | 任务复杂度难预判 | 路由准确率、额外延迟 |
-| 级联路由（先小后大） | 第 20 章 `CascadeRouter` | 简单任务占多数 | 升级率、成本节省比 |
-
-### 何时评估路由、何时直接上大模型
-
-- 当**简单任务占比 > 60%** 且质量容忍度较高时，路由（尤其级联）能显著降本，值得评估；
-- 当任务普遍复杂、或路由本身的延迟/成本不可忽略时，直接统一用中/大模型反而更省心，路由带来的边际收益有限。
-
-> 想看真实可运行的路由器代码与降级逻辑：跳到 **第 20 章 6 节（模型服务与路由）**。本节后半部分（"路由评估指标体系"）告诉你拿到路由决策日志后，该看哪些数。
+[22.6 模型服务](../chapter_22_deployment/06_model_serving.md)中的 `StaticModelRouter` 按任务类型返回端点，检查其 `model_id`。`DynamicModelRouter` 接收问题，返回模型标识。`FallbackRouter` 接收消息列表，返回响应与最终模型。静态路由关注覆盖率，动态路由关注分类费用与延迟，级联还要算上升级前的调用。下面用离线记录重放这些结果。
 
 
 ---
@@ -596,8 +588,8 @@ class RouterEvaluationMetrics:
 
     # 成本指标
     total_cost: float                 # 总成本
-    cost_vs_all_large: float          # 相比全部用大模型的成本比
-    cost_vs_optimal: float            # 相比理论最优路由的成本比
+    cost_vs_all_large: float | None          # 相比全部用大模型的成本比
+    cost_vs_optimal: float | None            # 相比理论最优路由的成本比
 
     # 质量指标
     avg_quality: float                # 平均输出质量
@@ -605,95 +597,101 @@ class RouterEvaluationMetrics:
 
     # 效率指标
     avg_routing_latency_ms: float     # 平均路由决策延迟
-    avg_total_latency_ms: float       # 平均总延迟（含路由+模型调用）
+    avg_total_latency_ms: float | None       # 平均总延迟（含路由+模型调用）
     router_cost_per_request: float    # 每次请求的路由成本
 ```
 
 ### 评估路由器的方法
 
+沿用 `MODELS`。本节路由可返回字符串或字典，20.4 的模型对象用 `model_name`。重放 22.6 时，固定路由返回保存的端点、标识或二元组。级联把前面各次费用填入 `prior_cost`，只把最后一轮的输入和输出交给 `price`，决策和端到端实测耗时分别填 `decision_ms` 和 `total_ms`。未填决策耗时只测本地调用。400 输入加 100 输出在 mini 上花 0.00032 美元。空集返回 `None`。
+
 ```python
+from time import perf_counter
+
+@dataclass
+class RoutingDecision:
+    selected_model: str
+    input_tokens: int
+    output_tokens: int
+    latency_ms: float
+    router_cost: float
+    cost: float
+
+
+def price(name, n_in, n_out):
+    model = MODELS[name]
+    if min(n_in, n_out) < 0:
+        raise ValueError("Negative token count")
+    return (n_in * model.input_cost_per_mtok + n_out * model.output_cost_per_mtok) / 1e6
+
+
+def adapt(raw, case, elapsed_ms):
+    if isinstance(raw, RoutingDecision):
+        return raw
+    extra = case.get("prior_cost", 0)
+    if isinstance(raw, tuple):
+        _, raw = raw
+    if isinstance(raw, dict):
+        extra += raw.get("router_cost", 0)
+        raw = raw["model"]
+    if not isinstance(raw, str):
+        raw = getattr(raw, "model_id", None) or raw.model_name
+    n_in, n_out = case["input_tokens"], case["output_tokens"]
+    return RoutingDecision(raw, n_in, n_out, case.get("decision_ms", elapsed_ms),
+                           extra, extra + price(raw, n_in, n_out))
+
+
 class RouterEvaluator:
-    """路由器评估器"""
+    def __init__(self, router, test_cases):
+        self.router, self.test_cases = router, test_cases
 
-    def __init__(
-        self,
-        router: SmartRouter,
-        test_cases: list[dict],    # {query, optimal_model, quality_requirements}
-        judge_model: str = "gpt-4.1"
-    ):
-        self.router = router
-        self.test_cases = test_cases
-        self.judge_llm = ChatOpenAI(model=judge_model, temperature=0)
-
-    def evaluate(self) -> RouterEvaluationMetrics:
-        """完整评估"""
-        total = len(self.test_cases)
-
-        correct_routes = 0
-        over_routes = 0
-        under_routes = 0
-
-        # 模型成本和质量的层级排序
-        model_tier = {
-            "gpt-4.1-nano": 1,
-            "gpt-4.1-mini": 2,
-            "gpt-4.1": 3
-        }
-        model_cost = {
-            "gpt-4.1-nano": 0.5e-6,
-            "gpt-4.1-mini": 2e-6,
-            "gpt-4.1": 10e-6
-        }
-
-        total_cost = 0
-        optimal_cost = 0
-        all_large_cost = 0
-
-        quality_scores = []
-        all_large_quality = 0.95  # 大模型的基准质量
-
+    def evaluate(self):
+        self.records = []
+        n = len(self.test_cases)
+        if not n:
+            return None
+        tiers = {"gpt-4.1-nano": 1, "gpt-4.1-mini": 2, "gpt-4.1": 3}
+        correct = over = under = 0
+        cost = optimal = baseline = quality = latency = overhead = 0
+        large = "gpt-4.1"
         for case in self.test_cases:
-            decision = self.router.route(case["query"])
-            selected = decision.selected_model
-            optimal = case["optimal_model"]
-
-            # 统计路由准确率
-            if selected == optimal:
-                correct_routes += 1
-            elif model_tier.get(selected, 2) > model_tier.get(optimal, 2):
-                over_routes += 1
-            else:
-                under_routes += 1
-
-            # 计算成本
-            tokens = case.get("avg_tokens", 500)
-            total_cost += tokens * model_cost.get(selected, 2e-6)
-            optimal_cost += tokens * model_cost.get(optimal, 2e-6)
-            all_large_cost += tokens * model_cost["gpt-4.1"]
-
-            # 估算质量
-            model_quality = {"gpt-4.1-nano": 0.72, "gpt-4.1-mini": 0.85, "gpt-4.1": 0.95}
-            quality_scores.append(model_quality.get(selected, 0.85))
-
-        avg_quality = sum(quality_scores) / total if total > 0 else 0
-
+            start = perf_counter()
+            raw = self.router.route(case["query"])
+            d = adapt(raw, case, (perf_counter() - start) * 1000)
+            self.records.append(d)
+            name, target = d.selected_model, case["optimal_model"]
+            diff = tiers[name] - tiers[target]
+            correct += diff == 0
+            over += diff > 0
+            under += diff < 0
+            cost += d.cost
+            optimal += price(target, d.input_tokens, d.output_tokens)
+            baseline += price(large, d.input_tokens, d.output_tokens)
+            quality += MODELS[name].quality_score
+            latency += d.latency_ms
+            overhead += d.router_cost
         return RouterEvaluationMetrics(
-            routing_accuracy=correct_routes / total,
-            over_routing_rate=over_routes / total,
-            under_routing_rate=under_routes / total,
-            total_cost=total_cost,
-            cost_vs_all_large=total_cost / all_large_cost if all_large_cost > 0 else 0,
-            cost_vs_optimal=total_cost / optimal_cost if optimal_cost > 0 else 0,
-            avg_quality=avg_quality,
-            quality_vs_all_large=avg_quality / all_large_quality,
-            avg_routing_latency_ms=sum(
-                r.decision.latency_ms for r in self.router.history[-total:]
-            ) / total if total > 0 else 0,
-            avg_total_latency_ms=0,  # 需要实际测量
-            router_cost_per_request=sum(
-                r.decision.router_cost for r in self.router.history[-total:]
-            ) / total if total > 0 else 0
-        )
+            correct/n, over/n, under/n, cost,
+            cost/baseline if baseline else None, cost/optimal if optimal else None,
+            quality/n, quality/n/MODELS[large].quality_score, latency/n,
+            sum(c["total_ms"] for c in self.test_cases)/n
+            if all("total_ms" in c for c in self.test_cases) else None, overhead/n)
+
+
+class FixedRouter:
+    def __init__(self, recorded="gpt-4.1-mini"):
+        self.recorded = recorded
+
+    def route(self, query):
+        return self.recorded
+
+
+case = dict(query="Opening hours?", optimal_model="gpt-4.1-mini",
+            input_tokens=400, output_tokens=100)
+print(RouterEvaluator(FixedRouter(), [case]).evaluate())
+replay = FixedRouter((None, "gpt-4.1"))
+row = dict(case, prior_cost=0.00032, decision_ms=12, total_ms=350)
+print(RouterEvaluator(replay, [row]).evaluate())
 ```
 
 ### 评估指标解读
@@ -710,7 +708,7 @@ class RouterEvaluator:
 
 ## 实战案例：客服系统的路由成本建模
 
-> ⚠️ **诚实说明**：旧版的同一小节用已移除的 `SmartRouter` 跑了一次"模拟路由"，并给出了一张看起来像真实跑出来的成本对比表（月成本 $2,880 / $780 等）。那些数字其实是**示意性假设**，并非真实系统测量值。下面改用本节保留的 `CostQualityAnalyzer` 做成本建模，数字同样是**基于给定费率和任务分布的推算**，请把它当作"如何建模"的示范，而非某产品的实测。
+> 用 `CostQualityAnalyzer` 估算下月开支。费率、质量分和流量占比是本例的输入假设。先看哪一类请求消耗的输出词元最多，再算换模型能省多少钱。
 
 ### 场景与任务分布（假设）
 
@@ -750,7 +748,7 @@ strategies = {
 }
 for name, ratio in strategies.items():
     rep = analyzer.analyze_routing(tasks, ratio)
-    print(f"{name}: 月成本 ${rep['monthly_cost']:.0f}, 加权质量 {rep['weighted_quality']:.2f}")
+    print(f"{name}: 月成本 ${rep['monthly_cost']:.3f}, 加权质量 {rep['weighted_quality']:.3f}")
 
 # 路由策略：简单任务走 nano/mini，复杂任务走 4.1（示意比例）
 routed = analyzer.analyze_routing(tasks, {
@@ -758,14 +756,14 @@ routed = analyzer.analyze_routing(tasks, {
     "gpt-4.1-mini": 0.35,
     "gpt-4.1": 0.25,
 })
-print(f"路由策略: 月成本 ${routed['monthly_cost']:.0f}, 加权质量 {routed['weighted_quality']:.2f}")
+print(f"路由策略: 月成本 ${routed['monthly_cost']:.3f}, 加权质量 {routed['weighted_quality']:.3f}")
 ```
 
-> 注意：上面的 `analyze_routing` 会把每个任务按比例拆分到不同模型并加权质量——它衡量的是"在给定路由比例下的总成本与加权质量"，**不是**真实路由器的在线决策。要得到真实路由效果，需要把第 20 章的路由器接到线上、记录 `RoutingRecord`（见下节评估指标），再用真实流量回算。
+
 
 ### 建模结论（示意）
 
-在"简单任务占多数"的假设下，路由策略相比"全部用大模型"通常能省 60–80% 成本，代价是加权质量从 ~0.95 降到 ~0.85–0.90。是否划算取决于你的质量容忍度——这正是下一节的评估指标要回答的问题。
+客服这组数据每天输入 361 万、输出 210 万。全大模型每月 720.60 美元，按 40%、35%、25% 混合后为 245.004 美元，质量分为 0.823。按比例加权只给出预算预估，还需要逐题记录才能评估路由是否选对。
 
 
 ---
@@ -835,7 +833,7 @@ prediction   = 'get_weather(unit="celsius", city="Beijing")'
 
 </details>
 
-**练习 3（动手）**：某客服系统每天 10000 次请求，其中 70% 是简单任务、30% 是复杂任务。你打算用"级联路由"：先用便宜的小模型试，小模型对简单任务有 90% 的把握能直接答好（不用升级），但复杂任务一定要升级到大模型。假设小模型每次 $0.001、大模型每次 $0.01。请写一个函数，估算级联路由相比"全部用大模型"能省多少钱，并说说级联路由在什么情况下反而不划算。
+**练习 3（动手）**：某客服系统每天 10000 次请求，其中 70% 是简单任务、30% 是复杂任务。你打算用"级联路由"：先用便宜的小模型试，小模型对简单任务有 90% 的把握能直接答好（不用升级），但复杂任务一定要升级到大模型。假设小模型每次 USD 0.001、大模型每次 USD 0.01。请写一个函数，估算级联路由相比"全部用大模型"能省多少钱，并说说级联路由在什么情况下反而不划算。
 
 <details>
 <summary>参考答案</summary>
@@ -874,7 +872,7 @@ def estimate_cascade_cost(
         "cascade_daily": cascade_cost,
         "all_large_daily": all_large_cost,
         "saved_daily": all_large_cost - cascade_cost,
-        "saved_ratio": 1 - cascade_cost / all_large_cost,
+        "saved_ratio": 1 - cascade_cost / all_large_cost if all_large_cost else None,
     }
 
 
@@ -891,13 +889,13 @@ print(f"每天省: ${r['saved_daily']:.2f}（{r['saved_ratio']:.0%}）")
 ```
 
 算一下：
-- 简单任务 7000 次：小模型 7000×$0.001 = $7；其中 10%(700 次)升级，大模型 700×$0.01 = $7
-- 复杂任务 3000 次：小模型白跑 3000×$0.001 = $3；大模型 3000×$0.01 = $30
-- 级联总计 = 7+7+3+30 = **$47/天**
-- 全部大模型 = 10000×$0.01 = **$100/天**
-- 每天省 $53，约 **53%**
+- 简单任务 7000 次：小模型 7000×USD 0.001 = USD 7；其中 10%(700 次)升级，大模型 700×USD 0.01 = USD 7
+- 复杂任务 3000 次：小模型白跑 3000×USD 0.001 = USD 3；大模型 3000×USD 0.01 = USD 30
+- 级联总计 = 7+7+3+30 = **USD 47/天**
+- 全部大模型 = 10000×USD 0.01 = **USD 100/天**
+- 每天省 USD 53，约 **53%**
 
-**什么情况下级联反而不划算**：如果复杂任务占比很高（简单任务很少），那么大量请求都会"先用小模型白跑一次再升级"，这一次小模型调用纯属浪费，叠加起来可能比直接用大模型还贵。所以正如本章所说——**级联路由最适合"简单任务占多数"的场景**；当复杂任务占主导时，不如直接路由到大模型，或改用一次性判断复杂度的 LLM 路由。
+设简单任务占比为 s。每条期望成本是 0.001 + 0.01 × (1 − 0.9s) = 0.011 − 0.009s。和 0.01 打平时 s = 1/9。超过这一比例才省钱。即使简单任务只有 20%，每天仍可省 8 美元。
 
 </details>
 

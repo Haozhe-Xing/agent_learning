@@ -1,6 +1,8 @@
 # 15.4 核心：Self-Evolving Skills 闭环
 
-> ☤ *"Hermes 最锋利的一刀：让 Agent 自己写技能、自己迭代技能。"*
+[Hermes 技能文档](https://hermesagent.com/docs/user-guide/features/skills)中 `skills.write_approval` 默认为 `false`。启用后，`skill_manage` 的写操作才会暂存待审。它不拦截直接文件写入。下文用自建加载器、`status: draft`、伪命令和成功率规则演示可选的人工复核流程。
+
+假设你每天都要整理收件箱。第一次，你教助手把邮件分成工作、个人和账单三类。第七天，它把营销邮件也放进了工作类。怎样让它提出改进，又不让一条错误规则立即影响明天的邮件？
 
 ---
 
@@ -215,7 +217,7 @@ def extract_skill(trajectory: dict, llm) -> dict:
 import json
 from pathlib import Path
 
-SKILLS_DIR = Path.home() / ".hermes" / "skills"
+SKILLS_DIR = Path("practice_skills")
 
 def save_draft(skill: dict) -> Path:
     """把提炼出的技能存为草稿（status: draft），不激活"""
@@ -231,7 +233,7 @@ def save_draft(skill: dict) -> Path:
         "tools": skill["tools"],
         "permissions": skill["permissions"],
         "version": "0.1.0",
-        "status": "draft",        # ⚠️ 关键：草稿状态，Agent 默认不能调用
+        "status": "draft",        # ⚠️ 关键：草稿状态，示例加载器默认不能调用
     }
 
     md = "---\n" + "\n".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in frontmatter.items()) + "\n---\n\n"
@@ -247,18 +249,21 @@ def save_draft(skill: dict) -> Path:
     return skill_dir
 ```
 
-**`status: draft` 是整个安全模型的核心**。它意味着：新技能落盘后，Agent **默认看不到它**——它躺在技能目录里，但不会被加载进 Agent 的可用工具列表。只有当用户（或审计流程）把它从 `draft` 改成 `active`，它才真正"上线"。
-
-> 📌 这对应了 14.6 节 OpenClaw 的"权限"思路，但更进一步：OpenClaw 的技能是**人写的、默认信任**；Hermes 的技能是 **Agent 写的、默认不信任**——必须过一道"确认"才能激活。
+在练习里，加载器只读取 `active` 项。仅写入 `status: draft` 并不能让 Hermes 自动过滤技能。
 
 ---
 
-## 六、阶段 ④：使用中迭代（Self-improve offline）
+## 六、阶段 ④：记录结果，离线迭代
 
-技能激活后，每次被调用都会**记录结果**；空闲时 Hermes 离线分析这些记录，优化技能本身。这就是"技能在使用中越用越好"的来源。
+在练习里，技能每次运行都记录结果。离线任务读最近 20 次记录，判断技能是否值得修改。第 20 次恰好是第 10 次成功时，你会保留、改进，还是建议移除？
 
 ```python
-# hermes/self_evolving/offline_improve.py
+# offline_improve.py
+import json
+from pathlib import Path
+
+SKILLS_DIR = Path("practice_skills")
+
 def record_usage(skill_name: str, result: dict):
     """技能每次被调用后，记录一次使用结果"""
     # 追加到该技能的 usage 日志（jsonl，一行一条）
@@ -267,7 +272,7 @@ def record_usage(skill_name: str, result: dict):
         f.write(json.dumps(result, ensure_ascii=False) + "\n")
 
 
-def offline_improve(skill_name: str, llm):
+def offline_improve(skill_name: str):
     """空闲时（cron 触发）分析 usage 日志，离线优化技能"""
 
     # 1. 读该技能最近 N 次的使用记录
@@ -287,7 +292,7 @@ def offline_improve(skill_name: str, llm):
     # 4. 三种处置（对应"健康/需优化/濒死"）
     if success_rate > 0.9:
         return "keep"        # 健康：保留
-    elif success_rate > 0.5:
+    elif success_rate >= 0.5:
         return "improve"     # 需优化：触发 self-improve（让 LLM 看失败案例改 steps）
     else:
         return "prune"       # 濒死：提示用户决定去留
@@ -299,7 +304,9 @@ def offline_improve(skill_name: str, llm):
 
 ## 七、阶段 ⑤：淘汰/强化（Prune / Reinforce）
 
-每周 Review（见 15.6）根据 `offline_improve` 的结论决定技能去留：
+按最近 20 次调用计算，成功 9、10、18、19 次分别进入 `prune`、`improve`、`improve`、`keep`。淘汰建议交给人确认。
+
+练习中的每周复核根据 `offline_improve` 的结论决定技能去留。下面的伪命令由练习系统解释。
 
 | 结论 | 动作 | 对应命令 |
 |------|------|---------|
@@ -311,7 +318,7 @@ def offline_improve(skill_name: str, llm):
 
 ## 八、一个完整的 trace：从任务到技能
 
-把五个阶段串起来，看一次**完整**的自进化过程（这是理解 Hermes 的关键）：
+下面演练自建加载器的五个阶段。假设你批准了第一版技能，之后每次修改仍需重新审核。
 
 ```
 [第 1 天]
@@ -334,13 +341,10 @@ Agent: 调技能，但把营销邮件误归为"工作"类
 
 [第 8 天（空闲时）]
 阶段④ 迭代: offline_improve 发现最近 20 次有 2 次分类错误 → 成功率 90%
-阶段⑤ 强化: 触发 self-improve，LLM 看失败案例，把 steps 里的"分类"细化为"工作/个人/营销/账单"
+阶段⑤ 改进: LLM 阅读失败案例，提议把分类改成“工作/个人/营销/账单”，新草稿等待审核
 ```
 
-**第 1 天 vs 第 8 天的本质区别**：
-
-- **普通 Agent**（人工技能库）：第 8 天整理邮件和第 1 天一样，靠人写的固定规则，营销邮件照样分错——除非人手动改技能。
-- **Hermes**：第 8 天的技能已经是"看过自己 20 次使用记录、修正过分类规则"的版本。**它从自己的失败中学习了，而没有人介入。**
+第 8 天先拿几封已知类别的邮件试跑新规则。确认能识别营销邮件且不影响账单分类，再批准新版本。
 
 ---
 
@@ -354,22 +358,20 @@ Agent: 调技能，但把营销邮件误归为"工作"类
 | 个性化 | 通用 | 专属该用户 |
 | 审查 | 简单（人写人审） | 复杂（草稿 + 审计 + 版本回滚） |
 
-**一句话总结差异**：OpenClaw 的 Skills 是"**给人用的扩展接口**"；Hermes 的 Self-Evolving Skills 是"**让 Agent 学会的肌肉记忆**"。前者解决"怎么扩展能力"，后者解决"怎么让能力随使用进化"。
-
 ---
 
-## 十、安全边界（为什么不是"失控"）
+## 十、练习中的安全边界
 
-自进化听起来危险——"Agent 自己写技能，会不会越写越危险？" Hermes 用 4 道闸防失控：
+下面四项由练习系统实现。表中的命令是伪命令，用来演示审核顺序。
 
 | 闸门 | 机制 | 挡住什么风险 |
 |------|------|-------------|
-| 1. 草稿机制 | 新技能 `status: draft`，Agent 默认不可用 | 挡住"坏技能一生成就上线" |
+| 1. 草稿机制 | 新技能 `status: draft`，示例加载器默认不可用 | 挡住"坏技能一生成就上线" |
 | 2. 权限审计 | 提炼的 `tools`/`permissions` 字段强制过权限系统 | 挡住"技能申请了不该有的权限" |
 | 3. 版本回滚 | 技能每次迭代保留版本，可回退 | 挡住"迭代改坏了技能" |
 | 4. 用户否决 | `hermes skills disable` 随时关掉 | 兜底：用户有最终否决权 |
 
-```bash
+```text
 $ hermes skills list
   summarize-inbox    active    v3   (自进化，最近迭代 2h 前)
   daily-report       draft     v1   (待确认)
@@ -379,7 +381,7 @@ $ hermes skills approve summarize-inbox      # 确认草稿 → 激活
 $ hermes skills rollback summarize-inbox v2  # 回退到 v2
 ```
 
-**核心设计哲学**：自进化的**速度**可以快（自动提炼、自动迭代），但**上线**必须慢（草稿、审计、确认）。**"进化快、上线慢"是让自进化安全可控的唯一解**——反过来"进化慢、上线快"（人写技能直接上）反而更容易出问题，因为人写技能时可能没意识到某个边界。
+例如，新规则只应修改分类标签。如果新草稿额外申请发送邮件的权限，审核人应拒绝这项变更，保留原版本。
 
 ---
 
@@ -390,7 +392,7 @@ $ hermes skills rollback summarize-inbox v2  # 回退到 v2
 | 闭环五阶段 | 评估 → 提炼 → 落盘 → 使用中迭代 → 淘汰/强化 |
 | 评估信号 | 步数 ≥ 5 / 重复 ≥ 2 / 显式反馈 / 成功 |
 | 提炼 | LLM 把轨迹翻译成 SKILL.md，description 必须含触发词 |
-| 落盘 | `status: draft`，Agent 默认不可见，激活需人工确认 |
+| 落盘 | `status: draft`，示例加载器默认不可见，激活需人工确认 |
 | 迭代 | 离线分析 usage.jsonl，成功/失败分治 |
 | 安全闸 | 草稿 + 权限审计 + 版本回滚 + 用户否决 |
 | 哲学 | 进化快、上线慢 |

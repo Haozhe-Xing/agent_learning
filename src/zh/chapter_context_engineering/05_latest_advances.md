@@ -379,7 +379,7 @@ client = Anthropic()
 
 # 第一次调用：缓存 system prompt（缓存写入有 25% 额外费用）
 response = client.messages.create(
-    model="claude-sonnet-4.6",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     system=[
         {
@@ -391,15 +391,15 @@ response = client.messages.create(
     messages=[{"role": "user", "content": "你好"}]
 )
 
-# 后续调用：命中缓存，输入价格降低 90%！
-# 同一个 cache_control 块内容不变 → 自动命中缓存
+
+
 response = client.messages.create(
-    model="claude-sonnet-4.6",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     system=[
         {
             "type": "text",
-            "text": long_system_prompt,      # 内容未变 → 命中缓存
+            "text": long_system_prompt,
             "cache_control": {"type": "ephemeral"}
         }
     ],
@@ -430,15 +430,15 @@ response = model.generate_content("这个 API 的限流策略是什么？")
 # 缓存部分的 token 费用大幅降低
 ```
 
-### 缓存的经济账（2026 年 3 月数据）
+### 缓存的经济账（费率示例）
 
 | 提供商 | 缓存写入成本 | 缓存命中成本 | 节省比例 | 缓存有效期 |
 |--------|------------|------------|---------|-----------|
 | Anthropic | 正常价格 ×1.25 | 正常价格 ×0.1 | 命中后省 **90%** | 5 分钟（ephemeral） |
-| Google | 正常价格 ×1.0 | 正常价格 ×0.25 | 命中后省 **75%** | 可自定义（1min~1h） |
-| OpenAI | 正常价格 ×1.0 | 正常价格 ×0.5 | 命中后省 **50%** | 自动管理 |
+| Gemini | 按模型计价 | 按模型计价 | 需另算存储费用 | 取决于配置 |
+| GPT-4.1 | ×1 | ×0.25 | 75% | 自动管理，见 20.4 |
 
-> 💡 **对 Agent 的影响**：对于长系统提示词 + 多轮对话的 Agent，Prompt Caching 可以将总成本降低 **40%~70%**。这是一个纯赚不亏的优化——尤其在 Claude 4.8 的 1M+ token 窗口下，缓存大量参考文档的经济效益更加显著。
+[Sonnet 4.6 缓存规则](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)要求可缓存前缀至少 1024 个词元。`max_tokens` 限制输出，无法使短前缀达标。前缀相同且缓存仍有效才可能复用。查看 `response.usage.cache_read_input_tokens`，读到 0 就不能按命中价计费。以 2000 个前缀词元为例，普通输入 0.006 美元，5 分钟写入 0.0075 美元，命中读取 0.0006 美元。若写入后再也没有复用，反而多付 0.0015 美元。输出另计。
 
 ## KV-Cache 优化：模型层面的上下文提速
 
@@ -559,7 +559,7 @@ class RocketKV:
 | SCOPE | 解码阶段优化 | 3~5x | 低 | ACL 2025 |
 | StreamingLLM | 注意力汇聚 + 滑动窗口 | 动态 | 中等 | 2024+ |
 
-> 💡 **对 Agent 的影响**：这些底层优化让模型厂商能以更低成本提供更长上下文。作为 Agent 开发者，你不需要自己实现这些技术，但理解它们有助于做出更好的模型选型和架构决策——例如，使用 DeepSeek 系列模型时，MLA 带来的低显存开销使得在消费级 GPU 上也能运行长上下文推理。
+[Sonnet 4.6 缓存规则](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)要求可缓存前缀至少 1024 个词元。`max_tokens` 限制输出，无法使短前缀达标。前缀相同且缓存仍有效才可能复用。查看 `response.usage.cache_read_input_tokens`，读到 0 就不能按命中价计费。以 2000 个前缀词元为例，普通输入 0.006 美元，5 分钟写入 0.0075 美元，命中读取 0.0006 美元。若写入后再也没有复用，反而多付 0.0015 美元。输出另计。
 
 ## 生产级上下文管理模式
 

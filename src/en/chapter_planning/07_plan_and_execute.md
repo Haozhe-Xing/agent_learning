@@ -122,7 +122,7 @@ Results:
         ).choices[0].message.content
 ```
 
-> 📦 **See the repository for the complete code** `examples/chapter05/plan_and_execute.py`, which includes the full `_replan` implementation, debug logging, and error recovery.
+Run offline with `python3 examples/chapter05/plan_and_execute.py` Watch a lookup fail and a fact card replace it while the division step stays in the plan.
 
 ### Three Key Design Decisions in Plan-and-Execute
 
@@ -263,7 +263,7 @@ Answer with simple/medium/hard only."""}],
         ...
 ```
 
-> 📦 **See the repository for the complete code** `examples/chapter05/adaptive_reasoning.py`, which includes the "compare + select" logic for multi-path search.
+Run offline with `python3 examples/chapter05/adaptive_reasoning.py` Check candidate products by quotient and remainder. Why does the rounded answer fail?
 
 ---
 
@@ -304,13 +304,13 @@ class MCTSReasoningAgent:
                     node = random.choice(node.children)
             reward = self._simulate(node, problem)   # Simulation
             self._backpropagate(node, reward)  # Backpropagation
-        return self._extract_best_path(root)  # Most-visited path = optimal solution
+        return self._extract_best_path(root)  # Prefer the most visited path
 
     # _select/_expand/_simulate/_backpropagate — four ~15-line methods following the standard MCTS flow
     # See the repository for the complete code
 ```
 
-> 📦 **See the repository for the complete code** `examples/chapter05/mcts_agent.py`.
+Run offline with `python3 examples/chapter05/mcts_agent.py` Add 1 or 2 per move to make 5 in three moves. Choosing by visit count is a heuristic with no optimality guarantee.
 
 ---
 

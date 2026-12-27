@@ -1,166 +1,229 @@
 # 6.7 Advanced RAG: GraphRAG and Agentic RAG Engineering in Practice
 
-> **Section Goal**: Go beyond the naive "retrieve → generate" pipeline and master two production-grade RAG architectures of 2025 — knowledge graph-augmented retrieval (GraphRAG) and agent-driven intelligent retrieval (Agentic RAG) — and apply them in real-world projects.
+A student has two notices. A lists regular Saturday hours at Main. B gives exam-week hours for East. She needs the exam-week schedule at Main. Her first search failed. What can she change?
 
----
+- **Organize the documents differently.** Store relationships between branches, notices and effective dates. GraphRAG can follow these links back to the source.
+- **Change the next search.** When the first result lacks the right date or branch, use that clue to revise the query. A controller can decide what to do next. This is one form of agentic RAG.
 
-## Why Do We Need Advanced RAG?
+You can combine the two. Try a three-notice example before deciding whether the whole library needs a graph.
 
-The core problem with Naive RAG can be summarized in one sentence: **it treats every question as if it's a local question**.
+## 1. How GraphRAG represents relationships
 
-> **Naive RAG's implicit assumption**: "Whatever the user wants to know must be in a few adjacent text chunks"
->
-> **Real-world counterexamples**:
-> - Q1: "Where do all departments' work intersect in this report?" → requires a global perspective
-> - Q2: "What indirect partnerships exist between Company A and Company B?" → requires relational reasoning
-> - Q3: "Why is the final conclusion X? Walk through the derivation step by step" → requires multi-hop retrieval
+### Three edges from one notice
 
-Two advanced architectures target these two types of problems respectively:
+Use [notice C from section 6.5](./05_practice_qa_agent.md) as a node. Give it three directed edges.
 
-| Problem Type | Suitable Architecture | Core Idea |
-|---|---|---|
-| Global relations / cross-document reasoning | **GraphRAG** | Represent knowledge as a graph, retrieve via graph structure |
-| Multi-hop / adaptive / uncertain problems | **Agentic RAG** | Agent dynamically decides retrieval strategy |
+```text
+C ── applies to ──→ Main
+C ── valid on ────→ 2026-05-16
+C ── closes at ───→ 21:00
+```
 
----
+Find the notices that point to Main, check the effective date on the same notice, then read its closing time. Attaching “20:00” directly to a generic “library” node would lose the branch and date. Keep the notice ID and a reference to the original text for each edge. A table lookup is sufficient for these three fixed fields.
 
-## Part 1: GraphRAG in Practice
+- **Local search.** Who issued the exam notice for Main? Start at Main and follow links to the issuing organization, then check the text. The example graph has no such edge, so you need another source.
+- **Global search.** What services changed during exams across all branches? Group related nodes, examine summaries of the groups and combine supported themes. Use deduplicated records for exact counts.
 
-### 1.1 Core Idea: From Text Chunks to Knowledge Graphs
+### Optional experiment · Compare two Microsoft GraphRAG queries
 
-GraphRAG's key insight: **text chunks preserve knowledge but lose relationships**.
+Following the [GraphRAG getting started guide](https://microsoft.github.io/graphrag/get_started/), install `graphrag` and run `graphrag init` in a new empty directory. Put permitted practice text files in `input/`, each labeled with its notice ID. Use the generated `settings.yaml` and your local environment to configure models and credentials. Keep keys outside the repository. Compare the flags below with `graphrag query --help` for your installed version. Indexing and querying may both incur model charges.
 
-> **Traditional vectorization**: "Apple acquired Shazam" → [0.23, -0.11, 0.87, ...]; "Shazam was bought by Google's competitor" → [0.21, -0.09, 0.85, ...] (the two vectors are close, but you don't know the inference chain that Apple = Google's competitor)
->
-> **GraphRAG's graph representation**: Nodes: Apple, Shazam, Google; Edges: Apple --[acquired]--> Shazam; Apple --[competitor]--> Google (relationships stored explicitly, supporting graph traversal-based inference)
-
-### 1.2 Two Retrieval Modes
-
-GraphRAG offers two retrieval modes: Local and Global:
-
-- **Local Search**: Suitable for specific questions ("What is Zhang San responsible for in the project?") → find the "Zhang San" node → traverse neighboring relationships → assemble relevant text
-- **Global Search**: Suitable for holistic questions ("Who is the most central collaborative node in the entire project?") → Map-Reduce across all community summaries → comprehensive analysis
-
-### 1.3 Quick Setup with Microsoft GraphRAG Library
+Run `graphrag index`, then compare the two questions. Three notices make hand calculations easy but may be too few for useful communities. Record extracted entities, missing edges, calls and elapsed time. Measure again on a different corpus.
 
 ```bash
-# Install + Initialize
-pip install graphrag
-mkdir my_graphrag_project && cd my_graphrag_project
-python -m graphrag init --root .
-# Place .txt documents in input/, configure settings.yaml, then build the index
-python -m graphrag index --root .   # 10-30 minutes (depending on document volume)
+graphrag query "Which changes appear across the notices?" --method global
+graphrag query "Which branch does notice C cover?" --method local
 ```
 
-Key `settings.yaml` configuration (simplified version):
+### Optional experiment · Incremental insertion with LightRAG
 
-```yaml
-llm:
-  api_key: ${GRAPHRAG_API_KEY}
-  model: gpt-4.1-mini         # Use mini during indexing to save cost
-embeddings:
-  llm:
-    api_key: ${GRAPHRAG_API_KEY}
-    model: text-embedding-3-small
-chunks:
-  size: 1200
-  overlap: 100
-```
+For frequently changing documents, compare the time spent on incremental insertion with the cost of rebuilding. Install `lightrag-hku`. Use the [project example](https://github.com/HKUDS/LightRAG/blob/main/examples/lightrag_openai_demo.py) to select a model function `llm` and embedding function `embed` for your installed version. Supply an existing practice directory as `work_dir`. The async function below returns generated results for four modes. It requires real adapters and is separate from our offline exercise.
 
 ```python
-# Query: Local mode vs Global mode
-import asyncio
-from graphrag.query.cli import run_local_search, run_global_search
-
-async def query_graphrag(question: str, mode: str = "local"):
-    if mode == "local":
-        return await run_local_search(root_dir=".", query=question)
-    return await run_global_search(root_dir=".", query=question)
-
-# Local question → local
-asyncio.run(query_graphrag("When was GPT-4's Vision feature released?", "local"))
-# Global question → global
-asyncio.run(query_graphrag("What are the recurring core themes across these documents?", "global"))
-```
-
-> 💡 **Cost Estimate**: 1000 short documents (~500K tokens), `gpt-4.1-mini` ~$0.4-1, `text-embedding-3-small` ~$0.02.
-
-### 1.4 LightRAG: A Lower-Cost Alternative
-
-If GraphRAG's indexing cost is prohibitive, LightRAG is a more practical choice:
-
-```bash
-pip install lightrag-hku
-```
-
-```python
-import asyncio
 from lightrag import LightRAG, QueryParam
-from lightrag.llm.openai import gpt_4o_mini_complete, openai_embedding
 
-async def build_and_query(documents: list[str], question: str):
-    rag = LightRAG(
-        working_dir="./lightrag_data",
-        llm_model_func=gpt_4o_mini_complete,
-        embedding_func=openai_embedding,
-    )
-    for doc in documents:
-        await rag.ainsert(doc)
-    # Four query modes: naive (baseline comparison) / local (entity neighbors) / global (high-level concepts) / hybrid (recommended)
-    return await rag.aquery(question, param=QueryParam(mode="hybrid"))
+
+async def compare(documents, question, llm, embed, work_dir):
+    rag = LightRAG(working_dir=work_dir, llm_model_func=llm, embedding_func=embed)
+    await rag.initialize_storages()
+    try:
+        for text in documents:
+            await rag.ainsert(text)
+        answers = {}
+        for mode in ("naive", "local", "global", "hybrid"):
+            answers[mode] = await rag.aquery(question, param=QueryParam(mode=mode))
+        return answers
+    finally:
+        await rag.finalize_storages()
 ```
 
-**LightRAG's core advantage**: Incremental updates — new documents don't require rebuilding the entire graph; just `await rag.ainsert(new_doc)`.
+Keep the questions fixed across `naive`, `local`, `global` and `hybrid`. Annotate each answer with supporting evidence. Then add a correction and see whether the earlier time still appears as current. Insertion alone cannot resolve conflicting announcements.
 
-### 1.5 GraphRAG vs Traditional RAG: When to Choose Which?
+## 2. When should an agent search again?
+
+![Narrow the search when evidence is missing. Answer only with supporting notices.](../svg/chapter_rag_07_agentic_rag.svg)
+
+First decide whether a lookup is needed. Given two times, a program can compute their difference directly. Finding the hours on a particular date requires a lookup. Here are four steps for that task.
+
+| Step | Library example |
+| --- | --- |
+| Form a query | Start with exam Saturday, add Main, then check the bulletin |
+| Retrieve | Keep one record per notice ID and retain other notices across attempts |
+| Assess | Match both branch and date. If times conflict, ask for a correction |
+| Respond | Cite the single supported time. After three misses, report missing evidence |
+
+### Run the complete example
+
+Run `python3 examples/chapter06/agentic_rag.py`. This standard-library exercise uses prearranged search results. Read `demo_search` first. Will A and B stop the search after the first attempt? Here each notice ID refers to a fixed document.
 
 ```python
-def choose_rag_strategy(use_case: dict) -> str:
-    """Select RAG strategy based on use case."""
-    if not use_case.get("global_questions") and use_case.get("kb_size_docs", 100) < 500:
-        return "naive_rag"          # Sufficient; don't over-engineer
-    if use_case.get("global_questions"):
-        if use_case.get("budget_sensitive") or use_case.get("frequent_updates"):
-            return "lightrag"       # Graph-enhanced + low cost + incremental updates
-        return "graphrag"           # Microsoft official, highest quality
-    return "hybrid"
+"""Run from this directory with python3 agentic_rag.py. No network or model."""
+from typing import TypedDict
+
+
+class State(TypedDict):
+    site: str
+    day: str
+    attempts: int
+    seen: dict
+    status: str
+    final_answer: str
+    sources: list
+
+
+def initial(site="main", day="exam-sat"):
+    return State(site=site, day=day, attempts=0, seen={}, status="missing",
+                 final_answer="", sources=[])
+
+
+def retrieve(state, search):
+    site, day = state["site"], state["day"]
+    queries = [f"library {day}", f"{site} {day}", f"bulletin {site} {day}"]
+    attempt = state["attempts"]
+    seen = state["seen"].copy()
+    for source, branch, period, hour in search(queries[attempt]):
+        seen[source] = (branch, period, hour)
+    return {**state, "attempts": attempt + 1, "seen": seen}
+
+
+def assess(state):
+    facts = {key: hour for key, (where, when, hour) in state["seen"].items()
+             if (where, when) == (state["site"], state["day"])}
+    if not facts:
+        status = "missing"
+    elif len(set(facts.values())) > 1:
+        status = "conflict"
+    else:
+        status = "supported"
+    return {**state, "status": status, "sources": sorted(facts)}
+
+
+def route(state):
+    if state["status"] == "missing" and state["attempts"] < 3:
+        return "retrieve"
+    return "finish"
+
+
+def finish(state):
+    if state["status"] == "supported":
+        hour = state["seen"][state["sources"][0]][2]
+        refs = " ".join(f"[{key}]" for key in state["sources"])
+        answer = f"{hour:02d}:00 {refs}"
+    elif state["status"] == "conflict":
+        answer = "Conflicting notices. Check for a correction."
+    else:
+        answer = "No matching notice found."
+    return {**state, "final_answer": answer}
+
+
+def answer(search, site="main", day="exam-sat"):
+    state = initial(site, day)
+    while route(state) == "retrieve":
+        state = assess(retrieve(state, search))
+    return finish(state)
+
+
+def demo_search(query):
+    rows = {
+        "library exam-sat": [("A", "main", "regular-sat", 18),
+                             ("B", "east", "exam-sat", 20)],
+        "main exam-sat": [("C", "main", "exam-sat", 21)],
+    }
+    return rows.get(query, [])
+
+
+if __name__ == "__main__":
+    for day in ("exam-sat", "sun"):
+        result = answer(demo_search, day=day)
+        print(day, result["attempts"], result["final_answer"])
 ```
 
-| Scenario | Recommendation |
-|---|---|
-| FAQ Q&A (< 200 documents) | naive_rag |
-| Enterprise knowledge base (> 5000 docs, occasional global questions) | lightrag (cost-sensitive) |
-| Academic paper analysis (static corpus, requires relational reasoning) | graphrag |
-| News monitoring system (daily updates) | lightrag (incremental updates) |
+The first question concerns exam Saturday, the second Sunday. Check the attempt counts in the output.
 
----
+```text
+exam-sat 2 21:00 [C]
+sun 3 No matching notice found.
+```
 
-## Part 2: Agentic RAG in Practice
+Every call to `retrieve` increments `attempts`, even if it returns no records. One initial lookup plus two retries gives three attempts. Add `("D", "main", "exam-sat", 18)` to the same result list as C. The second attempt now ends with `status` set to `conflict`. The `sources` list retains C and D, and the program declines to choose the later hour. Its verdict covers only the notices it has seen. An unseen correction may exist.
 
-### 2.1 Core Idea: Let the Agent Control Retrieval Decisions
+### Run the same steps through LangGraph
 
-Naive RAG is a fixed pipeline: question in, answer out. Agentic RAG is a thinking detective — the Agent decides "whether to retrieve, what to search with, whether the results are sufficient, and if not, switch strategy".
-
-![Naive RAG vs Agentic RAG](../svg/chapter_rag_07_agentic_rag.svg)
-
-### 2.2 Four Core Components
+Install a version of `langgraph` compatible with your Python version. Put this optional script beside `agentic_rag.py`. The [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) connects the same functions as nodes. A conditional edge after `assess` chooses the next step. Success and abstention both go through `finish` to produce `final_answer`. See [chapter 13](../chapter_langgraph/README.md).
 
 ```python
+from langgraph.graph import START, END, StateGraph
+from agentic_rag import State, initial, retrieve, assess, route, finish, demo_search
+
+
+def build_graph(search):
+    graph = StateGraph(State)
+    graph.add_node("retrieve", lambda state: retrieve(state, search))
+    graph.add_node("assess", assess)
+    graph.add_node("finish", finish)
+    graph.add_edge(START, "retrieve")
+    graph.add_edge("retrieve", "assess")
+    graph.add_conditional_edges("assess", route, {
+        "retrieve": "retrieve", "finish": "finish",
+    })
+    graph.add_edge("finish", END)
+    return graph.compile()
+
+
+app = build_graph(demo_search)
+assert app.invoke(initial())["final_answer"] == "21:00 [C]"
+assert app.invoke(initial(day="sun"))["attempts"] == 3
+```
+
+### When to involve a model
+
+For broader questions, a model can help decide whether to look something up, rewrite a query, assess evidence and write a cited answer. The four functions below are separate interface examples. They are independent of the simulated search. Follow [the client setup from 6.5](./05_practice_qa_agent.md) and choose a model supporting JSON object output. Live requests send the supplied text and may incur charges.
+
+<details>
+<summary>Show four model calls</summary>
+
+```python
+import json
+import os
+from openai import OpenAI
+
+client = OpenAI()
+model = os.environ["QA_CHAT_MODEL"]
+
 # ── Component 1: Retrieval Decider ───────────────────────────────────────────
 def should_retrieve(question: str, history: list[dict]) -> bool:
     """Determine whether the current question requires retrieval."""
     prompt = f"""Determine whether the following question requires consulting external documents.
-[Not needed] Simple calculations, general knowledge, questions already answered in conversation history
+[Not needed] Simple calculations, general knowledge, all required inputs supplied explicitly
 [Needed] Involves specific domains / internal company information / time-sensitive data, requires precise data or citations
 Conversation history: {json.dumps(history[-3:], ensure_ascii=False)}
 Question: {question}
 Reply only YES/NO."""
     resp = client.chat.completions.create(
-        model="gpt-4.1-mini",         # Small model is sufficient for judgment
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=5, temperature=0
+        model=model,
+        messages=[{"role": "user", "content": prompt}]
     )
-    return resp.choices[0].message.content.strip().upper() == "YES"
+    return (resp.choices[0].message.content or "").strip().upper() != "NO"
 
 
 # ── Component 2: Query Rewriter ───────────────────────────────────────────
@@ -171,11 +234,11 @@ Requirements: Remove colloquial language, cover different aspects, one per line,
 Background: {context}
 Question: {question}"""
     resp = client.chat.completions.create(
-        model="gpt-4.1-mini",
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=200, temperature=0.3
+        model=model,
+        messages=[{"role": "user", "content": prompt}]
     )
-    return [q.strip() for q in resp.choices[0].message.content.split("\n") if q.strip()]
+    variants = (resp.choices[0].message.content or "").splitlines()
+    return [q.strip() for q in variants if q.strip()][:3] or [question]
 
 
 # ── Component 3: Retrieval Quality Evaluator ───────────────────────────────────────
@@ -186,11 +249,14 @@ Question: {question}
 Documents: {chr(10).join(docs[:5])}
 Return JSON: {{"relevance": 0-10, "sufficiency": bool, "missing": "missing information"}}"""
     resp = client.chat.completions.create(
-        model="gpt-4.1-mini",
+        model=model,
         messages=[{"role": "user", "content": prompt}],
-        response_format={"type": "json_object"}, max_tokens=200
+        response_format={"type": "json_object"}
     )
-    return json.loads(resp.choices[0].message.content)
+    verdict = json.loads(resp.choices[0].message.content or "{}")
+    if not isinstance(verdict, dict) or type(verdict.get("sufficiency")) is not bool:
+        raise ValueError("Expected a boolean sufficiency field")
+    return verdict
 
 
 # ── Component 4: Answer Generator with Citations ───────────────────────────────────
@@ -205,187 +271,51 @@ Requirements: Use [number] for citations; clearly state when documents are insuf
 {docs_text}
 Question: {question}"""
     resp = client.chat.completions.create(
-        model="gpt-4.1", messages=[{"role": "user", "content": prompt}], max_tokens=1000
+        model=model, messages=[{"role": "user", "content": prompt}]
     )
     return {
-        "answer": resp.choices[0].message.content,
-        "sources": [f"{d['source']} p.{d.get('page','?')}" for d in docs]
+        "final_answer": resp.choices[0].message.content,
+        "candidates": [f"{d['source']} p.{d.get('page','?')}" for d in docs]
     }
 ```
 
-> 📦 **Full code available in repository** `examples/chapter06/agentic_rag.py`, including streaming output, multi-source routing, and other extensions.
+</details>
 
-### 2.3 Orchestrating the Full Workflow with LangGraph
+Preserve the branch, dates and quantities before rewriting. Represent results as records with `source` and `content`. Show the same evidence to assessment and generation. The `candidates` list names the supplied passages. Check each numbered citation in the answer against that text. Enforce retrieval for time-sensitive facts. A model’s judgment alone cannot check dates, authorize access or enforce the attempt budget.
 
-```python
-from langgraph.graph import StateGraph, END
-from typing import TypedDict, Annotated
-import operator
+## 3. Choosing sources
 
-class AgenticRAGState(TypedDict):
-    question: str
-    chat_history: list[dict]
-    needs_retrieval: bool
-    rewritten_queries: list[str]
-    retrieved_docs: list[dict]
-    retrieval_quality: dict
-    retry_count: int
-    final_answer: str
-    sources: list[str]
+![Choose sources for facts, relationships, broad themes or live information. Check evidence before answering.](../svg/chapter_rag_07_hybrid_routing.svg)
 
+| Question | Where to start | What to verify |
+| --- | --- | --- |
+| Which date is on the notice? | Source text or a vector index | Does the text support this date? |
+| Who manages this branch? | Graph plus source records | Can we trace each edge to its source? |
+| What changed across branches? | Group summaries and original notices | Did we miss a small branch or count it twice? |
+| Is there a temporary closure now? | Authorized live bulletins | Check the branch, time zone and effective version |
 
-def build_agentic_rag_graph():
-    graph = StateGraph(AgenticRAGState)
+Decide which sources to query before combining evidence. A graph query may return only a generated answer string. Fetch the underlying records before calling the citation function. Passing a generated summary as original evidence breaks the citation trail.
 
-    # 6 nodes
-    graph.add_node("decide", lambda s: {**s, "needs_retrieval": should_retrieve(s["question"], s.get("chat_history", []))})
-    graph.add_node("rewrite", lambda s: {**s, "rewritten_queries": rewrite_query(s["question"])})
-    graph.add_node("retrieve", lambda s: {**s, "retrieved_docs": _do_retrieve(s)})  # Retrieve, merge, deduplicate
-    graph.add_node("assess", lambda s: {**s, "retrieval_quality": evaluate_retrieval(s["question"], [d["content"] for d in s["retrieved_docs"]])})
-    graph.add_node("generate", lambda s: {**s, **generate_with_citation(s["question"], s["retrieved_docs"])})
-    graph.add_node("direct", lambda s: {**s, "final_answer": _direct_answer(s), "sources": []})
-
-    # Conditional routing
-    graph.set_entry_point("decide")
-    graph.add_conditional_edges("decide",
-        lambda s: "rewrite" if s["needs_retrieval"] else "direct",
-        {"rewrite": "rewrite", "direct": "direct"})
-    graph.add_edge("rewrite", "retrieve")
-    graph.add_edge("retrieve", "assess")
-    graph.add_conditional_edges("assess",
-        # Quality sufficient or retried >= 2 times → generate; otherwise retry
-        lambda s: "generate" if s.get("retrieval_quality", {}).get("sufficiency") or s.get("retry_count", 0) >= 2 else "rewrite",
-        {"generate": "generate", "rewrite": "rewrite"})
-    graph.add_edge("generate", END)
-    graph.add_edge("direct", END)
-    return graph.compile()
-```
-
-**Key Design Points**:
-- **Retry limit must be set**: `retry_count >= 2` prevents certain questions from triggering infinite loops
-- **Quality evaluation must be strict**: The evaluation prompt should explicitly define what counts as "sufficient" (must include specific numbers/dates/proper nouns, etc.)
-- **Conditional routing vs fixed edges**: Core decision points (whether to retrieve, whether to retry) use conditional edges; everything else uses fixed edges
-
-### 2.4 Key Production Configuration
-
-| Configuration Item | Choice | Reason |
-|---|---|---|
-| Decision / Rewriting / Evaluation | `gpt-4.1-mini` | Structured tasks don't need the strongest model; saves cost |
-| Final generation | `gpt-4.1` | Answer quality is critical; use a large model |
-| Retry limit | `2` times | More than 2 means the question itself needs human intervention |
-| Query variant count | 2-3 | Diminishing marginal returns beyond 3 |
-| Retrieval top_k | 3-5 | More than 5 introduces noise |
-
-**Multi-Source Routing** (full implementation in repository):
-
-```python
-# Idea: Route to different data sources based on question type
-class MultiSourceRetriever:
-    def route(self, question: str) -> list[str]:
-        """Use LLM to determine which data sources to use: internal_docs / web_search / graph_rag / sql_database."""
-        ...
-    def search(self, question: str, queries: list[str]) -> list[dict]:
-        sources = self.route(question)
-        # Parallel calls to each data source + merge & deduplicate + re-rank
-        ...
-```
-
----
-
-## Part 3: Comparison and Selection of the Two Architectures
-
-### Core Differences
-
-| Dimension | GraphRAG / LightRAG | Agentic RAG |
-|---|---|---|
-| **Suitable problem types** | Relational reasoning, global summarization | Multi-hop Q&A, uncertain problems |
-| **Retrieval strategy** | Graph traversal + community summaries | Dynamic decision-making + multi-round retrieval |
-| **Indexing cost** | High (requires pre-built knowledge graph) | Low (reuses standard vector indices) |
-| **Latency** | Medium (graph traversal) | High (multiple LLM calls) |
-| **Interpretability** | Strong (transparent graph structure) | Medium (decision chain traceable) |
-| **Recommended scenarios** | Enterprise knowledge bases, document analysis | Customer service, research assistants, complex Q&A |
-
-### Combined Use: The Strongest Architecture
-
-In production environments, the two are often combined: first classify the question type, then route to the appropriate retrieval strategy.
-
-![Agentic RAG Intelligent Routing Decision](../svg/chapter_rag_07_hybrid_routing.svg)
-
-```python
-class HybridRAGSystem:
-    """Agentic RAG + GraphRAG combined: route by question type."""
-    async def query(self, question: str) -> dict:
-        q_type = self._classify(question)   # relational / global / factual
-        if q_type == "relational":
-            docs = await self.lightrag.aquery(question, QueryParam(mode="hybrid"))
-        elif q_type == "global":
-            docs = await self.lightrag.aquery(question, QueryParam(mode="global"))
-        else:   # factual
-            docs = self.vector_store.search(rewrite_query(question))
-        return generate_with_citation(question, docs)
-```
-
----
-
-## Common Errors and Debugging
-
-| Error | Symptom | Solution |
-|---|---|---|
-| **GraphRAG index without token estimation** | Hit API quota halfway through | Test with 10-20 documents first, confirm costs |
-| **Agentic RAG retrieval without limit** | Some questions retry infinitely | Set `retry_count >= 2` cutoff in `route_after_assessment` |
-| **Wrong LightRAG mode selection** | Poor quality, improves after switching to "hybrid" | Default to "hybrid"; only use "naive" during debugging |
-| **Retrieval evaluation too lenient** | All retrievals judged "sufficient" | Explicitly define "sufficient" criteria in the evaluation prompt |
-
----
-
-## Summary
-
-| Technology | Core Value | Production Ready |
-|---|---|---|
-| **GraphRAG** | Handles global relational problems, highest accuracy | ✅ Maintained by Microsoft |
-| **LightRAG** | Lightweight GraphRAG alternative, supports incremental updates | ✅ Production-usable at low cost |
-| **Agentic RAG** | Dynamic retrieval decisions, adapts to complex and varied problems | ✅ Requires LangGraph |
-| **All three combined** | Covers all RAG scenarios | ⚠️ High complexity; combine as needed |
-
-> 💡 **Further Reading**: For the three multimodal RAG architectures (text-first / multimodal embedding / native multimodal) and CLIP cross-modal retrieval, see [23.6 Video Understanding and Multimodal RAG](../chapter_25_multimodal/06_video_and_multimodal_rag.md).
+| Setting | First comparison | What to record |
+| --- | --- | --- |
+| Result count | Top three and top five | Evidence hits and irrelevant passages |
+| Rewriting | Original and two rewrites | Time and place preserved, new sources retrieved |
+| Retrieval strategy | Fixed search, graph search, adaptive retry | Accuracy, citation validity, cost and latency |
 
 ## Exercises
 
-1. **Hands-on**: Use LightRAG to build a knowledge graph from a local document set (at least 20 documents), query the same question with three modes — `local`, `global`, and `hybrid` — compare the quality differences in the answers, and write a brief analysis.
-
-2. **Design**: An e-commerce company has three knowledge bases: product manuals (500 documents), historical customer service conversations (100K records), and a real-time inventory database. Design an Agentic RAG system explaining how to route different types of user queries.
-
-3. **Debugging**: The following Agentic RAG code will never trigger retrieval for "What is the company's latest revenue?" Analyze the cause and fix it:
-
-```python
-def should_retrieve(question: str, history: list) -> bool:
-    prompt = f"Does this question require consulting references? Reply only YES/NO: {question}"
-    # Hint: the problem lies in the prompt's ambiguity
-    ...
-```
+1. Choose permitted notices and compare several LightRAG modes on the same questions. Record which passage, if any, changed an answer.
+2. What questions belong with product manuals, customer service history and current stock records? An old conversation shows stock available, but today’s count is zero. Which record should you cite?
+3. A program sometimes skips retrieval for “What is the company’s latest revenue?” Its only decision rule is a model prompt asking “Should I search?” How would you reproduce and fix this?
+4. A graph has separate nodes for “East” and “East branch.” What evidence should you check before merging them?
 
 <details>
-<summary>Reference Answer (Exercise 3)</summary>
+<summary>Check your approach</summary>
 
-The prompt is too brief and lacks explicit classification criteria for "when retrieval is / isn't needed." The model will tend to assume "the information may be in training data" → responds NO. It should be revised to:
+For 1, hold documents and questions fixed and keep outputs with their sources. For 2, use manuals for specifications, history for previous actions and live records for stock, checking product ID and time. For 3, log the actual decision. Test `YES`, `NO`, invalid replies and timeouts. A short prompt alone cannot prove what the model will answer. Enforce a lookup of dated, authoritative records for current figures. Withhold the figure if evidence is missing. For 4, compare organization IDs, addresses and validity periods. Keep separate nodes if uncertain.
 
-```python
-def should_retrieve(question: str, history: list) -> bool:
-    prompt = f"""Determine whether the following question requires consulting external documents.
-[Not needed] Simple calculations, general knowledge, questions already answered in conversation history
-[Needed] Involves specific domains / internal company information / time-sensitive data, requires precise data or citation sources
-
-Question: {question}
-
-Reply only YES or NO."""
-```
-
-With explicit "needed" and "not needed" classification criteria, the model correctly recognizes that "latest company revenue" involves "internal company information" and "time-sensitive data," and should trigger retrieval.
 </details>
 
-4. **Advanced**: A common issue with GraphRAG when processing Chinese documents: entity extraction quality degrades (e.g., recognizing "腾讯公司" and "腾讯" as two different entities). Design a post-processing step to solve entity merging.
+Further reading · [25.6 Video Understanding and Multimodal RAG](../chapter_25_multimodal/06_video_and_multimodal_rag.md)
 
----
-
-*Previous: [6.6 Paper Readings: RAG Frontiers](./06_paper_readings.md)*  
-*Return to: [Chapter 6 Retrieval-Augmented Generation (RAG)](./README.md)*
+[Previous · 6.6 RAG papers](./06_paper_readings.md)　·　[Back to chapter 6](./README.md)

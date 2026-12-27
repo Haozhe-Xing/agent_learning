@@ -2,13 +2,13 @@
 
 > 📖 *"Talk is cheap, show me the code." — 让我们用代码实现一个完整的上下文管理系统。*
 
-经过前三节的理论学习，你已经掌握了上下文工程的核心概念：六大信息源、注意力预算、Lost-in-the-Middle 效应、三大长时程策略。现在，是时候把这些知识**落地为可运行的代码**了。
+7.1 将上下文分为六类。这里把执行笔记从任务状态中单列出来，允许它有自己的额度，所以代码和图中都有七类。
 
 ## 项目目标
 
 本节实现 **GSSC（Gather-Select-Summarize-Construct）上下文构建流水线** [1]——一个从信息收集到上下文组装的完整工作流，可作为任何 Agent 项目的上下文管理基础设施。完成后你将拥有：
 
-- 从六大信息源**自动收集**候选信息
+- 从七类信息源**自动收集**候选信息
 - 按优先级和 token 预算**智能筛选**最优子集
 - 对超长内容**自动压缩**为精炼摘要
 - 按 Lost-in-the-Middle 感知的最优布局**组装**最终上下文
@@ -19,7 +19,7 @@
 
 | 阶段 | 名称 | 作用 | 对应原则 |
 |---|---|---|---|
-| **G** | Gather（收集） | 从六大来源收集所有候选信息 | — |
+| **G** | Gather（收集） | 从七类来源收集所有候选信息 | — |
 | **S** | Select（选择） | 根据优先级和预算筛选最优子集 | 相关性优先 + 动态裁剪 |
 | **S** | Summarize（摘要） | 对超长内容进行压缩 | 动态裁剪 |
 | **C** | Construct（构建） | 按注意力分布最优布局组装 | 结构化呈现 |
@@ -30,12 +30,19 @@
 
 ## 数据结构：信息片段 + 预算配置
 
+为便于离线复算，示例用 UTF-8 字节数作为保守估计，短算例则直接给出词元数。实际服务要把两次计量都替换为目标模型的分词及消息计费规则。
+
 整个流水线流动的"货物"是 `ContextItem`——一个带元数据的信息片段。`ContextBudget` 定义每个来源的 token 预算上限。
 
 ```python
 from dataclasses import dataclass, field
 from enum import Enum
 import time
+import json
+
+
+def estimate(text):
+    return len(text.encode("utf-8"))
 
 class InfoSource(Enum):
     SYSTEM_PROMPT = "system_prompt"
@@ -59,7 +66,7 @@ class ContextItem:
 
     def __post_init__(self):
         if self.token_count == 0:
-            self.token_count = len(self.content) // 3  # 粗略估算
+            self.token_count = estimate(self.content)
 
 @dataclass
 class ContextBudget:
@@ -81,7 +88,7 @@ class ContextBudget:
 
 **两个设计决策**：
 1. **优先级 1-10 数字越小越重要**——便于排序和快速过滤
-2. **粗略 token 估算**：`len(content) // 3`（中文约 1.5 字/token）。生产环境建议用 `tiktoken` 精确计算
+2. **粗略 token 估算**：本例按 UTF-8 字节数估算，便于离线复算。生产环境建议用 `tiktoken` 精确计算
 
 ---
 
@@ -142,68 +149,49 @@ class GatherStage:
 
 Select 是流水线的核心决策阶段——它决定哪些信息最终进上下文。
 
-**核心设计：分层优先级**——先保必选项（system prompt + user message），再按重要性递减填充，每层有自己的 token 上限。预算紧张时低优先级信息自动被裁剪，高优先级始终得到保障。
+先给输出留位置。窗口 1024、输出 256，可用输入是 768。系统和问题各占 100，文档最多还能用 568，700 的整篇文档放不下。这里跳过装不下的候选。排序最坏为 O(n log n)，排好后只扫描一次，O(n)。拼装后还要计算角色、标题和分隔符的开销。若超限，从最低优先级开始移除并复算，这个收尾步骤可能需要多轮。
 
 ```python
 class SelectStage:
-    """S1 - 按优先级和预算筛选信息。"""
-
-    def __init__(self, budget: ContextBudget):
+    def __init__(self, budget):
         self.budget = budget
 
-    def select(self, items: list[ContextItem]) -> list[ContextItem]:
-        # 按来源分组
-        groups: dict[InfoSource, list[ContextItem]] = {}
-        for item in items:
-            groups.setdefault(item.source, []).append(item)
-
-        selected = []
-        # 1. 必选：system prompt + user message（始终保留）
-        for src in [InfoSource.SYSTEM_PROMPT, InfoSource.USER_MESSAGE]:
-            selected.extend(groups.get(src, []))
-
-        # 2. 任务状态 + Agent 笔记
-        for src in [InfoSource.TASK_STATE, InfoSource.AGENT_NOTE]:
-            items = groups.get(src, [])
-            max_t = self.budget.task_state_max if src == InfoSource.TASK_STATE \
-                    else self.budget.agent_notes_max
-            selected.extend(self._fit_within_budget(items, max_t))
-
-        # 3. 工具结果（按 priority 升序，最近的优先）
-        selected.extend(self._fit_within_budget(
-            sorted(groups.get(InfoSource.TOOL_RESULT, []), key=lambda x: x.priority),
-            self.budget.tool_results_max
-        ))
-
-        # 4. 检索文档（按 relevance_score 降序）
-        selected.extend(self._fit_within_budget(
-            sorted(groups.get(InfoSource.RETRIEVED_DOC, []),
-                   key=lambda x: x.relevance_score, reverse=True),
-            self.budget.retrieved_docs_max
-        ))
-
-        # 5. 对话历史（按 turn_index 降序，最近的优先）
-        selected.extend(self._fit_within_budget(
-            sorted(groups.get(InfoSource.CONVERSATION, []),
-                   key=lambda x: x.metadata.get("turn_index", 0), reverse=True),
-            self.budget.history_max
-        ))
-
-        return selected
-
-    def _fit_within_budget(self, items: list[ContextItem], max_tokens: int) -> list[ContextItem]:
-        """贪心填充：在预算内选尽可能多的项。"""
-        selected, remaining = [], max_tokens
-        for item in items:
-            if item.token_count <= remaining:
+    def select(self, items):
+        b, src = self.budget, InfoSource
+        if not 0 <= b.output_reserve < b.total_tokens:
+            raise ValueError("Invalid reserve")
+        required = [i for i in items if i.source in (src.SYSTEM_PROMPT, src.USER_MESSAGE)]
+        left = b.available_input_tokens - sum(i.token_count for i in required)
+        if left < 0 or any(i.source == src.SYSTEM_PROMPT and i.token_count > b.system_prompt_max
+                           for i in required):
+            raise ValueError("Required input exceeds budget")
+        caps = {src.TASK_STATE: b.task_state_max, src.AGENT_NOTE: b.agent_notes_max,
+                src.TOOL_RESULT: b.tool_results_max, src.RETRIEVED_DOC: b.retrieved_docs_max,
+                "recent": b.recent_conversation_max, "older": b.history_max}
+        candidates = [i for i in items if i.source not in (src.SYSTEM_PROMPT, src.USER_MESSAGE)]
+        selected = required.copy()
+        for item in sorted(candidates, key=lambda i: (i.priority, -i.relevance_score, -i.timestamp)):
+            key = item.source
+            if key == src.CONVERSATION:
+                key = "recent" if item.priority <= 5 else "older"
+            if item.token_count <= min(left, caps[key]):
                 selected.append(item)
-                remaining -= item.token_count
-            else:
-                break
+                caps[key] -= item.token_count
+                left -= item.token_count
         return selected
+
+
+def finish(items, construct, budget, count):
+    kept = list(items)
+    while True:
+        messages = construct.construct(kept)
+        if count(json.dumps(messages, ensure_ascii=False)) <= budget.available_input_tokens:
+            return messages
+        if not kept or kept[-1].source in (InfoSource.USER_MESSAGE, InfoSource.SYSTEM_PROMPT):
+            raise ValueError("Required messages and formatting exceed the input budget")
+        kept.pop()
 ```
 
-**为什么是贪心不是最优？**——贪心 O(n) 简单稳定；最优（如动态规划）在 sources 多时复杂度爆炸。实际中各来源的预算已分层，贪心就够。
 
 ---
 
@@ -226,7 +214,8 @@ class SummarizeStage:
     def summarize(self, items: list[ContextItem]) -> list[ContextItem]:
         result = []
         for item in items:
-            if item.token_count > self.max_item_tokens:
+            if (item.source not in (InfoSource.USER_MESSAGE, InfoSource.SYSTEM_PROMPT)
+                    and item.token_count > self.max_item_tokens):
                 result.append(self._compress_item(item))
             else:
                 result.append(item)
@@ -259,7 +248,7 @@ class SummarizeStage:
         )
 ```
 
-**为什么用小模型？**——压缩是结构化任务，不需要最强推理；`gpt-4.1-mini` 成本约为主力的 1/20，输出 token 也少，总成本能差 10-20 倍。
+**为什么用小模型？**——压缩是结构化任务，不需要最强推理；以 20.4 的标准价为例，等量未缓存输入和等量输出时，GPT-4.1 mini 的费用是 GPT-4.1 的五分之一。还要核对压缩后数字是否遗漏。
 
 ---
 
@@ -355,13 +344,13 @@ class GSSCPipeline:
         if agent_notes:
             self.gather.add_agent_note(agent_notes)
 
-        all_items = self.gather.get_all_items()
+        all_items = self.gather.items
         # S1: Select
         selected = self.select.select(all_items)
         # S2: Summarize
         summarized = self.summarize.summarize(selected)
         # C: Construct
-        return self.construct.construct(summarized)
+        return finish(summarized, self.construct, self.budget, estimate)
 ```
 
 ### 使用示例
@@ -385,7 +374,7 @@ messages = pipeline.build(
 # messages 现在可直接传给 client.chat.completions.create(...)
 ```
 
-> 📦 **完整代码（含 token 监控、可视化调试日志）见仓库** `examples/chapter07/gssc_pipeline.py`。
+在仓库根目录运行 `python3 examples/chapter07/gssc_pipeline.py`，用离线计数器核对 768 的边界。离线版用合并重复行来模拟摘要。
 
 ---
 
@@ -393,7 +382,7 @@ messages = pipeline.build(
 
 | 阶段 | 核心功能 | 关键设计 |
 |---|---|---|
-| **Gather** | 从六大来源收集候选信息 | 自动按新旧程度分配优先级 |
+| **Gather** | 从七类来源收集候选信息 | 自动按新旧程度分配优先级 |
 | **Select** | 按优先级和预算筛选 | 必选 → 高优先 → 工具 → 文档 → 历史 |
 | **Summarize** | 压缩超长内容 | 按来源类型用不同压缩策略（数字 vs 文本） |
 | **Construct** | 按 Lost-in-the-Middle 布局组装 | 开头=系统+状态，中间=知识+历史，结尾=用户消息 |

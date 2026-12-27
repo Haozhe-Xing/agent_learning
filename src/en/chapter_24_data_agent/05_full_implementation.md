@@ -4,7 +4,7 @@
 
 ![Pipeline vs Agent Loop Architecture Comparison](../svg/chapter_data_05_full.svg)
 
-> ⚠️ **Honest Disclaimer (Runnability)**: The `SafeDatabaseConnector`, `TextToSQL`, `DataAnalyzer`, `ChartGenerator`, `InsightGenerator`, and `ReportGenerator` from 24.2–24.4 are **reference implementations given as code snippets** in the book. They depend on `langchain_openai` and your API Key; they are not packages you can directly `import` from this repository. To actually run them, you need to save each section's code as independent modules and install dependencies yourself — this section demonstrates the **assembly logic**, not "ready-to-run" files.
+> Save each class from 24.2–24.4 in the module named by its import below, including its dependencies. The basic pipeline issues one query. The resilient subclass adds local retries. Exercise 3 replaces its correction method with a schema-aware version.
 >
 > For a **tested, default offline-runnable** foundation, use the `reference-agent/` at the repository root. The "hands-on" content in Chapters 12–23 is based on it.
 
@@ -22,15 +22,15 @@ A data analysis Agent can adopt two fundamentally different architectures:
 
 ![Pipeline vs Agent Loop Architecture](../svg/chapter_24_data_agent_05_pipeline_vs_loop.svg)
 
-The LLM autonomously decides which tool to call and how many times, and can ask follow-up questions or adjust direction based on intermediate results. The advantage is flexibility and intelligence; the disadvantage is unpredictable latency, difficult debugging, and higher cost.
+In the pipeline the order is fixed. Even the resilient version repeats only the query step, with up to three executions in total. In the agent loop the model can choose a different tool or ask a follow-up question after seeing a result. That flexibility makes latency and cost harder to predict.
 
-Reasons for choosing pipeline architecture in this chapter:
+The table uses illustrative workloads and prices for the basic pipeline. Each SQL correction adds a model call.
 
 | Consideration | Pipeline | Agent Loop |
 |--------------|----------|------------|
 | Execution Steps | Fixed 6 steps | Uncertain (3–15 steps) |
 | LLM Calls | 3 times (Text-to-SQL + Insights + Report) | 5–10+ times |
-| Per-request Cost | ~$0.05 | ~$0.15–0.50 |
+| Per-request Cost | ~USD 0.05 | ~USD 0.15–0.50 |
 | Debuggability | Each step output inspectable | Requires full trace |
 | Suitable Scenarios | Standard data analysis workflows | Open-ended exploratory analysis |
 
@@ -42,7 +42,7 @@ Reasons for choosing pipeline architecture in this chapter:
 
 The complete request processing flow is as follows:
 
-> User → SmartDataAnalyst → TextToSQL (Get Schema → LLM generates SQL) → SafeDB (Execute read-only query) → Analyzer/Chart/Insight/Report (Parallel analysis) → Complete Report → User
+> User → SmartDataAnalyst → TextToSQL (Get Schema → LLM generates SQL) → SafeDB (Execute read-only query) → Statistics and chart → Insights → Report → Complete Report → User
 
 Note several key design points:
 
@@ -204,6 +204,13 @@ In a production environment, every step of the data analysis Agent can fail. A r
 class ResilientDataAnalyst(SmartDataAnalyst):
     """Data analysis Agent with degradation capabilities"""
     
+    async def _fix_sql(self, broken_sql: str, error_msg: str) -> str:
+        prompt = f"Correct this SELECT. Return SQL only.\n{broken_sql}\nError: {error_msg}"
+        reply = await self.llm.ainvoke(prompt)
+        if not isinstance(reply.content, str) or not reply.content.strip():
+            raise ValueError("Expected SQL text")
+        return reply.content.strip()
+
     async def ask(self, question: str) -> str:
         """Each step has independent try-except; degrade on failure instead of aborting"""
         
@@ -220,9 +227,14 @@ class ResilientDataAnalyst(SmartDataAnalyst):
                 data = self.db.execute_readonly(sql)
                 break
             except Exception as e:
+                if isinstance(e, PermissionError):
+                    return "Query denied"
                 if attempt < 2:
                     # Let LLM fix the SQL based on the error
-                    sql = await self._fix_sql(sql, str(e))
+                    try:
+                        sql = await self._fix_sql(sql, str(e))
+                    except Exception:
+                        return "No valid correction"
                 else:
                     return f"❌ Query failed multiple times: {e}\nGenerated SQL: {sql}"
         
@@ -249,7 +261,7 @@ class ResilientDataAnalyst(SmartDataAnalyst):
                 data, stats, question
             )
         except Exception:
-            insights = "(Insight generation is temporarily unavailable. Below is a raw data summary.)"
+            insights = ["(Insight generation is temporarily unavailable. Below is a raw data summary.)"]
         
         # Step 6: Report generation (return raw data on failure)
         try:
@@ -307,20 +319,24 @@ class CachedSchemaManager:
 
 ### 2. LLM Call Optimization
 
-```python
-# Before optimization: 3 sequential LLM calls
-sql = await text2sql.convert(question)       # ~2s
-insights = await insight_gen.generate(...)    # ~3s
-report = await report_gen.generate(...)       # ~3s
-# Total: ~8s
+Both versions start with the same data and statistics. If each task takes three seconds, serial execution takes about six seconds and ideal concurrent execution takes about three. These times exclude querying the data and writing the final report.
 
-# After optimization: insights and report outline generated in parallel
+Sections 24.3 and 24.4 define the two methods. An outline uses only the question and statistics, so it can run alongside insight generation. Wait for insights before calling `generate_report`. The optional outline adds one model call.
+
+```python
 import asyncio
-insights, report_outline = await asyncio.gather(
-    insight_gen.generate(data, stats, question),
-    report_gen.generate_outline(question, stats)  
-)
-# Saves ~2-3s
+
+async def prepare(insight_gen, report_gen, data, stats, question, parallel=True):
+    if not parallel:
+        insights = await insight_gen.generate_insights(data, stats, question)
+        outline = await report_gen.generate_outline(question, stats)
+        return insights, outline
+
+    insights, outline = await asyncio.gather(
+        insight_gen.generate_insights(data, stats, question),
+        report_gen.generate_outline(question, stats),
+    )
+    return insights, outline
 ```
 
 ### 3. Query Result Caching
@@ -413,7 +429,7 @@ For complex analysis tasks (e.g., "compare sales trends across three quarters an
 - **Statistical Analysis Agent**: Responsible for trend detection, regression analysis
 - **Report Writing Agent**: Responsible for integrating all results into a report
 
-This can be achieved using the Multi-Agent architecture introduced in Chapter 14.
+This can be achieved using the Multi-Agent architecture introduced in Chapter 18.
 
 ---
 
@@ -428,7 +444,7 @@ This can be achieved using the Multi-Agent architecture introduced in Chapter 14
 | Insights | InsightGenerator | LLM-generated insights |
 | Report | ReportGenerator | Complete analysis report |
 
-> 💡 **Further Reading**: For model routing evaluation methods regarding cost-quality trade-offs, see [18.8 Model Routing Evaluation](../chapter_20_evaluation/08_model_routing.md).
+> 💡 **Further Reading**: For model routing evaluation methods regarding cost-quality trade-offs, see [20.8 Model Routing Evaluation](../chapter_20_evaluation/08_model_routing.md).
 
 > 🎓 **Chapter Summary**: We built a complete Agent that "does data analysis using natural language." From Text-to-SQL to automatic visualization, it demonstrates the powerful application of Agents in the data analysis domain.
 
@@ -445,7 +461,7 @@ After reading this chapter, close the book and answer the following questions in
 
 **Benefits of pipeline architecture in data analysis scenarios** (see the comparison table in 24.5):
 
-1. **Controllable cost**: Fixed six steps require only 3 LLM calls (Text-to-SQL, insight generation, report writing), about $0.05 per request; while Agent loops require 5–10+ calls, costing 3–10x more.
+1. **Controllable cost**: Fixed six steps require only 3 LLM calls (Text-to-SQL, insight generation, report writing), about USD 0.05 per request; while Agent loops require 5–10+ calls, costing 3–10x more.
 2. **Predictable latency**: Fixed steps mean users roughly know how long to wait; Agent loops have an uncertain number of steps (3–15), and latency can spiral out of control.
 3. **Easy to debug and troubleshoot**: The input and output of each step are clearly defined — you can see at a glance where a problem occurred; with Agent loops, you need to dig through the full execution trace to pinpoint issues.
 4. **Reliable and predictable**: Standard data analysis workflows naturally follow "query → statistics → chart → report," with clear steps — there's no need for the LLM to improvise.
@@ -469,11 +485,11 @@ The flaw in this argument is: **Prompt constraints are merely a "gentleman's agr
 - **Layer 2 — SQL syntax validation** (`sqlparse` parse tree): Enforces a code-level check — whether this statement is actually a SELECT, whether it contains dangerous keywords like DROP/DELETE. This is a "hard defense" that does not rely on LLM compliance. It is more accurate than simple keyword string matching (can identify statement types rather than being fooled by words in comments).
 - **Layer 3 — Database read-only permissions**: Even if the first two layers are bypassed, the database account itself only has SELECT privileges (e.g., SQLite's `mode=ro`, PostgreSQL's readonly role), so any write operation **simply cannot execute** at the database level and is directly rejected.
 
-**Why Layer 3 is the "last line of defense"**: Because it is the **most fundamental and hardest to bypass**. The first two layers are application-level checks, which theoretically can have logic flaws or be circumvented; database permissions, however, are enforced by the database engine — even if a `DELETE` statement actually reaches the database, a read-only account has no permission to delete, and the operation is rejected outright. It does not depend on any upper-layer code being correct, making it the ultimate fallback "last line of defense." This embodies the "defense in depth" philosophy discussed in Chapter 19: multiple layers stacked together, each independently effective, so that a single layer failure does not lead to total collapse.
+**Why Layer 3 is the "last line of defense"**: Because it is the **most fundamental and hardest to bypass**. The first two layers are application-level checks, which theoretically can have logic flaws or be circumvented; database permissions, however, are enforced by the database engine — even if a `DELETE` statement actually reaches the database, a read-only account has no permission to delete, and the operation is rejected outright. It does not depend on any upper-layer code being correct, making it the ultimate fallback "last line of defense." This embodies the "defense in depth" philosophy discussed in Chapter 21: multiple layers stacked together, each independently effective, so that a single layer failure does not lead to total collapse.
 
 </details>
 
-**Exercise 3 (Hands-on)**: Section 24.2 mentioned the "Self-Correction" strategy for Text-to-SQL — when SQL execution fails, feed the error back to the LLM for a retry. However, in this chapter's implementation, only the "error message" is fed back during retries. Please improve the `_fix_sql` design: write an improved version that includes not only the error but also the **table schema** during correction, and explain why including the table schema improves correction success rates.
+**Exercise 3 (Hands-on)**: Section 24.2 mentioned the "Self-Correction" strategy for Text-to-SQL — when SQL execution fails, feed the error back to the LLM for a retry. However, in this chapter's implementation, the correction method supplies the failed SQL and the error message. Please improve the `_fix_sql` design: write an improved version that includes not only the error but also the **table schema** during correction, and explain why including the table schema improves correction success rates.
 
 <details>
 <summary>Reference Answer</summary>
@@ -514,7 +530,7 @@ Requirements:
 
 1. **Directly addresses the most common error root cause**: A large proportion of SQL errors are "no such column / table," essentially because the LLM misremembered a name. Seeing only "no such column: total_amount" doesn't tell the LLM what the correct column name is; but putting the actual schema in front of it allows it to immediately realize "oh, it should be `amount`" and fix it correctly.
 2. **Reduces secondary hallucinations**: Without the schema, the LLM might invent yet another column name during correction, making things worse. Providing the schema is like giving it a "field list of the correct answer," constraining it to only choose from columns that actually exist.
-3. **More stable when combined with retry limits**: This chapter retries up to 3 times (echoing Chapter 21's verified repair loop and Chapter 18's cost control). Including the schema in every retry allows the limited attempts to converge more efficiently toward correct SQL, rather than wasting retries on guessing column names.
+3. **More stable when combined with retry limits**: The initial query plus two retries allow three executions in total. Including the schema in every retry allows the limited attempts to converge more efficiently toward correct SQL, rather than wasting retries on guessing column names.
 
 **One sentence**: The key to self-correction is not "how many retries" but "providing sufficiently useful information each time" — the error tells it "what went wrong," and the table schema tells it "what the correct version looks like." Only by combining both can corrections be efficiently accurate.
 
@@ -522,4 +538,4 @@ Requirements:
 
 ---
 
-[Chapter 23 Hands-on Project: Multimodal Agent](../chapter_25_multimodal/README.md)
+[Chapter 25 Hands-on Project: Multimodal Agent](../chapter_25_multimodal/README.md)

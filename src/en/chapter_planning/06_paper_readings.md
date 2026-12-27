@@ -25,11 +25,15 @@ ReAct's core insight: **Reasoning provides direction for action, and action prov
 
 ### Experimental Results
 
-| Task | CoT | Act-only | ReAct | Improvement |
-|------|-----|----------|-------|------|
-| HotpotQA (multi-hop QA) | 29.4% | 25.7% | 35.1% | +6pp vs CoT |
-| ALFWorld (interactive game) | — | 45% | 79% | +34pp vs Act |
-| WebShop (online shopping) | — | 30.1% | 40.0% | +10pp vs Act |
+| Task and metric | Method | Result |
+|---|---|---|
+| HotpotQA exact match | CoT / Act / ReAct | 29.4% / 25.7% / 27.4% |
+| HotpotQA exact match | ReAct → CoT-SC (combined) | 35.1% |
+| ALFWorld success, mean of six | ReAct | 57% |
+| ALFWorld success, best of six | Act / ReAct | 45% / 71% |
+| WebShop success | Act / ReAct | 30.1% / 40.0% |
+
+Compare like metrics in [Tables 1, 3 and 4](https://arxiv.org/pdf/2210.03629). The best ALFWorld runs differ by 26 percentage points. On HotpotQA, ReAct alone trails CoT by two points. CoT-SC votes across reasoning paths, so the combined score cannot be attributed to ReAct alone.
 
 ### Implications for Agent Development
 
@@ -532,7 +536,7 @@ This essentially applies the ReAct "action-observation" loop to error correction
 
 > Image source: HALO paper (source: 2026, arXiv:2606.21740)
 
-**Key Results**: Matched or exceeded GPT-5-mini prompted baselines on PlanBench, Natural Plan, and other benchmarks, with **45×** cost reduction ($0.18→$0.004/task), and 40–50% fewer LLM calls.
+**Key Results**: Matched or exceeded GPT-5-mini prompted baselines on PlanBench, Natural Plan, and other benchmarks, with **45×** cost reduction (USD 0.18→USD 0.004/task), and 40–50% fewer LLM calls.
 
 **Relevance to This Chapter**: Corresponds to Section 5.5's "Plan-and-Execute" and Orchestrator design knowledge points — HALO demonstrates a viable path for training small specialized orchestration policies using verified trajectory data, the latest empirical evidence for migrating from "fully reliant on large model API orchestration" to "lightweight local orchestration policy," carrying significant engineering value for low-cost large-scale Agent deployment.
 

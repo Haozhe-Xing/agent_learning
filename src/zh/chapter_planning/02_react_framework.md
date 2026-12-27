@@ -4,7 +4,7 @@ ReAct（Reasoning + Acting）是 Agent 开发中最重要的框架之一，来�
 
 > 📄 **论文背景**：在 ReAct 之前，LLM 的推理（Chain-of-Thought）和行动（工具调用）是两个独立的研究方向。CoT 让模型"会想"但"不会做"——推理时无法获取外部信息；而工具调用让模型"会做"但"不会想"——盲目执行而不解释理由。ReAct 的核心洞察是：**推理为行动提供方向，行动为推理提供依据，两者交替进行才能解决复杂问题。**
 >
-> 论文在多个任务上的实验证明了这一点：在 HotpotQA（多跳问答）上，ReAct 比纯 CoT 提升了约 6 个百分点的准确率，因为 CoT 只能依赖模型已有知识，而 ReAct 可以通过搜索获取最新事实。在 ALFWorld（交互式文字游戏）上，ReAct 比纯行动（Act-only）提升了 34 个百分点，因为显式推理帮助 Agent 避免了盲目尝试。
+> [ReAct 论文](https://arxiv.org/pdf/2210.03629)中，HotpotQA 精确匹配率为 ReAct 27.4%、CoT 29.4%，先用 ReAct 再按条件回退到 CoT 自洽投票的组合达到 35.1%。ALFWorld 六次试验中，ReAct 平均成功率为 57%，最好一次为 71%，Act 最好一次为 45%。比较最佳值才得到 26 个百分点的差距。
 
 ## ReAct 的核心思想
 
@@ -193,9 +193,8 @@ def search(query: str) -> str:
 def calculate(expression: str) -> str:
     """计算数学表达式"""
     try:
-        safe_dict = {k: getattr(math, k) for k in dir(math) if not k.startswith('_')}
-        # ⚠️ 安全警告：eval() 存在安全风险，生产环境请使用 simpleeval 等安全替代方案
-        result = eval(expression, {"__builtins__": {}}, safe_dict)
+        from examples.chapter03.search_calc_agent import calculate as arithmetic
+        result = arithmetic(expression)
         return f"{expression} = {result}"
     except Exception as e:
         return f"计算错误：{e}"

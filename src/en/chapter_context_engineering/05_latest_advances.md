@@ -380,7 +380,7 @@ client = Anthropic()
 
 # First call: cache the system prompt (cache writes incur a 25% additional cost)
 response = client.messages.create(
-    model="claude-sonnet-4.6",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     system=[
         {
@@ -392,15 +392,15 @@ response = client.messages.create(
     messages=[{"role": "user", "content": "Hello"}]
 )
 
-# Subsequent calls: cache hit, input price reduced by 90%!
-# Same cache_control block content unchanged → automatic cache hit
+
+
 response = client.messages.create(
-    model="claude-sonnet-4.6",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     system=[
         {
             "type": "text",
-            "text": long_system_prompt,      # Content unchanged → cache hit
+            "text": long_system_prompt,
             "cache_control": {"type": "ephemeral"}
         }
     ],
@@ -431,15 +431,15 @@ response = model.generate_content("What is the rate limiting policy for this API
 # Token cost for cached portion is significantly reduced
 ```
 
-### The Economics of Caching (March 2026 Data)
+### The Economics of Caching (Illustrative Rates)
 
 | Provider | Cache Write Cost | Cache Hit Cost | Savings Ratio | Cache Validity |
 |--------|------------|------------|---------|-----------|
 | Anthropic | Normal price ×1.25 | Normal price ×0.1 | Save **90%** on hit | 5 minutes (ephemeral) |
-| Google | Normal price ×1.0 | Normal price ×0.25 | Save **75%** on hit | Configurable (1min~1h) |
-| OpenAI | Normal price ×1.0 | Normal price ×0.5 | Save **50%** on hit | Auto-managed |
+| Gemini | Model specific | Model specific | Include storage costs | Configurable |
+| GPT-4.1 | ×1 | ×0.25 | 75% | Automatic, see 20.4 |
 
-> 💡 **Impact on Agents**: For Agents with long system prompts + multi-turn conversations, Prompt Caching can reduce total cost by **40%~70%**. This is a pure-win optimization — especially under Claude 4.8's 1M+ token window, the economic benefit of caching large reference documents is even more significant.
+[Sonnet 4.6 caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) requires at least 1,024 tokens in the cacheable prefix. `max_tokens` limits output. Only a matching, unexpired prefix can be reused. Check `response.usage.cache_read_input_tokens`. Zero means no read discount. For a 2,000-token prefix, normal input costs USD 0.006, a five-minute write costs USD 0.0075 and a hit costs USD 0.0006. Without reuse, writing costs an extra USD 0.0015. Output is billed separately.
 
 ## KV-Cache Optimization: Context Acceleration at the Model Level
 
@@ -560,7 +560,7 @@ class RocketKV:
 | SCOPE | Decoding stage optimization | 3~5x | Low | ACL 2025 |
 | StreamingLLM | Attention sink + sliding window | Dynamic | Medium | 2024+ |
 
-> 💡 **Impact on Agents**: These low-level optimizations allow model providers to offer longer contexts at lower cost. As an Agent developer, you don't need to implement these technologies yourself, but understanding them helps make better model selection and architecture decisions — for example, when using DeepSeek series models, the low memory overhead from MLA makes it feasible to run long-context inference even on consumer-grade GPUs.
+[Sonnet 4.6 caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) requires at least 1,024 tokens in the cacheable prefix. `max_tokens` limits output. Only a matching, unexpired prefix can be reused. Check `response.usage.cache_read_input_tokens`. Zero means no read discount. For a 2,000-token prefix, normal input costs USD 0.006, a five-minute write costs USD 0.0075 and a hit costs USD 0.0006. Without reuse, writing costs an extra USD 0.0015. Output is billed separately.
 
 ## Production-Grade Context Management Patterns
 

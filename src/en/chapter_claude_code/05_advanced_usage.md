@@ -34,11 +34,11 @@ Without MCP, Claude Code can only operate on the local filesystem and execute sh
 
 ### 1.2 Configuring MCP Servers
 
-MCP servers are registered via configuration files, supporting both **project-level** (`.mcp.json`, committed to git, shared with the team) and **user-level** (`~/.claude/settings.json`, personal and private) configurations.
+Choose a [Claude Code MCP scope](https://code.claude.com/docs/en/mcp). Project scope shares `.mcp.json` at the repository root. Local scope is private to this project, and user scope is private across projects. Both private scopes use `~/.claude.json`. Keep general settings such as hooks in `settings.json`.
 
 **Project-level configuration (recommended for teams):**
 
-```json
+```jsonc
 // .mcp.json (place in project root, commit to git, use env vars for sensitive info)
 {
   "mcpServers": {
@@ -77,7 +77,6 @@ MCP servers are registered via configuration files, supporting both **project-le
 **User-level configuration (personal private tools):**
 
 ```json
-// ~/.claude/settings.json
 {
   "mcpServers": {
     "obsidian": {
@@ -136,7 +135,7 @@ $ claude
 
 ### 1.4 Building Your Own MCP Server
 
-When built-in MCP servers don't meet your needs, you can quickly build your own using Python (fastmcp library):
+Use the official Python SDK v2 and `MCPServer` as in Section 19.5. This is an interface sketch. Substitute local fixtures for the internal service and keep tokens out of shared files.
 
 ```python
 # internal_api_mcp.py
@@ -144,9 +143,9 @@ When built-in MCP servers don't meet your needs, you can quickly build your own 
 
 import os
 import httpx
-from mcp.server import FastMCP
+from mcp.server import MCPServer
 
-app = FastMCP("internal-company-tools")
+app = MCPServer("internal-company-tools")
 
 INTERNAL_API_BASE = "https://api.internal.company.com"
 API_TOKEN = os.environ["INTERNAL_API_TOKEN"]
@@ -511,7 +510,7 @@ Using a "standardized Code Review" Skill as an example, the complete directory s
 
 **SKILL.md example (Code Review Skill):**
 
-```markdown
+````markdown
 # Skill: Code Review
 
 Perform a systematic multi-dimensional review of code changes and output a structured review report.
@@ -567,7 +566,7 @@ Use the templates/review-report.md format to output:
 - Each issue includes specific filename and line number
 - Critical issues must include example fix code
 - Report total length no more than 800 words, focus on key points
-```
+````
 
 ### 3.3 Skills vs Prompt Templates: How to Choose?
 

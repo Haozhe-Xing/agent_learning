@@ -170,7 +170,7 @@ async def auto_fix_loop(bug_fixer, run_tests, code, test_code,
             "note": "Maximum fix attempts reached, manual intervention recommended"}
 ```
 
-Design highlights: ① Each round feeds the **actual error message** back to the model — no repairing in the dark; ② A `max_attempts` limit is mandatory to prevent an infinite loop burning tokens between two incorrect versions; ③ After fixing, run the full regression suite, not just checking "this bug is gone"; ④ On failure, degrade gracefully to manual review. This aligns with Chapter 18's cost control and Chapter 19's "AI output must have human oversight."
+Design highlights: ① Each round feeds the **actual error message** back to the model — no repairing in the dark; ② A `max_attempts` limit is mandatory to prevent an infinite loop burning tokens between two incorrect versions; ③ After fixing, run the full regression suite, not just checking "this bug is gone"; ④ On failure, degrade gracefully to manual review. This aligns with Section 20.4's cost control and Chapter 21's "AI output must have human oversight."
 
 ---
 
@@ -218,7 +218,7 @@ In one sentence: **A Coding Agent needs to "understand code structure," not just
 This viewpoint ignores what Section 23.3 emphasizes from the start — **generating code is much harder than generating plain text**: code must be syntactically correct, logically correct, stylistically consistent, and handle edge cases. No matter how powerful an LLM is, it is still "probabilistic generation" and cannot guarantee correctness every time. The validator is not redundant — it is a necessary "safety net":
 
 1. **Syntax may simply be wrong**: An LLM occasionally misses a bracket or misaligns indentation. `CodeValidator._check_python_syntax` uses `ast.parse` to check whether the code compiles — something invisible at the text level.
-2. **Security risks may be introduced**: An LLM might generate dangerous calls like `eval()`, `os.system()`, `pickle.loads()`. The validator's `_check_security` specifically intercepts these — this is consistent with Chapter 19's "code sandbox performs AST security checks before execution."
+2. **Security risks may be introduced**: An LLM might generate dangerous calls like `eval()`, `os.system()`, `pickle.loads()`. The validator's `_check_security` specifically intercepts these — this is consistent with Chapter 21's "code sandbox performs AST security checks before execution."
 3. **Structured output ≠ correct content**: `with_structured_output` only guarantees the returned JSON has complete fields (code, explanation, dependencies), but it does not guarantee that the code in the `code` field actually runs or is actually safe. The structure may be correct, but the content still needs verification.
 4. **In production, "trust but verify"**: As stated in 23.4's best practices, AI-generated code "must undergo human review before merging." The validator is the first automated checkpoint before human review, quickly filtering out obviously problematic output and improving efficiency.
 
@@ -286,9 +286,9 @@ async def auto_fix_loop(
 **Key design points**:
 
 1. **Feed actual errors each round**: Don't fix blindly — feed the `error_msg` from the previous round's test run back to the Agent so it "sees" what wasn't fixed last time. This is the soul of the closed loop.
-2. **Must set a maximum number of attempts `max_attempts`**: Otherwise the Agent might oscillate between two incorrect versions, entering an infinite loop and burning massive tokens (this also echoes Chapter 18's cost control and Chapter 20's budget governance).
+2. **Must set a maximum number of attempts `max_attempts`**: Otherwise the Agent might oscillate between two incorrect versions, entering an infinite loop and burning massive tokens (this also echoes Section 20.4's cost control and Section 22.8's budget governance).
 3. **Always run regression tests after fixing**: As emphasized in 23.4's best practices, "After automatic fixes, the full test suite must be run to prevent the fix from introducing new issues" — don't just check "this bug is gone," also confirm "nothing else was broken."
-4. **Must degrade gracefully to manual intervention on failure**: Not being able to fix doesn't mean crashing — return a clear status for human review. This aligns with this chapter's and Chapter 19's repeated emphasis that "AI output must have human oversight."
+4. **Must degrade gracefully to manual intervention on failure**: Not being able to fix doesn't mean crashing — return a clear status for human review. This aligns with this chapter's and Chapter 21's repeated emphasis that "AI output must have human oversight."
 
 </details>
 

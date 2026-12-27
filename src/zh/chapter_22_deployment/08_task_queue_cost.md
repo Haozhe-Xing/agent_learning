@@ -14,7 +14,7 @@ Agent 的一个请求可能需要数分钟才能完成——多步推理、工�
 
 解决方案是**异步任务队列**——将 Agent 请求作为任务投递到队列，Worker 异步消费并执行。
 
-![Agent 长任务的异步队列架构](../svg/chapter_22_deployment_08_task_queue_arch.svg)
+![网关投递任务。工作进程用业务键确认发送结果，结果未知时先核对。](../svg/chapter_22_deployment_08_task_queue_arch.svg)
 
 > 上图是本章两个方案（Celery / Temporal）共同遵循的骨架：**API 快速返回 + 队列持久化 + Worker 池消费 + 结果落库**。Celery 和 Temporal 的区别不在骨架，而在"工作流编排"这一层——Celery 用 Canvas（链式/扇出）拼工作流，Temporal 用原生 DAG 精确控制每一步的重试、超时与取消。
 
@@ -650,122 +650,14 @@ Token 是 LLM 应用的核心成本单位。不加控制的 Agent 可能因为�
 
 ### 分层预算体系
 
+先给最终模型分配额度。单次总限额 8192，输出上限按复杂度分别为 4096 或 1024。输入估算 100 时，大模型需要 4196，余额 4196 就能用，4195 时尝试小模型。模型调用须实际设置返回的输出上限。分类器另行计费。估算偏低仍会超支，结算要记录真实用量。
+
+下面把单个进程里的锁和 [Redis 乐观事务](https://redis.io/docs/latest/develop/using-commands/transactions/)并列。多个线程共用一个管理器，多个进程则必须共用同一账本。`WATCH` 保护从读取到提交的全过程，冲突时重读并检查全部额度。为了便于追踪，本例把账本存在一个键中。大规模系统需要分区、持久化和归档，保留所有待结算记录及重试期内的标识。
+
+把以下代码保存为 `token_budget.py`，与 `token_estimator.py` 和 `model_router.py` 放在同一目录。
+
 ```python
-# token_budget.py
-import redis
-import json
-from datetime import datetime, timedelta
-from dataclasses import dataclass
-from enum import Enum
-
-
-class BudgetScope(Enum):
-    PER_REQUEST = "per_request"     # 单次请求上限
-    PER_SESSION = "per_session"     # 单次会话上限
-    PER_USER = "per_user"           # 单用户日预算
-    GLOBAL = "global"               # 全局日预算
-
-
-@dataclass
-class BudgetConfig:
-    """Token 预算配置"""
-    per_request_limit: int = 4096       # 单次请求最多 4K tokens
-    per_session_limit: int = 32768      # 单次会话最多 32K tokens
-    per_user_daily_limit: int = 100000  # 单用户每天 100K tokens
-    global_daily_limit: int = 10000000  # 全局每天 10M tokens
-    warn_threshold: float = 0.8         # 80% 时告警
-
-
-class TokenBudgetManager:
-    """Token 预算管理器"""
-
-    def __init__(self, redis_client: redis.Redis,
-                 config: BudgetConfig = None):
-        self.redis = redis_client
-        self.config = config or BudgetConfig()
-
-    def check_and_reserve(self, user_id: str, session_id: str,
-                          estimated_tokens: int) -> tuple[bool, str]:
-        """
-        检查并预留 Token 预算
-        返回: (是否允许, 原因)
-        """
-        # 1. 检查单次请求限制
-        if estimated_tokens > self.config.per_request_limit:
-            return False, (
-                f"单次请求预估 {estimated_tokens} tokens "
-                f"超过限制 {self.config.per_request_limit}"
-            )
-
-        # 2. 检查会话预算
-        session_key = f"budget:session:{session_id}"
-        session_used = int(self.redis.get(session_key) or 0)
-        if session_used + estimated_tokens > self.config.per_session_limit:
-            remaining = self.config.per_session_limit - session_used
-            return False, (
-                f"会话 Token 预算不足：已用 {session_used}，"
-                f"剩余 {remaining}，需要 {estimated_tokens}"
-            )
-
-        # 3. 检查用户日预算
-        user_key = f"budget:user:{user_id}:{datetime.now().strftime('%Y%m%d')}"
-        user_used = int(self.redis.get(user_key) or 0)
-        if user_used + estimated_tokens > self.config.per_user_daily_limit:
-            remaining = self.config.per_user_daily_limit - user_used
-            return False, f"用户日 Token 预算不足，剩余 {remaining}"
-
-        # 4. 检查全局日预算
-        global_key = f"budget:global:{datetime.now().strftime('%Y%m%d')}"
-        global_used = int(self.redis.get(global_key) or 0)
-        if global_used + estimated_tokens > self.config.global_daily_limit:
-            return False, "全局 Token 预算不足，请稍后重试"
-
-        # 预留预算
-        pipe = self.redis.pipeline()
-        pipe.incrby(session_key, estimated_tokens)
-        pipe.expire(session_key, 3600)  # 会话 1 小时过期
-        pipe.incrby(user_key, estimated_tokens)
-        pipe.expire(user_key, 86400)    # 用户预算 24 小时过期
-        pipe.incrby(global_key, estimated_tokens)
-        pipe.expire(global_key, 86400)
-        pipe.execute()
-
-        return True, "OK"
-
-    def record_actual_usage(self, user_id: str, session_id: str,
-                           actual_tokens: int, estimated_tokens: int):
-        """
-        记录实际使用量（与预估可能有差异）
-        如果实际使用 > 预估，扣除差额；如果 < 预估，退还差额
-        """
-        diff = actual_tokens - estimated_tokens
-        if diff == 0:
-            return
-
-        # 调整各类预算计数
-        pipe = self.redis.pipeline()
-        session_key = f"budget:session:{session_id}"
-        user_key = f"budget:user:{user_id}:{datetime.now().strftime('%Y%m%d')}"
-        global_key = f"budget:global:{datetime.now().strftime('%Y%m%d')}"
-
-        pipe.incrby(session_key, diff)
-        pipe.incrby(user_key, diff)
-        pipe.incrby(global_key, diff)
-        pipe.execute()
-
-    def get_usage_report(self, user_id: str) -> dict:
-        """获取用户使用报告"""
-        user_key = f"budget:user:{user_id}:{datetime.now().strftime('%Y%m%d')}"
-        used = int(self.redis.get(user_key) or 0)
-        limit = self.config.per_user_daily_limit
-
-        return {
-            "user_id": user_id,
-            "daily_used": used,
-            "daily_limit": limit,
-            "remaining": limit - used,
-            "usage_percent": round(used / limit * 100, 1),
-        }
+{{#include ../../../examples/chapter22/token_budget.py}}
 ```
 
 ### Token 用量估算
@@ -774,6 +666,7 @@ class TokenBudgetManager:
 
 ```python
 # token_estimator.py
+import json
 import tiktoken
 
 class TokenEstimator:
@@ -791,7 +684,7 @@ class TokenEstimator:
         for msg in messages:
             # 每条消息有 ~4 tokens 的格式开销
             total += 4
-            total += len(self.encoding.encode(msg.get("content", "")))
+            total += len(self.encoding.encode(msg.get("content") or ""))
             total += len(self.encoding.encode(msg.get("role", "")))
 
             # 工具定义的额外开销
@@ -820,7 +713,8 @@ class TokenEstimator:
 ```python
 # model_router.py
 from openai import OpenAI
-from token_budget import TokenBudgetManager, TokenEstimator
+from token_budget import TokenBudgetManager
+from token_estimator import TokenEstimator
 from typing import Optional
 import json
 
@@ -857,7 +751,7 @@ class CostAwareModelRouter:
 只返回 simple 或 complex。"""
 
     async def route(self, user_id: str, session_id: str,
-                    messages: list[dict]) -> tuple[str, Optional[dict]]:
+                    messages: list[dict], request_id: str) -> tuple[Optional[str], dict]:
         """
         路由到合适的模型
         返回: (模型ID, 预算检查结果)
@@ -888,7 +782,7 @@ class CostAwareModelRouter:
 
         # Step 4: 预算检查
         allowed, reason = self.budget.check_and_reserve(
-            user_id, session_id, estimated
+            user_id, session_id, estimated, request_id
         )
 
         if not allowed:
@@ -900,7 +794,7 @@ class CostAwareModelRouter:
                     messages, expected_response_tokens=1024
                 )
                 allowed, reason = self.budget.check_and_reserve(
-                    user_id, session_id, estimated
+                    user_id, session_id, estimated, request_id
                 )
 
             if not allowed:
@@ -910,6 +804,8 @@ class CostAwareModelRouter:
             "model_tier": model_tier,
             "estimated_tokens": estimated,
             "budget_ok": allowed,
+            "request_id": request_id,
+            "max_output_tokens": 4096 if model_tier == "large" else 1024,
         }
 
     def calculate_cost(self, model_id: str, input_tokens: int,
@@ -1097,6 +993,7 @@ class CostMonitor:
 
 ```python
 # cost_api.py
+import json
 from fastapi import APIRouter, Depends
 from cost_monitor import CostMonitor, CostRecord
 from token_budget import TokenBudgetManager
@@ -1183,11 +1080,11 @@ groups:
 
 ## 注意事项与最佳实践
 
-1. **任务幂等性**：Agent 任务可能因为重试而执行多次。确保工具调用（发邮件、写数据库）是幂等的：
+1. 先检查这个只能减少重复发送的例子。
 
 ```python
-def send_email_idempotent(to: str, subject: str, body: str, idempotency_key: str):
-    """幂等的邮件发送"""
+def send_with_marker(to: str, subject: str, body: str, idempotency_key: str):
+    """完成标记只能减少重复"""
     # 检查是否已发送
     if redis.get(f"email_sent:{idempotency_key}"):
         return {"status": "already_sent"}
@@ -1200,7 +1097,7 @@ def send_email_idempotent(to: str, subject: str, body: str, idempotency_key: str
     return result
 ```
 
-2. **预算预留 vs 实际消耗**：`check_and_reserve` 是基于估算的预留，实际消耗可能不同。务必在请求完成后调用 `record_actual_usage` 修正差异，否则预算会逐渐偏差。
+2. **预算预留 vs 实际消耗**：`check_and_reserve` 是基于估算的预留，实际消耗可能不同。务必在请求完成后调用 `record_actual_usage(request_id, actual_tokens)` 修正差异，否则预算会逐渐偏差。
 
 3. **Temporal 的长时间等待**：Agent 工作流中如果需要等待人工审批，不要用 `time.sleep`——Temporal 支持原生的 `workflow.wait_condition`，可以等几小时甚至几天而不消耗计算资源。
 
@@ -1247,12 +1144,12 @@ def send_alert_dedup(alert_type: str, message: str, dedup_window: int = 300):
 
 **为什么"工具调用副作用"让重试变危险**（见 22.1、22.8）：
 
-传统 Web API 大多是"读"操作——失败了重试一次没关系，无非是再查一次数据库。但 Agent 会**真的对外界产生副作用**：发邮件、转账、写数据库、提交订单。这些是"写"操作。如果一个请求在"已经发了邮件、但还没返回成功"时失败了，系统按常规去重试，就会**把同一封邮件再发一遍**——用户收到两封、被扣两次款。也就是说，重试机制本身在副作用场景下会"帮倒忙"。
+查询一封邮件的状态，可以重复读取。发送邮件则会改变收件箱。如果服务端已经发送，但工作进程没收到回执，直接重试就可能让对方收到两封邮件。
 
-**解决办法：幂等性（Idempotency）**。核心思想是——给每个会产生副作用的操作分配一个唯一的"幂等键"（idempotency_key），执行前先检查"这个键对应的操作是不是已经做过了"，做过就直接返回上次的结果，不再重复执行。本章 22.8 的例子：
+再看下面的反例。完成标记能挡住哪些重复请求？在读取标记、发送、写回标记之间，另一个进程能做什么？
 
 ```python
-def send_email_idempotent(to, subject, body, idempotency_key):
+def send_with_marker(to, subject, body, idempotency_key):
     # 先查这个 key 是否已发送过
     if redis.get(f"email_sent:{idempotency_key}"):
         return {"status": "already_sent"}   # 已发过，直接返回，不重发
@@ -1261,7 +1158,14 @@ def send_email_idempotent(to, subject, body, idempotency_key):
     return result
 ```
 
-这样无论任务被重试多少次，邮件只会真正发出一次。所以本章强调："工具调用必须幂等，防止重试导致副作用"。
+| 事件顺序 | 结果 |
+|---|---|
+| 两个进程同时读到“未发”，各自发送后才写标记 | 可能收到两封 |
+| 发送成功后进程中断，或 86400 秒后标记过期 | 重试可能再次发送 |
+| 已用 90，上限 100，两次各预留 8 | 第一笔变成 98，第二笔被拒绝 |
+| 午夜前预留 8，次日结算为 5 | 用预留 ID 找回原日期，前一天减 3，次日不变 |
+
+发送服务和任务队列要共用稳定的业务幂等键。服务端持久保存操作状态与结果，对相同键和内容返回已有结果。发送结果不明时先核对状态，无法核实时转人工。单独的完成标记不能保证只发送一次。
 
 </details>
 
@@ -1325,11 +1229,9 @@ print(budget.can_proceed("user_B", 600))   # (True, 'OK')  不同用户互不影
 **为什么生产环境要用 Redis 而不是 Python 字典**：
 
 1. **多进程/多实例共享**：生产 Agent 服务通常跑多个 worker、多个 Pod（本章 22.1、22.7 都讲了水平扩展）。Python 字典是**进程内**的，每个实例各记各的，用户在实例 A 花的额度，实例 B 根本不知道，预算就形同虚设。Redis 是所有实例**共享的同一份**计数。
-2. **原子操作防并发出错**：用户同时发多个请求时，"读出已用量→加上→写回"这几步如果不是原子的，会出现两个请求都读到旧值、都以为预算够，导致超支。Redis 的 `INCRBY` 是原子的，天然避免这种竞态。
-3. **自动过期**：本章用 `expire(key, 86400)` 让计数器 24 小时后自动清零，实现"每日"重置。Python 字典需要自己写定时清理逻辑，还容易内存泄漏。
-4. **重启不丢**：服务重启后 Python 字典清空，预算被"重置"，用户可以绕过限制；Redis 数据持久化，重启后计数仍在。
-
-所以本章的 `TokenBudgetManager` 用的是 Redis pipeline + incrby + expire，正是为了满足"共享、原子、自动过期、持久"这四点。
+2. 单次 `INCRBY` 虽然原子，先读余额再递增仍会超支。用事务一起检查并预留。
+3. 用 UTC 自然日分桶，记录原始键。到期清理不能代替跨日分账。
+4. 只有正确配置持久化、恢复和对账，才能控制重启丢失记录的风险。
 
 </details>
 

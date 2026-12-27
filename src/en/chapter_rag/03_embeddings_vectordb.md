@@ -1,324 +1,148 @@
 # 6.3 Vector Embeddings and Vector Databases
 
-Vector embeddings and vector databases are the core technologies of a RAG system. This section provides an in-depth look at how to efficiently store and retrieve vectors.
+“When does the library shut?” and “Closing hours” share no words. An embedding model represents each passage as a list of numbers, or a vector. Encode the question with the same model to look for passages with a similar meaning.
 
-![Vector Embedding and Retrieval Flow](../svg/chapter_rag_03_embedding.svg)
+## Calculate one score by hand
 
-## Choosing an Embedding Model
+Suppose the query vector is (1, 0). Here are two candidate passages, X and Y. Two dimensions make the arithmetic easy to check. The actual model will produce much longer vectors.
 
-When choosing an embedding model, you need to balance three factors: **performance** (embedding quality), **cost** (API pricing or local compute resources), and **dimensions** (vector size, which affects storage and retrieval speed).
+| Passage | Vector | Length | Cosine similarity | Cosine distance |
+| --- | --- | --- | --- | --- |
+| X | (4, 3) | 5 | 4 ÷ 5 = 0.8 | 0.2 |
+| Y | (3, 4) | 5 | 3 ÷ 5 = 0.6 | 0.4 |
 
-OpenAI currently offers three embedding models. For most scenarios, `text-embedding-3-small` offers the best cost-performance ratio — its performance is close to the `large` model at only 1/6 the price. If your application has strict privacy requirements or you don't want to depend on an external API, you can also use a local open-source model such as `BAAI/bge-small-en-v1.5`, which is completely free.
+The dot product of X and the query is 4. The product of their lengths is 5. Dividing the first by the second gives cosine similarity. Here, distance is one minus similarity. **Sorting by increasing distance or decreasing similarity puts X first.** If X is about East and you need Main, you should still read Y.
 
-The code below demonstrates two approaches: the OpenAI cloud API and a local `sentence-transformers` model.
+![The angle between Q and X is smaller. Cosine distances are 0.2 for X and 0.4 for Y.](../svg/chapter_rag_03_embedding.svg)
+
+## Index the notices
+
+Build the index once and ask many questions. Give the main library’s exam notice a stable source ID, `C`. Two passages from it would be `C#0` and `C#1`. A shorter revision fits in one passage. Is it enough to overwrite `C#0`?
+
+<details>
+<summary>What happens to the second passage?</summary>
+
+`C#1` would remain in the index. A later search could return withdrawn hours. First compare old and new chunks for this source. Skip an exact match. Otherwise [upsert the current records](https://docs.trychroma.com/docs/collections/update-data) in batches, then [delete obsolete IDs](https://docs.trychroma.com/docs/collections/delete-data). Keep distinct sources even when they have identical text.
+
+</details>
+
+Put `vector_store.py` next to `document_loading.py` from section 6.2. Each batch has at most 50 chunks. The embedding function must return vectors in input order. This example assumes one writer and a small corpus. Updates and cleanup are separate operations. Repeat an interrupted import. Concurrent readers and writers need a separate versioning strategy.
+
+[Collection configuration in Chroma](https://docs.trychroma.com/docs/collections/configure) determines how to interpret distances. Here we select cosine distance and supply our own embeddings. HNSW searches a graph for approximate nearest neighbors. When tuning the candidate pool during construction or the number of links per node, measure indexing time, memory and recall together. Switch models or metrics by creating a fresh collection and re-encoding all sources. Opening an old collection will not convert its existing vectors.
+
+```python
+"""Small, single-writer index for sections 6.3–6.5."""
+from document_loading import TextSplitter
+
+
+def make_embedder(client, model="text-embedding-3-small"):
+    def embed(texts):
+        batch = [text.replace("\n", " ").strip() for text in texts]
+        if not all(batch):
+            raise ValueError("Empty text")
+        result = client.embeddings.create(model=model, input=batch)
+        return [row.embedding for row in sorted(result.data, key=lambda row: row.index)]
+
+    return embed
+
+
+class VectorStore:
+    def __init__(self, collection, embed):
+        self.collection = collection
+        self.embed = embed
+
+    @classmethod
+    def open(cls, embed, name="library_cosine_v1", path="./chapter06_db"):
+        import chromadb
+
+        db = chromadb.PersistentClient(path=path)
+        collection = db.get_or_create_collection(
+            name=name, embedding_function=None,
+            configuration={"hnsw": {"space": "cosine"}},
+        )
+        return cls(collection, embed)
+
+    def replace_source(self, source, text, chunk_size=500, overlap=50):
+        if not source.strip() or not text.strip():
+            raise ValueError("Supply a source and some text")
+        splitter = TextSplitter(chunk_size, overlap)
+        chunks = [s for s in splitter.split_by_separator(text) if s.strip()]
+        ids = [f"{source}#{i}" for i in range(len(chunks))]
+        old = self.collection.get(where={"source": source}, include=["documents"])
+        if dict(zip(old["ids"], old["documents"])) == dict(zip(ids, chunks)):
+            return ids
+
+        for start in range(0, len(chunks), 50):
+            batch = chunks[start:start + 50]
+            self.collection.upsert(
+                ids=ids[start:start + 50],
+                documents=batch,
+                embeddings=self.embed(batch),
+                metadatas=[{"source": source, "chunk_index": start + i}
+                           for i in range(len(batch))],
+            )
+        stale = set(old["ids"]) - set(ids)
+        if stale:
+            self.collection.delete(ids=sorted(stale))
+        return ids
+
+    def search(self, query, n_results=5, where=None, min_relevance=-1.0):
+        k = min(n_results, self.collection.count())
+        if k <= 0 or not query.strip():
+            return []
+        result = self.collection.query(
+            query_embeddings=self.embed([query]),
+            n_results=k, where=where,
+            include=["documents", "metadatas", "distances"],
+        )
+        hits = []
+        for key, doc, meta, distance in zip(
+            result["ids"][0], result["documents"][0],
+            result["metadatas"][0], result["distances"][0],
+        ):
+            score = 1 - distance
+            if score >= min_relevance:
+                hits.append({"id": key, "document": doc,
+                             "source": meta["source"], "relevance": score})
+        return sorted(hits, key=lambda h: (-h["relevance"], h["id"]))
+
+    def delete_by_source(self, source):
+        self.collection.delete(where={"source": source})
+```
+
+## Run a search
+
+Work in a separate practice directory. Install a version of `chromadb` supporting the `configuration` argument above, install `openai` and set `OPENAI_API_KEY`. The [embedding requests](https://platform.openai.com/docs/guides/embeddings) send the text and query to a provider and may incur charges. Use public practice material only. To try splitting and ranking offline, go straight to [the tests in section 6.5](./05_practice_qa_agent.md).
 
 ```python
 from openai import OpenAI
-import numpy as np
-from typing import List
+from vector_store import VectorStore, make_embedder
 
-client = OpenAI()
-
-# ============================
-# OpenAI Embedding Models
-# ============================
-
-# Available model comparison
-EMBEDDING_MODELS = {
-    "text-embedding-3-small": {
-        "dimensions": 1536,
-        "price_per_1m": 0.02,  # USD
-        "performance": "good"
-    },
-    "text-embedding-3-large": {
-        "dimensions": 3072,
-        "price_per_1m": 0.13,
-        "performance": "best"
-    },
-    "text-embedding-ada-002": {
-        "dimensions": 1536,
-        "price_per_1m": 0.10,
-        "performance": "legacy"
-    }
-}
-
-def get_embedding(text: str, model: str = "text-embedding-3-small") -> List[float]:
-    """Get the embedding vector for a single text"""
-    # Clean text
-    text = text.replace("\n", " ").strip()
-    if not text:
-        raise ValueError("Text cannot be empty")
-    
-    response = client.embeddings.create(
-        input=text,
-        model=model
-    )
-    return response.data[0].embedding
-
-def get_embeddings_batch(texts: List[str], model: str = "text-embedding-3-small",
-                          batch_size: int = 100) -> List[List[float]]:
-    """Batch-get embeddings (reduces number of API calls)"""
-    all_embeddings = []
-    
-    for i in range(0, len(texts), batch_size):
-        batch = texts[i:i + batch_size]
-        # Clean text
-        batch = [t.replace("\n", " ").strip() for t in batch]
-        
-        response = client.embeddings.create(
-            input=batch,
-            model=model
-        )
-        
-        embeddings = [item.embedding for item in response.data]
-        all_embeddings.extend(embeddings)
-        
-        print(f"  Batch {i//batch_size + 1}: {len(batch)} texts embedded")
-    
-    return all_embeddings
-
-# ============================
-# Local Embedding Model (Free!)
-# ============================
-
-def get_local_embedding(text: str) -> List[float]:
-    """Use a local model (sentence-transformers), no API key required"""
-    # pip install sentence-transformers
-    try:
-        from sentence_transformers import SentenceTransformer
-        
-        # A good English embedding model
-        model = SentenceTransformer('BAAI/bge-small-en-v1.5')
-        embedding = model.encode(text)
-        return embedding.tolist()
-    
-    except ImportError:
-        raise ImportError("Please install: pip install sentence-transformers")
+store = VectorStore.open(make_embedder(OpenAI()), name="two_notices_v1")
+store.replace_source("A", "Main closes at 18:00 on regular Saturdays.")
+store.replace_source("B", "East closes at 20:00 on exam Saturday.")
+for row in store.search("When does Main close on exam Saturday?", n_results=2):
+    print(row["id"], round(row["relevance"], 3), row["document"])
 ```
 
-## ChromaDB: Local Vector Database
+Scores depend on the model. Each result misses a condition. Try adding `where={"source": "A"}` and then raising `min_relevance`. This can exclude East. Can regular hours tell us what happens on exam Saturday?
 
-With an embedding model, we also need a place to store and retrieve these vectors. ChromaDB is the top choice for local development — it's an embedded vector database that doesn't require a separate server, persists data in local files, and has a usage experience similar to SQLite.
+## Run the encoder locally
 
-The `VectorStore` class below wraps ChromaDB's core operations. A few design points worth noting:
-
-- **HNSW index parameters**: `construction_ef` and `M` control the trade-off between retrieval precision and speed. Larger values mean higher retrieval precision but slower index construction.
-- **Batch processing**: The `add_documents` method adds documents in batches to avoid memory overflow from passing too many documents at once.
-- **Minimum relevance threshold**: The `min_relevance` parameter in the `search` method filters out results with too-low similarity, reducing noise.
+Install `sentence-transformers` and prepare the model files. The first run may download weights. Local inference consumes memory and compute. This example uses English material. Recheck retrieval quality for other languages.
 
 ```python
-import chromadb
-from chromadb.config import Settings
-import json
-import uuid
+from sentence_transformers import SentenceTransformer
+from vector_store import VectorStore
 
-class VectorStore:
-    """
-    ChromaDB-based vector store.
-    Supports adding, retrieving, and deleting documents.
-    """
-    
-    def __init__(self, collection_name: str, persist_dir: str = "./chroma_db"):
-        # Persistent client (data survives restarts)
-        self.client = chromadb.PersistentClient(path=persist_dir)
-        
-        self.collection = self.client.get_or_create_collection(
-            name=collection_name,
-            metadata={
-                "hnsw:space": "cosine",  # use cosine similarity
-                "hnsw:construction_ef": 200,
-                "hnsw:M": 16,
-            }
-        )
-        
-        print(f"Vector store '{collection_name}' loaded, contains {self.collection.count()} documents")
-    
-    def add_documents(
-        self,
-        documents: List[str],
-        metadatas: List[dict] = None,
-        ids: List[str] = None,
-        batch_size: int = 50
-    ) -> List[str]:
-        """
-        Add documents to the vector store.
-        
-        Args:
-            documents: list of documents
-            metadatas: list of metadata (can include source, section, etc.)
-            ids: list of document IDs (auto-generated if not provided)
-            batch_size: batch processing size
-        
-        Returns:
-            list of document IDs
-        """
-        if ids is None:
-            ids = [str(uuid.uuid4()) for _ in documents]
-        
-        if metadatas is None:
-            metadatas = [{}] * len(documents)
-        
-        # Batch-generate embeddings
-        print(f"Embedding {len(documents)} documents...")
-        embeddings = get_embeddings_batch(documents)
-        
-        # Batch-add to ChromaDB
-        for i in range(0, len(documents), batch_size):
-            batch_end = min(i + batch_size, len(documents))
-            
-            self.collection.add(
-                ids=ids[i:batch_end],
-                documents=documents[i:batch_end],
-                embeddings=embeddings[i:batch_end],
-                metadatas=metadatas[i:batch_end]
-            )
-        
-        print(f"✅ Successfully added {len(documents)} documents")
-        return ids
-    
-    def search(
-        self,
-        query: str,
-        n_results: int = 5,
-        where: dict = None,
-        min_relevance: float = 0.3
-    ) -> List[dict]:
-        """
-        Semantic search.
-        
-        Returns:
-            [{document, metadata, relevance_score}]
-        """
-        query_embedding = get_embedding(query)
-        
-        kwargs = {
-            "query_embeddings": [query_embedding],
-            "n_results": min(n_results, self.collection.count()),
-            "include": ["documents", "metadatas", "distances"]
-        }
-        
-        if where:
-            kwargs["where"] = where
-        
-        if self.collection.count() == 0:
-            return []
-        
-        results = self.collection.query(**kwargs)
-        
-        # Format results
-        formatted = []
-        if results["documents"] and results["documents"][0]:
-            for doc, meta, dist in zip(
-                results["documents"][0],
-                results["metadatas"][0],
-                results["distances"][0]
-            ):
-                relevance = 1 - dist
-                if relevance >= min_relevance:
-                    formatted.append({
-                        "document": doc,
-                        "metadata": meta,
-                        "relevance": round(relevance, 4)
-                    })
-        
-        return sorted(formatted, key=lambda x: x["relevance"], reverse=True)
-    
-    def delete_by_source(self, source: str):
-        """Delete all documents from a specific source"""
-        self.collection.delete(where={"source": source})
-        print(f"Deleted documents with source '{source}'")
-    
-    def get_stats(self) -> dict:
-        """Get statistics"""
-        return {
-            "total_documents": self.collection.count(),
-            "collection_name": self.collection.name
-        }
-
-
-# ============================
-# Complete Document Indexing Flow
-# ============================
-
-def index_documents_to_vectorstore(
-    documents: List[dict],  # [{"content": str, "source": str, ...}]
-    collection_name: str,
-    chunk_size: int = 500,
-    chunk_overlap: int = 50
-) -> VectorStore:
-    """
-    Complete flow for processing documents and storing them in a vector store.
-    """
-    from document_loading import TextSplitter  # assumed to be defined in the project
-    
-    splitter = TextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)
-    store = VectorStore(collection_name)
-    
-    all_chunks = []
-    all_metadatas = []
-    
-    for doc in documents:
-        content = doc["content"]
-        source = doc.get("source", "unknown")
-        
-        # Split document
-        chunks = splitter.split_by_separator(content)
-        
-        for i, chunk in enumerate(chunks):
-            if chunk.strip():
-                all_chunks.append(chunk)
-                all_metadatas.append({
-                    "source": source,
-                    "chunk_index": i,
-                    "total_chunks": len(chunks),
-                    "char_count": len(chunk)
-                })
-    
-    print(f"Total {len(all_chunks)} Chunks, starting indexing...")
-    store.add_documents(all_chunks, all_metadatas)
-    
-    return store
-
-
-# ============================
-# Quick Usage Example
-# ============================
-
-# 1. Prepare knowledge base content
-knowledge = [
-    {"content": "Python was created by Guido van Rossum and first released in 1991. The name Python comes from the British comedy group Monty Python.", "source": "python_intro"},
-    {"content": "FastAPI is a modern, high-performance Python web framework based on Python 3.7+ type annotations. It was created by Sebastián Ramírez.", "source": "fastapi_intro"},
-    {"content": "LangChain is a framework for building LLM applications, providing components such as tool chains, Agents, and RAG.", "source": "langchain_intro"},
-]
-
-# 2. Create vector store
-store = VectorStore("knowledge_base")
-for item in knowledge:
-    # Add directly (no splitting)
-    store.add_documents(
-        [item["content"]],
-        [{"source": item["source"]}]
-    )
-
-# 3. Search
-query = "When was Python first released?"
-results = store.search(query, n_results=3)
-
-print(f"\nQuery: {query}")
-for r in results:
-    print(f"\n[{r['relevance']:.3f}] {r['document'][:100]}...")
-    print(f"  Source: {r['metadata']['source']}")
+model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+store = VectorStore.open(lambda texts: model.encode(texts).tolist(),
+                         name="local_en_notices_v1")
+store.replace_source("A", "Main closes at 18:00 on regular Saturdays.")
+print(store.search("When does the library shut on Saturday?"))
 ```
 
----
-
-## Summary
-
-Core technologies for vector storage:
-- **Embedding model**: `text-embedding-3-small` (recommended), or local model (free)
-- **ChromaDB**: top choice for local development, persistent storage
-- **Cosine similarity**: standard metric for measuring semantic relevance
-- **Batch processing**: reduces API calls, improves efficiency
+Compare both approaches on the same questions and documents. Count how often the correct source appears in the top three, then measure latency, cost and vector dimension. Dimension tells you how many numbers you need to store. Retrieval quality depends on your material.
 
 ---
 

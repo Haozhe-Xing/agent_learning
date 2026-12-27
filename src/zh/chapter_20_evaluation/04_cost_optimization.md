@@ -16,7 +16,15 @@
 | 向量数据库 | 嵌入计算 + 检索查询 | 10-20% |
 | 基础设施 | 服务器、存储、网络 | 10-20% |
 
-一个简单的计算：如果你的 Agent 每次对话平均消耗 5000 个 Token（含输入和输出），使用 GPT-4.1，成本约为 $0.02。每天处理 10000 次对话，月费用约 $6000。
+下面按 [GPT-4.1 公布费率](https://openai.com/index/gpt-4-1/)和 [GPT-5 模型页](https://developers.openai.com/api/docs/models/gpt-5)列出的标准层算例计价。2026-12-26 核对，单位为美元/百万词元。占比与后文节省范围均为规划假设。
+
+| 模型 | 普通输入 | 缓存命中输入 | 输出 |
+|---|---:|---:|---:|
+| gpt-4.1 | 2.00 | 0.50 | 8.00 |
+| gpt-4.1-mini | 0.40 | 0.10 | 1.60 |
+| gpt-5 | 1.25 | 0.125 | 10.00 |
+
+同样是 5000 个词元，输入和输出的比例会改变费用。GPT-4.1 输入 4000、输出 1000、缓存未命中时，每次 (4000 × 2 + 1000 × 8) / 1000000 = 0.016 美元。每天 10000 次，30 天共 4800 美元。下方按调用发生的 UTC 日期和月份分账，模型统计为累计值。
 
 ---
 
@@ -71,9 +79,9 @@ class SmartRouter:
         complexity = self.classify_complexity(question)
         
         if complexity == "simple":
-            return self.fast_model    # ~$0.15/1M tokens
+            return self.fast_model    # ~$0.40/1M tokens
         else:
-            return self.power_model   # ~$2.50/1M tokens
+            return self.power_model   # ~$2.00/1M tokens
 
 # 使用示例
 router = SmartRouter()
@@ -179,6 +187,7 @@ class SemanticCache:
 在不损失关键信息的情况下，减少发送给 LLM 的 Token 数：
 
 ```python
+# 在仓库根目录运行。最后一条是新问题，摘要也要占消息和词元名额。
 class PromptCompressor:
     """Prompt 压缩器"""
     
@@ -188,35 +197,19 @@ class PromptCompressor:
         max_messages: int = 10,
         max_tokens: int = 2000
     ) -> list[dict]:
-        """压缩对话历史"""
-        if len(messages) <= max_messages:
-            return messages
-        
-        # 策略：保留首尾，压缩中间
-        # 1. 始终保留系统消息
-        system_msgs = [m for m in messages if m["role"] == "system"]
-        
-        # 2. 保留最近的消息
-        recent = messages[-max_messages:]
-        
-        # 3. 将中间的消息压缩为摘要
-        middle = messages[len(system_msgs):-max_messages]
-        if middle:
-            summary = self._summarize_messages(middle)
-            summary_msg = {
-                "role": "system",
-                "content": f"[之前对话的摘要：{summary}]"
-            }
-            return system_msgs + [summary_msg] + recent
-        
-        return system_msgs + recent
+        from examples.chapter04.window import pack
+        import tiktoken
+        enc = tiktoken.get_encoding("o200k_base")
+        return pack(messages, lambda s: len(enc.encode_ordinary(s)), max_tokens,
+                    max_turns=max_messages, max_messages=max_messages,
+                    summarize=self._summarize_messages)
     
     def _summarize_messages(self, messages: list[dict]) -> str:
         """将多条消息压缩为摘要"""
         topics = set()
         for msg in messages:
             # 提取关键词作为主题
-            content = msg.get("content", "")
+            content = msg.get("content") or ""
             if len(content) > 20:
                 topics.add(content[:50] + "...")
         
@@ -251,13 +244,13 @@ from collections import defaultdict
 class CostTracker:
     """API 调用成本追踪器"""
     
-    # 各模型的价格（每百万 Token，2026-03 数据，请以官方最新定价为准）
     PRICING = {
-        "gpt-4.1":      {"input": 2.50, "output": 10.00},
-        "gpt-4.1-mini": {"input": 0.15, "output": 0.60},
-        "gpt-5":       {"input": 10.00, "output": 30.00},
+        "gpt-4.1": (2.00, 0.50, 8.00),
+        "gpt-4.1-mini": (0.40, 0.10, 1.60),
+        "gpt-5": (1.25, 0.125, 10.00),
     }
-    
+    by_day: dict = field(default_factory=lambda: defaultdict(float))
+    by_month: dict = field(default_factory=lambda: defaultdict(float))
     daily_budget: float = 50.0  # 每日预算（美元）
     monthly_budget: float = 1000.0
     
@@ -269,24 +262,22 @@ class CostTracker:
         lambda: {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost": 0.0}
     ))
     
-    def record_call(
-        self,
-        model: str,
-        input_tokens: int,
-        output_tokens: int
-    ) -> dict:
-        """记录一次 API 调用"""
-        pricing = self.PRICING.get(model, {"input": 5.0, "output": 15.0})
-        
-        cost = (
-            input_tokens * pricing["input"] / 1_000_000 +
-            output_tokens * pricing["output"] / 1_000_000
-        )
-        
-        self.daily_cost += cost
-        self.monthly_cost += cost
-        
-        # 更新模型级别统计
+    def record_call(self, model, input_tokens, output_tokens, cached=0, at=None):
+        from datetime import datetime, timezone
+        if not 0 <= cached <= input_tokens or output_tokens < 0:
+            raise ValueError("Invalid usage")
+        at = at or datetime.now(timezone.utc)
+        if at.tzinfo is None:
+            raise ValueError("Use a timezone-aware timestamp")
+        day = at.astimezone(timezone.utc).date().isoformat()
+        ordinary, hit, output = self.PRICING[model]
+        cost = ((input_tokens - cached) * ordinary + cached * hit
+                + output_tokens * output) / 1_000_000
+        self.by_day[day] += cost
+        self.by_month[day[:7]] += cost
+        self.daily_cost = self.by_day[day]
+        self.monthly_cost = self.by_month[day[:7]]
+        self.call_log.append((day, model, cost))
         usage = self.model_usage[model]
         usage["calls"] += 1
         usage["input_tokens"] += input_tokens

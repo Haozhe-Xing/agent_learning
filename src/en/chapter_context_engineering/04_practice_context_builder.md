@@ -2,7 +2,7 @@
 
 > 📖 *"Talk is cheap, show me the code." — Let's implement a complete context management system in code.*
 
-After three sections of theoretical study, you've mastered the core concepts of context engineering: the six information sources, attention budget, the Lost-in-the-Middle effect, and the three long-horizon strategies. Now it's time to **translate this knowledge into runnable code**.
+Section 7.1 grouped context into six categories. Here we budget agent notes separately from task state, giving seven sources in both the code and the diagram.
 
 ## Project Goal
 
@@ -10,7 +10,7 @@ In this section, we'll implement a **GSSC (Gather-Select-Summarize-Construct) co
 
 When complete, you'll have a directly reusable context management module that can:
 
-- **Automatically collect** candidate information from the six information sources
+- **Automatically collect** candidate information from the seven information sources
 - **Intelligently select** the optimal subset by priority and token budget
 - **Automatically compress** overly long content into refined summaries
 - **Assemble** the final context with the optimal layout based on Lost-in-the-Middle awareness
@@ -23,7 +23,7 @@ The GSSC pipeline contains four stages. Information flows through each stage lik
 
 | Stage | Name | Role | Corresponding Context Engineering Principle |
 |-------|------|------|---------------------------------------------|
-| **G** | Gather | Collect all candidate information from six sources | — |
+| **G** | Gather | Collect all candidate information from seven sources | — |
 | **S** | Select | Filter the optimal subset by priority and budget | Relevance-first + dynamic pruning |
 | **S** | Summarize | Compress overly long content | Dynamic pruning |
 | **C** | Construct | Assemble with optimal layout based on attention distribution | Structured presentation |
@@ -31,6 +31,8 @@ The GSSC pipeline contains four stages. Information flows through each stage lik
 > 💡 **Design philosophy**: each stage of GSSC is an independent, replaceable module. You can replace the implementation of any stage based on your needs — for example, replace the Select stage with more advanced semantic filtering, or replace the Summarize stage with a specialized domain model.
 
 ## Complete Implementation
+
+For offline estimates we count UTF-8 bytes as a proxy. The small example gives token counts directly. Replace both estimates with the target tokenizer and its message framing rules for a real service.
 
 Next, we'll build the complete GSSC pipeline implementation step by step, starting from data structure definitions. The entire implementation consists of 6 steps, each corresponding to an independent module — you can read through them in order to understand the full picture, or replace any individual module to adapt to your own scenario.
 
@@ -51,6 +53,10 @@ from typing import Optional
 from enum import Enum
 import json
 import time
+
+
+def estimate(text):
+    return len(text.encode("utf-8"))
 
 
 class InfoSource(Enum):
@@ -78,7 +84,7 @@ class ContextItem:
     def __post_init__(self):
         if self.token_count == 0:
             # Simple token estimation
-            self.token_count = len(self.content) // 4  # approximately 4 chars/token for English
+            self.token_count = estimate(self.content)
 
 
 @dataclass
@@ -188,102 +194,49 @@ class GatherStage:
 
 ### Step 3: Implement Select (Information Selection)
 
-Select is the most critical decision-making stage in the pipeline — it determines which information from the candidate pool ultimately enters the context. This stage directly embodies the "relevance-first" and "dynamic pruning" principles discussed in Section 8.1.
+Select is the most critical decision-making stage in the pipeline — it determines which information from the candidate pool ultimately enters the context. This stage directly embodies the "relevance-first" and "dynamic pruning" principles discussed in Section 7.1.
 
-The core design philosophy is **layered priority**: first unconditionally retain the system prompt and user message (they always have the highest priority), then fill in decreasing order of importance: task state, Agent notes, tool results, retrieved documents, conversation history. Each layer has its own token budget cap, and anything exceeding it is truncated.
-
-The advantage of this layered design is: **when the total budget is tight, low-priority information is automatically pruned, while high-priority information is always guaranteed**. Like an airline's handling of overbooking — first-class passengers always board, economy class may need to be rebooked.
+Reserve space for the answer first. With 1024 tokens and 256 reserved, the input limit is 768. A 100-token system prompt and a 100-token question leave at most 568 for documents. Skip a 700-token document. Sorting takes O(n log n) in the worst case and the greedy scan takes O(n). Count roles, headings and separators after assembly. Removing the lowest-priority item and measuring again may take multiple passes.
 
 ```python
 class SelectStage:
-    """
-    S1 - Select stage: filter information by budget and priority.
-    """
-    
-    def __init__(self, budget: ContextBudget):
+    def __init__(self, budget):
         self.budget = budget
-    
-    def select(self, items: list[ContextItem]) -> list[ContextItem]:
-        """Select information by priority and budget"""
-        
-        # Group by source
-        groups: dict[InfoSource, list[ContextItem]] = {}
-        for item in items:
-            groups.setdefault(item.source, []).append(item)
-        
-        selected = []
-        
-        # 1. Required: system prompt and user message (always retained)
-        for source in [InfoSource.SYSTEM_PROMPT, InfoSource.USER_MESSAGE]:
-            if source in groups:
-                selected.extend(groups[source])
-        
-        # 2. High priority: task state and Agent notes
-        for source in [InfoSource.TASK_STATE, InfoSource.AGENT_NOTE]:
-            if source in groups:
-                items_in_group = groups[source]
-                max_tokens = (self.budget.task_state_max 
-                             if source == InfoSource.TASK_STATE 
-                             else self.budget.agent_notes_max)
-                selected.extend(
-                    self._fit_within_budget(items_in_group, max_tokens)
-                )
-        
-        # 3. Tool results (prioritize the most recent)
-        if InfoSource.TOOL_RESULT in groups:
-            tool_items = sorted(
-                groups[InfoSource.TOOL_RESULT], 
-                key=lambda x: x.priority
-            )
-            selected.extend(
-                self._fit_within_budget(
-                    tool_items, self.budget.tool_results_max
-                )
-            )
-        
-        # 4. Retrieved documents (sorted by relevance)
-        if InfoSource.RETRIEVED_DOC in groups:
-            doc_items = sorted(
-                groups[InfoSource.RETRIEVED_DOC],
-                key=lambda x: x.relevance_score,
-                reverse=True
-            )
-            selected.extend(
-                self._fit_within_budget(
-                    doc_items, self.budget.retrieved_docs_max
-                )
-            )
-        
-        # 5. Conversation history (prioritize the most recent)
-        if InfoSource.CONVERSATION in groups:
-            conv_items = sorted(
-                groups[InfoSource.CONVERSATION],
-                key=lambda x: x.metadata.get("turn_index", 0),
-                reverse=True  # most recent first
-            )
-            selected.extend(
-                self._fit_within_budget(
-                    conv_items, self.budget.history_max
-                )
-            )
-        
-        return selected
-    
-    def _fit_within_budget(
-        self, items: list[ContextItem], max_tokens: int
-    ) -> list[ContextItem]:
-        """Select as many items as possible within the token budget"""
-        selected = []
-        remaining = max_tokens
-        
-        for item in items:
-            if item.token_count <= remaining:
+
+    def select(self, items):
+        b, src = self.budget, InfoSource
+        if not 0 <= b.output_reserve < b.total_tokens:
+            raise ValueError("Invalid reserve")
+        required = [i for i in items if i.source in (src.SYSTEM_PROMPT, src.USER_MESSAGE)]
+        left = b.available_input_tokens - sum(i.token_count for i in required)
+        if left < 0 or any(i.source == src.SYSTEM_PROMPT and i.token_count > b.system_prompt_max
+                           for i in required):
+            raise ValueError("Required input exceeds budget")
+        caps = {src.TASK_STATE: b.task_state_max, src.AGENT_NOTE: b.agent_notes_max,
+                src.TOOL_RESULT: b.tool_results_max, src.RETRIEVED_DOC: b.retrieved_docs_max,
+                "recent": b.recent_conversation_max, "older": b.history_max}
+        candidates = [i for i in items if i.source not in (src.SYSTEM_PROMPT, src.USER_MESSAGE)]
+        selected = required.copy()
+        for item in sorted(candidates, key=lambda i: (i.priority, -i.relevance_score, -i.timestamp)):
+            key = item.source
+            if key == src.CONVERSATION:
+                key = "recent" if item.priority <= 5 else "older"
+            if item.token_count <= min(left, caps[key]):
                 selected.append(item)
-                remaining -= item.token_count
-            else:
-                break
-        
+                caps[key] -= item.token_count
+                left -= item.token_count
         return selected
+
+
+def finish(items, construct, budget, count):
+    kept = list(items)
+    while True:
+        messages = construct.construct(kept)
+        if count(json.dumps(messages, ensure_ascii=False)) <= budget.available_input_tokens:
+            return messages
+        if not kept or kept[-1].source in (InfoSource.USER_MESSAGE, InfoSource.SYSTEM_PROMPT):
+            raise ValueError("Required messages and formatting exceed the input budget")
+        kept.pop()
 ```
 
 ### Step 4: Implement Summarize (Summary Compression)
@@ -310,7 +263,8 @@ class SummarizeStage:
         result = []
         
         for item in items:
-            if item.token_count > self.max_item_tokens:
+            if (item.source not in (InfoSource.USER_MESSAGE, InfoSource.SYSTEM_PROMPT)
+                    and item.token_count > self.max_item_tokens):
                 # Needs compression
                 compressed = self._compress_item(item)
                 result.append(compressed)
@@ -550,14 +504,7 @@ class GSSCPipeline:
         print(f"📦 Summarize: compressed {compressed_count} overly long fragments")
         
         # === C: Construct ===
-        messages = self.construct.construct(summarized_items)
-        total_tokens = sum(
-            len(m["content"]) // 4 for m in messages
-        )
-        print(f"🏗️ Construct: build complete, approximately {total_tokens:,} tokens")
-        
-        return messages
-
+        return finish(summarized_items, self.construct, self.budget, estimate)
 
 # === Usage Example ===
 
@@ -590,12 +537,10 @@ messages = pipeline.build(
     agent_notes="Key finding: new user first-day onboarding completion rate is only 45%, the main cause of retention decline.",
 )
 
-# Output:
-# 📥 Gather: collected 9 information fragments
-# 🔍 Select: filtered to 9 fragments
-# 📦 Summarize: compressed 0 overly long fragments
-# 🏗️ Construct: build complete, approximately 5000 tokens
+print(messages)
 ```
+
+Run `python3 examples/chapter07/gssc_pipeline.py` from the repository root to inspect the 768-token boundary offline.
 
 ## Summary
 
@@ -603,7 +548,7 @@ Congratulations on completing the implementation of the GSSC context building pi
 
 | Stage | Core Function | Key Design |
 |-------|--------------|-----------|
-| **Gather** | Collect candidate information from six sources | Automatically assign priority based on recency |
+| **Gather** | Collect candidate information from seven sources | Automatically assign priority based on recency |
 | **Select** | Filter by priority and budget | Required → High priority → Tool results → Docs → History |
 | **Summarize** | Compress overly long content | Use different compression strategies by source type |
 | **Construct** | Assemble with Lost-in-the-Middle optimal layout | Beginning=system+state, Middle=history+knowledge, End=user message |
@@ -623,19 +568,19 @@ The GSSC pipeline is modular, and you can extend it as needed:
 2. If the Agent supports multimodal input (images, audio), how would the GSSC pipeline need to be extended? What changes would the Gather and Select stages each need?
 3. How do you evaluate the effectiveness of context management? Try designing an A/B test plan to compare Agent output quality between "no management" vs. "GSSC management."
 
-## Chapter 8 Review
+## Chapter 7 Review
 
 You've now fully studied the theory and practice of context engineering:
 
 | Section | Core Takeaway | Key Concepts |
 |---------|--------------|-------------|
-| 8.1 | Crossing from prompt engineering to context engineering | Six information sources, three principles, mindset shift |
-| 8.2 | Understanding context window constraints and attention distribution | Context corruption, Lost-in-the-Middle, attention budget |
-| 8.3 | Mastering three strategies for long-horizon tasks | Compaction, structured notes, sub-agent architecture |
-| 8.4 | Hands-on implementation of reusable context management infrastructure | GSSC pipeline: Gather → Select → Summarize → Construct |
-| 8.5 | Understanding frontier technology breakthroughs and methodology evolution | Anthropic methodology, ACE self-evolution, million-token windows, KV-Cache optimization |
+| 7.1 | Crossing from prompt engineering to context engineering | Six information sources, three principles, mindset shift |
+| 7.2 | Understanding context window constraints and attention distribution | Context corruption, Lost-in-the-Middle, attention budget |
+| 7.3 | Mastering three strategies for long-horizon tasks | Compaction, structured notes, sub-agent architecture |
+| 7.4 | Hands-on implementation of reusable context management infrastructure | GSSC pipeline: Gather → Select → Summarize → Construct |
+| 7.5 | Understanding frontier technology breakthroughs and methodology evolution | Anthropic methodology, ACE self-evolution, million-token windows, KV-Cache optimization |
 
-> 💡 **Next steps**: context engineering is a foundational capability that runs throughout the entire book. In subsequent chapters, whether it's tool calling (Chapter 4), memory systems (Chapter 5), or RAG (Chapter 7), you'll repeatedly use the context management thinking learned in this chapter. It's recommended to save the GSSC pipeline code to your own toolkit — the hands-on projects in subsequent chapters will directly reuse it.
+Try the same budget on tool results (Chapter 3), memory (Chapter 4) and retrieved passages (Chapter 6). Which items survive when you halve the input limit?
 
 ---
 

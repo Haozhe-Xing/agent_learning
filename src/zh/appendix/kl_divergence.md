@@ -63,7 +63,9 @@ $$D_{KL}(P \| Q) = \sum_{x \in \mathcal{X}} P(x) \log \frac{P(x)}{Q(x)} = \sum_{
 
 计算结果：
 - $D_{KL}(P \| Q_1) = 0$（$Q_1$ 与 $P$ 完全一致，没有信息损失）
-- $D_{KL}(P \| Q_2) \approx 0.216$ bits（$Q_2$ 偏离了真实分布，产生了信息损失）
+- $D_{KL}(P \| Q_2) = \frac{\log_2(1/3) + 5\log_2(5/3)}{6} \approx 0.349978$ bits.
+
+第一面概率比为 1/3，其余五面各为 5/3。按真实分布每面权重 1/6 求平均。改用自然对数，结果乘以 ln 2，约为 0.242586 nats。
 
 这告诉我们：**偏斜模型 $Q_2$ 比均匀模型 $Q_1$ 更"差"**——用 $Q_2$ 来近似真实分布会损失更多信息。
 
@@ -126,7 +128,9 @@ $$\mathcal{L}_{RL}(\theta) = -\mathbb{E}_{\tau \sim \pi_\theta} \left[ R(\tau) \
 
 KL 散度惩罚项起到一个"安全绳"的作用：
 
-$$D_{KL}(\pi_\theta \| \pi_{SFT}) = \mathbb{E}_{x \sim \mathcal{D}} \left[ \sum_{t} \pi_\theta(y_t \mid x, y_{<t}) \log \frac{\pi_\theta(y_t \mid x, y_{<t})}{\pi_{SFT}(y_t \mid x, y_{<t})} \right]$$
+$$D_{\mathrm{KL}} = \mathbb E_{x\sim\mathcal D,\;y\sim\pi_\theta(\cdot\mid x)}\left[\sum_t\log\frac{\pi_\theta(y_t\mid x,y_{<t})}{\pi_{\mathrm{SFT}}(y_t\mid x,y_{<t})}\right]$$
+
+先抽取问题，再按当前策略抽取整个回答。每步比较两种策略在相同前缀下给已选词元的概率。对数比逐步相加，再对问题和回答取平均。
 
 - 如果当前策略 $\pi_\theta$ 与 SFT 策略 $\pi_{SFT}$ 的输出分布相同，$D_{KL} = 0$，无额外惩罚
 - 如果当前策略偏离 SFT 策略过远，$D_{KL}$ 增大，损失函数中的惩罚项增加，将策略"拉回"安全范围
@@ -141,6 +145,7 @@ $$D_{KL}(\pi_\theta \| \pi_{SFT}) = \mathbb{E}_{x \sim \mathcal{D}} \left[ \sum_
 | **较小**（如 0.001–0.01） | 策略自由，允许大幅探索 | 训练后期、任务有明确客观评估标准 |
 | **自适应** | 动态调节，保持 KL 在目标范围 | PPO 中常用 |
 
+[原始 GRPO](https://arxiv.org/pdf/2402.03300) 显式保留参考策略 KL 惩罚。[DAPO](https://arxiv.org/pdf/2503.14476) 移除了这一项。
 在 GRPO（Group Relative Policy Optimization）中，KL 惩罚的具体实现方式会有所不同，详见 [10.5 GRPO/GSPO：组内相对策略优化与奖励函数设计](../chapter_agentic_rl/05_grpo.md)。
 
 ---

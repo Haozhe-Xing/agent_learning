@@ -41,6 +41,8 @@
 | 5.4 反思与自我纠错 | 让 Agent 自我改进 | ⭐⭐⭐ |
 | 5.5 实战：研究助手 Agent | 综合应用 | ⭐⭐⭐⭐ |
 
+继续学习 [5.6 Plan-and-Execute 与 Test-time Compute Scaling](./07_plan_and_execute.md) · [5.7 论文解读：规划与推理前沿研究](./06_paper_readings.md)
+
 ---
 
 *下一节：[5.1 Agent 如何"思考"？](./01_how_agents_think.md)*

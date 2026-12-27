@@ -173,11 +173,11 @@ While GraphRAG (Microsoft) improves global question answering through knowledge 
 
 LightRAG significantly reduces costs while preserving the graph-enhanced advantages:
 
-> **GraphRAG's cost**: Indexing 1,000 documents → may require $50-100 in LLM call fees; adding 10 documents → requires rebuilding the entire community structure
+> **GraphRAG's cost**: Indexing 1,000 documents → may require USD 50-100 in LLM call fees; adding 10 documents → requires rebuilding the entire community structure
 >
 > **LightRAG's improvements**: Simplified entity/relationship extraction (reducing LLM calls) + Dual-layer retrieval (low-level precise retrieval + high-level abstract retrieval) + Incremental updates (new documents only need new entities extracted and merged)
 >
-> **Cost comparison**: GraphRAG $100+ / 1M Token indexing vs LightRAG $5-10 / 1M Token indexing (10-20x reduction)
+> **Cost comparison**: GraphRAG USD 100+ / 1M Token indexing vs LightRAG USD 5-10 / 1M Token indexing (10-20x reduction)
 
 ### Key Findings
 
@@ -347,7 +347,9 @@ Agentic RAG is one of the most practical architectural patterns in Agent develop
 
 **Method Overview**: Ψ-RAG proposes two core innovations — ① **Hierarchical Abstract Tree Index**: built through an iterative "merging and collapse" process, adaptively fitting the true distribution of the document collection without prior assumptions; ② **Multi-granularity Retrieval Agent**: intelligently interacts with the knowledge base across multiple rounds (proactively asking follow-up questions), combined with hybrid sparse-dense retrieval, to locate evidence at multiple granularities. The overall framework is shown below:
 
-![Ψ-RAG Framework: Merge-Collapse building hierarchical abstract tree + Multi-granularity retrieval Agent multi-round interaction](../svg/chapter_rag_paper_psirag.png)
+Start on the left. Documents 1, 2 and 3 feed into a1, while 4 and 5 feed into a2. Follow the middle arrows back to the index. Now look at the summaries on the right. Which details would you need the original documents to confirm?
+
+![Ψ-RAG groups documents into an index and retrieves evidence at several levels of detail.](../svg/chapter_rag_paper_psirag.png)
 
 > Source: Ψ-RAG paper (Source: 2026, arXiv:2605.00529)
 

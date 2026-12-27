@@ -629,7 +629,7 @@ This is currently the most comprehensive survey on LLM hallucinations, systemati
 
 **Key Results**: Achieves more efficient jailbreaks than surface-text perturbation, bypassing distributed multi-layer defenses.
 
-**Relationship to This Chapter**: Corresponds to Section 18.2 "Agent Security Attack Surface" of this chapter, reveals the tool orchestration layer as an independent attack surface, an important new discovery in Agent security at ICML 2026.
+**Relationship to This Chapter**: Read alongside the permission boundaries in Section 21.3. The paper identifies the tool orchestration layer as an independent attack surface, an important new discovery in Agent security at ICML 2026.
 
 ---
 

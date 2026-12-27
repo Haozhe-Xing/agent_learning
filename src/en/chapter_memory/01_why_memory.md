@@ -4,7 +4,7 @@ Imagine an assistant who completely forgets you every time you come to them — 
 
 ## An Agent Without Memory: The Pain of Constant Repetition
 
-```python
+```text
 # Example conversation with an Agent that has no memory
 user: "My name is Alex, and I'm a Python developer"
 agent: "Hello! How can I help you?"

@@ -38,7 +38,7 @@ Approximately **90–120 minutes** (including hands-on exercises)
 
 ## 💡 Prerequisites
 
-- Completed Chapter 14 LangGraph study
+- Completed Chapter 13 LangGraph study
 - Understanding of Agent tool calls and state management
 - Familiarity with basic software development processes (helpful for understanding the hands-on project)
 
@@ -47,8 +47,8 @@ Approximately **90–120 minutes** (including hands-on exercises)
 > **Prerequisites**: [Chapter 13: LangGraph](../chapter_langgraph/README.md)
 >
 > **Recommended next steps**:
-> - 👉 [Chapter 17: Communication Protocols](../chapter_19_protocol/README.md) — Agent-to-Agent communication standards like MCP/A2A
-> - 👉 [Chapter 19: Security and Reliability](../chapter_21_security/README.md) — Security challenges in multi-Agent systems
+> - 👉 [Chapter 19: Communication Protocols](../chapter_19_protocol/README.md) — Agent-to-Agent communication standards like MCP/A2A
+> - 👉 [Chapter 21: Security and Reliability](../chapter_21_security/README.md) — Security challenges in multi-Agent systems
 
 ---
 

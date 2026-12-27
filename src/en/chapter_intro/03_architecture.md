@@ -1,12 +1,14 @@
 # 1.3 The Typical Agent Architecture: The Perceive-Think-Act Loop
 
-> 📖 *"Intelligence is not a static weight matrix — it is the dynamic adaptive process a system exhibits through high-frequency cyclic interaction in a complex environment."*
+## 1. Walk through the loop
 
-## 1. Mathematical Formalization of the Core Loop and MDP Abstraction
+“Will I need an umbrella in Beijing today?” So far the agent has only your question. Should it offer advice now or check the weather first?
 
-Before dissecting the concrete code architecture, we need to re-examine the Agent's operating mechanism from the perspective of systems control theory and algorithmic principles. An Agent's operation is not a one-way DAG (Directed Acyclic Graph) pipeline — it is a continuously repeating **Feedback Control Loop**.
+Looking up the forecast is the first action. The tool returns “Beijing, sunny, 15°C.” That result becomes the next observation. An umbrella looks unnecessary right now. If you plan to stay out late, you still need the evening forecast. Pause the animation when the weather arrives and decide whether the agent should send a reminder.
 
-In classical reinforcement learning, this is defined as the interaction between an agent and its environment. In the context of Large Language Models (LLMs), we refine it into the **Perceive-Think-Act (PTA) loop**. We can formalize it as a variant of a Partially Observable Markov Decision Process (POMDP).
+We call the cycle **Perceive–Think–Act (PTA)**. Observe in the formula means perceive, so you may also see OTA. A single pass through a directed acyclic graph (DAG) ends after its final step. Here, feedback from an action helps choose the next step. When only part of the environment is visible, a partially observable Markov decision process (POMDP) provides a useful model.
+
+### Write the two rounds in symbols
 
 Assuming the current time step is $t$, the mathematical and logical expression of the entire closed loop is as follows:
 
@@ -20,7 +22,7 @@ Assuming the current time step is $t$, the mathematical and logical expression o
 
    $$T_t, P_t = \text{LLM\_Policy}(O_t \mid S_{t-1})$$
 
-   The core large model (brain) combines the latest observation $O_t$ with historical memory context $S_{t-1}$ for autoregressive decoding. It generates the internal logical reasoning topology $T_t$ (Thought — the latent variable optimization process) and the locally optimal action plan $P_t$ for the next step.
+   The model uses the observation and previous state to decide what information is missing. Write $T_t$ for this decision process and $P_t$ for the plan. The first plan is to check the weather.
 
 3. **Act ($A_t$):**
 

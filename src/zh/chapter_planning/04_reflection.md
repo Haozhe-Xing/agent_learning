@@ -177,119 +177,95 @@ print(result["final_output"])
 
 ## 自我纠错：发现并修复错误
 
-```python
-def self_correcting_code_generator(requirement: str) -> str:
-    """
-    自我纠错的代码生成器
-    生成代码 → 自动测试 → 发现错误 → 修复 → 循环
-    """
-    import subprocess
-    import tempfile
-    import os
-    
-    max_attempts = 3
-    
-    for attempt in range(max_attempts):
-        print(f"\n[尝试 {attempt + 1}]")
-        
-        # 生成代码
-        response = client.chat.completions.create(
-            model="gpt-4.1",
-            messages=[
-                {
-                    "role": "user",
-                    "content": f"""
-编写Python代码完成以下需求：
-{requirement}
+给定一组整数，求其中偶数的平均值。没有偶数时返回 `0`。初始候选把所有数都算进了平均值。测试返回失败的输入、期望值和实际值，使修复规则能定位到奇数被计入这一问题。
 
-要求：
-1. 代码必须能够直接运行（包含完整的测试用例）
-2. 在文件末尾添加 if __name__ == '__main__': 测试代码
-3. 只返回纯Python代码，不要Markdown格式
-"""
-                }
-            ]
-        )
-        
-        code = response.choices[0].message.content
-        
-        # 清理代码（移除可能的markdown标记）
-        if "```python" in code:
-            code = code.split("```python")[1].split("```")[0].strip()
-        elif "```" in code:
-            code = code.split("```")[1].split("```")[0].strip()
-        
-        # 测试代码
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.py', 
-                                          delete=False, encoding='utf-8') as f:
-            f.write(code)
-            tmp_file = f.name
-        
-        try:
-            result = subprocess.run(
-                ["python", tmp_file],
-                capture_output=True,
-                text=True,
-                timeout=10
-            )
-            
-            if result.returncode == 0:
-                print(f"✅ 代码运行成功！")
-                os.unlink(tmp_file)
-                return code
-            else:
-                error = result.stderr
-                print(f"❌ 运行错误：{error[:200]}")
-                
-                # 修复错误
-                fix_response = client.chat.completions.create(
-                    model="gpt-4.1",
-                    messages=[
-                        {
-                            "role": "user",
-                            "content": f"""以下代码有错误，请修复：
+下面的 Python 3.10+ 示例可离线运行。每个候选只能选择代码中预先定义的策略，测试人员提供固定的期望值。修复建议会成为下一轮的待测候选，通过开发用例和独立回归用例后才会接纳。
 
-代码：
 ```python
-{code}
+from dataclasses import dataclass
+from enum import Enum
+
+
+class Strategy(Enum):
+    ALL_VALUES = "all values"
+    EVEN_VALUES = "even values"
+
+
+@dataclass(frozen=True)
+class Feedback:
+    values: tuple[int, ...]
+    expected: float
+    actual: float
+
+
+def average(values: tuple[int, ...], strategy: Strategy) -> float:
+    selected = values
+    if strategy is Strategy.EVEN_VALUES:
+        selected = tuple(value for value in values if value % 2 == 0)
+    return sum(selected) / len(selected) if selected else 0.0
+
+
+def first_failure(strategy: Strategy, cases) -> Feedback | None:
+    for values, expected in cases:
+        actual = average(values, strategy)
+        if actual != expected:
+            return Feedback(values, expected, actual)
+    return None
+
+
+def propose_repair(strategy: Strategy, feedback: Feedback) -> Strategy:
+    if strategy is Strategy.ALL_VALUES and any(value % 2 for value in feedback.values):
+        return Strategy.EVEN_VALUES
+    return strategy
+
+
+DEVELOPMENT = (((2, 3, 6), 4.0), ((3, 5), 0.0), ((), 0.0))
+REGRESSION = (((-6, -2, 3), -4.0), ((0, 1), 0.0))
+
+
+def reflect(initial: Strategy, max_checks: int = 2) -> Strategy | None:
+    candidate = initial
+    for check in range(1, max_checks + 1):
+        feedback = first_failure(candidate, DEVELOPMENT)
+        if feedback is None:
+            regression = first_failure(candidate, REGRESSION)
+            if regression is None:
+                print(f"Check {check}: {candidate.value} passed both test sets")
+                return candidate
+            print(f"Check {check}: regression failed: {regression}")
+            return None
+
+        print(f"Check {check}: {candidate.value} failed: {feedback}")
+        if check == max_checks:
+            break
+        repaired = propose_repair(candidate, feedback)
+        if repaired is candidate:
+            break
+        candidate = repaired
+
+    return None
+
+
+if __name__ == "__main__":
+    accepted = reflect(Strategy.ALL_VALUES)
+    assert accepted is Strategy.EVEN_VALUES
+
+    unverified = reflect(Strategy.ALL_VALUES, max_checks=1)
+    assert unverified is None
 ```
 
-错误信息：
-{error}
+第一次检查时，`(2, 3, 6)` 的期望值是 `4.0`，初始策略得到约 `3.67`。修复规则从这条反馈识别出输入包含奇数，改用 `EVEN_VALUES`。第二次检查使用修复后的策略，并验证负偶数和 `0` 的边界用例。
 
-请返回修复后的完整Python代码（不要Markdown格式）："""
-                        }
-                    ]
-                )
-                code = fix_response.choices[0].message.content
-                if "```python" in code:
-                    code = code.split("```python")[1].split("```")[0].strip()
-        
-        except subprocess.TimeoutExpired:
-            print("❌ 代码执行超时")
-        finally:
-            try:
-                os.unlink(tmp_file)
-            except:
-                pass
-    
-    return f"# 无法生成满足要求的代码（{max_attempts}次尝试后）\n" + code
-
-# 测试
-code = self_correcting_code_generator(
-    "实现一个函数，计算列表中所有偶数的平均值，如果没有偶数返回0"
-)
-print(code)
-```
+第二次调用只给一次检查的预算。初始策略失败后没有剩余机会验证修复，因此返回 `None`。还可以把 `average` 的过滤条件临时改成 `value >= 0 and value % 2 == 0`，模拟遗漏负偶数的错误。开发用例仍能通过，但 `(-6, -2, 3)` 会触发回归失败，示例中的接纳断言也随之失败。
 
 ---
 
 ## 小结
 
 反思机制的价值：
-- **质量保证**：多轮评估确保输出满足标准
-- **自动纠错**：发现并修复错误，无需人工干预
-- **持续改进**：每轮反思都让输出更接近目标
+- **质量检查**：用明确的标准检查当前候选，发现测试覆盖的问题。
+- **自动纠错**：把失败的输入、期望值和实际值交给修复规则，再验证改动。
+- **迭代改进**：通过检查后才接纳候选。无法修复或达到预算上限时结束。
 - **适用场景**：代码生成、内容写作、复杂分析
 
 > 📖 **想深入了解反思与自我纠错的学术前沿？** 请阅读 [5.7 论文解读：规划与推理前沿研究](./06_paper_readings.md)，涵盖 Reflexion、Self-Refine、CRITIC 等论文的深度解读，以及自我纠错的边界与局限。

@@ -336,7 +336,7 @@ Handoff 和 Supervisor 的**本质区别**：
 
 **实际建议**：大多数生产项目优先 Supervisor（可控可调试），仅在需要高容错、Agent 数极大、或专家需在任务中途动态交接时，才引入 Handoff/去中心化。
 
-> 💡 **延伸阅读**：关于多 Agent 系统的专项评估方法（Agent-as-Judge、τ-bench、SWE-bench），详见 [18.6 Agent 专项评估框架](../chapter_20_evaluation/06_agent_evaluation.md)。
+> 💡 **延伸阅读**：关于多 Agent 系统的专项评估方法（Agent-as-Judge、τ-bench、SWE-bench），详见 [20.6 Agent 专项评估框架](../chapter_20_evaluation/06_agent_evaluation.md)。
 
 ---
 

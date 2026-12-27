@@ -92,7 +92,7 @@ async def demo():
 
 Modifying existing code is more complex than generating from scratch — it requires understanding context and making precise changes:
 
-```python
+````python
 class CodeModifier:
     """Code modifier — precise modification based on diff"""
     
@@ -166,7 +166,7 @@ Please return the complete modified code directly.
 """
         response = await self.llm.ainvoke(prompt)
         return response.content
-```
+````
 
 ---
 

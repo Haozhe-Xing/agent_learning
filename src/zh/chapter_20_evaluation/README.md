@@ -26,6 +26,8 @@ Agent 开发不是"写完代码就完了"——你需要衡量它的表现，找
 | 20.4 成本控制与性能优化 | 模型路由、缓存、压缩 |
 | 20.5 可观测性 | 日志、追踪、监控 |
 
+继续学习 [20.6 Agent 专项评估框架](./06_agent_evaluation.md) · [20.7 A/B 测试与回归测试自动化](./07_ab_testing.md) · [20.8 模型路由评估](./08_model_routing.md)
+
 ## 🔗 学习路径
 
 > **前置知识**：[第12章 LangChain 深入实战](../chapter_langchain/README.md)

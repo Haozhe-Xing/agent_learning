@@ -35,7 +35,7 @@
   <!-- ===== Strategy 2: Sliding Window ===== -->
   <rect x="285" y="70" width="230" height="290" rx="10" fill="#27ae60" opacity="0.06" stroke="#27ae60" stroke-width="2"/>
   <text x="400" y="94" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#1e8449">🪟 Sliding Window</text>
-  <text x="400" y="112" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#555">Keep only the most recent N messages</text>
+  <text x="400" y="112" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#555">Current question + up to N turns</text>
 
   <!-- Message list visualization -->
   <rect x="310" y="125" width="180" height="22" rx="4" fill="#ccc" opacity="0.3"/>

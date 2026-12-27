@@ -19,11 +19,11 @@ from langchain_openai import ChatOpenAI
 
 # 导入前面实现的组件
 # 各组件的完整实现请参考对应章节：
-# from vision_tool import VisionTool           # → 22.2 节
-# from image_generator import ImageGenerator   # → 22.2 节
-# from speech_to_text import SpeechToText      # → 22.3 节
-# from text_to_speech import TextToSpeech      # → 22.3 节
-# 提示：运行本节代码前，需先将 22.2-21.3 节的代码保存为独立模块
+from vision_tool import VisionTool           # → 25.2 节
+from image_generator import ImageGenerator   # → 25.2 节
+from speech_to_text import SpeechToText      # → 25.3 节
+from text_to_speech import TextToSpeech      # → 25.3 节
+# 提示：运行本节代码前，需先将 25.2-25.3 节的代码保存为独立模块
 
 
 class MultimodalAssistant:
@@ -33,7 +33,7 @@ class MultimodalAssistant:
         self.client = OpenAI()
         self.llm = ChatOpenAI(model="gpt-4.1", temperature=0.7)
         self.vision = VisionTool()
-        self.image_gen = ImageGenerator()
+        self.image_gen = ImageGenerator(self.client)
         self.stt = SpeechToText()
         self.tts = TextToSpeech(voice="nova")
         
@@ -62,16 +62,20 @@ class MultimodalAssistant:
         print(f"📝 理解为: {text_input}")
         
         # 2. 判断需要哪种输出
-        output_type = await self._classify_output(text_input)
+        output_type = ("image_analysis" if user_input.get("image")
+                       else await self._classify_output(text_input))
         
         # 3. 处理并生成回复
         result = {"text": "", "image": None, "audio": None}
         
         if output_type == "image_generation":
             # 需要生成图片
-            urls = self.image_gen.generate(text_input)
+            images = self.image_gen.generate(text_input)
             result["text"] = "已为您生成图片 ✨"
-            result["image"] = urls[0] if urls else None
+            from tempfile import NamedTemporaryFile
+            with NamedTemporaryFile(suffix=".png", delete=False) as image:
+                image.write(images[0])
+                result["image"] = image.name
             
         elif output_type == "image_analysis":
             # 分析图片
@@ -204,7 +208,7 @@ if __name__ == "__main__":
 你: gen:一只戴着太阳镜的柴犬坐在沙滩上
 📝 理解为: 生成图片: 一只戴着太阳镜的柴犬坐在沙滩上
 🤖: 已为您生成图片 ✨
-🖼️  图片: https://...
+🖼️  图片: /tmp/example.png
 ```
 
 ---
@@ -215,15 +219,15 @@ if __name__ == "__main__":
 |------|---------|
 | 文本对话 | GPT-4.1 + 对话历史 |
 | 图像分析 | GPT-4.1 Vision API |
-| 图像生成 | DALL-E 3 |
+| 图像生成 | GPT Image |
 | 语音识别 | Whisper |
 | 语音合成 | TTS-1 |
 | 多模态融合 | 统一输入→分类→路由→输出 |
 
 > 🎓 **本章总结**：多模态 Agent 让 AI 不再局限于文字交互。通过整合视觉理解、图像生成、语音识别和合成，我们构建了一个更自然、更强大的个人助理。
 
-> 🎉 **全书总结**：从第1章的基本概念，到第25章的多模态实战，你已经走完了 Agent 开发的完整学习路径。你学会了工具调用、记忆系统、规划推理、RAG、多 Agent 协作、安全部署等核心技术。现在，去构建你自己的 Agent 应用吧！
+下一步把输出也当作观察，练习从截图核验任务结果。
 
 ---
 
-[附录 A：常用 Prompt 模板大全](../appendix/prompt_templates.md)
+[25.5 计算机操作与界面智能体](./05_computer_use_agent.md)

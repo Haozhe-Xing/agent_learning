@@ -26,9 +26,9 @@ Track: per-channel inbound/outbound counts and latency, per-session steps and er
 ### 3. Permissions go channel-level
 
 ```
-stranger → no response (dm_policy: closed)
+unknown sender → refused by allowlist
 contact  → respond + read-only tools
-you      → full (shell / file write)
+owner          → named operations such as save_note
 ```
 
 User × channel × tool is an explicit permission matrix — never trust the LLM to judge.

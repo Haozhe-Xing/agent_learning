@@ -18,6 +18,13 @@ python3 -B check_ranking.py
 
 最后一条命令应在并列用例报错。分数最高的标签应获胜。如果两项并列，`alpha` 应在 `zeta` 前，无论它们在输入中的顺序如何。验收脚本还检查了非并列情形。
 
+先遮住最后两列。只按标签排序能通过哪两行？交换同分项的顺序会怎样？
+
+![三行正确首项依次为 zeta、alpha、alpha。只看标签会错选第一行的 alpha。](../svg/ranking_cases.svg)
+
+第二行暴露原程序的同分错误，第一行能发现只按标签排序引入的新错误。第三行再交换一次顺序。三行都通过后，再看 [23.5 的自动验证](../chapter_23_coding_agent/05_full_implementation.md)。
+
+
 ## 先计划，再仅修改实现
 
 1. 运行 `opencode`，连接模型，用 `/agents` 选 **Plan**。附上两个文件并问：「为什么 `@check_ranking.py` 的并列用例失败？指出 `@ranking.py` 中的原因，提出最小改法。」

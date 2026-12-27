@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dev-team-example"
 version = "0.1.0"
-description = "Runnable multi-agent software dev team (chapter 16.5)."
+description = "Runnable multi-agent software dev team (chapter 18.5)."
 requires-python = ">=3.10"
 dependencies = ["langgraph>=0.2", "pytest>=8.0"]
 

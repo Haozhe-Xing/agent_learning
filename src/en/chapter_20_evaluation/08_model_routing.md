@@ -12,17 +12,15 @@ In an Agent system, not every task needs the strongest model. Simple questions c
 
 | Model | Input Price (/1M tokens) | Output Price (/1M tokens) | Reasoning Ability | Speed |
 |------|----------------------|----------------------|----------|------|
-| gpt-4.1 | $2.00 | $8.00 | Strong | Medium |
-| gpt-4.1-mini | $0.40 | $1.60 | Medium | Fast |
-| gpt-4.1-nano | $0.10 | $0.40 | Basic | Fastest |
+| gpt-4.1 | USD 2.00 | USD 8.00 | Strong | Medium |
+| gpt-4.1-mini | USD 0.40 | USD 1.60 | Medium | Fast |
+| gpt-4.1-nano | USD 0.10 | USD 0.40 | Basic | Fastest |
 
-Suppose an Agent processes 10,000 requests per day:
+Assume 10,000 daily requests, each with 1,000 input and 1,000 output tokens, no cache hits and a 30-day month. Exclude routing overhead for now.
 
-- **All on gpt-4.1**: about $100/day, or $3,000/month
-- **Intelligent routing (70% small model + 30% large model)**: about $40/day, or $1,200/month
-- **Savings**: about $1,800/month, or $21,600/year
-
-> 💡 **Key insight**: In production, most requests are simple tasks (FAQ, format conversion, information extraction), and only a few require deep reasoning. Intelligent routing can "save the large model for the scenarios that truly need it."
+- GPT-4.1 alone costs USD 0.01 per request, USD 100 per day or USD 3,000 per month.
+- Send 70% to nano and 30% to GPT-4.1. Daily cost is 7,000 × 0.0005 + 3,000 × 0.01 = USD 33.50, or USD 1,005 monthly.
+- Monthly savings are USD 1,995. Check the small model’s success rate before adopting this split.
 
 ---
 
@@ -71,7 +69,6 @@ Cost-quality trade-off analysis tool
 import json
 from dataclasses import dataclass, field
 from typing import Optional
-from langchain_openai import ChatOpenAI
 
 
 @dataclass
@@ -81,7 +78,7 @@ class ModelProfile:
     input_cost_per_mtok: float     # Cost per million input tokens
     output_cost_per_mtok: float    # Cost per million output tokens
     avg_latency_ms: float          # Average latency (milliseconds)
-    quality_score: float           # Quality score (0-1, based on benchmarks)
+    quality_score: float  # Illustrative score, 0 to 1
 
 
 @dataclass
@@ -118,6 +115,27 @@ MODELS = {
         quality_score=0.72
     ),
 }
+
+
+import math
+
+def validate_ratios(ratios):
+    if (any(not 0 <= r <= 1 for r in ratios.values())
+            or not math.isclose(sum(ratios.values()), 1, rel_tol=0, abs_tol=1e-10)):
+        raise ValueError("Shares must sum to one")
+    total = sum(ratios.values())
+    return {name: r / total for name, r in ratios.items()}
+
+
+def allocate(volume, ratios):
+    if type(volume) is not int or volume < 0:
+        raise ValueError("Expected a nonnegative count")
+    shares = {k: volume * v for k, v in validate_ratios(ratios).items()}
+    counts = {k: int(v) for k, v in shares.items()}
+    order = sorted(counts, key=lambda k: counts[k] - shares[k])
+    for k in order[:volume - sum(counts.values())]:
+        counts[k] += 1
+    return counts
 
 
 class CostQualityAnalyzer:
@@ -190,29 +208,14 @@ class CostQualityAnalyzer:
         routing_ratios: dict[str, float]
     ) -> dict:
         """Analyze the total cost and quality of a routing strategy"""
-        total_cost = 0
-        weighted_quality = 0
+        ratios = validate_ratios(routing_ratios)
         total_volume = sum(t.daily_volume for t in tasks)
-
-        for task in tasks:
-            task_volume_ratio = task.daily_volume / total_volume
-
-            for model_name, ratio in routing_ratios.items():
-                model = self.models[model_name]
-                volume = task.daily_volume * ratio
-                adjusted_task = TaskProfile(
-                    name=task.name,
-                    avg_input_tokens=task.avg_input_tokens,
-                    avg_output_tokens=task.avg_output_tokens,
-                    daily_volume=int(volume),
-                    quality_requirement=task.quality_requirement
-                )
-                cost = self.calculate_cost(model, adjusted_task)
-                total_cost += cost
-                weighted_quality += model.quality_score * volume
-
-        weighted_quality /= total_volume if total_volume > 0 else 1
-
+        if any(min(t.daily_volume, t.avg_input_tokens, t.avg_output_tokens) < 0 for t in tasks):
+            raise ValueError("Negative volume or usage")
+        total_cost = sum(self.calculate_cost(self.models[name], t) * share
+                         for name, share in ratios.items() for t in tasks)
+        weighted_quality = (sum(self.models[k].quality_score * v for k, v in ratios.items())
+                            if total_volume else None)
         return {
             "daily_cost": total_cost,
             "monthly_cost": total_cost * 30,
@@ -276,17 +279,20 @@ print("-" * 55)
 
 for name, ratios in strategies.items():
     result = analyzer.analyze_routing(tasks, ratios)
+    if not result["monthly_cost"]:
+        print(name, "N/A")
+        continue
     cost_eff = result["weighted_quality"] / (result["monthly_cost"] / 1000)
-    print(f"{name:<12} ${result['monthly_cost']:<11,.0f} {result['weighted_quality']:<13.2f} {cost_eff:.2f}")
+    print(f"{name:<12} ${result['monthly_cost']:<11,.2f} {result['weighted_quality']:<13.3f} {cost_eff:.2f}")
 ```
 
 | Strategy | Monthly cost | Weighted quality | Cost-efficiency |
 |------|--------|----------|--------|
-| All large model | ~$3,600 | 0.95 | 0.26 |
-| All medium model | ~$720 | 0.85 | 1.18 |
-| Intelligent routing | ~$1,080 | 0.86 | 0.80 |
+| All large | USD 636.00 | 0.950 | 1.49 |
+| All medium | USD 127.20 | 0.850 | 6.68 |
+| 40% / 40% / 20% split | USD 190.80 | 0.818 | 4.29 |
 
-> ⚠️ **Note**: Intelligent routing's quality is slightly below using all large models, but the cost drops by about 70%. The key is to find the balance point where "quality loss is acceptable and cost savings are significant."
+Daily usage is 4.6 million input and 1.5 million output tokens. All large costs (4.6 × 2 + 1.5 × 8) × 30 per month. The split saves 70% against that baseline but costs USD 63.60 more than all medium and scores 0.032 lower. Quality and latency are assumptions. Efficiency divides quality by monthly cost in thousands of dollars. Applying the same shares to every task cannot guarantee each quality target. Expected costs allow half a call per model. To dispatch whole calls, `allocate` rounds down and assigns the remainder by largest fractional part, breaking ties in input order. Zero requests have no quality score.
 
 ---
 
@@ -351,6 +357,9 @@ class StaticRouter:
 Use a small LLM to judge task complexity:
 
 ```python
+import json
+from langchain_openai import ChatOpenAI
+
 class LLMRouter:
     """LLM-based dynamic router"""
 
@@ -397,7 +406,7 @@ Reply with JSON only: {{"complexity": "simple/medium/complex", "confidence": 0.0
                 "complexity": "medium",
                 "confidence": 0.0,
                 "reasoning": "Routing parse failed, using default model",
-                "router_cost": 0
+                "router_cost": self._estimate_router_cost(query)
             }
 
     def _estimate_router_cost(self, query: str) -> float:
@@ -552,31 +561,15 @@ Reply with only: simple / medium / complex"""
 | Method | Cost | Accuracy | Latency | Maintainability |
 |------|------|--------|------|----------|
 | Static rules | Zero | 60-70% | 0ms | Low (rule bloat) |
-| LLM routing | $0.001/call | 85-90% | 200-500ms | High |
+| LLM routing | USD 0.001/call | 85-90% | 200-500ms | High |
 | Trained router model | Training cost | 80-88% | <10ms | Medium (needs periodic retraining) |
 
 ---
 
-## Router Implementation: Deduplication and Cross-References
+## Where routing decisions come from
 
-> ⚠️ **Honest note**: An older version of this section gave the complete code of `SmartRouter` / `CascadeRouter` (400+ lines) in two subsections ("Complete Intelligent Router Implementation" and "Cascade Routing Implementation"). But **the real, runnable router implementation is already given in Chapter 20 (Deployment and Ops), section 06_model_serving** (`StaticRouter` / `LLMRouter` / `CascadeRouter`, including fallback and cost tracking). Writing the same set of code in two chapters is both redundant and prone to version drift — it's just "padding to pad the page."
+In [Section 22.6 on model serving](../chapter_22_deployment/06_model_serving.md), `StaticModelRouter` takes a task type and returns an endpoint with `model_id`. `DynamicModelRouter` takes a question and returns a model ID. `FallbackRouter` takes messages and returns a response and the final model. Measure rule coverage for static routing, classification cost and latency for dynamic routing, and earlier calls for cascades. Replay these results offline below.
 
-> This section is about model routing **evaluation**, and its focus is **how to judge whether a routing strategy is good**, not re-implementing a router. Therefore we keep only the **strategy selection comparison** and the **evaluation metric system** here; for the actual router code, reuse Chapter 20 directly.
-
-### Strategy Selection Comparison for the Three Routing Approaches (Evaluation Perspective)
-
-| Strategy | Implementation location | Suitable evaluation scenario | Main evaluation metrics |
-|------|----------|--------------|--------------|
-| Static rule routing | Chapter 20 `StaticRouter` | Enumerable task types, cost-sensitive | Coverage rate, mis-routing rate |
-| LLM dynamic routing | Chapter 20 `LLMRouter` | Hard-to-predict task complexity | Routing accuracy, extra latency |
-| Cascade routing (small first, then large) | Chapter 20 `CascadeRouter` | Simple tasks dominate | Escalation rate, cost saving ratio |
-
-### When to Evaluate Routing vs. Just Use a Large Model Directly
-
-- When **simple tasks account for > 60%** and quality tolerance is high, routing (especially cascade) can significantly cut costs and is worth evaluating;
-- When tasks are generally complex, or the routing's own latency/cost is non-negligible, simply standardizing on a medium/large model is actually easier — the marginal benefit of routing is limited.
-
-> To see the real, runnable router code and fallback logic: jump to **Chapter 20, Section 6 (Model Serving and Routing)**. The second half of this section ("Routing Evaluation Metrics") tells you which numbers to look at once you have the routing decision logs.
 
 ---
 
@@ -595,8 +588,8 @@ class RouterEvaluationMetrics:
 
     # Cost metrics
     total_cost: float                 # Total cost
-    cost_vs_all_large: float          # Cost ratio vs. using all large models
-    cost_vs_optimal: float            # Cost ratio vs. the theoretically optimal routing
+    cost_vs_all_large: float | None          # Cost ratio vs. using all large models
+    cost_vs_optimal: float | None            # Cost ratio vs. the theoretically optimal routing
 
     # Quality metrics
     avg_quality: float                # Average output quality
@@ -604,95 +597,101 @@ class RouterEvaluationMetrics:
 
     # Efficiency metrics
     avg_routing_latency_ms: float     # Average routing decision latency
-    avg_total_latency_ms: float       # Average total latency (routing + model call)
+    avg_total_latency_ms: float | None       # Average total latency (routing + model call)
     router_cost_per_request: float    # Routing cost per request
 ```
 
 ### Methods for Evaluating a Router
 
+Reuse `MODELS`. Local routers return strings or dictionaries. Read `model_name` from the object in 20.4. To replay 22.6, let a fixed router return the recorded endpoint, ID or tuple. For a cascade, put earlier charges in `prior_cost` and count only the final call in `price`. Supply measured `decision_ms` and `total_ms` separately. Without a recorded decision time we measure the local call. On mini, 400 input and 100 output tokens cost USD 0.00032. Empty evaluations return `None`.
+
 ```python
+from time import perf_counter
+
+@dataclass
+class RoutingDecision:
+    selected_model: str
+    input_tokens: int
+    output_tokens: int
+    latency_ms: float
+    router_cost: float
+    cost: float
+
+
+def price(name, n_in, n_out):
+    model = MODELS[name]
+    if min(n_in, n_out) < 0:
+        raise ValueError("Negative token count")
+    return (n_in * model.input_cost_per_mtok + n_out * model.output_cost_per_mtok) / 1e6
+
+
+def adapt(raw, case, elapsed_ms):
+    if isinstance(raw, RoutingDecision):
+        return raw
+    extra = case.get("prior_cost", 0)
+    if isinstance(raw, tuple):
+        _, raw = raw
+    if isinstance(raw, dict):
+        extra += raw.get("router_cost", 0)
+        raw = raw["model"]
+    if not isinstance(raw, str):
+        raw = getattr(raw, "model_id", None) or raw.model_name
+    n_in, n_out = case["input_tokens"], case["output_tokens"]
+    return RoutingDecision(raw, n_in, n_out, case.get("decision_ms", elapsed_ms),
+                           extra, extra + price(raw, n_in, n_out))
+
+
 class RouterEvaluator:
-    """Router evaluator"""
+    def __init__(self, router, test_cases):
+        self.router, self.test_cases = router, test_cases
 
-    def __init__(
-        self,
-        router: SmartRouter,
-        test_cases: list[dict],    # {query, optimal_model, quality_requirements}
-        judge_model: str = "gpt-4.1"
-    ):
-        self.router = router
-        self.test_cases = test_cases
-        self.judge_llm = ChatOpenAI(model=judge_model, temperature=0)
-
-    def evaluate(self) -> RouterEvaluationMetrics:
-        """Full evaluation"""
-        total = len(self.test_cases)
-
-        correct_routes = 0
-        over_routes = 0
-        under_routes = 0
-
-        # Tier ordering for model cost and quality
-        model_tier = {
-            "gpt-4.1-nano": 1,
-            "gpt-4.1-mini": 2,
-            "gpt-4.1": 3
-        }
-        model_cost = {
-            "gpt-4.1-nano": 0.5e-6,
-            "gpt-4.1-mini": 2e-6,
-            "gpt-4.1": 10e-6
-        }
-
-        total_cost = 0
-        optimal_cost = 0
-        all_large_cost = 0
-
-        quality_scores = []
-        all_large_quality = 0.95  # Baseline quality of the large model
-
+    def evaluate(self):
+        self.records = []
+        n = len(self.test_cases)
+        if not n:
+            return None
+        tiers = {"gpt-4.1-nano": 1, "gpt-4.1-mini": 2, "gpt-4.1": 3}
+        correct = over = under = 0
+        cost = optimal = baseline = quality = latency = overhead = 0
+        large = "gpt-4.1"
         for case in self.test_cases:
-            decision = self.router.route(case["query"])
-            selected = decision.selected_model
-            optimal = case["optimal_model"]
-
-            # Count routing accuracy
-            if selected == optimal:
-                correct_routes += 1
-            elif model_tier.get(selected, 2) > model_tier.get(optimal, 2):
-                over_routes += 1
-            else:
-                under_routes += 1
-
-            # Compute cost
-            tokens = case.get("avg_tokens", 500)
-            total_cost += tokens * model_cost.get(selected, 2e-6)
-            optimal_cost += tokens * model_cost.get(optimal, 2e-6)
-            all_large_cost += tokens * model_cost["gpt-4.1"]
-
-            # Estimate quality
-            model_quality = {"gpt-4.1-nano": 0.72, "gpt-4.1-mini": 0.85, "gpt-4.1": 0.95}
-            quality_scores.append(model_quality.get(selected, 0.85))
-
-        avg_quality = sum(quality_scores) / total if total > 0 else 0
-
+            start = perf_counter()
+            raw = self.router.route(case["query"])
+            d = adapt(raw, case, (perf_counter() - start) * 1000)
+            self.records.append(d)
+            name, target = d.selected_model, case["optimal_model"]
+            diff = tiers[name] - tiers[target]
+            correct += diff == 0
+            over += diff > 0
+            under += diff < 0
+            cost += d.cost
+            optimal += price(target, d.input_tokens, d.output_tokens)
+            baseline += price(large, d.input_tokens, d.output_tokens)
+            quality += MODELS[name].quality_score
+            latency += d.latency_ms
+            overhead += d.router_cost
         return RouterEvaluationMetrics(
-            routing_accuracy=correct_routes / total,
-            over_routing_rate=over_routes / total,
-            under_routing_rate=under_routes / total,
-            total_cost=total_cost,
-            cost_vs_all_large=total_cost / all_large_cost if all_large_cost > 0 else 0,
-            cost_vs_optimal=total_cost / optimal_cost if optimal_cost > 0 else 0,
-            avg_quality=avg_quality,
-            quality_vs_all_large=avg_quality / all_large_quality,
-            avg_routing_latency_ms=sum(
-                r.decision.latency_ms for r in self.router.history[-total:]
-            ) / total if total > 0 else 0,
-            avg_total_latency_ms=0,  # needs actual measurement
-            router_cost_per_request=sum(
-                r.decision.router_cost for r in self.router.history[-total:]
-            ) / total if total > 0 else 0
-        )
+            correct/n, over/n, under/n, cost,
+            cost/baseline if baseline else None, cost/optimal if optimal else None,
+            quality/n, quality/n/MODELS[large].quality_score, latency/n,
+            sum(c["total_ms"] for c in self.test_cases)/n
+            if all("total_ms" in c for c in self.test_cases) else None, overhead/n)
+
+
+class FixedRouter:
+    def __init__(self, recorded="gpt-4.1-mini"):
+        self.recorded = recorded
+
+    def route(self, query):
+        return self.recorded
+
+
+case = dict(query="Opening hours?", optimal_model="gpt-4.1-mini",
+            input_tokens=400, output_tokens=100)
+print(RouterEvaluator(FixedRouter(), [case]).evaluate())
+replay = FixedRouter((None, "gpt-4.1"))
+row = dict(case, prior_cost=0.00032, decision_ms=12, total_ms=350)
+print(RouterEvaluator(replay, [row]).evaluate())
 ```
 
 ### Interpreting the Evaluation Metrics
@@ -709,7 +708,7 @@ class RouterEvaluator:
 
 ## Case Study: Cost Modeling for a Customer-Service Routing System
 
-> ⚠️ **Honest note**: An older version of this section ran a "simulated routing" with the removed `SmartRouter` and presented a cost comparison table that looked like real results (monthly cost $2,880 / $780, etc.). Those numbers were actually **illustrative assumptions**, not measurements from a real system. Below we instead use the `CostQualityAnalyzer` retained in this section for cost modeling; the numbers are also **extrapolated from the given rates and task distribution** — treat it as a demonstration of "how to model", not a measurement of some product.
+> Use `CostQualityAnalyzer` to forecast next month’s bill. Prices, quality scores and traffic shares are assumptions for this exercise. Which task consumes the most output tokens? How much would a different model save on that task?
 
 ### Scenario and Task Distribution (Assumed)
 
@@ -749,7 +748,7 @@ strategies = {
 }
 for name, ratio in strategies.items():
     rep = analyzer.analyze_routing(tasks, ratio)
-    print(f"{name}: monthly cost ${rep['monthly_cost']:.0f}, weighted quality {rep['weighted_quality']:.2f}")
+    print(f"{name}: monthly cost ${rep['monthly_cost']:.3f}, weighted quality {rep['weighted_quality']:.3f}")
 
 # Routing strategy: simple tasks go to nano/mini, complex tasks go to 4.1 (illustrative ratios)
 routed = analyzer.analyze_routing(tasks, {
@@ -757,14 +756,14 @@ routed = analyzer.analyze_routing(tasks, {
     "gpt-4.1-mini": 0.35,
     "gpt-4.1": 0.25,
 })
-print(f"Routing strategy: monthly cost ${routed['monthly_cost']:.0f}, weighted quality {routed['weighted_quality']:.2f}")
+print(f"Routing strategy: monthly cost ${routed['monthly_cost']:.3f}, weighted quality {routed['weighted_quality']:.3f}")
 ```
 
-> Note: the `analyze_routing` above splits each task across different models by ratio and weights the quality — it measures "total cost and weighted quality under a given routing ratio", **not** the online decision of a real router. To get real routing results, you need to connect the router from Chapter 20 to production, record `RoutingRecord` (see the evaluation metrics in the next section), and recompute against real traffic.
+
 
 ### Modeling Conclusion (Illustrative)
 
-Under the assumption that "simple tasks dominate", a routing strategy typically saves 60–80% of cost compared to "all large models", at the cost of weighted quality dropping from ~0.95 to ~0.85–0.90. Whether it pays off depends on your quality tolerance — which is exactly what the evaluation metrics in the next section answer.
+The support workload has 3.61 million input and 2.10 million output tokens per day. All large costs USD 720.60 per month. The 40%, 35%, 25% mix costs USD 245.004 and scores 0.823. These shares estimate spending. Judging actual routing decisions requires case-level records.
 
 ---
 
@@ -792,7 +791,7 @@ After reading this chapter, close the book and answer the questions in your own 
 <details>
 <summary>Reference answer</summary>
 
-**Why Agent evaluation is hard** (see 17.1):
+**Why Agent evaluation is hard** (see 20.1):
 
 1. **Non-deterministic output**: the same input can yield different answers from an LLM each time, so you can't do "input A always gives output B" like in traditional unit tests.
 2. **Diverse behavior paths**: to finish the same task, an Agent may use different tool combinations and different step orders, so it's hard to say which path is the "standard answer".
@@ -816,7 +815,7 @@ The reasonable approach is **layered filtering**: first use cheap rules to quick
 <details>
 <summary>Reference answer</summary>
 
-**Why not string matching** (see 17.2): whether a function call is "correct" should be judged by **semantics**, not by whether the characters are identical. For the same call, swapping the argument order changes the string but keeps the semantics identical. For example:
+**Why not string matching** (see 20.2): whether a function call is "correct" should be judged by **semantics**, not by whether the characters are identical. For the same call, swapping the argument order changes the string but keeps the semantics identical. For example:
 
 ```python
 ground_truth = 'get_weather(city="Beijing", unit="celsius")'
@@ -827,13 +826,13 @@ These two calls have exactly the same effect, but character-by-character string 
 
 **How AST matching solves it**: parse the call into an Abstract Syntax Tree (AST) and compare the "function name" and the "argument set" separately. Arguments are compared as a dict/set, which naturally ignores order, so the two lines above are correctly judged equal. BFCL also does "type-aware matching", e.g. treating integer `1` and float `1.0` as equal, to avoid meaningless type differences causing misjudgment.
 
-**Position bias** (see the LLM-as-Judge bias table in 17.2): the Judge model, when comparing two answers pairwise, tends to prefer the one listed first (or last) rather than truly judging by quality.
+**Position bias** (see the LLM-as-Judge bias table in 20.2): the Judge model, when comparing two answers pairwise, tends to prefer the one listed first (or last) rather than truly judging by quality.
 
 **Elimination method**: evaluate twice with swapped positions — first compare in order (A, B), then in order (B, A). Only when both results agree (both think the same one is better) is it considered a real win; otherwise it's a tie. The book's `compute_win_rate` does exactly this, using consistency to cancel out the bias from position.
 
 </details>
 
-**Exercise 3 (Hands-on)**: A customer-service system gets 10,000 requests/day, of which 70% are simple tasks and 30% are complex tasks. You want to use "cascade routing": try the cheap small model first; the small model can answer simple tasks correctly 90% of the time (no escalation needed), but complex tasks must always escalate to the large model. Assume the small model costs $0.001/call and the large model costs $0.01/call. Write a function that estimates how much cascade routing saves versus "all large models", and say when cascade routing is actually not worthwhile.
+**Exercise 3 (Hands-on)**: A customer-service system gets 10,000 requests/day, of which 70% are simple tasks and 30% are complex tasks. You want to use "cascade routing": try the cheap small model first; the small model can answer simple tasks correctly 90% of the time (no escalation needed), but complex tasks must always escalate to the large model. Assume the small model costs USD 0.001/call and the large model costs USD 0.01/call. Write a function that estimates how much cascade routing saves versus "all large models", and say when cascade routing is actually not worthwhile.
 
 <details>
 <summary>Reference answer</summary>
@@ -872,7 +871,7 @@ def estimate_cascade_cost(
         "cascade_daily": cascade_cost,
         "all_large_daily": all_large_cost,
         "saved_daily": all_large_cost - cascade_cost,
-        "saved_ratio": 1 - cascade_cost / all_large_cost,
+        "saved_ratio": 1 - cascade_cost / all_large_cost if all_large_cost else None,
     }
 
 
@@ -889,13 +888,13 @@ print(f"Saved per day: ${r['saved_daily']:.2f} ({r['saved_ratio']:.0%})")
 ```
 
 Let's compute:
-- Simple tasks 7000 calls: small model 7000×$0.001 = $7; of which 10% (700) escalate, large model 700×$0.01 = $7
-- Complex tasks 3000 calls: small model wasted 3000×$0.001 = $3; large model 3000×$0.01 = $30
-- Cascade total = 7+7+3+30 = **$47/day**
-- All large models = 10000×$0.01 = **$100/day**
-- Saved $53/day, about **53%**
+- Simple tasks 7000 calls: small model 7000×USD 0.001 = USD 7; of which 10% (700) escalate, large model 700×USD 0.01 = USD 7
+- Complex tasks 3000 calls: small model wasted 3000×USD 0.001 = USD 3; large model 3000×USD 0.01 = USD 30
+- Cascade total = 7+7+3+30 = **USD 47/day**
+- All large models = 10000×USD 0.01 = **USD 100/day**
+- Saved USD 53/day, about **53%**
 
-**When cascade is actually not worthwhile**: if complex tasks make up a high share (few simple tasks), then a large number of requests will "waste one small-model call before escalating", and that single small-model call is pure waste — stacked up it may even cost more than just using the large model directly. So as this chapter says — **cascade routing fits scenarios where "simple tasks dominate"**; when complex tasks dominate, it's better to route directly to the large model, or switch to an LLM router that judges complexity in one shot.
+Let s be the simple-task share. Expected cost per request is 0.001 + 0.01 × (1 − 0.9s) = 0.011 − 0.009s. This equals 0.01 at s = 1/9. Above that share the cascade saves money. Even a 20% share saves USD 8 a day.
 
 </details>
 

@@ -4,7 +4,7 @@
 
 ![管道式 vs Agent循环架构对比](../svg/chapter_data_05_full.svg)
 
-> ⚠️ **诚实说明（可运行性）**：24.2–24.4 的 `SafeDatabaseConnector`、`TextToSQL`、`DataAnalyzer`、`ChartGenerator`、`InsightGenerator`、`ReportGenerator` 是在书中**以代码片段形式给出**的参考实现，依赖 `langchain_openai` 与你的 API Key，并非本仓库里可直接 `import` 的包。要让它们真正跑起来，你需要把各节代码保存为独立模块并自行安装依赖——本节展示的是**组装逻辑**，不是"开箱即跑"的文件。
+> 下面展示模块组装。按导入语句给 24.2–24.4 的类各建一个同名对应的 Python 文件，保留各自导入。基础版查询一次，下一版 `ResilientDataAnalyst` 才加入局部修正。练习 3 用带表结构的实现替换已有方法。
 >
 > 想要**已测试、默认离线即可运行**的底座，请用仓库根目录的 `reference-agent/`。第 12–23 章的"实战"均以其为准。
 
@@ -22,15 +22,15 @@
 
 ![管道式 vs Agent 循环架构](../svg/chapter_24_data_agent_05_pipeline_vs_loop.svg)
 
-LLM 自主决定调用哪个工具、调用几次，可以根据中间结果追问或调整方向。优点是灵活智能；缺点是延迟不可控、调试困难、成本更高。
+上半部分的顺序固定。增强版遇到 SQL 错误时，只在查询步骤中修正并重试，最多执行三次。下半部分由 Agent 根据结果选择下一项工具，还可以向用户追问。这种灵活性让运行时间和费用更难预测。
 
-本章选择管道式架构的原因：
+下表用假设的业务量和单价比较两种架构。管道一栏按基础版计算，增强版每修正一次 SQL 都会增加一次模型调用。
 
 | 考量因素 | 管道式 | Agent 循环 |
 |---------|--------|-----------|
 | 执行步骤 | 固定 6 步 | 不确定（3-15 步） |
 | LLM 调用次数 | 3 次（Text-to-SQL + 洞察 + 报告） | 5-10+ 次 |
-| 单次请求成本 | ~$0.05 | ~$0.15-0.50 |
+| 单次请求成本 | ~USD 0.05 | ~USD 0.15-0.50 |
 | 可调试性 | 每步输出可检查 | 需要完整 trace |
 | 适用场景 | 标准数据分析流程 | 开放式探索分析 |
 
@@ -42,7 +42,7 @@ LLM 自主决定调用哪个工具、调用几次，可以根据中间结果追�
 
 完整的请求处理流程如下：
 
-> 用户 → SmartDataAnalyst → TextToSQL（获取 Schema → LLM 生成 SQL）→ SafeDB（执行只读查询）→ Analyzer/Chart/Insight/Report（并行分析）→ 完整报告 → 用户
+> 用户 → SmartDataAnalyst → TextToSQL（获取 Schema → LLM 生成 SQL）→ SafeDB（执行只读查询）→ 统计与制图 → 洞察 → 报告→ 完整报告 → 用户
 
 注意几个关键设计点：
 
@@ -204,6 +204,13 @@ if __name__ == "__main__":
 class ResilientDataAnalyst(SmartDataAnalyst):
     """带降级能力的数据分析 Agent"""
     
+    async def _fix_sql(self, broken_sql: str, error_msg: str) -> str:
+        prompt = f"Correct this SELECT. Return SQL only.\n{broken_sql}\nError: {error_msg}"
+        reply = await self.llm.ainvoke(prompt)
+        if not isinstance(reply.content, str) or not reply.content.strip():
+            raise ValueError("Expected SQL text")
+        return reply.content.strip()
+
     async def ask(self, question: str) -> str:
         """每个步骤独立 try-except，失败时降级而非中止"""
         
@@ -220,9 +227,14 @@ class ResilientDataAnalyst(SmartDataAnalyst):
                 data = self.db.execute_readonly(sql)
                 break
             except Exception as e:
+                if isinstance(e, PermissionError):
+                    return "Query denied"
                 if attempt < 2:
                     # 让 LLM 根据错误修正 SQL
-                    sql = await self._fix_sql(sql, str(e))
+                    try:
+                        sql = await self._fix_sql(sql, str(e))
+                    except Exception:
+                        return "No valid correction"
                 else:
                     return f"❌ 查询多次失败：{e}\n生成的 SQL：{sql}"
         
@@ -249,7 +261,7 @@ class ResilientDataAnalyst(SmartDataAnalyst):
                 data, stats, question
             )
         except Exception:
-            insights = "（洞察生成暂时不可用，以下为原始数据摘要）"
+            insights = ["（洞察生成暂时不可用，以下为原始数据摘要）"]
         
         # 步骤 6：报告生成（失败则返回原始数据）
         try:
@@ -271,7 +283,7 @@ class ResilientDataAnalyst(SmartDataAnalyst):
 | 失败环节 | 降级策略 | 用户体验 |
 |---------|---------|---------|
 | Text-to-SQL | 终止并提示 | 请用户换个问法 |
-| SQL 执行 | 自我修正，最多 3 次 | 透明重试，无感知 |
+| SQL 执行 | 含首次共执行至多 3 次 | 透明重试，无感知 |
 | 统计分析 | 跳过 | 报告中无统计摘要 |
 | 图表生成 | 跳过 | 报告中无图表 |
 | 洞察生成 | 使用默认文案 | 报告中无 AI 洞察 |
@@ -307,20 +319,24 @@ class CachedSchemaManager:
 
 ### 2. LLM 调用优化
 
-```python
-# 优化前：3 次串行 LLM 调用
-sql = await text2sql.convert(question)       # ~2s
-insights = await insight_gen.generate(...)    # ~3s
-report = await report_gen.generate(...)       # ~3s
-# 总计: ~8s
+两种写法都从已经算好的 `data` 和 `stats` 出发。若两项各耗时约 3 秒，串行约 6 秒，并行理想情况下约 3 秒。这里仅比较相同的两项任务，不包括查询和撰写完整报告的时间。
 
-# 优化后：洞察和报告大纲并行生成
+两个方法分别在 24.3 和 24.4 定义。大纲只用问题与统计，能和洞察同时生成。完整报告依赖洞察，仍要等结果返回后再调用 `generate_report`。这项可选优化多调用一次模型。
+
+```python
 import asyncio
-insights, report_outline = await asyncio.gather(
-    insight_gen.generate(data, stats, question),
-    report_gen.generate_outline(question, stats)  
-)
-# 节省 ~2-3s
+
+async def prepare(insight_gen, report_gen, data, stats, question, parallel=True):
+    if not parallel:
+        insights = await insight_gen.generate_insights(data, stats, question)
+        outline = await report_gen.generate_outline(question, stats)
+        return insights, outline
+
+    insights, outline = await asyncio.gather(
+        insight_gen.generate_insights(data, stats, question),
+        report_gen.generate_outline(question, stats),
+    )
+    return insights, outline
 ```
 
 ### 3. 查询结果缓存
@@ -413,7 +429,7 @@ class ConversationalAnalyst:
 - **统计分析 Agent**：负责趋势检测、回归分析
 - **报告撰写 Agent**：负责整合所有结果生成报告
 
-这可以利用第 14 章介绍的 Multi-Agent 架构来实现。
+这可以利用第 18 章介绍的 Multi-Agent 架构来实现。
 
 ---
 
@@ -428,7 +444,7 @@ class ConversationalAnalyst:
 | 洞察 | InsightGenerator | LLM 生成洞察 |
 | 报告 | ReportGenerator | 完整分析报告 |
 
-> 💡 **延伸阅读**：关于成本-质量权衡的模型路由评估方法，详见 [18.8 模型路由评估](../chapter_20_evaluation/08_model_routing.md)。
+> 💡 **延伸阅读**：关于成本-质量权衡的模型路由评估方法，详见 [20.8 模型路由评估](../chapter_20_evaluation/08_model_routing.md)。
 
 > 🎓 **本章总结**：我们构建了一个"用自然语言做数据分析"的完整 Agent。从 Text-to-SQL 到自动可视化，展示了 Agent 在数据分析领域的强大应用。
 
@@ -445,7 +461,7 @@ class ConversationalAnalyst:
 
 **管道式架构在数据分析场景的好处**（见 24.5 的对比表）：
 
-1. **成本可控**：固定六步只需 3 次 LLM 调用（Text-to-SQL、生成洞察、写报告），单次约 $0.05；而 Agent 循环要 5-10+ 次调用，成本高 3-10 倍。
+1. **成本可控**：固定六步只需 3 次 LLM 调用（Text-to-SQL、生成洞察、写报告），单次约 USD 0.05；而 Agent 循环要 5-10+ 次调用，成本高 3-10 倍。
 2. **延迟可预测**：步骤固定，用户大致知道要等多久；Agent 循环的步数不确定（3-15 步），延迟可能失控。
 3. **好调试、好排错**：每一步的输入输出都明确，哪一步出问题一眼就能看到；Agent 循环要去翻完整的执行 trace 才能定位。
 4. **可靠、可预期**：标准数据分析流程本来就是"查数→统计→画图→出报告"，步骤天然清晰，没必要让 LLM 即兴发挥。
@@ -469,11 +485,11 @@ class ConversationalAnalyst:
 - **第二层 SQL 语法校验**（`sqlparse` 解析语法树）：用代码强制检查——这条语句到底是不是 SELECT，有没有 DROP/DELETE 等危险关键词。这是"硬防护"，不依赖 LLM 自觉。比简单的关键词字符串匹配更准（能识别语句类型，而不是被注释里的词骗到）。
 - **第三层 数据库只读权限**：即便前两层都被绕过了，数据库账号本身只有 SELECT 权限（如 SQLite 的 `mode=ro`、PostgreSQL 的 readonly 角色），那么任何写操作在数据库层面**根本执行不了**，直接被拒绝。
 
-**为什么第三层是"最后一道安全网"**：因为它是**最底层、最难绕过**的。前两层都是应用层的检查，理论上存在逻辑漏洞或被绕过的可能；而数据库权限是数据库引擎强制执行的——就算一条 `DELETE` 真的发到了数据库，只读账号也没权限删，操作会被直接拒绝。它不依赖任何上层代码是否正确，因此是兜底的"最后防线"。这正体现了第 19 章讲的"纵深防御"思想：多层叠加，每层独立生效，单层失效不至于全盘崩溃。
+**为什么第三层是"最后一道安全网"**：因为它是**最底层、最难绕过**的。前两层都是应用层的检查，理论上存在逻辑漏洞或被绕过的可能；而数据库权限是数据库引擎强制执行的——就算一条 `DELETE` 真的发到了数据库，只读账号也没权限删，操作会被直接拒绝。它不依赖任何上层代码是否正确，因此是兜底的"最后防线"。这正体现了第 21 章讲的"纵深防御"思想：多层叠加，每层独立生效，单层失效不至于全盘崩溃。
 
 </details>
 
-**练习 3（动手）**：24.2 节提到了 Text-to-SQL 的"Self-Correction（自我修正）"策略——SQL 执行报错就把错误反馈给 LLM 重试。但本章的实现里，重试时只把"错误信息"喂回去了。请你改进 `_fix_sql` 的设计：写一个改进版，让修正时不仅带上报错，还带上**表结构**，并说明为什么加上表结构能提高修正成功率。
+**练习 3（动手）**：24.2 节提到了 Text-to-SQL 的"Self-Correction（自我修正）"策略——SQL 执行报错就把错误反馈给 LLM 重试。基础修正方法给模型看了原 SQL 和报错信息。请你改进 `_fix_sql` 的设计：写一个改进版，让修正时不仅带上报错，还带上**表结构**，并说明为什么加上表结构能提高修正成功率。
 
 <details>
 <summary>参考答案</summary>
@@ -514,7 +530,7 @@ async def _fix_sql(self, broken_sql: str, error_msg: str) -> str:
 
 1. **直击最常见的错误根因**：SQL 报错里很大一部分是"no such column / table"，本质是 LLM 记错了名字。光看"no such column: total_amount"这条报错，LLM 还是不知道正确列名叫什么；但把真实 schema 摆在面前，它就能立刻发现"哦，应该是 amount"并改对。
 2. **减少二次幻觉**：如果不给 schema，LLM 修正时可能又凭空猜一个新列名，越改越错。给了 schema 相当于给它一份"标准答案的字段表"，约束它只能在真实存在的列里选。
-3. **配合重试上限更稳**：本章重试最多 3 次（呼应第 21 章的带验证修复循环、第 18 章的成本控制）。每次重试都带 schema，能让有限的几次重试更高效地收敛到正确 SQL，而不是浪费在反复猜列名上。
+3. **配合重试上限更稳**：总共最多执行 3 次（首次加两次重试）。每次重试都带 schema，能让有限的几次重试更高效地收敛到正确 SQL，而不是浪费在反复猜列名上。
 
 **一句话**：自我修正的关键不是"重试几次"，而是"每次反馈足够有用的信息"——报错告诉它"哪里错了"，表结构告诉它"正确的应该长什么样"，两者结合才能高效修对。
 

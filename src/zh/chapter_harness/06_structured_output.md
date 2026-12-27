@@ -407,6 +407,8 @@ print(review.key_points)   # ["电池续航差", "使用时间短"]
 ### Google Gemini 结构化输出
 
 Gemini 的方式与 OpenAI 最相似——直接通过 `response_schema` 参数传入 Pydantic 类。但有一个关键区别：需要同时设置 `response_mime_type="application/json"`，告诉模型以 JSON 格式返回：
+
+```python
 import google.generativeai as genai
 from pydantic import BaseModel
 
@@ -453,15 +455,15 @@ print(recipe.cook_time_minutes) # 15
 
 ### 原理：在 Token 生成层强制约束
 
-要理解约束解码，先回顾 LLM 的生成过程（详见第 3 章）：模型每一步输出的是一个**词表大小的概率分布**（logits），然后通过采样策略（top-p、temperature 等）选出下一个 token。
+回到 2.1 的三个候选。模型给出的 logits 是分数，softmax 把它们转成概率。假设 A、B、C 的概率是 0.6、0.3、0.1，而当前 JSON 只允许 A 或 B。
 
-约束解码的核心思想是：**在采样之前，先根据当前已生成的文本和 JSON Schema 规则，将所有不合法的 token 概率强制设为 −∞（即 softmax 后概率为 0）。** 模型仍然做正常的前向推理，但只有合法的 token 才能被采样到。
+在 softmax **之前**把 C 的分数改为负无穷，它的概率就变为 0。其余两项重新归一化，得到 0.6/0.9 和 0.3/0.9，即 2/3 和 1/3。如果没有合法候选，需要停止并报告约束冲突。
 
 这个过程可以分为三步理解：
 
 **第一步：将 JSON Schema 编译为有限状态机（FSM）**
 
-JSON Schema 定义了合法 JSON 的所有可能形状。例如 `{"age": int, "name": str}` 可以展开为一系列状态：
+这里先看不含递归的简单结构。约束解码器能支持哪些 JSON Schema 特性取决于实现，递归嵌套通常需要额外的栈。例如 `{"age": int, "name": str}` 可以展开为一系列状态：
 
 ```
 状态 0：期待 "{"

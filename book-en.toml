@@ -8,6 +8,9 @@ title = "Learn Agent Development from Scratch"
 build-dir = "book/en"
 
 [preprocessor.katex]
+command = "python3 tools/katex_filter.py"
+output = "mathml"
+no-css = true
 after = ["links"]
 optional = true
 
@@ -16,9 +19,9 @@ mathjax-support = false
 default-theme = "light"
 preferred-dark-theme = "navy"
 additional-css = ["theme/custom.css"]
+additional-js = ["theme/reader.js"]
 no-section-label = true
 git-repository-url = "https://github.com/Haozhe-Xing/agent_learning"
-git-repository-icon = "fa-github"
 edit-url-template = "https://github.com/Haozhe-Xing/agent_learning/edit/main/{path}"
 
 [output.html.print]

@@ -419,7 +419,7 @@ class ReasoningBudgetStrategy:
 
 #### 改进 3：环境上下文注入（贡献：+1.9%）
 
-```python
+````python
 class EnvironmentContextInjector:
     """
     启动时注入环境上下文
@@ -462,7 +462,7 @@ class EnvironmentContextInjector:
 - 代码格式化：`ruff format .`
 - 类型检查：`mypy src/`
 """
-```
+````
 
 #### 改进 4：死循环检测中间件（贡献：+1.4%）
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 352" width="640" height="352" role="img" aria-labelledby="title desc">
+<title id="title">谁在周六开到八点？</title>
+<desc id="desc">主馆周六到六点。分馆的延时通知不能证明主馆延时。</desc>
+<rect x="1" y="1" width="638" height="350" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="21" width="59" height="36" rx="12" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="53.5" y="46" text-anchor="middle" font-weight="650" font-size="19" fill="#2753c4">A</text>
+<rect x="338" y="21" width="59" height="36" rx="12" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<text x="367.5" y="46" text-anchor="middle" font-weight="650" font-size="19" fill="#a74619">B</text>
+<text x="106" y="48" text-anchor="start" font-weight="680" font-size="23" fill="#2753c4">主馆</text>
+<rect x="29" y="79" width="268" height="114" rx="13" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<path d="M49 119l37 -23 37 23z M51 174h70 M56 166h60" stroke="#2753c4" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M61 127v32" stroke="#2753c4" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<path d="M78 127v32" stroke="#2753c4" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<path d="M95 127v32" stroke="#2753c4" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<path d="M112 127v32" stroke="#2753c4" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<text x="208" y="124" text-anchor="middle" font-weight="600" font-size="18" fill="#2753c4">周六常规时间</text>
+<text x="208" y="161" text-anchor="middle" font-weight="700" font-size="32" fill="#2753c4">18:00</text>
+<text x="420" y="48" text-anchor="start" font-weight="680" font-size="23" fill="#a74619">东分馆</text>
+<rect x="343" y="79" width="268" height="114" rx="13" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<path d="M365 174v-65h62v65z M386 174v-21h20v21 M357 174h78" stroke="#a74619" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<rect x="374" y="119" width="10" height="9" rx="1" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<rect x="374" y="135" width="10" height="9" rx="1" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<rect x="391" y="119" width="10" height="9" rx="1" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<rect x="391" y="135" width="10" height="9" rx="1" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="119" width="10" height="9" rx="1" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<rect x="408" y="135" width="10" height="9" rx="1" fill="#a74619" stroke="none" stroke-width="1.5"/>
+<text x="522" y="124" text-anchor="middle" font-weight="600" font-size="18" fill="#a74619">考试周周六</text>
+<text x="522" y="161" text-anchor="middle" font-weight="700" font-size="32" fill="#a74619">20:00</text>
+<path d="M320 28V190" stroke="#c9d6e7" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M161 193v24q0 15 15 15H473q15 0 15 -15v-24" stroke="#546883" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M320 232v20" stroke="#546883" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<rect x="32" y="251" width="576" height="76" rx="13" fill="#142945" stroke="none" stroke-width="1.5"/>
+<text x="320" y="282" text-anchor="middle" font-weight="600" font-size="21" fill="#fff">主馆 · 考试周周六 · 19:00</text>
+<text x="320" y="311" text-anchor="middle" font-weight="600" font-size="19" fill="#b5e9da">还缺主馆当日通知</text>
+</g>
+</svg>

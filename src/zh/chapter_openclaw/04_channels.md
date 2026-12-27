@@ -47,11 +47,13 @@
 
 ### 3.2 用 onboarding 绑定
 
-```bash
-$ npx @openclaw/cli onboard
+以下对话是示意。实际选项取决于版本和已经启用的渠道。在 14.2 的 Compose 部署中，用 `docker compose run --rm openclaw-cli channels login` 进入渠道登录。
+
+```text
+$ npx openclaw@2026.12.21 onboard
 
 🦞 Channels
-  ? Which channels do you want to enable?  ( ) WhatsApp  ( ) Telegram  ( ) Discord  (•) Slack  ( ) Signal
+  ? Which channels do you want to enable?  (•) WhatsApp  ( ) Telegram  ( ) Discord  ( ) Slack  ( ) Signal
   Space to toggle, Enter to confirm
 
   Configuring WhatsApp …
@@ -60,7 +62,7 @@ $ npx @openclaw/cli onboard
 
 ![OpenClaw WhatsApp QR 扫码示意图](../svg/chapter_openclaw_04_whatsapp_qr.svg)
 
-扫码完成后，OpenClaw 会显示：
+扫码只完成设备配对。下面是假想的连接提示。
 
 ```
   ✓ WhatsApp linked as +1-555-0123
@@ -69,7 +71,7 @@ $ npx @openclaw/cli onboard
 
 ### 3.3 第一次互通
 
-从另一台手机给这个号发条消息"hi"，你会在终端看到：
+先按 3.4 设置允许联系的测试号码。只有通过准入检查后，才预期看到下面的模拟对话。
 
 ```
 [whatsapp] +1-555-0123: "hi"
@@ -82,37 +84,27 @@ $ npx @openclaw/cli onboard
 
 ### 3.4 配置文件长什么样
 
-绑定完成后，`~/.openclaw/config.yaml` 多出一段：
+参照 [WhatsApp 文档](https://docs.openclaw.ai/channels/whatsapp)，在 `~/.openclaw/openclaw.json` 中为专用号码设置允许名单。示例号码仅占位。扫码建立会话，允许谁发消息要单独配置。
 
-```yaml
-channels:
-  whatsapp:
-    enabled: true
-    phone: "+1-555-0123"
-    dm_policy: "open"        # open | contacts | closed
-    group_policy: "mention_only"  # open | mention_only | closed
-    rate_limit: "5/m"        # 每分钟最多 5 条（防止 Agent 故障刷屏）
-  telegram:
-    enabled: false
-  # …
+```json
+{
+  "channels": {
+    "whatsapp": {
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "+12025550123"
+      ],
+      "groupPolicy": "disabled"
+    }
+  }
+}
 ```
 
-> ⚠️ **`group_policy: closed` 是强烈建议的默认值**：这意味着 Agent 只在群里被 `@` 时才响应，避免被陌生人触发。
+## 四、群聊和私聊
 
----
+### 4.1 群聊准入
 
-## 四、群聊 / 私聊 / 跨渠道人格一致
-
-### 4.1 群聊三种策略
-
-| 策略 | 含义 | 风险 |
-|------|------|------|
-| `open` | Agent 对所有消息响应 | 高（易被刷屏） |
-| `mention_only` | Agent 只在被 `@` 时响应 | 中（推荐默认） |
-| `closed` | Agent 完全不在群里说话 | 低 |
-
-每种策略都可以按渠道独立设置。
-
+`groupPolicy` 可用 `disabled` 关闭群聊，`allowlist` 限定范围，或 `open` 放宽准入。是否要求提及机器人另由群组的 `requireMention` 控制。关闭群聊时，即使有人提及机器人也不响应。
 ### 4.2 跨渠道用户身份解析
 
 同一个人在不同渠道的 ID 完全不同：
@@ -125,6 +117,8 @@ channels:
 
 OpenClaw 默认**不会**自动把"同一个真人"的不同账号合并——它假设每个渠道 ID 是独立的用户。如果你想要"跨渠道人格一致"（同一个真人在所有平台的对话被同一个 Agent 连续承接），需要打开 `cross_channel_identity`:
 
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
+
 ```yaml
 session:
   cross_channel_identity: true   # 默认 false（保护隐私）
@@ -135,15 +129,14 @@ session:
 
 > 你在 WhatsApp 上说"提醒我明早 8 点买菜"，10 分钟后在 Telegram 上 @它说"那条提醒还在吗？"——Agent 会把这两条对话当作同一个用户的事件历史。
 
-### 4.3 私聊策略：`dm_policy`
+### 4.3 私聊准入
 
-| 策略 | 含义 |
-|------|------|
-| `open` | 任何给 Agent 发消息的号码都会被处理（风险：高） |
-| `contacts` | 只处理通讯录里的号码 |
-| `closed` | 不响应 |
-
-经验：**`contacts`** 是"既要可用、又要防滥用"的最佳默认。
+| dmPolicy | 谁可以联系 | 应用场景 |
+|---|---|---|
+| `pairing` | 陌生人需配对获准 | 逐人确认 |
+| `allowlist` | `allowFrom` 中的号码 | 小范围试用 |
+| `open` | 所有人，需显式允许通配符 | 公开入口，风险高 |
+| `disabled` | 不接收私信 | 暂停私聊 |
 
 ---
 
@@ -185,20 +178,21 @@ async function sendLongReply(channel: ChannelAdapter, to: string, text: string) 
 
 WhatsApp 用的是"扫码绑定设备"而不是 Token，这与 Telegram / Discord 完全不同。这带来三个工程细节：
 
-1. **OpenClaw 需要在用户本机扫码一次**——所以 Docker 部署方式必须把 session 文件持久化（否则每次容器重启都得重新扫码）。
+1. **OpenClaw 需要在用户本机扫码一次**——所以 Docker 部署方式必须把 session 文件持久化（否则删除并重建容器后可能需要重新扫码）。
 2. **断线重连**：WhatsApp Web 多设备协议偶尔会主动断开，OpenClaw 需要后台 watchdog 进程，定时检测 session 并自动重连。
-3. **封号风险**：WhatsApp 对"短时间内大量群发"的号码会有限速甚至封号。OpenClaw 的 `rate_limit` 配置正是为此设计——但即便如此，**不建议**把 OpenClaw 绑在 WhatsApp 主号上。
+3. **封号风险**：WhatsApp 对"短时间内大量群发"的号码会有限速甚至封号。独立应用可以限制发送速率，但不能保证账号不会被平台限制。练习请使用专用测试号。
 
 工程实践经验：
 
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
+
 ```yaml
-# ~/.openclaw/config.yaml 的健康配置
 channels:
   whatsapp:
     enabled: true
-    phone: "+15550100"           # 副号
-    dm_policy: contacts
-    group_policy: mention_only
+    phone: "+12025550100"           # 副号
+    test_senders: ["+12025550123"]
+    accept_groups: false
     rate_limit: "3/m"            # 比默认更保守
   watchdog:
     enabled: true
@@ -236,6 +230,8 @@ Telegram 的"消息线程"（`message_thread_id`）与"超级群主题"高度相
 - **Slash Commands**：Discord 的 `/command` 与 Slack 的 `/command` 是天然的用户键接入方式——OpenClaw 都支持。
 
 配置示例：
+
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
 
 ```yaml
 channels:
@@ -285,8 +281,8 @@ Signal 没有直接的 Bot API，OpenClaw 通过 `signal-cli`（Java 编写的�
 | 主题 | 关键要点 |
 |------|---------|
 | 渠道矩阵 | 5 大平台（WhatsApp / Telegram / Discord / Slack / Signal） |
-| 群聊策略 | `open` / `mention_only` / `closed`；推荐 `mention_only` |
-| 私聊策略 | `open` / `contacts` / `closed`；推荐 `contacts` |
+| 群聊策略 | 先限制准入，再设置是否需要提及 |
+| 私聊策略 | 限定测试号码可用 `allowlist` 和 `allowFrom` |
 | 跨渠道身份 | 默认独立；可开 `cross_channel_identity: true` 合并 |
 | 自动分块 | 内部按段落切、自动适配每平台字符上限 |
 | WhatsApp 风险 | 不绑主号；启用 `rate_limit`；用 watchdog 监控断线 |

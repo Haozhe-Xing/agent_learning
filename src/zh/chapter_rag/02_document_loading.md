@@ -1,22 +1,20 @@
 # 6.2 文档加载与文本分割
 
-RAG 的第一步是将文档加载进来，并合理地分割成 Chunk。这一步看似简单，实际上是整个 RAG 管道中最容易被低估的环节——**文本分割的质量直接影响检索效果，进而决定最终回答的质量。**
+“考试周周六延长开放到 20 点。”只看这一行，你敢告诉别人主馆几点关门吗？把上一节的通知按标题展开，才会发现这句话在“东分馆”下面。搜索系统找到的每个小片段叫作一个**块**（chunk）。试着把一个块从原文中拿出来单独读，看看还缺什么。
 
-一个直觉的理解：如果你把一本书按每 500 字机械地切成块，很可能会在句子中间、甚至在一个概念的解释中间切断。当用户提问时，检索到的可能是一段残缺不全的文字，LLM 自然也就无法给出好的回答。
+![先从文件提取正文和来源，再选分割单位，为每块保留出处。](../svg/chapter_rag_02_doc_pipeline.svg)
 
-本节首先介绍多种文档格式的加载方案，然后重点讲解智能分割策略。
+## 先读出正文
 
-![文档加载与智能分割流水线](../svg/chapter_rag_02_doc_pipeline.svg)
+本节的分块实验只需 Python 3.9 或更高版本。想先动手，可以直接跳到下一小节。这里的加载器给每份资料记下 `source`，后面才能追查某个片段来自哪个文件。
 
-## 文档加载
+<details>
+<summary>可选实验　读文本、Markdown、PDF、Word 或网页</summary>
 
-文档加载的核心挑战是**格式多样性**——PDF、Word、Markdown、网页，每种格式的内部结构完全不同。下面我们为每种常见格式实现一个加载函数，然后用一个统一的 `DocumentLoader` 类将它们整合起来。
-
-这种"策略模式"的设计让系统具有良好的可扩展性——需要支持新格式时，只需添加一个新的加载函数并注册到 `LOADERS` 字典中。
+文本和 Markdown 直接读取。其他格式用到的包写在各函数旁边。只读取你有权使用的文件和网页。扫描版 PDF 可能没有文字层，空白结果要核对原件。Word 示例把表格另列在文末，表格与附近段落的对应关系需要另行保留。`whitespace_fields` 只数空白隔开的字段，不能当作中文词数。
 
 ```python
 from pathlib import Path
-import os
 
 # ============================
 # 纯文本文档加载
@@ -46,7 +44,7 @@ def load_pdf(path: str) -> str:
         text_parts = []
         
         for i, page in enumerate(reader.pages):
-            text = page.extract_text()
+            text = page.extract_text() or ""
             if text.strip():
                 text_parts.append(f"[第{i+1}页]\n{text}")
         
@@ -163,7 +161,7 @@ class DocumentLoader:
             "source": source,
             "type": doc_type,
             "char_count": len(content),
-            "word_count": len(content.split())
+            "whitespace_fields": len(content.split())
         }
     
     @classmethod
@@ -173,7 +171,7 @@ class DocumentLoader:
         documents = []
         
         for path in Path(dir_path).rglob("*"):
-            if path.suffix.lower() in extensions:
+            if path.is_file() and path.suffix.lower() in extensions:
                 try:
                     doc = cls.load(str(path))
                     documents.append(doc)
@@ -184,223 +182,115 @@ class DocumentLoader:
         return documents
 ```
 
-## 文本分割策略
+</details>
 
-文本分割是 RAG 质量的关键。好的分割应该保持语义完整性——理想情况下，每个 Chunk 都应该是一个"自包含"的信息单元，单独阅读就能理解其含义。
+## 一段文字，两个窗口
 
-下面的 `TextSplitter` 实现了三种分割策略：
+在 `abcdef` 上滑动一个最多容纳 4 个字符的窗口。让相邻两块共享 1 个字符。你会在哪里停下？
 
-1. **递归分隔符分割**（`split_by_separator`）：最常用的通用方案。它按照一个优先级列表尝试不同的分隔符——先试段落分隔（`\n\n`），再试换行（`\n`），再试句号等标点，最后才按空格切词。这样可以在最自然的断点处切割文本。
+| 轮次 | 下标范围（不含右端） | 这一块 | 下一步 |
+| --- | --- | --- | --- |
+| 1 | `[0, 4)` | `abcd` | 还剩 `ef`，从 4 − 1 = 3 再读 |
+| 2 | `[3, 6)` | `def` | 已经读到末尾，结束 |
 
-2. **按 Token 数分割**（`split_by_tokens`）：当你需要精确控制每个 Chunk 占用的 Token 数时使用。这在 Token 计费场景或嵌入模型有最大 Token 限制时特别有用。
+**先看是否读完，再决定是否回退。** 如果在第二轮末尾也回退一格，以后每轮就只会读到 `f`。只要还没读完，每块至少要多读一个新字符。代码因此要求 `0 ≤ overlap < chunk_size`。优先找段落、换行或句末等自然断点，太靠前的断点会被跳过。如果一直没有合适的标点，就在上限处切开。重叠能保留一些上下文，但一句话若比窗口还长，再多重叠也放不进一个块。
 
-3. **Markdown 结构分割**（`split_markdown`）：专门针对 Markdown 文档。它按照标题层级将文档分成语义段落，并为每个 Chunk 添加"面包屑路径"（如 `[Python入门 > 数据类型]`），这样即使 Chunk 被独立检索到，也能知道它属于文档的哪个部分。
-
-注意 `chunk_overlap` 参数——它让相邻 Chunk 之间有一定的重叠。这是为了防止重要信息恰好在切割点被截断：如果一个关键句子跨越了两个 Chunk 的边界，重叠可以保证至少有一个 Chunk 包含完整的句子。
+将下面的代码保存为 `document_loading.py`。书稿仓库里也有同一份分块器，路径为 `examples/chapter06/document_loading.py`。第 6.3 和 6.5 节会用到它。
 
 ```python
+"""Bounded windows for the examples in sections 6.2, 6.3 and 6.5."""
+import re
+
+
 class TextSplitter:
-    """智能文本分割器"""
-    
-    def __init__(
-        self,
-        chunk_size: int = 500,     # 每个 Chunk 的最大字符数
-        chunk_overlap: int = 50,    # 相邻 Chunk 的重叠字符数
-    ):
+    def __init__(self, chunk_size=500, chunk_overlap=50):
+        if type(chunk_size) is not int or type(chunk_overlap) is not int:
+            raise TypeError("Use integer sizes")
+        if not 0 <= chunk_overlap < chunk_size:
+            raise ValueError("Require 0 <= overlap < chunk size")
         self.chunk_size = chunk_size
         self.chunk_overlap = chunk_overlap
-    
-    def split_by_separator(self, text: str, separators: list[str] = None) -> list[str]:
-        """
-        按分隔符递归分割
-        优先在自然断点（段落、句子、词）处切割
-        """
+
+    def _windows(self, data, limit, separators=()):
+        overlap = self.chunk_overlap
+        if limit <= overlap and len(data) > limit:
+            raise ValueError("Leave room for the heading, overlap and new text")
+        start = 0
+        while start < len(data):
+            end = min(start + limit, len(data))
+            if end < len(data):
+                for sep in separators:
+                    pos = data.rfind(sep, start, end)
+                    if pos >= start and pos + len(sep) > start + overlap:
+                        end = pos + len(sep)
+                        break
+            yield data[start:end]
+            if end == len(data):
+                break
+            start = end - overlap
+
+    def split_by_separator(self, text, separators=None):
         if separators is None:
             separators = ["\n\n", "\n", "。", "！", "？", ".", "!", "?", " "]
-        
-        chunks = []
-        
-        def split_recursive(text: str, sep_idx: int = 0) -> list[str]:
-            if len(text) <= self.chunk_size:
-                return [text] if text.strip() else []
-            
-            if sep_idx >= len(separators):
-                # 强制按大小切割
-                result = []
-                for i in range(0, len(text), self.chunk_size - self.chunk_overlap):
-                    result.append(text[i:i + self.chunk_size])
-                return result
-            
-            sep = separators[sep_idx]
-            parts = text.split(sep)
-            
-            result = []
-            current_chunk = ""
-            
-            for part in parts:
-                part = part + sep if sep != " " else part + " "
-                
-                if len(current_chunk) + len(part) <= self.chunk_size:
-                    current_chunk += part
-                else:
-                    if current_chunk:
-                        if len(current_chunk) > self.chunk_size:
-                            # 当前块还是太大，递归分割
-                            result.extend(split_recursive(current_chunk, sep_idx + 1))
-                        else:
-                            result.append(current_chunk.strip())
-                    current_chunk = part
-            
-            if current_chunk.strip():
-                result.append(current_chunk.strip())
-            
-            return result
-        
-        return split_recursive(text)
-    
-    def split_by_tokens(self, text: str, model: str = "gpt-4.1") -> list[str]:
-        """按 Token 数量分割（更精确的控制）"""
+        return list(self._windows(text, self.chunk_size, separators))
+
+    def split_by_tokens(self, text, model="gpt-4.1"):
         import tiktoken
-        
-        encoding = tiktoken.encoding_for_model(model)
-        tokens = encoding.encode(text)
-        
-        max_tokens = self.chunk_size  # 这里 chunk_size 表示 token 数
-        
-        chunks = []
-        start = 0
-        
-        while start < len(tokens):
-            end = min(start + max_tokens, len(tokens))
-            chunk_tokens = tokens[start:end]
-            chunk_text = encoding.decode(chunk_tokens)
-            chunks.append(chunk_text)
-            
-            # 添加重叠
-            start = end - self.chunk_overlap
-        
-        return chunks
-    
-    def split_markdown(self, text: str) -> list[str]:
-        """
-        按 Markdown 结构分割
-        将文章按标题层级分成有意义的段落
-        """
-        import re
-        
-        chunks = []
-        current_section = []
-        current_headers = []
-        
-        lines = text.split("\n")
-        
-        for line in lines:
-            # 检测标题
-            header_match = re.match(r'^(#{1,6})\s+(.+)$', line)
-            
-            if header_match:
-                # 保存当前节
-                if current_section:
-                    content = "\n".join(current_section).strip()
-                    if content:
-                        # 添加面包屑路径
-                        header_path = " > ".join(current_headers)
-                        full_content = f"[{header_path}]\n{content}" if header_path else content
-                        
-                        # 如果太长，进一步分割
-                        if len(full_content) > self.chunk_size * 2:
-                            sub_chunks = self.split_by_separator(full_content)
-                            chunks.extend(sub_chunks)
-                        else:
-                            chunks.append(full_content)
-                
-                # 更新标题栈
-                level = len(header_match.group(1))
-                title = header_match.group(2)
-                current_headers = current_headers[:level-1] + [title]
-                current_section = [line]
+
+        enc = tiktoken.encoding_for_model(model)
+        ids = enc.encode_ordinary(text)
+        return [enc.decode(part, errors="strict")
+                for part in self._windows(ids, self.chunk_size)]
+
+    def split_markdown(self, text):
+        chunks, headers, lines = [], [], []
+
+        def flush():
+            body = "\n".join(lines).strip()
+            if not body:
+                return
+            path = " > ".join(title for level, title in headers)
+            prefix = f"[{path}]\n" if path else ""
+            room = self.chunk_size - len(prefix)
+            for part in self._windows(body, room, ["\n\n", "\n", "。", ". ", " "]):
+                chunks.append(prefix + part)
+
+        for line in text.splitlines():
+            match = re.match(r"^(#{1,6})[ \t]+(.+)$", line)
+            if match:
+                flush()
+                lines.clear()
+                level = len(match.group(1))
+                while headers and headers[-1][0] >= level:
+                    headers.pop()
+                headers.append((level, match.group(2).strip()))
             else:
-                current_section.append(line)
-        
-        # 处理最后一节
-        if current_section:
-            content = "\n".join(current_section).strip()
-            if content:
-                chunks.append(content)
-        
-        return [c for c in chunks if c.strip()]
-
-
-# 使用示例
-splitter = TextSplitter(chunk_size=500, chunk_overlap=50)
-
-sample_text = """
-# Python 入门指南
-
-## 什么是 Python？
-
-Python 是一种高级编程语言，由 Guido van Rossum 于1991年创建。
-Python 设计的核心理念是代码的可读性和简洁性。
-
-### Python 的特点
-
-Python 具有以下主要特点：
-1. 语法简洁清晰，适合初学者
-2. 动态类型系统
-3. 强大的标准库
-
-## Python 的应用场景
-
-Python 广泛应用于：
-- 数据科学和机器学习
-- Web 开发（Django, FastAPI）
-- 自动化脚本
-- AI Agent 开发
-"""
-
-# 按 Markdown 结构分割
-md_chunks = splitter.split_markdown(sample_text)
-print(f"Markdown 分割：{len(md_chunks)} 个 Chunk")
-for i, chunk in enumerate(md_chunks):
-    print(f"\nChunk {i+1} ({len(chunk)} 字符):\n{chunk[:150]}...")
-
-# 按字符分割
-char_chunks = splitter.split_by_separator(sample_text)
-print(f"\n字符分割：{len(char_chunks)} 个 Chunk")
+                lines.append(line)
+        flush()
+        return chunks
 ```
 
-## Chunk 大小的选择
+## 把馆名带上
 
-Chunk 大小是 RAG 系统中最重要的超参数之一，没有放之四海而皆准的最优值。选择的核心原则是：**Chunk 的大小应该与你期望检索到的信息粒度匹配。**
+回到两份通知。`split_markdown` 用标题拼出一条路径，先从字符上限中扣掉路径和换行占的空间，再切正文。换标题和读到文末都要做同一件事，所以两处都调用 `flush()`。在上面文件的同一目录运行下面的例子。
 
-举个例子：如果用户倾向于问"Python 的 for 循环怎么写？"这样的具体问题，那么小 Chunk（300-500 字符）更合适，因为它包含的信息更集中、检索时噪音更少；但如果用户倾向于问"总结一下这份报告的主要发现"，那么大 Chunk（1000-2000 字符）更好，因为它包含更完整的上下文。
+```python
+from document_loading import TextSplitter
 
-```
-Chunk 大小权衡
-
-小 Chunk（200-500字符）
-优点：检索精准，相关性高
-缺点：可能丢失上下文，需要更多 Chunk
-
-大 Chunk（1000-2000字符）
-优点：上下文完整
-缺点：引入无关信息，检索噪音多
-
-建议：
-- 问答类：300-500 字符
-- 摘要类：800-1500 字符
-- 代码类：按函数/类分割
+assert TextSplitter(4, 1).split_by_separator("abcdef") == ["abcd", "def"]
+text = "# 图书馆\n## 主馆\n周六 18 点关门。\n## 东分馆\n考试周周六延长开放到 20 点。"
+parts = TextSplitter(32, 3).split_markdown(text)
+assert parts == ["[图书馆 > 主馆]\n周六 18 点关门。",
+                 "[图书馆 > 东分馆]\n考试周周六延长开放到 20 点。"]
 ```
 
----
+把 32 改为 26，先用 `print(parts)` 替换第二条断言，看看结果。最后一条通知要拆成两块，现在两块都能看出是哪家分馆。只在同一节正文里重叠，不把主馆的尾句带到东分馆。路径太长、剩余空间放不下重叠与新内容时，会得到 `ValueError`。此时可以增大窗口或把路径单独存入元数据。这个小解析器只处理行首 `#` 加空白的标题和非空正文，遇到围栏代码、复杂标题时应改用 Markdown 解析器。
 
-## 小结
+## 先确定单位，再调整大小
 
-文档处理的关键要点：
-- 支持多种文档格式（PDF、Word、网页等）
-- 选择合适的分割策略（按段落/标题/Token）
-- 设置适当的重叠（保证上下文连续性）
-- Chunk 大小根据任务类型调整
+- **字符**　`split_by_separator` 和 `split_markdown` 按 Python 字符串的长度计数。可以先用 300、500、1000 三组上限，拿相同的十个问题去查。每次记录前几条结果里有几条同时保留了馆名、适用日期和时间。
+- **词元**　`split_by_tokens` 需要 `tiktoken`。首次使用可能下载编码表。上限与重叠都按原始词元序列计。600 个词元用 500 和 50 分块，得到 `[0, 500)` 和 `[450, 600)`，第二块只有 150 个词元。换模型时要重新选择编码表。
+- **多字节字符**　词元边界可能落在一个字符的 UTF-8 字节之间。这里用[严格解码](https://github.com/openai/tiktoken/blob/main/tiktoken/core.py)，遇到这种切口会抛出 `UnicodeDecodeError`。需要可读文本时可以先按字符切，逐块重新编码核算预算，超限就缩短。真正的模型输入还要计入标题、提示和引用。
 
 ---
 

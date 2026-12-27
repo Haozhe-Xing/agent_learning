@@ -25,11 +25,15 @@ ReAct 的核心洞察：**推理为行动提供方向，行动为推理提供依
 
 ### 实验结果
 
-| 任务 | CoT | Act-only | ReAct | 提升 |
-|------|-----|----------|-------|------|
-| HotpotQA（多跳问答） | 29.4% | 25.7% | 35.1% | +6pp vs CoT |
-| ALFWorld（交互式游戏） | — | 45% | 79% | +34pp vs Act |
-| WebShop（在线购物） | — | 30.1% | 40.0% | +10pp vs Act |
+| 任务与指标 | 方法 | 结果 |
+|---|---|---|
+| HotpotQA 精确匹配 | CoT / Act / ReAct | 29.4% / 25.7% / 27.4% |
+| HotpotQA 精确匹配 | ReAct → CoT-SC（组合） | 35.1% |
+| ALFWorld 成功率，六次平均 | ReAct | 57% |
+| ALFWorld 成功率，六次最佳 | Act / ReAct | 45% / 71% |
+| WebShop 成功率 | Act / ReAct | 30.1% / 40.0% |
+
+读[原论文表 1、3、4](https://arxiv.org/pdf/2210.03629)时先对齐指标。ALFWorld 最佳成绩相差 26 个百分点。HotpotQA 上单用 ReAct 反而比 CoT 低 2 个百分点。CoT-SC 会让多条推理路径投票，组合的成绩不能归给其中一步。
 
 ### 对 Agent 开发的启示
 
@@ -532,7 +536,7 @@ def coding_agent_with_critic(task, llm, run_tests, max_rounds=3):
 
 > 图源：HALO 论文（来源：2026, arXiv:2606.21740）
 
-**关键结果**：在 PlanBench、Natural Plan 等基准上匹配或超越 GPT-5-mini 提示基线，成本降低 **45×**（$0.18→$0.004/任务），LLM 调用次数减少 40–50%。
+**关键结果**：在 PlanBench、Natural Plan 等基准上匹配或超越 GPT-5-mini 提示基线，成本降低 **45×**（USD 0.18→USD 0.004/任务），LLM 调用次数减少 40–50%。
 
 **与本章关系**：对应本章 5.5 节「Plan-and-Execute」与 Orchestrator 设计知识点，HALO 展示了用验证轨迹数据训练小型专用编排策略的可行路线，是从"全程依赖大模型 API 编排"向"轻量本地编排策略"迁移的最新实证，对低成本大规模 Agent 部署具有重要工程价值。
 

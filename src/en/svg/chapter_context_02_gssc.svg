@@ -45,13 +45,13 @@
   <text x="305" y="116" font-family="system-ui, sans-serif" font-size="10" fill="#999">Information filtering</text>
 
   <text x="270" y="145" font-family="system-ui, sans-serif" font-size="10" fill="#666">🎯 Priority ranking</text>
-  <text x="270" y="165" font-family="system-ui, sans-serif" font-size="10" fill="#666">💰 Token budget allocation</text>
+  <text x="270" y="165" font-family="system-ui, sans-serif" font-size="10" fill="#666">Input 1024 − 256 = 768</text>
   <text x="270" y="185" font-family="system-ui, sans-serif" font-size="10" fill="#666">📈 Relevance scoring</text>
   <text x="270" y="205" font-family="system-ui, sans-serif" font-size="10" fill="#666">⏰ Timeliness judgment</text>
   <text x="270" y="225" font-family="system-ui, sans-serif" font-size="10" fill="#666">🗑️ Discard low-priority items</text>
 
   <rect x="265" y="278" width="150" height="22" rx="4" fill="#fef9e7"/>
-  <text x="340" y="293" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#f39c12">Filter optimal subset by budget</text>
+  <text x="340" y="293" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#f39c12">200 required, ≤ 568 left</text>
 
   <!-- Arrow S1→S2 -->
   <line x1="435" y1="190" x2="465" y2="190" stroke="#4a90d9" stroke-width="2" marker-end="url(#arrow)"/>
@@ -66,7 +66,7 @@
   <text x="490" y="145" font-family="system-ui, sans-serif" font-size="10" fill="#666">📦 Compress long content</text>
   <text x="490" y="165" font-family="system-ui, sans-serif" font-size="10" fill="#666">🤖 LLM-generated summaries</text>
   <text x="490" y="185" font-family="system-ui, sans-serif" font-size="10" fill="#666">🔢 Retain key data</text>
-  <text x="490" y="205" font-family="system-ui, sans-serif" font-size="10" fill="#666">✂️ Remove redundant formatting</text>
+  <text x="490" y="205" font-family="system-ui, sans-serif" font-size="10" fill="#666">✂️ Trim extra formatting</text>
   <text x="490" y="225" font-family="system-ui, sans-serif" font-size="10" fill="#666">📏 Control token limit</text>
 
   <rect x="485" y="278" width="150" height="22" rx="4" fill="#eafaf1"/>
@@ -83,7 +83,7 @@
   <text x="745" y="116" font-family="system-ui, sans-serif" font-size="10" fill="#999">Context construction</text>
 
   <text x="710" y="145" font-family="system-ui, sans-serif" font-size="10" fill="#666">🏗️ Assemble in optimal layout</text>
-  <text x="710" y="165" font-family="system-ui, sans-serif" font-size="10" fill="#666">📍 Beginning: system instructions</text>
+  <text x="710" y="165" font-family="system-ui, sans-serif" font-size="10" fill="#666">📍 First: system rules</text>
   <text x="710" y="185" font-family="system-ui, sans-serif" font-size="10" fill="#666">📍 Middle: history/knowledge</text>
   <text x="710" y="205" font-family="system-ui, sans-serif" font-size="10" fill="#666">📍 End: current message</text>
   <text x="710" y="225" font-family="system-ui, sans-serif" font-size="10" fill="#666">✅ Output messages[]</text>

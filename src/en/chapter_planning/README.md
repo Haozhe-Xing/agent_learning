@@ -22,11 +22,13 @@ After completing this chapter, you will be able to:
 
 | Section | Content | Difficulty |
 |---------|---------|-----------|
-| 6.1 How Do Agents "Think"? | Reasoning mechanisms and cognitive frameworks | ⭐⭐ |
-| 6.2 ReAct Framework | The classic implementation of Reasoning + Acting | ⭐⭐⭐ |
-| 6.3 Task Decomposition | Strategies for breaking down complex problems | ⭐⭐⭐ |
-| 6.4 Reflection and Self-Correction | Making Agents self-improve | ⭐⭐⭐ |
-| 6.5 Practice: Research Assistant Agent | Comprehensive application | ⭐⭐⭐⭐ |
+| 5.1 How Do Agents "Think"? | Reasoning mechanisms and cognitive frameworks | ⭐⭐ |
+| 5.2 ReAct Framework | The classic implementation of Reasoning + Acting | ⭐⭐⭐ |
+| 5.3 Task Decomposition | Strategies for breaking down complex problems | ⭐⭐⭐ |
+| 5.4 Reflection and Self-Correction | Making Agents self-improve | ⭐⭐⭐ |
+| 5.5 Practice: Research Assistant Agent | Comprehensive application | ⭐⭐⭐⭐ |
+
+Continue with [5.6 Plan-and-Execute and Test-time Compute Scaling](./07_plan_and_execute.md) · [5.7 Paper Reading: Frontiers in Planning and Reasoning](./06_paper_readings.md)
 
 ## ⏱️ Estimated Study Time
 
@@ -34,7 +36,7 @@ Approximately **90–120 minutes** (including hands-on exercises)
 
 ## 💡 Prerequisites
 
-- Completed Chapter 4 (Tool Use) and Chapter 5 (Memory Systems)
+- Completed Chapter 3 (Tool Use) and Chapter 4 (Memory Systems)
 - Familiar with Python function definitions and dictionary operations
 - Basic experience with LLM API calls
 

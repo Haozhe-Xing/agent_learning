@@ -22,22 +22,22 @@
   <!-- Step breakdown -->
   <rect x="20" y="170" width="185" height="110" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
   <text x="112" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">Step 1: Search</text>
-  <text x="32" y="210" font-size="11" fill="#444">🔍 web_search(</text>
+  <text x="32" y="210" font-size="11" fill="#444">🔍 search_web(</text>
   <text x="32" y="226" font-size="11" fill="#444">  "Earth Moon distance")</text>
   <text x="32" y="248" font-size="11" fill="#27ae60">→ 384,400 km</text>
-  <text x="32" y="266" font-size="10" fill="#888">Source: NASA data</text>
+  <text x="32" y="266" font-size="10" fill="#888">Moon fact card</text>
 
   <rect x="215" y="170" width="185" height="110" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="307" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Step 2: Search</text>
-  <text x="227" y="210" font-size="11" fill="#444">🔍 web_search(</text>
-  <text x="227" y="226" font-size="11" fill="#444">  "speed of light km/s")</text>
-  <text x="227" y="248" font-size="11" fill="#27ae60">→ 299,792 km/s</text>
+  <text x="307" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Step 2: Match units</text>
+  <text x="227" y="210" font-size="11" fill="#444">km × 1000 → m</text>
+  <text x="227" y="226" font-size="11" fill="#444">  Speed of light</text>
+  <text x="227" y="248" font-size="11" fill="#27ae60">299792458 m/s</text>
   <text x="227" y="266" font-size="10" fill="#888">Physical constant confirmed</text>
 
   <rect x="410" y="170" width="185" height="110" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
   <text x="502" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">Step 3: Calculate</text>
-  <text x="422" y="210" font-size="11" fill="#444">🧮 calculator(</text>
-  <text x="422" y="226" font-size="11" fill="#444">  384400 / 299792)</text>
+  <text x="422" y="210" font-size="11" fill="#444">🧮 calculate(</text>
+  <text x="422" y="226" font-size="11" fill="#444">  384400 / 299792.458)</text>
   <text x="422" y="248" font-size="11" fill="#27ae60">→ 1.282 seconds</text>
   <text x="422" y="266" font-size="10" fill="#888">Accurate to decimal</text>
 
@@ -51,7 +51,7 @@
   <!-- Tool stack -->
   <rect x="20" y="295" width="760" height="50" rx="8" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1.5"/>
   <text x="400" y="315" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">The Power of Tool Combination</text>
-  <text x="200" y="335" text-anchor="middle" font-size="11" fill="#555">🔍 Search Engine: retrieve real-time info</text>
+  <text x="200" y="335" text-anchor="middle" font-size="11" fill="#555">🔍 Search Engine: read fact card</text>
   <text x="500" y="335" text-anchor="middle" font-size="11" fill="#555">🧮 Calculator: precise math reasoning</text>
   <text x="700" y="335" text-anchor="middle" font-size="11" fill="#555">Combined &gt; Single</text>
 </svg>

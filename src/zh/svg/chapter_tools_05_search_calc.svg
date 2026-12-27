@@ -22,22 +22,22 @@
   <!-- 步骤分解 -->
   <rect x="20" y="170" width="185" height="110" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
   <text x="112" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">Step 1: 搜索</text>
-  <text x="32" y="210" font-size="11" fill="#444">🔍 web_search(</text>
+  <text x="32" y="210" font-size="11" fill="#444">🔍 search_web(</text>
   <text x="32" y="226" font-size="11" fill="#444">  "地球到月球距离")</text>
   <text x="32" y="248" font-size="11" fill="#27ae60">→ 384,400 km</text>
-  <text x="32" y="266" font-size="10" fill="#888">来源：NASA 数据</text>
+  <text x="32" y="266" font-size="10" fill="#888">本地资料卡</text>
 
   <rect x="215" y="170" width="185" height="110" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="307" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Step 2: 搜索</text>
-  <text x="227" y="210" font-size="11" fill="#444">🔍 web_search(</text>
-  <text x="227" y="226" font-size="11" fill="#444">  "光速 km/s")</text>
-  <text x="227" y="248" font-size="11" fill="#27ae60">→ 299,792 km/s</text>
+  <text x="307" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Step 2: 统一单位</text>
+  <text x="227" y="210" font-size="11" fill="#444">千米 × 1000 → 米</text>
+  <text x="227" y="226" font-size="11" fill="#444">  真空光速</text>
+  <text x="227" y="248" font-size="11" fill="#27ae60">299792458 m/s</text>
   <text x="227" y="266" font-size="10" fill="#888">物理常数确认</text>
 
   <rect x="410" y="170" width="185" height="110" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
   <text x="502" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">Step 3: 计算</text>
-  <text x="422" y="210" font-size="11" fill="#444">🧮 calculator(</text>
-  <text x="422" y="226" font-size="11" fill="#444">  384400 / 299792)</text>
+  <text x="422" y="210" font-size="11" fill="#444">🧮 calculate(</text>
+  <text x="422" y="226" font-size="11" fill="#444">  384400 / 299792.458)</text>
   <text x="422" y="248" font-size="11" fill="#27ae60">→ 1.282 秒</text>
   <text x="422" y="266" font-size="10" fill="#888">精确到小数点</text>
 
@@ -51,7 +51,7 @@
   <!-- 工具栈 -->
   <rect x="20" y="295" width="760" height="50" rx="8" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1.5"/>
   <text x="400" y="315" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">工具组合的力量</text>
-  <text x="200" y="335" text-anchor="middle" font-size="11" fill="#555">🔍 搜索引擎：获取实时信息</text>
+  <text x="200" y="335" text-anchor="middle" font-size="11" fill="#555">🔍 搜索引擎：读取资料卡</text>
   <text x="500" y="335" text-anchor="middle" font-size="11" fill="#555">🧮 计算器：精确数学推理</text>
   <text x="700" y="335" text-anchor="middle" font-size="11" fill="#555">组合 > 单一</text>
 </svg>

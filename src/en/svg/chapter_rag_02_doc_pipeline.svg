@@ -1,58 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/></marker>
-  </defs>
-  <rect width="800" height="380" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Document Loading &amp; Splitting Pipeline</text>
-
-  <!-- Input documents -->
-  <rect x="20" y="60" width="130" height="240" rx="10" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="2"/>
-  <text x="85" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">📁 Multi-format Docs</text>
-  <rect x="35" y="100" width="100" height="25" rx="4" fill="#e74c3c" opacity="0.15"/><text x="85" y="117" text-anchor="middle" font-size="10" fill="#555">📄 PDF</text>
-  <rect x="35" y="130" width="100" height="25" rx="4" fill="#e74c3c" opacity="0.15"/><text x="85" y="147" text-anchor="middle" font-size="10" fill="#555">📝 Word</text>
-  <rect x="35" y="160" width="100" height="25" rx="4" fill="#e74c3c" opacity="0.15"/><text x="85" y="177" text-anchor="middle" font-size="10" fill="#555">📋 Markdown</text>
-  <rect x="35" y="190" width="100" height="25" rx="4" fill="#e74c3c" opacity="0.15"/><text x="85" y="207" text-anchor="middle" font-size="10" fill="#555">🌐 HTML</text>
-  <rect x="35" y="220" width="100" height="25" rx="4" fill="#e74c3c" opacity="0.15"/><text x="85" y="237" text-anchor="middle" font-size="10" fill="#555">📊 CSV</text>
-  <text x="85" y="275" text-anchor="middle" font-size="9" fill="#7f8c8d">Strategy-based loading</text>
-
-  <line x1="150" y1="180" x2="190" y2="180" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#a1)"/>
-
-  <!-- Unified loader -->
-  <rect x="195" y="120" width="130" height="120" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="260" y="148" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">🔄 DocumentLoader</text>
-  <text x="260" y="168" text-anchor="middle" font-size="10" fill="#555">Detect format</text>
-  <text x="260" y="185" text-anchor="middle" font-size="10" fill="#555">Call appropriate loader</text>
-  <text x="260" y="202" text-anchor="middle" font-size="10" fill="#555">Extract text</text>
-  <text x="260" y="222" text-anchor="middle" font-size="10" fill="#555">Preserve metadata</text>
-
-  <line x1="325" y1="180" x2="365" y2="180" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#a1)"/>
-
-  <!-- Smart splitting -->
-  <rect x="370" y="80" width="200" height="200" rx="10" fill="#27ae60" opacity="0.08" stroke="#27ae60" stroke-width="2"/>
-  <text x="470" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">✂️ Intelligent Text Splitting</text>
-  <rect x="385" y="118" width="170" height="28" rx="4" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="470" y="137" text-anchor="middle" font-size="10" fill="#555">🔹 Recursive character split (default)</text>
-  <rect x="385" y="152" width="170" height="28" rx="4" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="470" y="171" text-anchor="middle" font-size="10" fill="#555">🔹 Markdown header split</text>
-  <rect x="385" y="186" width="170" height="28" rx="4" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="470" y="205" text-anchor="middle" font-size="10" fill="#555">🔹 Semantic split (Embedding)</text>
-  <rect x="385" y="220" width="170" height="28" rx="4" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="470" y="239" text-anchor="middle" font-size="10" fill="#555">🔹 Code syntax-tree split</text>
-  <text x="470" y="268" text-anchor="middle" font-size="9" fill="#7f8c8d">chunk_size + overlap</text>
-
-  <line x1="570" y1="180" x2="610" y2="180" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#a1)"/>
-
-  <!-- Output Chunks -->
-  <rect x="615" y="110" width="160" height="140" rx="10" fill="#8e44ad" opacity="0.08" stroke="#8e44ad" stroke-width="2"/>
-  <text x="695" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">📦 Text Chunks</text>
-  <rect x="630" y="148" width="130" height="22" rx="4" fill="#8e44ad" opacity="0.1"/><text x="695" y="164" text-anchor="middle" font-size="9" fill="#555">Chunk 1 + metadata</text>
-  <rect x="630" y="175" width="130" height="22" rx="4" fill="#8e44ad" opacity="0.1"/><text x="695" y="191" text-anchor="middle" font-size="9" fill="#555">Chunk 2 + metadata</text>
-  <rect x="630" y="202" width="130" height="22" rx="4" fill="#8e44ad" opacity="0.1"/><text x="695" y="218" text-anchor="middle" font-size="9" fill="#555">Chunk N + metadata</text>
-  <text x="695" y="240" text-anchor="middle" font-size="9" fill="#7f8c8d">→ Embed &amp; store</text>
-
-  <!-- Bottom key tip -->
-  <rect x="100" y="320" width="600" height="40" rx="8" fill="#2c3e50" opacity="0.05"/>
-  <text x="400" y="338" text-anchor="middle" font-size="11" fill="#e74c3c" font-weight="bold">⚠️ Split quality directly affects retrieval quality → affects final answer quality</text>
-  <text x="400" y="354" text-anchor="middle" font-size="10" fill="#7f8c8d">Mechanical cuts may sever a concept mid-sentence, leaving LLM unable to give a good answer</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 322" width="660" height="322" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">One notice, three steps</title><desc id="desc">Read the East notice. Keep its heading and source ID B on every chunk.</desc>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
+<rect width="660" height="322" rx="16" fill="#f4f7fb"/>
+<g font-family="system-ui, Arial, sans-serif">
+<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">One notice, three steps</text>
+<rect x="26" y="60" width="607" height="62" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="49" y="98" text-anchor="start" fill="#264c9f" font-size="18" font-weight="700">01   Read</text>
+<text x="244" y="98" text-anchor="start" fill="#173453" font-size="18" font-weight="500">B · East branch exam hours</text>
+<path d="M329 122 v20" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
+<rect x="26" y="148" width="607" height="62" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="49" y="186" text-anchor="start" fill="#264c9f" font-size="18" font-weight="700">02   Split</text>
+<text x="244" y="186" text-anchor="start" fill="#173453" font-size="18" font-weight="500">“Open until 20:00 this Saturday.”</text>
+<path d="M329 210 v20" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
+<rect x="26" y="236" width="607" height="62" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="49" y="274" text-anchor="start" fill="#264c9f" font-size="18" font-weight="700">03   Keep source</text>
+<text x="244" y="274" text-anchor="start" fill="#00695e" font-size="18" font-weight="500">B#0 · East · Exam Saturday · 20:00</text>
+</g></svg>

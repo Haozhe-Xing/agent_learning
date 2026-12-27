@@ -593,29 +593,11 @@ document.addEventListener('DOMContentLoaded', function() {
       return toZh ? '../zh/' : '../en/';
     }
 
-    langToggle.addEventListener('click', function(e) {
-      e.preventDefault();
-      var currentPath = window.location.pathname;
-      var toZh = !isZh;
-
-      var targetPath = calcTargetPath(currentPath, toZh);
-      var fallbackPath = getFallbackRoot(currentPath, toZh);
-
-      if (!targetPath || targetPath === currentPath) {
-        window.location.href = fallbackPath;
-        return;
-      }
-
-      // 用 fetch HEAD 请求预检目标页面是否存在，404 则回退到目标语言首页
-      fetch(targetPath, { method: 'HEAD' })
-        .then(function(res) {
-          window.location.href = res.ok ? targetPath : fallbackPath;
-        })
-        .catch(function() {
-          // 网络错误时直接跳转（如本地服务不支持 HEAD 请求）
-          window.location.href = targetPath;
-        });
-    });
+    var path = window.location.pathname;
+    langToggle.href = calcTargetPath(path, !isZh) || getFallbackRoot(path, !isZh);
+    langToggle.hreflang = isZh ? 'en' : 'zh';
+    langToggle.lang = langToggle.hreflang;
+    langToggle.setAttribute('aria-label', isZh ? 'Read in English' : '阅读中文版');
 
     rightButtons.insertBefore(langToggle, rightButtons.firstChild);
   }

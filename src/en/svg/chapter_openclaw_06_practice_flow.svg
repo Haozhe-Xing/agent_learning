@@ -46,6 +46,6 @@
 
   <rect x="40" y="128" width="150" height="46" rx="8" fill="#fdedec" stroke="#c0392b"/>
   <text x="115" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#922b21">Permission Gate</text>
-  <text x="115" y="164" text-anchor="middle" font-size="10" fill="#922b21">shell allow-list / Hooks</text>
+  <text x="115" y="164" text-anchor="middle" font-size="10" fill="#922b21">Check operation + input</text>
   <line x1="115" y1="174" x2="436" y2="256" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
 </svg>

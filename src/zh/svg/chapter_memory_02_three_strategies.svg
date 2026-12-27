@@ -36,7 +36,7 @@
   <!-- ===== 策略2：滑动窗口 ===== -->
   <rect x="285" y="70" width="230" height="290" rx="10" fill="#e67e22" opacity="0.06" stroke="#e67e22" stroke-width="2"/>
   <text x="400" y="94" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">📏 滑动窗口</text>
-  <text x="400" y="112" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#555">只保留最近 N 轮</text>
+  <text x="400" y="112" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#555">必留当前问题，再放最近 N 轮</text>
 
   <!-- 消息列表可视化（灰色=丢弃，橙色=保留） -->
   <rect x="310" y="125" width="180" height="22" rx="4" fill="#bdc3c7" opacity="0.3"/>

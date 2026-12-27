@@ -19,11 +19,11 @@ from langchain_openai import ChatOpenAI
 
 # Import components implemented in previous sections
 # Full implementations of each component are in the corresponding sections:
-# from vision_tool import VisionTool           # → Section 22.2
-# from image_generator import ImageGenerator   # → Section 22.2
-# from speech_to_text import SpeechToText      # → Section 22.3
-# from text_to_speech import TextToSpeech      # → Section 22.3
-# Note: Before running this section's code, save sections 21.2–21.3 code as independent modules
+from vision_tool import VisionTool           # → Section 25.2
+from image_generator import ImageGenerator   # → Section 25.2
+from speech_to_text import SpeechToText      # → Section 25.3
+from text_to_speech import TextToSpeech      # → Section 25.3
+# Note: Before running this section's code, save sections 25.2–25.3 code as independent modules
 
 
 class MultimodalAssistant:
@@ -33,7 +33,7 @@ class MultimodalAssistant:
         self.client = OpenAI()
         self.llm = ChatOpenAI(model="gpt-4o", temperature=0.7)
         self.vision = VisionTool()
-        self.image_gen = ImageGenerator()
+        self.image_gen = ImageGenerator(self.client)
         self.stt = SpeechToText()
         self.tts = TextToSpeech(voice="nova")
         
@@ -62,16 +62,20 @@ class MultimodalAssistant:
         print(f"📝 Understood as: {text_input}")
         
         # 2. Determine what type of output is needed
-        output_type = await self._classify_output(text_input)
+        output_type = ("image_analysis" if user_input.get("image")
+                       else await self._classify_output(text_input))
         
         # 3. Process and generate reply
         result = {"text": "", "image": None, "audio": None}
         
         if output_type == "image_generation":
             # Need to generate an image
-            urls = self.image_gen.generate(text_input)
+            images = self.image_gen.generate(text_input)
             result["text"] = "Image generated for you ✨"
-            result["image"] = urls[0] if urls else None
+            from tempfile import NamedTemporaryFile
+            with NamedTemporaryFile(suffix=".png", delete=False) as image:
+                image.write(images[0])
+                result["image"] = image.name
             
         elif output_type == "image_analysis":
             # Analyze image
@@ -204,7 +208,7 @@ You: img:receipt.jpg
 You: gen:a shiba inu wearing sunglasses sitting on a beach
 📝 Understood as: generate image: a shiba inu wearing sunglasses sitting on a beach
 🤖: Image generated for you ✨
-🖼️  Image: https://...
+🖼️  Image: /tmp/example.png
 ```
 
 ---
@@ -215,15 +219,15 @@ You: gen:a shiba inu wearing sunglasses sitting on a beach
 |---------|---------------|
 | Text conversation | GPT-4o + conversation history |
 | Image analysis | GPT-4o Vision API |
-| Image generation | DALL-E 3 |
+| Image generation | GPT Image |
 | Speech recognition | Whisper |
 | Text-to-speech | TTS-1 |
 | Multimodal fusion | Unified input → classify → route → output |
 
 > 🎓 **Chapter Summary**: Multimodal Agents free AI from text-only interaction. By integrating visual understanding, image generation, speech recognition, and synthesis, we built a more natural and powerful personal assistant.
 
-> 🎉 **Book Summary**: From the basic concepts in Chapter 1 to the multimodal practice in Chapter 23, you have completed the full learning path of Agent development. You have learned tool calling, memory systems, planning and reasoning, RAG, multi-Agent collaboration, secure deployment, and other core technologies. Now go build your own Agent applications!
+Next, use a screenshot as a new observation and verify the outcome of an action.
 
 ---
 
-[Appendix A: Common Prompt Template Collection →](../appendix/prompt_templates.md)
+[25.5 Computer Use and GUI Agents](./05_computer_use_agent.md)

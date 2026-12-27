@@ -22,7 +22,7 @@
   <text x="135" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#3498db">Context Architecture</text>
   <text x="45" y="112" font-size="9" fill="#555">精准设计进入模型的信息</text>
   <text x="45" y="127" font-size="9" fill="#555">生命周期：注入→监控→压缩→归档</text>
-  <text x="45" y="142" font-size="9" fill="#555">40% 利用率触发自动压缩</text>
+  <text x="45" y="142" font-size="9" fill="#555">示例阈值 40% 触发压缩</text>
   <!-- connector line to center -->
   <line x1="240" y1="103" x2="310" y2="185" stroke="#3498db" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
 

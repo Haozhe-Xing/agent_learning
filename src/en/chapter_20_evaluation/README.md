@@ -26,13 +26,15 @@ Agent development doesn't end when you finish writing the code — you need to m
 | 20.4 Cost Control and Performance Optimization | Model routing, caching, compression |
 | 20.5 Observability | Logging, tracing, monitoring |
 
+Continue with [20.6 Agent-Specific Evaluation Frameworks](./06_agent_evaluation.md) · [20.7 A/B Testing and Regression Test Automation](./07_ab_testing.md) · [20.8 Model Routing Evaluation](./08_model_routing.md)
+
 ## ⏱️ Estimated Study Time
 
 Approximately **90–120 minutes**
 
 ## 💡 Prerequisites
 
-- Completed Chapters 11–17 on framework practice and multi-Agent learning
+- Completed Chapters 12–19 on frameworks and multi-agent systems
 - Have at least one runnable Agent project (to practice evaluation methods)
 
 ## 🔗 Learning Path
@@ -40,8 +42,8 @@ Approximately **90–120 minutes**
 > **Prerequisites**: [Chapters 11–17: Framework Practice & Multi-Agent](../chapter_langchain/README.md)
 >
 > **Recommended next steps**:
-> - 👉 [Chapter 19: Security and Reliability](../chapter_21_security/README.md) — Security is also part of "quality"
-> - 👉 [Chapter 20: Deployment and Production](../chapter_22_deployment/README.md) — Production optimization driven by evaluation metrics
+> - 👉 [Chapter 21: Security and Reliability](../chapter_21_security/README.md) — Security is also part of "quality"
+> - 👉 [Chapter 22: Deployment and Production](../chapter_22_deployment/README.md) — Production optimization driven by evaluation metrics
 
 ---
 

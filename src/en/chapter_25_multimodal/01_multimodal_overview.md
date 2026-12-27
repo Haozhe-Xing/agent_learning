@@ -54,7 +54,7 @@ MULTIMODAL_USE_CASES = {
 
 | Model | Text Understanding | Image Understanding | Image Generation | Audio |
 |-------|-------------------|--------------------|--------------------|-------|
-| GPT-4o | ✅ | ✅ | ✅ (DALL-E) | ✅ |
+| GPT-4o | ✅ | ✅ | Separate GPT Image tool | ✅ |
 | Claude 4 | ✅ | ✅ | ❌ | ❌ |
 | Gemini 2.5 Pro | ✅ | ✅ | ✅ | ✅ |
 | Qwen | ✅ | ✅ | ✅ | ✅ |
@@ -231,14 +231,16 @@ def analyze_image_tool(image_url: str, question: str = "Describe the image conte
 
 @tool
 def generate_image_tool(prompt: str) -> str:
-    """Generate an image from a text description. Returns the generated image URL."""
+    """Generate a PNG and return the name of a new local file."""
+    import base64
+    from tempfile import NamedTemporaryFile
     response = client.images.generate(
-        model="dall-e-3",
-        prompt=prompt,
-        size="1024x1024",
-        n=1
+        model="gpt-image-2.5-sunburst", prompt=prompt, size="1024x1024", n=1
     )
-    return f"Image generated: {response.data[0].url}"
+    data = base64.b64decode(response.data[0].b64_json, validate=True)
+    with NamedTemporaryFile(suffix=".png", delete=False) as image:
+        image.write(data)
+        return image.name
 
 @tool
 def transcribe_audio_tool(audio_path: str) -> str:

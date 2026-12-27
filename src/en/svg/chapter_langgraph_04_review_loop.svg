@@ -1,87 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
-  <defs>
-    <marker id="arr-lg04" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arr-grn-lg04" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arr-red-lg04" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-    <marker id="arr-org-lg04" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
-    </marker>
-    <filter id="sh-lg04">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
-  </defs>
-
-  <rect width="800" height="420" fill="#f8f9fa" rx="12"/>
-
-  <text x="400" y="32" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Conditional Routing and Loop Control — Code Review Agent Example</text>
-
-  <!-- ===== START ===== -->
-  <circle cx="80" cy="180" r="24" fill="#2c3e50" filter="url(#sh-lg04)"/>
-  <text x="80" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">▶</text>
-  <text x="80" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">START</text>
-
-  <line x1="104" y1="180" x2="150" y2="180" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arr-lg04)"/>
-
-  <!--===== [CN] Node=====-->
-  <rect x="152" y="148" width="140" height="64" rx="10" fill="#3498db" filter="url(#sh-lg04)"/>
-  <text x="222" y="172" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">🔍 Analyze Code</text>
-  <text x="222" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#d4e6f9">analyze_code()</text>
-  <text x="222" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b0d4f1">LLM reviews code quality</text>
-
-  <line x1="292" y1="180" x2="340" y2="180" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arr-lg04)"/>
-
-  <!--===== [CN] =====-->
-  <polygon points="400,140 460,180 400,220 340,180" fill="#f39c12" stroke="#e67e22" stroke-width="2" filter="url(#sh-lg04)"/>
-  <text x="400" y="175" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="bold" fill="white">Review</text>
-  <text x="400" y="188" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="white">result?</text>
-
-  <!--===== [CN] 1： [CN] →END=====-->
-  <line x1="460" y1="180" x2="620" y2="180" stroke="#27ae60" stroke-width="2" marker-end="url(#arr-grn-lg04)"/>
-  <text x="540" y="172" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#27ae60">✅ approved = True</text>
-
-  <circle cx="650" cy="180" r="24" fill="#27ae60" filter="url(#sh-lg04)"/>
-  <text x="650" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">✓</text>
-  <text x="650" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">END</text>
-  <text x="650" y="216" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#27ae60">Code passes review</text>
-
-  <!--===== [CN] 2： [CN] → [CN] =====-->
-  <line x1="400" y1="220" x2="400" y2="272" stroke="#e67e22" stroke-width="2" marker-end="url(#arr-org-lg04)"/>
-  <text x="445" y="244" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#e67e22">🔧 Has issues</text>
-  <text x="445" y="258" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e67e22">within limit</text>
-
-  <rect x="330" y="274" width="140" height="60" rx="10" fill="#9b59b6" filter="url(#sh-lg04)"/>
-  <text x="400" y="298" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">🔧 Fix Code</text>
-  <text x="400" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e8d5f5">fix_code()</text>
-  <text x="400" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#d5b8e8">LLM fixes discovered issues</text>
-
-  <!--===== [CN] Arrow [CN] → [CN] =====-->
-  <path d="M330,304 Q200,304 200,242 L200,212" fill="none" stroke="#3498db" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr-lg04)"/>
-  <text x="232" y="270" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="bold" fill="#3498db">🔁 Re-review</text>
-
-  <!--===== [CN] 3： [CN] →END=====-->
-  <line x1="400" y1="140" x2="400" y2="90" stroke="#e74c3c" stroke-width="2" marker-end="url(#arr-red-lg04)"/>
-  <text x="455" y="110" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#e74c3c">⚠️ Exceeded max iterations</text>
-
-  <circle cx="400" cy="68" r="22" fill="#e74c3c" filter="url(#sh-lg04)"/>
-  <text x="400" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">⏹</text>
-  <text x="400" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">END</text>
-
-  <!-- ===== BottomDescription ===== -->
-  <rect x="50" y="362" width="700" height="46" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
-  <text x="400" y="380" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="bold" fill="#2c3e50">Conditional Routing Key Points</text>
-  <text x="145" y="398" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555">📌 Conditional function returns string to identify route</text>
-  <text x="400" y="398" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555">📌 Loop goes back to previous node via conditional edge</text>
-  <text x="655" y="398" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e74c3c">📌 Must set max_iterations to prevent infinite loops</text>
-
-  <!-- Iteration counterAnnotation -->
-  <rect x="610" y="275" width="130" height="55" rx="6" fill="#f39c12" opacity="0.08" stroke="#f39c12" stroke-width="1"/>
-  <text x="675" y="292" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">Iteration counter</text>
-  <text x="675" y="308" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#e67e22">iteration += 1</text>
-  <text x="675" y="322" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#777">Increments each review round</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 416" width="640" height="416" role="img" aria-labelledby="title desc">
+<title id="title">Three routes after review</title>
+<desc id="desc">Approve when clear, retry when possible, otherwise hand off.</desc>
+<rect x="1" y="1" width="638" height="414" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<text x="25" y="39" text-anchor="start" font-weight="730" font-size="24" fill="#142945">The last check still matters</text>
+<rect x="32" y="76" width="212" height="72" rx="13" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="138.0" y="105" text-anchor="middle" font-weight="700" font-size="20" fill="#2753c4">Review once</text>
+<text x="138.0" y="131" text-anchor="middle" font-weight="550" font-size="16" fill="#2753c4">iteration + 1</text>
+<rect x="354" y="76" width="252" height="72" rx="13" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<text x="480.0" y="105" text-anchor="middle" font-weight="700" font-size="20" fill="#057568">Approve</text>
+<text x="480.0" y="131" text-anchor="middle" font-weight="550" font-size="16" fill="#057568">approved = True</text>
+<path d="M249 112h93m-8 -7l8 7 -8 7" stroke="#546883" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="295" y="96" text-anchor="middle" font-weight="600" font-size="16" fill="#057568">Clear</text>
+<path d="M138 149v44m-7 -8l7 8 7 -8" stroke="#546883" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="152" y="177" text-anchor="start" font-weight="620" font-size="16" fill="#a74619">Issues remain</text>
+<rect x="32" y="198" width="212" height="72" rx="13" fill="#eff3f9" stroke="none" stroke-width="1.5"/>
+<text x="138.0" y="227" text-anchor="middle" font-weight="700" font-size="20" fill="#546883">Checks left?</text>
+<text x="138.0" y="253" text-anchor="middle" font-weight="550" font-size="16" fill="#546883">iteration &lt; limit</text>
+<rect x="354" y="198" width="252" height="72" rx="13" fill="#e6edff" stroke="none" stroke-width="1.5"/>
+<text x="480.0" y="227" text-anchor="middle" font-weight="700" font-size="20" fill="#2753c4">Fix and retry</text>
+<text x="480.0" y="253" text-anchor="middle" font-weight="550" font-size="16" fill="#2753c4">fix → analyze</text>
+<path d="M249 234h93m-8 -7l8 7 -8 7" stroke="#546883" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="295" y="219" text-anchor="middle" font-weight="600" font-size="16" fill="#2753c4">Yes</text>
+<path d="M138 271v44m-7 -8l7 8 7 -8" stroke="#546883" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="152" y="297" text-anchor="start" font-weight="640" font-size="16" fill="#a74619">No</text>
+<rect x="32" y="322" width="212" height="72" rx="13" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<text x="138.0" y="351" text-anchor="middle" font-weight="700" font-size="20" fill="#a74619">Hand off</text>
+<text x="138.0" y="377" text-anchor="middle" font-weight="550" font-size="16" fill="#a74619">approved = False</text>
+<text x="273" y="351" text-anchor="start" font-weight="550" font-size="18" fill="#546883">No valid review?</text>
+<text x="273" y="377" text-anchor="start" font-weight="600" font-size="18" fill="#a74619">Send it for manual review too.</text>
+<path d="M480 198V185H261V135H245l7 -6m-7 6l7 6" fill="none" stroke="#2753c4" stroke-width="2" stroke-dasharray="5 3"/>
+</g>
 </svg>

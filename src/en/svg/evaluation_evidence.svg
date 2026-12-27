@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 314" width="640" height="314" role="img" aria-labelledby="title desc">
+<title id="title">Both answers say 18:00</title>
+<desc id="desc">Check the site, date and cited notice as well as the closing time.</desc>
+<rect x="1" y="1" width="638" height="312" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
+<text x="210" y="48" text-anchor="middle" font-weight="600" font-size="20" fill="#546883">Site</text>
+<rect x="167" y="71" width="86" height="54" rx="11" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<path d="M199 98l8 9l16 -20" stroke="#057568" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<rect x="167" y="144" width="86" height="54" rx="11" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<path d="M201 162l18 18m0 -18l-18 18" stroke="#a74619" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="319" y="48" text-anchor="middle" font-weight="600" font-size="20" fill="#546883">Date</text>
+<rect x="276" y="71" width="86" height="54" rx="11" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<path d="M308 98l8 9l16 -20" stroke="#057568" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<rect x="276" y="144" width="86" height="54" rx="11" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<path d="M308 171l8 9l16 -20" stroke="#057568" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="428" y="48" text-anchor="middle" font-weight="600" font-size="20" fill="#546883">Time</text>
+<rect x="385" y="71" width="86" height="54" rx="11" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<path d="M417 98l8 9l16 -20" stroke="#057568" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<rect x="385" y="144" width="86" height="54" rx="11" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<path d="M417 171l8 9l16 -20" stroke="#057568" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="537" y="48" text-anchor="middle" font-weight="600" font-size="20" fill="#546883">Citation</text>
+<rect x="494" y="71" width="86" height="54" rx="11" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
+<path d="M526 98l8 9l16 -20" stroke="#057568" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<rect x="494" y="144" width="86" height="54" rx="11" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
+<path d="M528 162l18 18m0 -18l-18 18" stroke="#a74619" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="37" y="106" text-anchor="start" font-weight="650" font-size="21" fill="#142945">A   18:00</text>
+<text x="37" y="179" text-anchor="start" font-weight="650" font-size="21" fill="#142945">B   18:00</text>
+<path d="M32 222H608" stroke="#c9d6e7" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="320" y="268" text-anchor="middle" font-weight="600" font-size="21" fill="#142945">B cites the wrong site. A time-only check misses it.</text>
+</g>
+</svg>

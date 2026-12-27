@@ -87,5 +87,6 @@ CrewAI 用"角色 + 任务 + 团队"的简洁抽象，让多 Agent 协作非常�
 
 ---
 
-*上一节：[18.6 实战：多 Agent 软件开发团队](../chapter_18_multi_agent/05_practice_dev_team.md)*  
+*上一节：[18.5 实战：多 Agent 软件开发团队](../chapter_18_multi_agent/05_practice_dev_team.md)*
+
 *下一节：[第18章 多 Agent 协作 章节首页](../chapter_18_multi_agent/README.md)*

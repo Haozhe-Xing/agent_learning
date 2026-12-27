@@ -1,27 +1,26 @@
 # 20.1 How to Evaluate Agent Performance?
 
-> **Section Goal**: Understand the basic approach to Agent evaluation and master commonly used evaluation dimensions and methods.
+In [Chapter 6](../chapter_rag/01_rag_concepts.md) we worried that an assistant might cite the wrong library. Here is a test. On a regular Saturday the main library closes at 18:00. Both answers say “18:00”. Would you give them the same score?
 
----
+- A quotes the Saturday schedule for the main library and says it closes at 18:00.
+- B quotes the Saturday schedule for the East branch and happens to give the same time.
+
+![Both answers get the time and day right. B fails the site and citation checks.](../svg/evaluation_evidence.svg)
+
+A test that searches for “18:00” gives both answers full credit. B will fail as soon as the branch changes its hours. Add a test where **the two libraries close at different times** to catch the fault.
 
 ## Why Is Evaluating Agents Difficult?
 
-![Four Core Dimensions of Agent Evaluation](../svg/chapter_20_evaluation_01_dimensions.svg)
+The same answer can come from a careful lookup or a lucky guess. Keep the evidence and the tool calls alongside the final reply. Repeat a question to see how often the result changes. Then change just one condition, such as Saturday to Sunday, and check whether the answer follows.
 
-Evaluating traditional software is simple — inputs are deterministic, outputs are deterministic, and a few unit tests will do. But Agents are different:
+![Check correctness, completeness, efficiency and safety](../svg/chapter_20_evaluation_01_dimensions.svg)
 
-1. **Non-deterministic output**: Given the same input, an LLM may produce different answers
-2. **Diverse behavioral paths**: An Agent may use different combinations of tools to complete the same task
-3. **Quality is subjective**: Whether an answer is "good" often requires human judgment
-4. **Long end-to-end chain**: From the user's question to the final answer, multiple steps are involved
-
-This is like evaluating an employee — you can't just count how many words they typed; you also need to assess the quality, efficiency, and creativity of their problem-solving.
-
----
+The examples below reuse the data classes in the first block and assume the judge returns the requested string or JSON. Before scoring real runs, validate fields and ranges and record invalid replies separately.
 
 ## Four Core Evaluation Dimensions
 
 ```python
+import json
 from dataclasses import dataclass, field
 from typing import Optional
 from enum import Enum
@@ -109,7 +108,10 @@ Answer: {agent_answer}
 Reply only with "Yes" or "No"."""
         
         response = llm.invoke(check_prompt)
-        if "yes" in response.content.lower():
+        verdict = response.content.strip().lower()
+        if verdict not in {"yes", "no"}:
+            raise ValueError(f"Unexpected verdict {verdict!r}")
+        if verdict == "yes":
             covered.append(point)
         else:
             missed.append(point)
@@ -141,14 +143,18 @@ def evaluate_efficiency(
 ) -> EvalResult:
     """Evaluate the execution efficiency of an Agent"""
     
-    start_time = time.time()
+    if min(max_steps, max_time, max_tokens) <= 0:
+        raise ValueError("Limits must be positive")
+    start_time = time.perf_counter()
     result, metrics = task_func(*args)  # Assumes returning result and metrics
-    elapsed = time.time() - start_time
+    elapsed = time.perf_counter() - start_time
+    if min(metrics["steps"], metrics["tokens"]) < 0:
+        raise ValueError("Negative usage")
     
     # Composite score
     time_score = max(0, 1.0 - elapsed / max_time)
-    step_score = max(0, 1.0 - metrics.get("steps", 0) / max_steps)
-    token_score = max(0, 1.0 - metrics.get("tokens", 0) / max_tokens)
+    step_score = max(0, 1.0 - metrics["steps"] / max_steps)
+    token_score = max(0, 1.0 - metrics["tokens"] / max_tokens)
     
     # Weighted average (time and steps are more important)
     score = 0.4 * time_score + 0.4 * step_score + 0.2 * token_score
@@ -236,6 +242,8 @@ class RuleBasedEvaluator:
     
     def add_rule(self, name: str, check_func, weight: float = 1.0):
         """Add an evaluation rule"""
+        if weight <= 0:
+            raise ValueError("Use positive weights")
         self.rules.append({
             "name": name,
             "check": check_func,
@@ -255,6 +263,8 @@ class RuleBasedEvaluator:
             })
         
         total_weight = sum(r["weight"] for r in results)
+        if total_weight <= 0:
+            raise ValueError("Add a rule with positive weight")
         weighted_score = sum(
             r["weight"] for r in results if r["passed"]
         ) / total_weight
@@ -397,31 +407,15 @@ def create_eval_batch(
 
 ---
 
-## Evaluation Method Comparison
+## Who should score the answer?
 
-| Method | Speed | Cost | Consistency | Use Cases |
-|--------|-------|------|-------------|-----------|
-| Rule-based | ⚡ Fastest | 💰 Lowest | ✅ Fully consistent | Format checking, compliance validation |
-| LLM-as-Judge | 🏃 Faster | 💰💰 Medium | ⚠️ High | Open-ended quality evaluation |
-| Human evaluation | 🐌 Slowest | 💰💰💰 Highest | ⚠️ Varies by person | High-risk final validation |
+| What to check | First method to try | What it can miss |
+| --- | --- | --- |
+| Time format and source ID | A rule | A valid time can still be wrong |
+| Whether a citation supports the claim | Give a judge model the question, evidence and reply together | Wording and answer order can sway it. Swap the order in a sample and repeat |
+| Which of two conflicting notices applies | Ask someone familiar with the notices to record a decision rule | Without the rule, another reviewer may reach a different conclusion |
 
-> 💡 **Best practice**: Use all three methods in combination — use rules for rapid screening, LLM for batch evaluation, and humans to validate critical cases.
-
----
-
-## Summary
-
-| Concept | Description |
-|---------|-------------|
-| Evaluation challenges | Output non-determinism, path diversity, subjective quality |
-| Four dimensions | Correctness, completeness, efficiency, safety |
-| Rule-based evaluation | Fast, consistent; suitable for format checking |
-| LLM evaluation | Flexible, scalable; suitable for semantic evaluation |
-| Human evaluation | Gold standard; suitable for high-risk validation |
-
-> **Preview of next section**: We'll learn about commonly used industry benchmarks and evaluation metrics to build a more systematic evaluation framework.
-
----
+**Try it.** Feed “not yes” into the completeness check. The shortcut `"yes" in verdict` would count that as a positive vote. The revised check accepts only the two expected words and raises an error for anything else. Count invalid judge replies separately from incorrect answers.
 
 ## References
 

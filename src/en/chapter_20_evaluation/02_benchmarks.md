@@ -129,33 +129,32 @@ print(ast_match(
 
 BFCL also handles **type equivalence**:
 
+For this exercise, scalar numbers allow a tolerance and a Boolean may match its spelling. A string may be wrapped in a singleton list. When comparing two lists we ignore order but preserve types and multiplicities. Thus `[1]` differs from `["1"]`.
+
 ```python
+from typing import Any
+
 def type_aware_match(pred_value: Any, true_value: Any) -> bool:
-    """
-    Type-aware argument value matching
-    
-    Handles common type equivalence scenarios:
-    - Integer 1 and float 1.0
-    - String "true" and boolean True
-    - Single-element list ["a"] and string "a"
-    """
-    # Direct equality
-    if pred_value == true_value:
-        return True
-    
-    # Numeric type equivalence: 1 == 1.0
-    if isinstance(pred_value, (int, float)) and isinstance(true_value, (int, float)):
-        return abs(float(pred_value) - float(true_value)) < 1e-6
-    
-    # String vs boolean: "true" == True
-    if isinstance(pred_value, str) and isinstance(true_value, bool):
-        return pred_value.lower() == str(true_value).lower()
-    
-    # List vs set: ignore order
-    if isinstance(pred_value, list) and isinstance(true_value, list):
-        return sorted(str(x) for x in pred_value) == sorted(str(x) for x in true_value)
-    
-    return False
+    a, b = pred_value, true_value
+    if isinstance(a, bool) or isinstance(b, bool):
+        if isinstance(b, bool):
+            a, b = b, a
+        return a is b or (isinstance(b, str) and b.lower() == str(a).lower())
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) < 1e-6
+    if isinstance(b, list) and not isinstance(a, list):
+        a, b = b, a
+    if isinstance(a, list):
+        if isinstance(b, str):
+            return len(a) == 1 and type(a[0]) is str and a[0] == b
+        if not isinstance(b, list) or len(a) != len(b):
+            return False
+        # Compare unordered lists, retaining duplicate counts and element types.
+        def key(x):
+            import json
+            return json.dumps(x, sort_keys=True, ensure_ascii=False)
+        return sorted(map(key, a)) == sorted(map(key, b))
+    return type(a) is type(b) and a == b
 ```
 
 ---
@@ -642,6 +641,10 @@ def compute_win_rate(
     answers_b: list[str],  # Agent B's answers
 ) -> dict:
     """Calculate the Win Rate of two Agents"""
+    if not len(questions) == len(answers_a) == len(answers_b):
+        raise ValueError("Each question needs one answer from each variant")
+    if not questions:
+        return dict(agent_a_win_rate=None, agent_b_win_rate=None, tie_rate=None)
     wins_a, wins_b, ties = 0, 0, 0
     
     for q, a, b in zip(questions, answers_a, answers_b):
@@ -721,6 +724,7 @@ class AgentBenchmarkRunner:
     
     def run(self) -> AgentMetrics:
         """Run all test cases"""
+        self.results.clear()
         metrics = AgentMetrics()
         
         latencies = []
@@ -732,6 +736,7 @@ class AgentBenchmarkRunner:
         correct = 0
         
         for case in self.test_cases:
+            status, matched = "error", False
             try:
                 start = time.time()
                 result = self.agent_func(
@@ -748,18 +753,21 @@ class AgentBenchmarkRunner:
                     result.get("answer", ""),
                     case["expected"]
                 ):
+                    matched = True
                     correct += 1
                 
+                status = "success"
                 successes += 1
                 
             except TimeoutError:
+                status = "timeout"
                 timeouts += 1
             except Exception:
                 errors += 1
             
             self.results.append({
                 "case": case["input"],
-                "status": "success" if successes else "error"
+                "status": status, "correct": matched
             })
         
         total = len(self.test_cases)

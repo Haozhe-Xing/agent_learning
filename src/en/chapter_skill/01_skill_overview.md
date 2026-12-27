@@ -8,7 +8,7 @@ In Chapter 4, we learned how to make Agents call tools — searching the web, ex
 
 Let's use a concrete example to feel this difference:
 
-```python
+```text
 # ❌ Tools only, no skills — Agent needs step-by-step guidance
 user: "Help me analyze the sales data in this CSV file"
 agent: "Sure, I can use the read_csv tool to read the file."

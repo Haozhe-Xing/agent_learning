@@ -26,8 +26,8 @@
   <rect x="260" y="100" width="120" height="110" rx="8" fill="#e67e22" opacity="0.15" stroke="#e67e22" stroke-width="1.5"/>
   <text x="320" y="125" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Transport Layer</text>
   <text x="320" y="148" text-anchor="middle" font-size="11" fill="#444">stdio</text>
-  <text x="320" y="168" text-anchor="middle" font-size="11" fill="#444">SSE</text>
-  <text x="320" y="188" text-anchor="middle" font-size="11" fill="#444">WebSocket</text>
+  <text x="320" y="168" text-anchor="middle" font-size="11" fill="#444">Streamable HTTP</text>
+  <text x="320" y="188" text-anchor="middle" font-size="11" fill="#444">Demo in process</text>
 
   <line x1="240" y1="155" x2="258" y2="155" stroke="#e67e22" stroke-width="1.5" marker-end="url(#mi)"/>
   <line x1="380" y1="155" x2="398" y2="155" stroke="#e67e22" stroke-width="1.5" marker-end="url(#mi)"/>
@@ -63,8 +63,8 @@
   <!-- Bottom core value -->
   <rect x="20" y="270" width="760" height="55" rx="8" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1.5"/>
   <text x="400" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">MCP Core Value</text>
-  <text x="200" y="313" text-anchor="middle" font-size="11" fill="#555">Decouples tool implementation from usage</text>
-  <text x="400" y="313" text-anchor="middle" font-size="11" fill="#555">Implement once, reuse across frameworks</text>
-  <text x="600" y="313" text-anchor="middle" font-size="11" fill="#555">Standardization → thriving ecosystem</text>
+  <text x="200" y="313" text-anchor="middle" font-size="11" fill="#555">Separate tool and client</text>
+  <text x="400" y="313" text-anchor="middle" font-size="11" fill="#555">Reuse a server</text>
+  <text x="600" y="313" text-anchor="middle" font-size="11" fill="#555">Use a shared protocol</text>
 
 </svg>

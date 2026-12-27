@@ -104,6 +104,7 @@
   - [11.1 Prompt 自动调优](./chapter_self_evolving/01_automatic_prompt_optimization.md)
   - [11.2 Self-Evolution Agent：从会执行到会自我改进](./chapter_self_evolving/02_self_evolution_agent.md)
   - [11.3 Agentic 数据飞轮：让 Agent 自我进化](./chapter_self_evolving/03_data_flywheel.md)
+  - [11.4 递归自我改进（RSI）](./chapter_self_evolving/04_recursive_self_improvement.md)
 
 ---
 

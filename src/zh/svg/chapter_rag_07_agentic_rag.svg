@@ -1,37 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="520" height="320" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
-  </defs>
-  <rect width="520" height="320" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">朴素 RAG vs Agentic RAG</text>
-
-  <!-- 朴素 RAG -->
-  <rect x="16" y="46" width="488" height="44" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="30" y="64" font-size="11" font-weight="bold" fill="#b91c1c">朴素 RAG（固定水管）</text>
-  <text x="30" y="80" font-size="11" fill="#ef4444">问题 → [检索 Top-K] → [拼接 Prompt] → [生成] → 答案</text>
-
-  <!-- Agentic RAG -->
-  <rect x="16" y="102" width="488" height="202" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="260" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Agentic RAG（会思考的侦探）</text>
-
-  <rect x="160" y="128" width="200" height="24" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="260" y="145" text-anchor="middle" font-size="11" fill="#166534">问题</text>
-  <line x1="260" y1="152" x2="260" y2="164" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="80" y="166" width="360" height="24" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="260" y="183" text-anchor="middle" font-size="10" fill="#166534">「我需要查文档吗？还是我已经知道答案？」</text>
-  <line x1="260" y1="190" x2="260" y2="202" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="80" y="204" width="360" height="24" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="260" y="221" text-anchor="middle" font-size="10" fill="#166534">「用什么关键词查？原始问题够好还是需要改写？」</text>
-  <line x1="260" y1="228" x2="260" y2="240" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="80" y="242" width="360" height="24" rx="6" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
-  <text x="260" y="259" text-anchor="middle" font-size="10" fill="#a16207">检索 → 「查到的东西够回答这个问题吗？」→ 不够则换角度再查</text>
-  <line x1="260" y1="266" x2="260" y2="278" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="80" y="280" width="360" height="24" rx="6" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="260" y="297" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">最终答案（带引用，有事实支撑）</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 382" width="660" height="382" role="img" aria-labelledby="title desc" lang="zh">
+<title id="title">还要再查一次吗？</title><desc id="desc">首次只找到 A 和 B，第二次以主馆为条件检索得到 C。三次无证据则停。</desc>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
+<rect width="660" height="382" rx="16" fill="#f4f7fb"/>
+<g font-family="system-ui, Arial, sans-serif">
+<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">还要再查一次吗？</text>
+<rect x="24" y="66" width="277" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="162.5" y="97" text-anchor="middle" fill="#954b12" font-size="19" font-weight="700">第一次 · A 和 B</text>
+<text x="162.5" y="126" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">缺少主馆考试周时间</text>
+<rect x="359" y="66" width="277" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="497.5" y="97" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">第二次 · C</text>
+<text x="497.5" y="126" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">加入馆名，找到适用通知</text>
+<path d="M301 107 H350" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
+<text x="29" y="192" text-anchor="start" fill="#264c9f" font-size="19" font-weight="700">每次检索后都核对证据</text>
+<rect x="24" y="209" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="42" y="237" text-anchor="start" fill="#00695e" font-size="17" font-weight="700">相符</text>
+<text x="205" y="237" text-anchor="start" fill="#173453" font-size="17" font-weight="500">引用 C，主馆 21:00 闭馆。</text>
+<rect x="24" y="263" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="42" y="291" text-anchor="start" fill="#954b12" font-size="17" font-weight="700">冲突</text>
+<text x="205" y="291" text-anchor="start" fill="#173453" font-size="17" font-weight="500">停下，查找更正公告。</text>
+<rect x="24" y="317" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
+<text x="42" y="345" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">缺少</text>
+<text x="205" y="345" text-anchor="start" fill="#173453" font-size="17" font-weight="500">换词再查。三次仍未找到就停下。</text>
+</g></svg>

@@ -283,7 +283,7 @@ Recommend keeping System Prompts within 500–1500 tokens, with core rules at th
 2. **Efficiency**: How many steps? How many tokens? What latency?
 3. **Safety**: Did it follow safety boundaries? Did it reject unreasonable requests?
 
-Specifically, refer to benchmarks like AgentBench, SWE-bench, and GAIA introduced in Chapter 17.
+Specifically, refer to benchmarks like AgentBench, SWE-bench, and GAIA introduced in Section 20.2.
 
 ### Q27: Agent output is unstable and results vary each time — what to do?
 
@@ -308,7 +308,7 @@ Specifically, refer to benchmarks like AgentBench, SWE-bench, and GAIA introduce
 ### Q29: How to give an Agent "learning" capability?
 
 **A**: Currently, Agent "learning" is mainly implemented through:
-1. **Long-term memory**: Store successful experiences as memory entries (see Chapter 5)
+1. **Long-term memory**: Store successful experiences as memory entries (see Chapter 4)
 2. **Skill system**: Encapsulate validated workflows as reusable skills (see Chapter 9)
 3. **Prompt adaptation**: Dynamically adjust prompts based on user feedback
 4. **Fine-tuning**: Collect successful Agent conversation data, train specialized models with SFT/RLHF (see Chapter 10)

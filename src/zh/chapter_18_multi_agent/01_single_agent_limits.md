@@ -293,7 +293,7 @@ class AgentEvolution:
 
 > 📖 **想深入了解多 Agent 系统的学术前沿？** 请阅读 [18.6 论文解读：多 Agent 系统前沿研究](./06_paper_readings.md)，涵盖 MetaGPT、ChatDev、AutoGen、AgentVerse 等核心论文的深度解读。
 
-> 💡 **延伸阅读**：关于多 Agent 系统的专项评估方法（Agent-as-Judge、τ-bench、SWE-bench），详见 [18.6 Agent 专项评估框架](../chapter_20_evaluation/06_agent_evaluation.md)。
+> 💡 **延伸阅读**：关于多 Agent 系统的专项评估方法（Agent-as-Judge、τ-bench、SWE-bench），详见 [20.6 Agent 专项评估框架](../chapter_20_evaluation/06_agent_evaluation.md)。
 
 ---
 

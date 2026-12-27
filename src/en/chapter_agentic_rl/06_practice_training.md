@@ -191,10 +191,10 @@ mkdir -p agent-rl-training && cd agent-rl-training
 python -m venv venv && source venv/bin/activate
 
 # Install core dependencies (versions verified for compatibility)
-pip install torch>=2.1.0
-pip install transformers>=4.40.0
-pip install peft>=0.10.0
-pip install trl>=0.12.0
+pip install "torch>=2.1.0"
+pip install "transformers>=4.40.0"
+pip install "peft>=0.10.0"
+pip install "trl>=0.12.0"
 pip install datasets accelerate bitsandbytes
 pip install wandb tensorboard          # Experiment tracking (strongly recommended)
 ```
@@ -781,7 +781,7 @@ Through systematic study of this chapter, you have mastered the complete knowled
 | **10.2 SFT + LoRA** | Supervised fine-tuning, parameter-efficient training | LoRA achieves near full-parameter fine-tuning effect with <1% of parameters |
 | **10.3 PPO** | Policy gradient, importance sampling, advantage function, Clip mechanism | PPO is the classic RLHF algorithm, but Critic causes memory ≈ 3× |
 | **10.4 DPO** | Implicit reward, Bradley-Terry model, closed-form solution | DPO converts RL to supervised learning, minimal but cannot explore online |
-| **10.5 GRPO + Reward Design** | Within-group comparison, multi-dimensional rewards, reward hacking defense | GRPO reduces memory from 3× to 1.5×; reward function is the decisive factor in RL training effectiveness |
+| **10.5 GRPO + Reward Design** | Within-group comparison, multi-dimensional rewards, reward hacking defense | Compare answers to one question and check for tied groups |
 | **10.6 Practice** | Complete pipeline, evaluation comparison | On GSM8K: base ~40% → SFT ~50% → GRPO ~60% |
 
 Agentic-RL represents an important development direction for LLM applications: **the paradigm shift from "prompt engineering" to "training optimization."** As algorithms continue to evolve and compute costs decrease, this technology will play a key role in an increasing number of high-value Agent scenarios.

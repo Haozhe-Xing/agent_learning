@@ -54,10 +54,12 @@ OpenClaw 的可观测性需要**额外**回答这些问题：
 - **哪个 Skill 在哪个渠道下从来没被调用过？**
 - **消息延迟、压缩率、自动分块次数？**
 
-OpenClaw 实现的可观测性矩阵（在 `~/.openclaw/metrics/` 下）：
+以 14.6 的练习应用为例，可以按渠道、会话和技能分别记录指标。
+
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
 
 ```yaml
-# ~/.openclaw/metrics.yaml —— 自动滚动
+# practice-metrics.yaml
 channels:
   telegram:
     inbound_count: 412
@@ -73,7 +75,7 @@ skills:
     invocations: 89
     success: 87
     failure: 2
-  shell-safe:
+  disk_usage:
     invocations: 421
     success: 421
     failure: 0
@@ -101,25 +103,26 @@ skills:
 | **能跑什么命令** | 本机用户拥有完整权限 | 有人触碰你的 Agent = 几乎就是触碰你的机器 |
 | **谁可信** | 自己 | 自己 + 朋友 + 群友 + 陌生人 |
 
-### 4.2 OpenClaw 的渠道级权限分层
+### 4.2 渠道准入与应用内授权
 
 | 身份 | 权限 |
 |------|------|
-| **陌生人** | 不响应（`dm_policy: closed`） |
+| **陌生人** | 不在 `allowFrom` 中，使用 `dmPolicy: allowlist` 时拒绝 |
 | **通讯录好友** | 仅响应 + 只读类工具（mail read / calendar read） |
-| **你** | 全功能（含 shell / 文件写） |
+| **你** | 按操作授权，例如保存笔记、查看磁盘空间 |
 
-每个渠道、每个用户身份、每个工具的权限矩阵，都是显式声明的：
+下面设计一个独立应用的权限矩阵。渠道通过后，应用还要判断用户能做什么。
+
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
 
 ```yaml
-# ~/.openclaw/config.yaml
 permissions:
   - user: "+1-555-0123"   # 你的号码
-    tools: ["*"]
-    shell: ["*"]
+    tools: ["disk_usage"]
+    shell: []
 
   - user: "+1-555-8888"   # 你太太的号码
-    tools: ["read_file", "write_file", "gmail.list_today_emails"]
+    tools: ["shared_calendar_read"]
     shell: []             # 不能跑 shell
 
   - user: "+1-555-9999"   # 快递员（陌生人）
@@ -161,6 +164,8 @@ function canDo(user: string, action: Action) {
 ### 5.2 OpenClaw 的隐式契约
 
 `SKILL.md` 不只是一个文件——它是一个**公共契约**：
+
+**以下是独立应用的 YAML 设计示意，不能写入 OpenClaw 的 JSON5 配置文件。**
 
 ```yaml
 # 这是契约的"机器可读"部分
@@ -247,7 +252,7 @@ CLI 场景下，Agent 通常是"用户开启 → 执行 → 关闭"的短流程�
 可能的原因：
 
 1. **定位准确**——"行动型 Agent"恰好是 2025–2026 年的强需求；
-2. **门槛低**——`npx @openclaw/cli` 就能跑；
+2. **门槛低**——`npx openclaw@2026.12.21` 就能跑；
 3. **抽象稳**——核心架构能被 6 种语言重写；
 4. **生态协议开放**——`SKILL.md` 是公开约定的、人人都能贡献；
 5. **创始人影响力**——Peter Steinberger 在开发者圈里有大量背书（感谢他在 PSPDFKit 等项目积累的口碑）；

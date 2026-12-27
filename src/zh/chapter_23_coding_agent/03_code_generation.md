@@ -92,7 +92,7 @@ async def demo():
 
 修改现有代码比从头生成更复杂——需要理解上下文并精确地做出修改：
 
-```python
+````python
 class CodeModifier:
     """代码修改器 —— 基于 diff 的精确修改"""
     
@@ -166,7 +166,7 @@ class CodeModifier:
 """
         response = await self.llm.ainvoke(prompt)
         return response.content
-```
+````
 
 ---
 

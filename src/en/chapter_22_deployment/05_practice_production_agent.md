@@ -266,4 +266,4 @@ curl -X POST http://localhost:8000/chat/stream \
 
 ---
 
-[Next Chapter: Chapter 22 Project Practice: AI Coding Assistant →](../chapter_23_coding_agent/README.md)
+[Next Chapter: Chapter 23 Project Practice: AI Coding Assistant →](../chapter_23_coding_agent/README.md)

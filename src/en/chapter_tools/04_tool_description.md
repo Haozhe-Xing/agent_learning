@@ -52,10 +52,10 @@ The first sentence is the most important — it's the basis for the LLM deciding
 # The first sentence should contain: verb + object + core characteristic
 
 # ❌ Vague
-"description": "Process text"
+{"description": "Process text"}
 
 # ✅ Clear
-"description": "Translate text from any language into a specified target language, preserving the original format and tone"
+{"description": "Translate text from any language into a specified target language, preserving the original format and tone"}
 ```
 
 ### 2. Applicable Scenarios (When to Use)

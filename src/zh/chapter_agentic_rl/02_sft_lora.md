@@ -189,8 +189,8 @@ total_compression = total_lora_params / total_params  # ≈ 0.21%
 ### 环境依赖
 
 ```bash
-pip install torch>=2.1.0 transformers>=4.40.0 peft>=0.10.0
-pip install trl>=0.12.0 datasets accelerate bitsandbytes
+pip install "torch>=2.1.0" "transformers>=4.40.0" "peft>=0.10.0"
+pip install "trl>=0.12.0" datasets accelerate bitsandbytes
 ```
 
 ### 步骤一：构建训练数据集
@@ -208,8 +208,8 @@ def build_agent_sft_dataset() -> Dataset:
     """
     构建 Agent SFT 训练数据集
     
-    每条样本包含完整的多轮对话轨迹：
-    系统提示 → 用户问题 → 助手推理+工具调用 → 工具结果 → 最终回答
+    这两条样本只训练第一步，给定问题预测工具调用。
+    完整多轮轨迹还要接上工具结果和最终回答。
     """
     examples = [
         {
@@ -233,7 +233,7 @@ def build_agent_sft_dataset() -> Dataset:
                 "</think>\n\n"
                 "<tool_call>\n"
                 "calculator(expression=\"553 * 3 * 2\")\n"
-                "\</tool_call\>"
+                "</tool_call>"
             )
         },
         # 实际训练需要 500–2,000 条覆盖各类工具调用场景的数据

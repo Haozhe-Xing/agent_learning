@@ -1,172 +1,95 @@
 # 13.4 Conditional Routing and Loop Control
 
-LangGraph's power lies in its flexible conditional routing and loop control — enabling it to express workflows far more complex than a simple "call a tool."
+A reviewer can check a submission twice. It finds a problem, requests a fix and checks again. If the second review still finds a problem, should the program say “approved”?
 
-In the previous section, we used `tools_condition`, a built-in condition function, to determine "whether a tool is needed." But real-world Agents often require more complex decision logic: deciding whether to pass or reject code based on review results, routing to different processing flows based on user intent, deciding whether to iterate and optimize based on a quality score...
+## Stopping and approving are separate decisions
 
-All of these can be implemented with **conditional routing** — you define a condition function that inspects the current state and returns a string identifying which path to take. Then use `add_conditional_edges` to map those strings to different target nodes.
+A clear review can approve a submission, even on the last attempt. If issues remain and time allows, fix the code and check it again. With no attempts left, pass the unresolved issues to a person. An inconclusive review also calls for human attention.
 
-### The Power and Risk of Loops
+![Three paths through a review loop. Approve, retry or hand unresolved issues to a person.](../svg/chapter_langgraph_04_review_loop.svg)
 
-The most powerful use of conditional routing is constructing **loops** — allowing a node's output to point back to a previous node. For example, an iterative flow like "code review → fix → re-review → re-fix." But loops also introduce the risk of infinite loops: if the condition logic has a bug, the Agent might loop forever. Therefore, **setting a maximum iteration count is a mandatory safety measure.**
-
-Below, we use a "Code Review Agent" to demonstrate conditional routing and loop control. This Agent analyzes code, finds issues, fixes the code, and then re-reviews — until the code passes review or the maximum iteration count is reached.
-
-![Conditional Routing and Loop Control — Code Review Agent Example](../svg/chapter_langgraph_04_review_loop.svg)
+Use two mechanical checks to test the routing first. They look for markers in a classroom exercise without running submitted code. Save this block as `review.py`. It requires `langgraph` and no model account.
 
 ```python
-from langgraph.graph import StateGraph, END, START
-from typing import TypedDict, Optional, Literal
-from langchain_openai import ChatOpenAI
-from langchain_core.messages import HumanMessage
-import json
+from typing import TypedDict
+from langgraph.graph import START, END, StateGraph
 
-llm = ChatOpenAI(model="gpt-4o-mini")
 
-# ============================
-# Code Review Agent with Loops
-# ============================
-
-class CodeReviewState(TypedDict):
+class Review(TypedDict):
     code: str
-    review_result: Optional[str]
-    issues: list
     iteration: int
     max_iterations: int
+    issues: list[str]
     approved: bool
+    status: str
 
-def analyze_code(state: CodeReviewState) -> CodeReviewState:
-    """Analyze code quality"""
-    response = llm.invoke([
-        HumanMessage(content=f"""Review the following code and identify all issues (JSON format):
-```python
-{state['code']}
-```
-Return: {{"issues": ["issue1", "issue2"], "severity": "high/medium/low"}}""")
-    ])
-    
-    try:
-        import re
-        json_match = re.search(r'\{.*\}', response.content, re.DOTALL)
-        if json_match:
-            result = json.loads(json_match.group())
-            issues = result.get("issues", [])
-        else:
-            issues = []
-    except:
-        issues = []
-    
-    return {
-        "issues": issues,
-        "review_result": response.content,
-        "iteration": state.get("iteration", 0) + 1
-    }
 
-def fix_code(state: CodeReviewState) -> CodeReviewState:
-    """Fix code issues"""
-    issues_text = "\n".join([f"- {issue}" for issue in state["issues"]])
-    
-    response = llm.invoke([
-        HumanMessage(content=f"""Fix the issues in the following code:
+def analyze(state: Review) -> dict:
+    issues = [tag for tag in ("TODO", "FIXME") if tag in state["code"]]
+    return {"issues": issues, "iteration": state["iteration"] + 1,
+            "status": "checked", "approved": False}
 
-Code:
-```python
-{state['code']}
-```
 
-Issues:
-{issues_text}
-
-Return only the fixed Python code:""")
-    ])
-    
-    fixed_code = response.content
-    if "```python" in fixed_code:
-        fixed_code = fixed_code.split("```python")[1].split("```")[0].strip()
-    elif "```" in fixed_code:
-        fixed_code = fixed_code.split("```")[1].split("```")[0].strip()
-    
-    return {"code": fixed_code}
-
-def should_fix_or_approve(state: CodeReviewState) -> Literal["fix", "approve", "max_reached"]:
-    """Conditional routing: decide whether to continue fixing or approve
-    
-    This function is the core control logic of the entire loop:
-    - Check the iteration count limit (safety valve to prevent infinite loops)
-    - If no issues, approve directly
-    - Only trigger the fix loop for critical issues (e.g., bugs, security vulnerabilities)
-    """
-    
-    if state["iteration"] >= state["max_iterations"]:
-        return "max_reached"
-    
+def route(state: Review) -> str:
+    if state["status"] != "checked":
+        return "manual_review"
     if not state["issues"]:
         return "approve"
-    
-    # Only continue fixing for critical issues
-    critical_keywords = ["bug", "error", "security vulnerability", "performance issue", "syntax error"]
-    has_critical = any(
-        any(kw in issue.lower() for kw in critical_keywords)
-        for issue in state["issues"]
-    )
-    
-    return "fix" if has_critical else "approve"
+    if state["iteration"] >= state["max_iterations"]:
+        return "manual_review"
+    return "fix"
 
-def mark_approved(state: CodeReviewState) -> CodeReviewState:
-    """Mark code as approved"""
-    return {"approved": True}
 
-# Build the graph
-graph = StateGraph(CodeReviewState)
-graph.add_node("analyze", analyze_code)
-graph.add_node("fix", fix_code)
-graph.add_node("approve", mark_approved)
+def fix(state: Review) -> dict:
+    return {"code": state["code"].replace("TODO", "done", 1)}
 
+
+graph = StateGraph(Review)
+graph.add_node("analyze", analyze)
+graph.add_node("fix", fix)
+graph.add_node("approve", lambda s: {"approved": True, "status": "approved"})
+graph.add_node("manual_review", lambda s: {"approved": False, "status": "pending"})
 graph.add_edge(START, "analyze")
-graph.add_conditional_edges(
-    "analyze",
-    should_fix_or_approve,
-    {
-        "fix": "fix",
-        "approve": "approve",
-        "max_reached": "approve"
-    }
-)
-graph.add_edge("fix", "analyze")  # After fixing, re-analyze (loop!)
+graph.add_conditional_edges("analyze", route, {
+    "fix": "fix", "approve": "approve", "manual_review": "manual_review"
+})
+graph.add_edge("fix", "analyze")
 graph.add_edge("approve", END)
-
+graph.add_edge("manual_review", END)
 app = graph.compile()
 
-# Test
-initial_code = """
-def divide(a, b):
-    return a / b
 
-result = divide(10, 0)
-print(result)
-"""
+def initial(code: str, limit: int = 2) -> Review:
+    if limit < 1:
+        raise ValueError("Allow at least one review")
+    return {"code": code, "iteration": 0, "max_iterations": limit,
+            "issues": [], "approved": False, "status": "new"}
 
-result = app.invoke({
-    "code": initial_code,
-    "review_result": None,
-    "issues": [],
-    "iteration": 0,
-    "max_iterations": 3,
-    "approved": False
-})
 
-print(f"Final code:\n{result['code']}")
-print(f"Approved: {result['approved']}")
-print(f"Iterations: {result['iteration']}")
+for text in ("ok", "TODO", "FIXME"):
+    result = app.invoke(initial(text))
+    print(text, result["iteration"], result["status"], result["approved"])
 ```
+
+| Input | First check | Second check | Final output |
+|---|---|---|---|
+| `ok` | Pass | No further check | `approved True` |
+| `TODO` | Change to `done` | Pass | `approved True` |
+| `FIXME` | Fix leaves it unchanged | Still flagged | `pending False` |
+
+Why inspect the issues before the limit? Both of the last two inputs reach round two. Only one passes. Reversing those tests would send a successful last-round fix for manual review too.
+
+Keep these tests when you replace the rule with a model. On a timeout or a malformed reply, have the review node set `status="inconclusive"`. Even an empty issue list then leads to human review. A real approval policy should include the project’s required tests. The string checks here only exercise the control flow.
+
+The [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/use-graph-api) also limits graph execution steps. Our counter measures calls to `analyze`. The fix and exit nodes also consume graph steps.
 
 ## Advanced Routing Patterns
 
 The code review example above demonstrates basic conditional routing. In real Agent systems, you may need more complex routing logic:
 
-**Pattern 1: Fan-out**
+**Pattern 1: Single destination**
 
-Route requests to different specialized processing flows based on user intent:
+These fragments use separate graphs with their own registered nodes. In the first, choose one specialist for each request.
 
 ```python
 def intent_router(state: dict) -> str:
@@ -211,10 +134,10 @@ def quality_gate(state: dict) -> str:
 
 **Pattern 3: Map-Reduce (Parallel Merge)**
 
-LangGraph 2.0 introduced the `Send()` API, supporting dynamic creation of parallel branches:
+Return a list of `Send` objects to create one branch per subtask.
 
 ```python
-from langgraph.constants import Send
+from langgraph.types import Send
 
 def route_to_parallel(state: dict) -> list[Send]:
     """Dynamically distribute tasks to multiple parallel nodes"""
@@ -229,37 +152,22 @@ def route_to_parallel(state: dict) -> list[Send]:
 graph.add_conditional_edges("planner", route_to_parallel)
 ```
 
-## Debugging Conditional Routing
+## Debugging conditional routing
 
-When conditional routing behavior doesn't match expectations, the most effective debugging method is **tracing each routing decision**:
+Append these checks to `review.py`. Verify three paths and a fourth case with an inconclusive review.
 
 ```python
-# Method 1: Add logging to the condition function
-import logging
-logger = logging.getLogger("agent.routing")
+for text, expected in [
+    ("ok", ["analyze", "approve"]),
+    ("TODO", ["analyze", "fix", "analyze", "approve"]),
+    ("FIXME", ["analyze", "fix", "analyze", "manual_review"]),
+]:
+    events = app.stream(initial(text), stream_mode="updates")
+    assert [node for event in events for node in event] == expected
 
-def route_with_logging(state: dict) -> str:
-    """Conditional routing with logging"""
-    decision = state.get("review_result")
-    iteration = state.get("iteration", 0)
-    
-    if decision == "pass":
-        result = "approve"
-    elif iteration >= state.get("max_iterations", 3):
-        result = "approve"  # Force approve when max iterations exceeded
-    else:
-        result = "fix"
-    
-    logger.info(f"Routing decision: iteration={iteration}, decision={decision} → {result}")
-    return result
-
-# Method 2: Use stream to trace the complete execution path
-for event in app.stream(initial_state):
-    for node_name, output in event.items():
-        print(f"  Node [{node_name}] → iteration={output.get('iteration', '?')}")
+assert route({**initial("ok"), "status": "inconclusive"}) == "manual_review"
+assert app.invoke(initial("TODO", 1))["approved"] is False
 ```
-
-> 💡 **Best practice**: Complex condition routing functions should be **unit tested first** to verify that every input combination returns the correct routing target, before integrating into the graph.
 
 ---
 
