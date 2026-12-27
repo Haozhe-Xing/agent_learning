@@ -80,10 +80,11 @@ class MultimodalAssistant:
         elif output_type == "image_analysis":
             # Analyze image
             if user_input.get("image"):
-                analysis = self.vision.analyze_local_image(
-                    user_input["image"], text_input
-                )
-                result["text"] = analysis
+                path = user_input["image"]
+                try:
+                    result["text"] = self.vision.analyze_local_image(path, text_input)
+                except FileNotFoundError:
+                    result["text"] = f"Image not found. Check the path {path}"
             else:
                 result["text"] = "Please provide the image you want to analyze."
             

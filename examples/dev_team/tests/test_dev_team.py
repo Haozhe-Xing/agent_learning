@@ -1,5 +1,7 @@
 import os
 
+import pytest
+
 from dev_team import (
     DeterministicDeveloper,
     develop,
@@ -7,8 +9,8 @@ from dev_team import (
 )
 
 
-def test_offline_dev_team_passes_tests():
-    out = develop("加法和乘法", dev=DeterministicDeveloper())
+def test_offline_dev_team_passes_tests(tmp_path):
+    out = develop("加法和乘法", dev=DeterministicDeveloper(), workspace_dir=str(tmp_path))
     assert out["test_passed"] is True, out["test_output"]
     assert out["iteration"] == 1
     ws = out["workspace_dir"]
@@ -62,3 +64,20 @@ def test_failed_run_stops_before_delivery(tmp_path):
     assert out["current_phase"] == "manual" and "failed" in out["test_output"]
     assert not (tmp_path / "Dockerfile").exists()
     assert not (tmp_path / "README.md").exists()
+
+
+def test_last_attempt_can_still_deliver(tmp_path):
+    out = develop("add and multiply", ScriptedDeveloper(2), str(tmp_path))
+    assert out["iteration"] == 3 and out["test_passed"]
+    assert out["current_phase"] == "docs"
+    assert (tmp_path / "Dockerfile").read_text() == out["deployment_config"]
+    assert (tmp_path / "README.md").read_text() == out["documentation"]
+
+
+def test_workspace_with_old_output_is_left_untouched(tmp_path):
+    previous = tmp_path / "Dockerfile"
+    previous.write_text("earlier delivery")
+    with pytest.raises(ValueError, match="empty workspace"):
+        develop("add and multiply", workspace_dir=str(tmp_path))
+    assert list(tmp_path.iterdir()) == [previous]
+    assert previous.read_text() == "earlier delivery"
