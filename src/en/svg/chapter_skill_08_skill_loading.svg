@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">What enters the context on demand</title>
+  <desc id="desc">Loading all three manuals occupies more space. On demand, summaries accompany only the selected test instructions. Widths are illustrative.</desc>
+  <rect x="0" y="0" width="720" height="330" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">What enters the context on demand</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="105" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Load all instructions</text>
+  <rect x="28" y="120" width="178" height="47" rx="5" fill="#E4EDFE" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="117.0" y="150" text-anchor="middle" font-weight="600" font-size="17" fill="#2055B4">Base prompt</text>
+  <rect x="210" y="120" width="146" height="47" rx="5" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="283.0" y="150" text-anchor="middle" font-weight="600" font-size="17" fill="#49627A">Plan</text>
+  <rect x="360" y="120" width="145" height="47" rx="5" fill="#DCF3ED" stroke="#DAE3EB" stroke-width="1.4"/>
+  <rect x="360" y="120" width="145" height="4" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="432.5" y="150" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">Tests</text>
+  <rect x="509" y="120" width="183" height="47" rx="5" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="600.5" y="150" text-anchor="middle" font-weight="600" font-size="17" fill="#49627A">Review</text>
+  <text x="28" y="208" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Load test instructions on demand</text>
+  <rect x="28" y="223" width="178" height="47" rx="5" fill="#E4EDFE" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="117.0" y="253" text-anchor="middle" font-weight="600" font-size="17" fill="#2055B4">Base prompt</text>
+  <rect x="210" y="223" width="103" height="47" rx="5" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="261.5" y="253" text-anchor="middle" font-weight="600" font-size="17" fill="#49627A">Index</text>
+  <rect x="317" y="223" width="145" height="47" rx="5" fill="#DCF3ED" stroke="#DAE3EB" stroke-width="1.4"/>
+  <rect x="317" y="223" width="145" height="4" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="389.5" y="253" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">Tests</text>
+  <rect x="466" y="223" width="226" height="47" rx="5" fill="#F8FAFC" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="579.0" y="253" text-anchor="middle" font-weight="600" font-size="17" fill="#49627A">Available</text>
+  <text x="692" y="307" text-anchor="end" font-weight="500" font-size="15" fill="#49627A">Illustrative widths. Actual usage depends on the text.</text>
+</svg>

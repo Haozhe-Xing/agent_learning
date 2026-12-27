@@ -1,45 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="343" viewBox="0 0 720 343" role="img" aria-labelledby="title desc">
+  <title id="title">自动调优如何改进提示？</title>
+  <desc id="desc">找到错误后，把诊断写成约束并重新评估。</desc>
   <defs>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L0,8 L9,4 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="760" height="360" rx="18" fill="#f8fafc"/>
-  <text x="380" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Prompt 自动调优闭环</text>
-  <text x="380" y="58" text-anchor="middle" font-size="13" fill="#64748b">像老师批改错题一样：运行、看错、反思、改说明、再测试</text>
-
-  <rect x="55" y="95" width="150" height="58" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="130" y="119" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">初始 Prompt</text>
-  <text x="130" y="139" text-anchor="middle" font-size="11" fill="#2563eb">人工写的第一版说明</text>
-
-  <rect x="305" y="95" width="150" height="58" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="380" y="119" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">运行任务</text>
-  <text x="380" y="139" text-anchor="middle" font-size="11" fill="#16a34a">在训练样本上试跑</text>
-
-  <rect x="555" y="95" width="150" height="58" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
-  <text x="630" y="119" text-anchor="middle" font-size="14" font-weight="bold" fill="#c2410c">收集反馈</text>
-  <text x="630" y="139" text-anchor="middle" font-size="11" fill="#ea580c">分数、错例、文字批评</text>
-
-  <rect x="555" y="225" width="150" height="58" rx="12" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="630" y="249" text-anchor="middle" font-size="14" font-weight="bold" fill="#be185d">反思原因</text>
-  <text x="630" y="269" text-anchor="middle" font-size="11" fill="#db2777">定位哪里没说清楚</text>
-
-  <rect x="305" y="225" width="150" height="58" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="380" y="249" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">改写 Prompt</text>
-  <text x="380" y="269" text-anchor="middle" font-size="11" fill="#4f46e5">加入更明确规则</text>
-
-  <rect x="55" y="225" width="150" height="58" rx="12" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
-  <text x="130" y="249" text-anchor="middle" font-size="14" font-weight="bold" fill="#0e7490">评估新版本</text>
-  <text x="130" y="269" text-anchor="middle" font-size="11" fill="#0891b2">保留更好的 Prompt</text>
-
-  <line x1="205" y1="124" x2="296" y2="124" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="455" y1="124" x2="546" y2="124" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="630" y1="153" x2="630" y2="216" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="555" y1="254" x2="464" y2="254" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="305" y1="254" x2="214" y2="254" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <path d="M130 225 C88 200 88 178 130 153" fill="none" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-
-  <rect x="190" y="168" width="380" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="380" y="187" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">核心思想</text>
-  <text x="380" y="204" text-anchor="middle" font-size="11" fill="#64748b">不要只看“得了几分”，还要读懂“为什么错、该怎么改”</text>
+  <rect width="720" height="343" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="30" y="41" text-anchor="start" fill="#122942" font-size="22" font-weight="700">回答时漏看了问题中的年份</text>
+    <path d="M30 65H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="176" y="113" text-anchor="middle" fill="#2055B4" font-size="20" font-weight="700">运行任务</text>
+    <text x="176" y="142" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">根据材料回答问题</text>
+    <text x="541" y="113" text-anchor="middle" fill="#BF501E" font-size="20" font-weight="700">检查答案</text>
+    <text x="541" y="142" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">引用的句子年份不对</text>
+    <text x="541" y="243" text-anchor="middle" fill="#087668" font-size="20" font-weight="700">改写要求</text>
+    <text x="541" y="272" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">优先找年份匹配的证据</text>
+    <text x="176" y="243" text-anchor="middle" fill="#2055B4" font-size="20" font-weight="700">再次评估</text>
+    <text x="176" y="272" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">与旧版对照，检查其他样例</text>
+    <path d="M288 110H427" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M541 159V211" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M427 238H288" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M176 211V159" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="360" y="183" text-anchor="middle" fill="#465F78" font-size="17" font-weight="600">分析失败原因</text>
+    <path d="M30 294H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="323" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">保留通过验证的改动，继续检查下一批任务。</text>
+  </g>
 </svg>

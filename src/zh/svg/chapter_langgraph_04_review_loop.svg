@@ -1,34 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 416" width="640" height="416" role="img" aria-labelledby="title desc">
-<title id="title">审查的三个出口</title>
-<desc id="desc">问题已解决就通过。未解决时再修一次，或者到达上限后转人工。</desc>
-<rect x="1" y="1" width="638" height="414" rx="18" fill="#fbfcff" stroke="#d3dfed" stroke-width="2"/>
-<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#142945" stroke-linecap="round" stroke-linejoin="round">
-<text x="25" y="39" text-anchor="start" font-weight="730" font-size="24" fill="#142945">最后一轮，仍然要看审查结果</text>
-<rect x="32" y="76" width="212" height="72" rx="13" fill="#e6edff" stroke="none" stroke-width="1.5"/>
-<text x="138.0" y="105" text-anchor="middle" font-weight="700" font-size="20" fill="#2753c4">检查一次</text>
-<text x="138.0" y="131" text-anchor="middle" font-weight="550" font-size="16" fill="#2753c4">iteration + 1</text>
-<rect x="354" y="76" width="252" height="72" rx="13" fill="#d7f5eb" stroke="none" stroke-width="1.5"/>
-<text x="480.0" y="105" text-anchor="middle" font-weight="700" font-size="20" fill="#057568">通过</text>
-<text x="480.0" y="131" text-anchor="middle" font-weight="550" font-size="16" fill="#057568">approved = True</text>
-<path d="M249 112h93m-8 -7l8 7 -8 7" stroke="#546883" stroke-width="2" fill="none" stroke-dasharray="none"/>
-<text x="295" y="96" text-anchor="middle" font-weight="600" font-size="16" fill="#057568">无问题</text>
-<path d="M138 149v44m-7 -8l7 8 7 -8" stroke="#546883" stroke-width="2" fill="none" stroke-dasharray="none"/>
-<text x="152" y="177" text-anchor="start" font-weight="620" font-size="16" fill="#a74619">仍有问题</text>
-<rect x="32" y="198" width="212" height="72" rx="13" fill="#eff3f9" stroke="none" stroke-width="1.5"/>
-<text x="138.0" y="227" text-anchor="middle" font-weight="700" font-size="20" fill="#546883">还能再查吗？</text>
-<text x="138.0" y="253" text-anchor="middle" font-weight="550" font-size="16" fill="#546883">iteration &lt; limit</text>
-<rect x="354" y="198" width="252" height="72" rx="13" fill="#e6edff" stroke="none" stroke-width="1.5"/>
-<text x="480.0" y="227" text-anchor="middle" font-weight="700" font-size="20" fill="#2753c4">修改后重新检查</text>
-<text x="480.0" y="253" text-anchor="middle" font-weight="550" font-size="16" fill="#2753c4">fix → analyze</text>
-<path d="M249 234h93m-8 -7l8 7 -8 7" stroke="#546883" stroke-width="2" fill="none" stroke-dasharray="none"/>
-<text x="295" y="219" text-anchor="middle" font-weight="600" font-size="16" fill="#2753c4">有</text>
-<path d="M138 271v44m-7 -8l7 8 7 -8" stroke="#546883" stroke-width="2" fill="none" stroke-dasharray="none"/>
-<text x="152" y="297" text-anchor="start" font-weight="640" font-size="16" fill="#a74619">没有</text>
-<rect x="32" y="322" width="212" height="72" rx="13" fill="#ffebd8" stroke="none" stroke-width="1.5"/>
-<text x="138.0" y="351" text-anchor="middle" font-weight="700" font-size="20" fill="#a74619">交给人工复核</text>
-<text x="138.0" y="377" text-anchor="middle" font-weight="550" font-size="16" fill="#a74619">approved = False</text>
-<text x="273" y="351" text-anchor="start" font-weight="550" font-size="18" fill="#546883">如果审查器没有给出有效结果，</text>
-<text x="273" y="377" text-anchor="start" font-weight="600" font-size="18" fill="#a74619">也直接转交人工。</text>
-<path d="M480 198V185H261V135H245l7 -6m-7 6l7 6" fill="none" stroke="#2753c4" stroke-width="2" stroke-dasharray="5 3"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="335" viewBox="0 0 720 335" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">审查的三条出口</title>
+  <desc id="desc">没有问题时批准。仍有问题且还剩轮次时修复并重查。无有效结论或用完轮次仍有问题时交给人工。</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="335" rx="0" fill="#F8FAFC"/>
+  <circle cx="102" cy="163" r="35" fill="#E2ECFF"/>
+  <g transform="translate(102 163) scale(1.2)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M6 5L16 15 M-15 -4a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/>
+  </g>
+  <text x="102" y="229" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">检查代码</text>
+  <text x="102" y="259" text-anchor="middle" font-size="15" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">iteration + 1</text>
+  <path d="M138 141C189 141 171 62 250 62H506" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="358" y="46" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">无问题</text>
+  <rect x="516.0" y="40.0" width="174" height="44" rx="7" fill="#087668"/>
+  <text x="603" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">通过</text>
+  <text x="603" y="110" text-anchor="middle" font-size="15" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">approved = True</text>
+  <path d="M150 163C189 163 171 163 250 163H506" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="358" y="147" text-anchor="middle" font-size="17" font-weight="600" fill="#2055B4">有问题，还有轮次</text>
+  <rect x="516.0" y="141.0" width="174" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="603" y="169" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">修复</text>
+  <text x="603" y="211" text-anchor="middle" font-size="15" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">fix</text>
+  <path d="M138 185C189 185 171 267 250 267H506" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="358" y="251" text-anchor="middle" font-size="17" font-weight="600" fill="#BF501E">仍有问题且轮次用完</text>
+  <rect x="516.0" y="245.0" width="174" height="44" rx="7" fill="#FCE9DE"/>
+  <text x="603" y="273" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">人工复核</text>
+  <text x="603" y="315" text-anchor="middle" font-size="15" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">approved = False</text>
+  <path d="M514 184H245C191 184 196 174 151 174" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)" stroke-dasharray="5 5"/>
+  <text x="340" y="210" text-anchor="middle" font-size="16" font-weight="500" fill="#2055B4">修复后再查</text>
+  <text x="358" y="294" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">或检查结果无效</text>
+  </g>
 </svg>

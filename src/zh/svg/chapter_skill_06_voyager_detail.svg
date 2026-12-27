@@ -1,76 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr13" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-    <marker id="arr13g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arr13r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-  </defs>
-  <rect width="720" height="420" fill="#f0f4f8" rx="14"/>
-  <text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Voyager 详细架构</text>
-
-  <!-- 自动课程系统 -->
-  <rect x="230" y="45" width="260" height="55" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="1.5"/>
-  <text x="360" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">📋 自动课程系统（Curriculum）</text>
-  <text x="360" y="88" text-anchor="middle" font-size="10" fill="#555">GPT-4 根据当前状态提出下一个目标</text>
-
-  <!-- 任务箭头 -->
-  <line x1="360" y1="100" x2="360" y2="122" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr13)"/>
-  <text x="380" y="115" font-size="10" fill="#888">任务</text>
-
-  <!-- 代码生成器 -->
-  <rect x="230" y="125" width="160" height="55" rx="10" fill="#e67e22" opacity="0.15" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="310" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">⚙️ 代码生成器</text>
-  <text x="310" y="168" text-anchor="middle" font-size="10" fill="#555">Action Agent, 生成 JS 代码</text>
-
-  <!-- 技能库检索 -->
-  <rect x="440" y="125" width="160" height="55" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="520" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">🔍 技能库检索</text>
-  <text x="520" y="168" text-anchor="middle" font-size="10" fill="#555">"有没有类似的已有技能？"</text>
-
-  <!-- 检索到代码生成器 -->
-  <line x1="440" y1="152" x2="392" y2="152" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr13g)"/>
-
-  <!-- 代码箭头 -->
-  <line x1="310" y1="180" x2="310" y2="205" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr13)"/>
-  <text x="330" y="198" font-size="10" fill="#888">代码</text>
-
-  <!-- 环境执行 -->
-  <rect x="200" y="208" width="220" height="55" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="310" y="231" text-anchor="middle" font-size="13" font-weight="bold" fill="#9b59b6">🎮 环境执行（Minecraft）</text>
-  <text x="310" y="251" text-anchor="middle" font-size="10" fill="#555">执行代码并观察结果</text>
-
-  <!-- 成功分支 -->
-  <line x1="420" y1="235" x2="520" y2="235" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="520" y1="235" x2="520" y2="282" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr13g)"/>
-  <text x="470" y="228" font-size="10" fill="#27ae60">成功 ✅</text>
-
-  <!-- 失败分支 -->
-  <line x1="200" y1="245" x2="140" y2="245" stroke="#e74c3c" stroke-width="1.5"/>
-  <line x1="140" y1="245" x2="140" y2="152" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <line x1="140" y1="152" x2="228" y2="152" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr13r)"/>
-  <text x="100" y="210" font-size="10" fill="#e74c3c">失败 ❌</text>
-  <text x="100" y="225" font-size="9" fill="#e74c3c">错误反馈</text>
-  <text x="100" y="240" font-size="9" fill="#e74c3c">重试(最多4次)</text>
-
-  <!-- 技能库 -->
-  <rect x="100" y="285" width="520" height="120" rx="12" fill="#2c3e50" opacity="0.06" stroke="#2c3e50" stroke-width="1.5"/>
-  <text x="360" y="308" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">📦 技能库（Skill Library）</text>
-
-  <rect x="120" y="320" width="110" height="28" rx="5" fill="#3498db" opacity="0.2"/>
-  <text x="175" y="339" text-anchor="middle" font-size="11" fill="#2c3e50">mineWoodLog()</text>
-  <rect x="240" y="320" width="115" height="28" rx="5" fill="#27ae60" opacity="0.2"/>
-  <text x="297" y="339" text-anchor="middle" font-size="11" fill="#2c3e50">craftWorkbench()</text>
-  <rect x="365" y="320" width="110" height="28" rx="5" fill="#e67e22" opacity="0.2"/>
-  <text x="420" y="339" text-anchor="middle" font-size="11" fill="#2c3e50">buildHouse()</text>
-  <rect x="485" y="320" width="120" height="28" rx="5" fill="#9b59b6" opacity="0.2"/>
-  <text x="545" y="339" text-anchor="middle" font-size="11" fill="#2c3e50">cookFood() ...</text>
-
-  <text x="360" y="377" text-anchor="middle" font-size="10" fill="#888">存储方式：代码 + 描述 + 向量嵌入</text>
-  <text x="360" y="395" text-anchor="middle" font-size="10" fill="#888">检索方式：任务描述 → 语义相似度匹配 | 100+ 技能</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 402" width="720" height="402" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Voyager 如何改进一次尝试</title>
+  <desc id="desc">检索已有技能，生成代码，在游戏中执行并检查任务是否完成。失败时把错误和观察结果送回代码生成步骤。通过后才存入技能库。</desc>
+  <rect x="0" y="0" width="720" height="402" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Voyager 如何改进一次尝试</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(72.5 121.5) scale(1.45833)" d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10ZM15 15L22 22" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="90" y="193" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">检索技能</text>
+  <text x="90" y="219" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">相似任务</text>
+  <path transform="translate(252.5 121.5) scale(1.45833)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="270" y="193" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">编写代码</text>
+  <text x="270" y="219" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">JavaScript</text>
+  <path d="M131 139L227 139" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M220 144L227 139L220 134" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path transform="translate(432.5 121.5) scale(1.45833)" d="M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="450" y="193" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">环境执行</text>
+  <text x="450" y="219" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Minecraft</text>
+  <path d="M311 139L407 139" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M400 144L407 139L400 134" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path transform="translate(612.5 121.5) scale(1.45833)" d="M2 2H19V8M2 2V20H9M6 7H14M6 12H9M20 15A4.5 4.5 0 1 1 11 15A4.5 4.5 0 1 1 20 15M19 19L22 22" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="630" y="193" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">检查目标</text>
+  <text x="630" y="219" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">观察实际状态</text>
+  <path d="M491 139L587 139" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M580 144L587 139L580 134" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path d="M630 111V102Q630 88 616 88H284Q270 88 270 102V111" stroke="#B64B19" stroke-width="2.2" fill="none"/>
+  <path d="M265 104L270 111L275 104" stroke="#B64B19" stroke-width="2.35" fill="none"/>
+  <text x="450" y="113" text-anchor="middle" font-weight="600" font-size="16" fill="#B64B19">未完成时，带上错误信息重试</text>
+  <path d="M630 243L630 300" stroke="#036E61" stroke-width="2.1" fill="none"/>
+  <path d="M625 293L630 300L635 293" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="615" y="277" text-anchor="end" font-weight="600" font-size="16" fill="#036E61">成功后保存</text>
+  <path d="M90 300L90 243" stroke="#036E61" stroke-width="2.1" fill="none"/>
+  <path d="M95 250L90 243L85 250" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="107" y="277" text-anchor="start" font-weight="600" font-size="16" fill="#036E61">按描述检索</text>
+  <rect x="28" y="312" width="664" height="66" rx="9" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <path transform="translate(49 331) scale(1.16667)" d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="89" y="351" text-anchor="start" font-weight="650" font-size="18" fill="#036E61">技能库</text>
+  <text x="666" y="351" text-anchor="end" font-weight="500" font-size="16" fill="#036E61">可执行代码  +  描述  +  描述的向量表示</text>
 </svg>

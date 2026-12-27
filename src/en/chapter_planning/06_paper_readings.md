@@ -116,7 +116,7 @@ Plan-and-Solve's idea directly corresponds to the **Plan-and-Execute pattern** i
 
 Using ChatGPT as the "brain" to decompose complex tasks, then scheduling specialized models on HuggingFace to execute subtasks:
 
-![HuggingGPT: Planner + Tool Invocation Flow](../svg/chapter_planning_05_research_pipeline.svg)
+![HuggingGPT plans subtasks, selects and runs expert models, then combines their results.](../svg/chapter_planning_06_hugginggpt.svg)
 
 ### Implications for Agent Development
 

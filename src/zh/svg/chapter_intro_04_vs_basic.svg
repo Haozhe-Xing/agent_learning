@@ -1,45 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
+  <title id="title">报表改了列名，两条路径会怎样走？</title>
+  <desc id="desc">示例脚本查找 cost 列失败后停止。Agent 可以检查表头，核实 spend_usd 的含义，再应用筛选条件。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="760" height="220" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">传统程序 vs Agent：根本区别</text>
-
-  <!-- 传统程序 box -->
-  <rect x="30" y="55" width="320" height="140" rx="12" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
-  <text x="190" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">💻 传统程序</text>
-  <rect x="50" y="92" width="80" height="40" rx="8" fill="#3498db" opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="90" y="117" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2980b9">输入</text>
-  <path d="M 133 112 L 165 112" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="168" y="92" width="110" height="40" rx="8" fill="#3498db" opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="223" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2980b9">固定逻辑</text>
-  <text x="223" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">if/else/switch</text>
-  <path d="M 281 112 L 295 112" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="298" y="92" width="46" height="40" rx="4" fill="#3498db" opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="321" y="117" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2980b9">输出</text>
-  <text x="190" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">✅ 确定性的</text>
-  <text x="190" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">✅ 人写的每一步逻辑</text>
-
-  <!-- Arrow between -->
-  <text x="380" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#bdc3c7">⟷</text>
-  <text x="380" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">互补</text>
-
-  <!-- Agent box -->
-  <rect x="410" y="55" width="320" height="140" rx="12" fill="#e8f5e9" stroke="#27ae60" stroke-width="2"/>
-  <text x="570" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">🧠 Agent</text>
-  <rect x="430" y="92" width="80" height="40" rx="8" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="470" y="117" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#27ae60">目标</text>
-  <path d="M 513 112 L 540 112" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="543" y="88" width="110" height="48" rx="8" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="598" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">自主决策</text>
-  <text x="598" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">LLM 推理</text>
-  <text x="598" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">+ 工具调用</text>
-  <path d="M 656 112 L 668 112" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="671" y="92" width="46" height="40" rx="4" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="694" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">动作</text>
-  <text x="694" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">输出</text>
-  <text x="570" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">🔀 非确定性的</text>
-  <text x="570" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">🤖 AI 自己决定每一步</text>
+  <rect width="720" height="320" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(51 40) scale(0.83)">
+    <rect x="-22" y="-18" width="44" height="36" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -7H22M-22 5H22M-6 -6V18M9 -6V18" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="91" y="47" text-anchor="start" fill="#122942" font-size="22" font-weight="700">报表里的 cost 列改名为 spend_usd</text>
+    <path d="M31 75H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="32" y="124" text-anchor="start" fill="#122942" font-size="19" font-weight="700">固定脚本</text>
+    <text x="32" y="151" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">按预设列名查找</text>
+    <text x="32" y="233" text-anchor="start" fill="#122942" font-size="19" font-weight="700">Agent</text>
+    <text x="32" y="260" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">根据表头调整</text>
+    <path d="M201 125H428" stroke="#95B0D6" stroke-width="3" fill="none"/>
+    <circle cx="201" cy="125" r="6" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <path d="M390 125H428" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(454 125) scale(0.81)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#BF501E" stroke-width="2.7"/>
+    <path d="M-7 -7L7 7M-7 7L7 -7" stroke="#BF501E" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="309" y="111" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">查找 cost</text>
+    <text x="492" y="119" text-anchor="start" fill="#BF501E" font-size="18" font-weight="700">找不到列</text>
+    <text x="492" y="145" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">停止执行</text>
+    <path d="M32 181H688" stroke="#C6D5E3" stroke-width="1.3" fill="none"/>
+    <path d="M201 244H249C300 244 284 284 336 284H450C511 284 490 244 549 244" stroke="#087668" stroke-width="3" fill="none"/>
+    <path d="M549 244H594" stroke="#087668" stroke-width="3" fill="none" marker-end="url(#arrow087668)"/>
+    <circle cx="201" cy="244" r="6" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <circle cx="336" cy="284" r="6" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <circle cx="450" cy="284" r="6" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <g transform="translate(619 244) scale(0.89)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-10 0L-3 7L11 -7" stroke="#087668" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="243" y="224" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">读列名</text>
+    <text x="395" y="254" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">核实 spend_usd 含义</text>
+    <text x="603" y="212" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">继续筛选</text>
+  </g>
 </svg>

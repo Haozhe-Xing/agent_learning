@@ -1,83 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrowG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
-      <path d="M0,0 L0,7 L9,3.5 z" fill="#27ae60"/>
-    </marker>
-  </defs>
-
-  <rect width="760" height="420" fill="#f8f9fa" rx="14"/>
-  <text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Six Engineering Pillars Overview</text>
-
-  <!-- Center label -->
-  <ellipse cx="380" cy="215" rx="72" ry="42" fill="#2c3e50" opacity="0.9"/>
-  <text x="380" y="209" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Harness</text>
-  <text x="380" y="225" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Engineering</text>
-
-  <!-- Pillar 1: Context Architecture (top-left) -->
-  <rect x="30" y="48" width="210" height="110" rx="12" fill="#e8f4fd" stroke="#3498db" stroke-width="2"/>
-  <rect x="30" y="48" width="210" height="30" rx="12" fill="#3498db" opacity="0.85"/>
-  <rect x="30" y="65" width="210" height="13" fill="#3498db" opacity="0.85"/>
-  <text x="135" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">① Context Architecture</text>
-  <text x="135" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#3498db">Context Architecture</text>
-  <text x="45" y="112" font-size="9" fill="#555">Precisely design info entering the model</text>
-  <text x="45" y="127" font-size="9" fill="#555">Lifecycle: inject→monitor→compress→archive</text>
-  <text x="45" y="142" font-size="9" fill="#555">Example threshold · 40%</text>
-  <line x1="240" y1="103" x2="310" y2="185" stroke="#3498db" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
-
-  <!-- Pillar 2: Arch Constraints (top-right) -->
-  <rect x="520" y="48" width="210" height="110" rx="12" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
-  <rect x="520" y="48" width="210" height="30" rx="12" fill="#f39c12" opacity="0.85"/>
-  <rect x="520" y="65" width="210" height="13" fill="#f39c12" opacity="0.85"/>
-  <text x="625" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">② Architectural Constraints</text>
-  <text x="625" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#e67e22">Architectural Constraints</text>
-  <text x="535" y="112" font-size="9" fill="#555">Tool whitelists and permission layers</text>
-  <text x="535" y="127" font-size="9" fill="#555">Strong-typed parameter constraints (anti-injection)</text>
-  <text x="535" y="142" font-size="9" fill="#555">Principle of least-privilege exposure</text>
-  <line x1="520" y1="103" x2="450" y2="185" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
-
-  <!-- Pillar 3: Self-Verify Loop (middle-left) -->
-  <rect x="30" y="180" width="210" height="110" rx="12" fill="#f0fdf4" stroke="#27ae60" stroke-width="2"/>
-  <rect x="30" y="180" width="210" height="30" rx="12" fill="#27ae60" opacity="0.85"/>
-  <rect x="30" y="197" width="210" height="13" fill="#27ae60" opacity="0.85"/>
-  <text x="135" y="200" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">③ Self-Verification Loop</text>
-  <text x="135" y="226" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">Self-Verification Loop</text>
-  <text x="45" y="244" font-size="9" fill="#555">Plan → Build → Verify → Fix</text>
-  <text x="45" y="259" font-size="9" fill="#555">Anti-cheat check (tests cannot be deleted)</text>
-  <text x="45" y="274" font-size="9" fill="#555">Forced to pass verification gate before completion</text>
-  <line x1="240" y1="235" x2="310" y2="225" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
-
-  <!-- Pillar 4: Context Isolation (middle-right) -->
-  <rect x="520" y="180" width="210" height="110" rx="12" fill="#fdf2fb" stroke="#9b59b6" stroke-width="2"/>
-  <rect x="520" y="180" width="210" height="30" rx="12" fill="#9b59b6" opacity="0.85"/>
-  <rect x="520" y="197" width="210" height="13" fill="#9b59b6" opacity="0.85"/>
-  <text x="625" y="200" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">④ Context Isolation</text>
-  <text x="625" y="226" text-anchor="middle" font-size="10" font-weight="bold" fill="#9b59b6">Context Isolation</text>
-  <text x="535" y="244" font-size="9" fill="#555">Each Agent has independent context</text>
-  <text x="535" y="259" font-size="9" fill="#555">Structured message bus transmission</text>
-  <text x="535" y="274" font-size="9" fill="#555">Sub-agent errors don't pollute main agent</text>
-  <line x1="520" y1="235" x2="452" y2="225" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
-
-  <!-- Pillar 5: Entropy Management (bottom-left) -->
-  <rect x="30" y="310" width="210" height="95" rx="12" fill="#fef5f5" stroke="#e74c3c" stroke-width="2"/>
-  <rect x="30" y="310" width="210" height="30" rx="12" fill="#e74c3c" opacity="0.85"/>
-  <rect x="30" y="327" width="210" height="13" fill="#e74c3c" opacity="0.85"/>
-  <text x="135" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">⑤ Entropy Management</text>
-  <text x="135" y="355" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">Entropy Management</text>
-  <text x="45" y="372" font-size="9" fill="#555">Periodically scan codebase quality drift</text>
-  <text x="45" y="387" font-size="9" fill="#555">Auto-submit cleanup PRs</text>
-  <line x1="190" y1="358" x2="330" y2="258" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
-
-  <!-- Pillar 6: Detachability (bottom-right) -->
-  <rect x="520" y="310" width="210" height="95" rx="12" fill="#f0f4ff" stroke="#2c3e50" stroke-width="2"/>
-  <rect x="520" y="310" width="210" height="30" rx="12" fill="#2c3e50" opacity="0.85"/>
-  <rect x="520" y="327" width="210" height="13" fill="#2c3e50" opacity="0.85"/>
-  <text x="625" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">⑥ Detachability</text>
-  <text x="625" y="355" text-anchor="middle" font-size="10" font-weight="bold" fill="#2c3e50">Detachability</text>
-  <text x="535" y="372" font-size="9" fill="#555">Gracefully slim down as model capabilities grow</text>
-  <text x="535" y="387" font-size="9" fill="#555">Component metadata records removal rationale</text>
-  <line x1="520" y1="358" x2="430" y2="258" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
-
-  <!-- Priority label -->
-  <text x="380" y="275" text-anchor="middle" font-size="8" fill="#fff" opacity="0.7">Priority ⭐⭐⭐⭐⭐</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="387" viewBox="0 0 720 387" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Six pillars of harness engineering</title>
+  <desc id="desc">Context design, constraints, verification, isolation, maintenance and detachability address six different reliability problems.</desc>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="387" rx="0" fill="#F8FAFC"/>
+  <circle cx="134" cy="57" r="26" fill="#E2ECFF"/>
+  <g transform="translate(134 57) scale(0.99)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-13 -17H5L13 -9V17H-13Z M5 -17V-9H13 M-7 -3H6 M-7 3H6 M-7 9H0"/>
+  </g>
+  <text x="134" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Context architecture</text>
+  <text x="134" y="138" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Keep goals and trim noise</text>
+  <path d="M134 151L134 174" fill="none" stroke="#CCD8E5" stroke-width="2.4"/>
+  <circle cx="134" cy="151" r="3.5" fill="#2055B4"/>
+  <circle cx="360" cy="57" r="26" fill="#E2ECFF"/>
+  <g transform="translate(360 57) scale(0.99)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M0 -17L14 -11V-1Q14 11 0 18Q-14 11 -14 -1V-11Z M-7 0L-2 5L7 -5"/>
+  </g>
+  <text x="360" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Architectural constraints</text>
+  <text x="360" y="138" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Limit access and check inputs</text>
+  <path d="M360 151L360 174" fill="none" stroke="#CCD8E5" stroke-width="2.4"/>
+  <circle cx="360" cy="151" r="3.5" fill="#2055B4"/>
+  <circle cx="586" cy="57" r="26" fill="#E2ECFF"/>
+  <g transform="translate(586 57) scale(0.99)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M14 -4A14 14 0 0 0 -13 -5 M7 -4H15V-12 M-14 4A14 14 0 0 0 13 5 M-7 4H-15V12"/>
+  </g>
+  <text x="586" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Self-verification</text>
+  <text x="586" y="138" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Repair failures and test again</text>
+  <path d="M586 151L586 174" fill="none" stroke="#CCD8E5" stroke-width="2.4"/>
+  <circle cx="586" cy="151" r="3.5" fill="#2055B4"/>
+  <circle cx="134" cy="285" r="26" fill="#DAF2EC"/>
+  <g transform="translate(134 285) scale(0.99)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-16 0H-7Q0 0 0 -8Q0 -12 6 -12H16 M-7 0Q0 0 0 8Q0 12 6 12H16 M11 -17L16 -12L11 -7 M11 7L16 12L11 17"/>
+  </g>
+  <text x="134" y="341" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Context isolation</text>
+  <text x="134" y="366" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Share only needed information</text>
+  <path d="M134 218L134 250" fill="none" stroke="#CCD8E5" stroke-width="2.4"/>
+  <circle cx="134" cy="250" r="3.5" fill="#087668"/>
+  <circle cx="360" cy="285" r="26" fill="#DAF2EC"/>
+  <g transform="translate(360 285) scale(0.99)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M6 5L16 15 M-15 -4a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/>
+  </g>
+  <text x="360" y="341" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Entropy management</text>
+  <text x="360" y="366" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Find and correct drift</text>
+  <path d="M360 218L360 250" fill="none" stroke="#CCD8E5" stroke-width="2.4"/>
+  <circle cx="360" cy="250" r="3.5" fill="#087668"/>
+  <circle cx="586" cy="285" r="26" fill="#DAF2EC"/>
+  <g transform="translate(586 285) scale(0.99)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M6 -4L14 -12C17 -1 12 4 4 4L-8 16L-15 9L-3 -3C-4 -12 3 -17 11 -15L3 -7Z"/>
+  </g>
+  <text x="586" y="341" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Detachability</text>
+  <text x="586" y="366" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Retire redundant controls</text>
+  <path d="M586 218L586 250" fill="none" stroke="#CCD8E5" stroke-width="2.4"/>
+  <circle cx="586" cy="250" r="3.5" fill="#087668"/>
+  <rect x="26" y="171" width="668" height="49" rx="7" fill="#122942"/>
+  <text x="360" y="202" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Harness Engineering</text>
+  </g>
 </svg>

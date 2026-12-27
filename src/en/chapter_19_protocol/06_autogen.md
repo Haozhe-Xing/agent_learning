@@ -10,6 +10,8 @@ AutoGen is Microsoft's multi-Agent framework; its core innovation is advancing t
 
 AutoGen 0.4's design threads: async messaging + event-driven; pluggable runtime; Pydantic-typed messages; and its killer feature — **code auto-execution** (generate code → run in sandbox → feed result back → fix).
 
+![In a round-robin chat, the assistant writes Python and a Docker executor reports the output or error. The team stops on TERMINATE or at the turn limit.](../svg/chapter_frameworks_03_autogen.svg)
+
 ## Killer Feature: Code Execution Sandbox
 
 | Executor | Isolation | Use |

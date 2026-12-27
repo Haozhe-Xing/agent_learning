@@ -1,129 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720">
-  <defs>
-    <filter id="shadow">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
-    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#6366f1"/>
-    </marker>
-    <marker id="arrowR" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444"/>
-    </marker>
-    <marker id="arrowE" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
-    </marker>
-    <linearGradient id="titleBg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
-    </linearGradient>
-    <linearGradient id="passBg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#34d399"/>
-    </linearGradient>
-    <linearGradient id="failBg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ef4444"/>
-      <stop offset="100%" stop-color="#f87171"/>
-    </linearGradient>
-  </defs>
-
-  <!-- 背景 -->
-  <rect width="960" height="720" rx="12" fill="#fafbff"/>
-  <rect x="0" y="0" width="960" height="56" rx="12" fill="url(#titleBg)"/>
-  <rect x="0" y="40" width="960" height="16" fill="url(#titleBg)"/>
-  <text x="480" y="36" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="system-ui">SFT 毕业标准：何时从 SFT 转入 RL 训练？</text>
-
-  <!-- ====== 第一列：四大必检指标 ====== -->
-  <text x="30" y="88" fill="#4b5563" font-size="14" font-weight="bold" font-family="system-ui">📋 四大必检指标</text>
-
-  <!-- 指标1: Loss 收敛 -->
-  <rect x="20" y="100" width="280" height="80" rx="8" fill="white" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="20" y="100" width="280" height="26" rx="8" fill="#eef2ff"/>
-  <rect x="20" y="118" width="280" height="8" fill="#eef2ff"/>
-  <text x="30" y="118" fill="#4338ca" font-size="12" font-weight="bold" font-family="system-ui">① 训练/验证 Loss 收敛</text>
-  <text x="30" y="143" fill="#374151" font-size="11" font-family="system-ui">• 验证 Loss 不再下降（连续 2-3 个 eval）</text>
-  <text x="30" y="160" fill="#374151" font-size="11" font-family="system-ui">• Train-Val Loss 差距 &lt; 0.1（未过拟合）</text>
-  <text x="30" y="175" fill="#6b7280" font-size="10" font-family="system-ui">典型值：Loss 在 0.3–0.8 区间趋于稳定</text>
-
-  <!-- 指标2: 格式正确率 -->
-  <rect x="20" y="192" width="280" height="80" rx="8" fill="white" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="20" y="192" width="280" height="26" rx="8" fill="#eef2ff"/>
-  <rect x="20" y="210" width="280" height="8" fill="#eef2ff"/>
-  <text x="30" y="210" fill="#4338ca" font-size="12" font-weight="bold" font-family="system-ui">② 格式正确率 ≥ 90%</text>
-  <text x="30" y="235" fill="#374151" font-size="11" font-family="system-ui">• &lt;think&gt;/&lt;tool_call&gt; 标签配对完整</text>
-  <text x="30" y="252" fill="#374151" font-size="11" font-family="system-ui">• JSON 参数格式可解析</text>
-  <text x="30" y="267" fill="#6b7280" font-size="10" font-family="system-ui">格式不达标 → RL 阶段将大量浪费探索</text>
-
-  <!-- 指标3: 任务准确率 -->
-  <rect x="20" y="284" width="280" height="80" rx="8" fill="white" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="20" y="284" width="280" height="26" rx="8" fill="#eef2ff"/>
-  <rect x="20" y="302" width="280" height="8" fill="#eef2ff"/>
-  <text x="30" y="302" fill="#4338ca" font-size="12" font-weight="bold" font-family="system-ui">③ 任务基准准确率 > 随机水平</text>
-  <text x="30" y="327" fill="#374151" font-size="11" font-family="system-ui">• 验证集准确率达到合理水平</text>
-  <text x="30" y="344" fill="#374151" font-size="11" font-family="system-ui">• 至少 &gt; 基座模型 zero-shot 表现</text>
-  <text x="30" y="359" fill="#6b7280" font-size="10" font-family="system-ui">例：GSM8K SFT 后 30-50%，RL 目标 60-80%</text>
-
-  <!-- 指标4: 多样性 -->
-  <rect x="20" y="376" width="280" height="80" rx="8" fill="white" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="20" y="376" width="280" height="26" rx="8" fill="#eef2ff"/>
-  <rect x="20" y="394" width="280" height="8" fill="#eef2ff"/>
-  <text x="30" y="394" fill="#4338ca" font-size="12" font-weight="bold" font-family="system-ui">④ 输出多样性仍存在</text>
-  <text x="30" y="419" fill="#374151" font-size="11" font-family="system-ui">• Temperature=0.7 下多次采样有差异</text>
-  <text x="30" y="436" fill="#374151" font-size="11" font-family="system-ui">• 未出现模式坍缩（所有输出雷同）</text>
-  <text x="30" y="451" fill="#6b7280" font-size="10" font-family="system-ui">多样性 → RL 探索的前提条件</text>
-
-  <!-- ====== 中间：决策菱形 ====== -->
-  <polygon points="480,180 580,240 480,300 380,240" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" filter="url(#shadow)"/>
-  <text x="480" y="234" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold" font-family="system-ui">四项指标</text>
-  <text x="480" y="252" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold" font-family="system-ui">全部达标？</text>
-
-  <!-- 箭头：指标 → 决策 -->
-  <line x1="300" y1="240" x2="375" y2="240" stroke="#6366f1" stroke-width="2" marker-end="url(#arrowG)"/>
-
-  <!-- ====== 右上：通过 → 进入 RL ====== -->
-  <line x1="580" y1="240" x2="680" y2="240" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowE)"/>
-  <text x="630" y="233" fill="#10b981" font-size="12" font-weight="bold" font-family="system-ui">✅ 是</text>
-
-  <rect x="685" y="196" width="250" height="88" rx="10" fill="url(#passBg)" filter="url(#shadow)"/>
-  <text x="810" y="224" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="system-ui">🎓 SFT 毕业！</text>
-  <text x="810" y="245" text-anchor="middle" fill="white" font-size="12" font-family="system-ui">保存检查点作为 π_ref</text>
-  <text x="810" y="264" text-anchor="middle" fill="white" font-size="12" font-family="system-ui">进入 RL（PPO / DPO / GRPO）</text>
-
-  <!-- ====== 右下：未通过 → 诊断 ====== -->
-  <line x1="480" y1="300" x2="480" y2="355" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrowR)"/>
-  <text x="492" y="332" fill="#ef4444" font-size="12" font-weight="bold" font-family="system-ui">❌ 否</text>
-
-  <rect x="340" y="360" width="280" height="40" rx="8" fill="url(#failBg)" filter="url(#shadow)"/>
-  <text x="480" y="385" text-anchor="middle" fill="white" font-size="13" font-weight="bold" font-family="system-ui">🔍 诊断未达标项，继续 SFT</text>
-
-  <!-- ====== 底部：三种常见补救路径 ====== -->
-  <line x1="395" y1="400" x2="170" y2="500" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowR)"/>
-  <line x1="480" y1="400" x2="480" y2="500" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowR)"/>
-  <line x1="565" y1="400" x2="790" y2="500" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowR)"/>
-
-  <!-- 补救1 -->
-  <rect x="50" y="505" width="240" height="90" rx="8" fill="white" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="170" y="527" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold" font-family="system-ui">Loss 未收敛 / 过拟合</text>
-  <text x="60" y="547" fill="#374151" font-size="10.5" font-family="system-ui">• 调整学习率（LR Finder）</text>
-  <text x="60" y="563" fill="#374151" font-size="10.5" font-family="system-ui">• 减少 epoch 数（2-3 epoch 足够）</text>
-  <text x="60" y="579" fill="#374151" font-size="10.5" font-family="system-ui">• 增加数据量 / 提升数据多样性</text>
-
-  <!-- 补救2 -->
-  <rect x="360" y="505" width="240" height="90" rx="8" fill="white" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="480" y="527" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold" font-family="system-ui">格式正确率不达标</text>
-  <text x="370" y="547" fill="#374151" font-size="10.5" font-family="system-ui">• 检查数据格式一致性</text>
-  <text x="370" y="563" fill="#374151" font-size="10.5" font-family="system-ui">• 验证 special tokens 设置</text>
-  <text x="370" y="579" fill="#374151" font-size="10.5" font-family="system-ui">• 增加格式化数据比例</text>
-
-  <!-- 补救3 -->
-  <rect x="670" y="505" width="240" height="90" rx="8" fill="white" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="790" y="527" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold" font-family="system-ui">准确率低 / 多样性坍缩</text>
-  <text x="680" y="547" fill="#374151" font-size="10.5" font-family="system-ui">• 提升数据质量（专家审核）</text>
-  <text x="680" y="563" fill="#374151" font-size="10.5" font-family="system-ui">• 增加困难样本比例</text>
-  <text x="680" y="579" fill="#374151" font-size="10.5" font-family="system-ui">• 降低 epoch / 增加 dropout</text>
-
-  <!-- ====== 底部：核心原则 ====== -->
-  <rect x="50" y="625" width="860" height="75" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,3"/>
-  <text x="480" y="652" text-anchor="middle" fill="#475569" font-size="13" font-weight="bold" font-family="system-ui">💡 核心原则：SFT 的目标不是"做到最好"，而是"做到足够好"</text>
-  <text x="480" y="675" text-anchor="middle" fill="#64748b" font-size="11.5" font-family="system-ui">SFT 过度训练 → 过拟合 + 多样性丧失 → RL 探索空间被压缩 → 最终性能反而更差</text>
-  <text x="480" y="693" text-anchor="middle" fill="#64748b" font-size="11.5" font-family="system-ui">最佳时机 = Loss 企稳 + 格式达标 + 有一定准确率 + 仍有探索空间（通常 2-3 epoch）</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="361" viewBox="0 0 720 361" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">本节的 SFT 转入强化学习检查</title>
+  <desc id="desc">示例同时检查损失、格式、准确率和多样性。全部通过后保存检查点，否则诊断未达标项。</desc>
+  <rect x="0" y="0" width="720" height="361" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">四项检查</text>
+  <text x="694" y="40" text-anchor="end" font-size="16" font-weight="500" fill="#456079">以下阈值来自本节示例</text>
+  <path d="M25 57L695 57" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M45 101L45 118" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 146L45 163" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 191L45 208" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <circle cx="45" cy="87" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="93" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="76" y="93" text-anchor="start" font-size="17" font-weight="650" fill="#122942">损失趋稳</text>
+  <text x="248" y="93" text-anchor="start" font-size="17" font-weight="500" fill="#456079">验证损失 − 训练损失 ≤ 0.15</text>
+  <circle cx="45" cy="132" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="76" y="138" text-anchor="start" font-size="17" font-weight="650" fill="#122942">格式正确率</text>
+  <text x="248" y="138" text-anchor="start" font-size="17" font-weight="500" fill="#456079">整体 ≥ 90%，工具调用 ≥ 85%</text>
+  <circle cx="45" cy="177" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="183" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="76" y="183" text-anchor="start" font-size="17" font-weight="650" fill="#122942">任务准确率</text>
+  <text x="248" y="183" text-anchor="start" font-size="17" font-weight="500" fill="#456079">超过基座模型的零样本表现</text>
+  <circle cx="45" cy="222" r="14" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="45" y="228" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="76" y="228" text-anchor="start" font-size="17" font-weight="650" fill="#122942">输出多样性</text>
+  <text x="248" y="228" text-anchor="start" font-size="17" font-weight="500" fill="#456079">唯一比例 ≥ 0.5，平均两两多样性 ≥ 0.6</text>
+  <path d="M25 254L695 254" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="294" text-anchor="start" font-size="19" font-weight="700" fill="#087668">全部通过</text>
+  <text x="27" y="319" text-anchor="start" font-size="16" font-weight="500" fill="#456079">保存检查点，进入 RL</text>
+  <text x="375" y="294" text-anchor="start" font-size="19" font-weight="700" fill="#BF501E">仍有未达标项</text>
+  <text x="375" y="319" text-anchor="start" font-size="16" font-weight="500" fill="#456079">诊断原因，调整后复测</text>
 </svg>

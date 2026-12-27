@@ -1,46 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" width="700" height="220">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="309" viewBox="0 0 720 309" role="img" aria-labelledby="title desc">
+  <title id="title">From meeting request to follow-up</title>
+  <desc id="desc">The assistant reads a request, checks availability, drafts an invitation and extracts action items after the meeting. The organizer checks recipients and content before sending.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="700" height="220" rx="14" fill="#f8f9fa"/>
-  <text x="350" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Office Automation Agent Example</text>
-
-  <!--5 [CN] -->
-  <rect x="20" y="50" width="124" height="140" rx="10" fill="white" stroke="#3498db" stroke-width="1.5"/>
-  <text x="82" y="78" text-anchor="middle" font-size="22">📧</text>
-  <text x="82" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Email Processing</text>
-  <text x="82" y="118" text-anchor="middle" font-size="10" fill="#7f8c8d">Sort by priority</text>
-  <text x="82" y="132" text-anchor="middle" font-size="10" fill="#7f8c8d">Urgent email summary</text>
-  <text x="82" y="146" text-anchor="middle" font-size="10" fill="#7f8c8d">Auto-reply draft</text>
-
-  <rect x="158" y="50" width="124" height="140" rx="10" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="220" y="78" text-anchor="middle" font-size="22">📅</text>
-  <text x="220" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Schedule Management</text>
-  <text x="220" y="118" text-anchor="middle" font-size="10" fill="#7f8c8d">Smart meeting scheduling</text>
-  <text x="220" y="132" text-anchor="middle" font-size="10" fill="#7f8c8d">Avoid conflicts</text>
-  <text x="220" y="146" text-anchor="middle" font-size="10" fill="#7f8c8d">Send invite notifications</text>
-
-  <rect x="296" y="50" width="124" height="140" rx="10" fill="white" stroke="#8e44ad" stroke-width="1.5"/>
-  <text x="358" y="78" text-anchor="middle" font-size="22">📝</text>
-  <text x="358" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Document Processing</text>
-  <text x="358" y="118" text-anchor="middle" font-size="10" fill="#7f8c8d">Meeting notes organization</text>
-  <text x="358" y="132" text-anchor="middle" font-size="10" fill="#7f8c8d">Extract action items</text>
-  <text x="358" y="146" text-anchor="middle" font-size="10" fill="#7f8c8d">Assign to owner</text>
-
-  <rect x="434" y="50" width="124" height="140" rx="10" fill="white" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="496" y="78" text-anchor="middle" font-size="22">📊</text>
-  <text x="496" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Report Generation</text>
-  <text x="496" y="118" text-anchor="middle" font-size="10" fill="#7f8c8d">Auto data aggregation</text>
-  <text x="496" y="132" text-anchor="middle" font-size="10" fill="#7f8c8d">Generate visual charts</text>
-  <text x="496" y="146" text-anchor="middle" font-size="10" fill="#7f8c8d">One-click weekly report</text>
-
-  <rect x="572" y="50" width="108" height="140" rx="10" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="626" y="78" text-anchor="middle" font-size="22">🔍</text>
-  <text x="626" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Information Retrieval</text>
-  <text x="626" y="118" text-anchor="middle" font-size="10" fill="#7f8c8d">Search company docs</text>
-  <text x="626" y="132" text-anchor="middle" font-size="10" fill="#7f8c8d">Quick policy lookup</text>
-  <text x="626" y="146" text-anchor="middle" font-size="10" fill="#7f8c8d">Knowledge base Q&amp;A</text>
-
-  <!-- BottomDescription -->
-  <text x="350" y="205" text-anchor="middle" font-size="11" fill="#95a5a6">💡 Agent chains these tasks for end-to-end office automation</text>
+  <rect width="720" height="309" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="29" y="43" text-anchor="start" fill="#122942" font-size="22" font-weight="700">Planning a project meeting</text>
+    <path d="M30 64H690" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <g transform="translate(92 115) scale(1)">
+    <rect x="-22" y="-16" width="44" height="32" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-21 -13L0 3L21 -13M-20 13L-8 -1M8 -1L20 13" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="92" y="177" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Read the request</text>
+    <text x="92" y="206" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Identify the topic</text>
+    <text x="92" y="230" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">List attendees</text>
+    <g transform="translate(267 115) scale(1)">
+    <rect x="-21" y="-17" width="42" height="38" rx="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-21 -6H21M-11 -22V-12M11 -22V-12M-8 7L-2 13L10 1" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="267" y="177" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Check calendars</text>
+    <text x="267" y="206" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Find open slots</text>
+    <text x="267" y="230" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Avoid conflicts</text>
+    <g transform="translate(447 115) scale(1)">
+    <path d="M-20 20L-16 7L10 -19Q13 -22 16 -19L20 -15Q22 -13 20 -10L-6 16Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M-16 7L-6 16M5 -14L15 -5M3 20H21" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="447" y="177" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Draft an invite</text>
+    <text x="447" y="206" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Add the agenda</text>
+    <text x="447" y="230" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Ask for approval</text>
+    <g transform="translate(627 115) scale(1)">
+    <path d="M-17 -22H5L17 -10V22H-17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M5 -22V-10H17" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    <path d="M-9 -9H-3M-9 0H9M-9 8H6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="627" y="177" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Follow up</text>
+    <text x="627" y="206" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Summarize notes</text>
+    <text x="627" y="230" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Assign action items</text>
+    <path d="M139 115h82" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M315 115h82" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M494 115h82" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M31 254H689" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <g transform="translate(62 282) scale(0.69)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#087668" stroke-width="2.7" fill="#DDF3EE"/>
+    </g>
+    <text x="96" y="288" text-anchor="start" fill="#087668" font-size="17" font-weight="700">Before sending, the organizer checks recipients and content.</text>
+  </g>
 </svg>

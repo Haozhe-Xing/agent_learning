@@ -1,70 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" width="480" height="560">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-  </defs>
-  <rect width="480" height="560" rx="14" fill="#f0f4f8"/>
-  <text x="240" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Claude Code Execution Flow (ReAct Loop)</text>
-
-  <!--User Instruction-->
-  <rect x="160" y="50" width="160" height="40" rx="20" fill="#2c3e50"/>
-  <text x="240" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">User Instruction</text>
-  <line x1="240" y1="90" x2="240" y2="115" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Understand Intent-->
-  <rect x="120" y="118" width="240" height="44" rx="10" fill="#3498db"/>
-  <text x="240" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Understand Intent</text>
-  <text x="240" y="155" text-anchor="middle" font-size="11" fill="#d6eaf8">Define Task Goal</text>
-  <line x1="240" y1="162" x2="240" y2="187" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Explore Context-->
-  <rect x="120" y="190" width="240" height="44" rx="10" fill="#3498db"/>
-  <text x="240" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Explore Context</text>
-  <text x="240" y="227" text-anchor="middle" font-size="11" fill="#d6eaf8">Read Code, Docs, Run Commands</text>
-  <line x1="240" y1="234" x2="240" y2="259" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Create Execution Plan-->
-  <rect x="120" y="262" width="240" height="40" rx="10" fill="#9b59b6"/>
-  <text x="240" y="287" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Create Execution Plan</text>
-  <line x1="240" y1="302" x2="240" y2="327" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Call Tool-->
-  <rect x="120" y="330" width="240" height="40" rx="10" fill="#e67e22"/>
-  <text x="240" y="355" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Call Tool</text>
-  <line x1="240" y1="370" x2="240" y2="395" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Observe Results-->
-  <rect x="120" y="398" width="240" height="40" rx="10" fill="#e67e22"/>
-  <text x="240" y="423" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Observe Results</text>
-  <line x1="240" y1="438" x2="240" y2="463" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Adjust Plan-->
-  <rect x="120" y="466" width="240" height="40" rx="10" fill="#e67e22"/>
-  <text x="240" y="491" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Adjust Plan</text>
-  <line x1="240" y1="506" x2="240" y2="520" stroke="#2c3e50" stroke-width="2"/>
-
-  <!---->
-  <polygon points="240,522 290,542 240,562 190,542" fill="#f39c12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="240" y="546" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Done?</text>
-
-  <!--→  Call Tool-->
-  <line x1="190" y1="542" x2="80" y2="542" stroke="#e74c3c" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <line x1="80" y1="542" x2="80" y2="345" stroke="#e74c3c" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <line x1="80" y1="345" x2="118" y2="345" stroke="#e74c3c" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
-  <text x="55" y="450" text-anchor="middle" font-size="11" fill="#e74c3c" font-weight="bold" transform="rotate(-90, 55, 450)">No, Continue Loop</text>
-
-  <!--Yes → Validation Complete-->
-  <line x1="290" y1="542" x2="380" y2="542" stroke="#27ae60" stroke-width="1.8"/>
-  <text x="335" y="537" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">Yes</text>
-  <rect x="382" y="522" width="80" height="40" rx="8" fill="#27ae60"/>
-  <text x="422" y="540" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Validation Complete</text>
-  <text x="422" y="555" text-anchor="middle" font-size="10" fill="#d5f5e3">Run Tests</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">From a failure to a passing test</title>
+  <desc id="desc">Inspect the error, change the relevant code and run a test. A failing test supplies the next clue. Report the result when it passes.</desc>
+  <rect x="0" y="0" width="720" height="346" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">From a failure to a passing test</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">ReAct</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(74 124) scale(1.58333)" d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10ZM15 15L22 22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="93" y="193" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Inspect</text>
+  <text x="93" y="220" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Read the error</text>
+  <path transform="translate(252 124) scale(1.58333)" d="M4 15L16 3L21 8L9 20L3 21ZM13 6L18 11M13 21H22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="271" y="193" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Edit</text>
+  <text x="271" y="220" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Fix the code</text>
+  <path d="M146 143L217 143" stroke="#91A8BA" stroke-width="2.3" fill="none"/>
+  <path d="M210 148L217 143L210 138" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path transform="translate(430 124) scale(1.58333)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="449" y="193" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Test</text>
+  <text x="449" y="220" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Run the test</text>
+  <path d="M324 143L395 143" stroke="#91A8BA" stroke-width="2.3" fill="none"/>
+  <path d="M388 148L395 143L388 138" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path transform="translate(608 124) scale(1.58333)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="627" y="193" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Report</text>
+  <text x="627" y="220" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Include results</text>
+  <path d="M502 143L573 143" stroke="#036E61" stroke-width="2.3" fill="none"/>
+  <path d="M566 148L573 143L566 138" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="538" y="125" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">Pass</text>
+  <path d="M449 239V278Q449 298 429 298H113Q93 298 93 278V239" stroke="#B64B19" stroke-width="2.5" fill="none"/>
+  <path d="M98 246L93 239L88 246" stroke="#B64B19" stroke-width="2.35" fill="none"/>
+  <text x="271" y="281" text-anchor="middle" font-weight="600" font-size="16" fill="#B64B19">Use the next error to investigate</text>
 </svg>

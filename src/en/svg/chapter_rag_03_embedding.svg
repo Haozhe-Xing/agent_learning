@@ -1,26 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 345" width="660" height="345" role="img" aria-labelledby="title desc" lang="en">
-<title id="title">Which vector is closer to the query?</title><desc id="desc">Q is (1,0). X makes a smaller angle with Q than Y does.</desc>
-<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
-<rect width="660" height="345" rx="16" fill="#f4f7fb"/>
-<g font-family="system-ui, Arial, sans-serif">
-<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">Which vector is closer to the query?</text>
-<rect x="22" y="62" width="278" height="258" rx="10" fill="#fff" stroke="#d0dcea"/>
-<path d="M97 80 V286 M54 243 H271" stroke="#dae2eb" fill="none"/>
-<path d="M140 80 V286 M54 200 H271" stroke="#dae2eb" fill="none"/>
-<path d="M183 80 V286 M54 157 H271" stroke="#dae2eb" fill="none"/>
-<path d="M226 80 V286 M54 114 H271" stroke="#dae2eb" fill="none"/>
-<path d="M54 286 V78" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<path d="M54 286 H274" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<path d="M54 286 L226 157" stroke="#264c9f" stroke-width="3"/><circle cx="226" cy="157" r="5" fill="#264c9f"/>
-<text x="228" y="146" text-anchor="start" fill="#264c9f" font-size="16" font-weight="700">X (4, 3)</text>
-<path d="M54 286 L183 114" stroke="#00695e" stroke-width="3"/><circle cx="183" cy="114" r="5" fill="#00695e"/>
-<text x="142" y="101" text-anchor="start" fill="#00695e" font-size="16" font-weight="700">Y (3, 4)</text>
-<path d="M54 286 L97 286" stroke="#954b12" stroke-width="3"/><circle cx="97" cy="286" r="5" fill="#954b12"/>
-<text x="67" y="309" text-anchor="start" fill="#954b12" font-size="16" font-weight="700">Q (1, 0)</text>
-<text x="321" y="95" text-anchor="start" fill="#264c9f" font-size="19" font-weight="700">Cosine similarity</text>
-<text x="321" y="129" text-anchor="start" fill="#264c9f" font-size="20" font-weight="600">X    4 ÷ 5 = 0.8</text>
-<text x="321" y="159" text-anchor="start" fill="#00695e" font-size="20" font-weight="600">Y    3 ÷ 5 = 0.6</text>
-<text x="321" y="206" text-anchor="start" fill="#173453" font-size="18" font-weight="700">Cosine distance = 1 − similarity</text>
-<text x="321" y="240" text-anchor="start" fill="#264c9f" font-size="20" font-weight="700">X    0.2      &lt;      Y    0.4</text>
-<text x="321" y="289" text-anchor="start" fill="#00695e" font-size="18" font-weight="600">Read X first. Check its scope.</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Angles between the query and two candidates</title>
+  <desc id="desc">Q is (1, 0). X and Y have length 5. X makes a smaller angle with Q, giving a cosine distance of 0.2 against 0.4 for Y.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow122942" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#122942"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow456079" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#456079"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="344" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <path d="M97 60L97 282" fill="none" stroke="#C5D4E1" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M45 230L289 230" fill="none" stroke="#C5D4E1" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M149 60L149 282" fill="none" stroke="#C5D4E1" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M45 178L289 178" fill="none" stroke="#C5D4E1" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M201 60L201 282" fill="none" stroke="#C5D4E1" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M45 126L289 126" fill="none" stroke="#C5D4E1" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M253 60L253 282" fill="none" stroke="#C5D4E1" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M45 74L289 74" fill="none" stroke="#C5D4E1" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M45 282L45 42" fill="none" stroke="#456079" stroke-width="2" marker-end="url(#arrow456079)"/>
+  <path d="M45 282L303 282" fill="none" stroke="#456079" stroke-width="2" marker-end="url(#arrow456079)"/>
+  <path d="M45 282H115A70 70 0 0 0 101 240Z" fill="#E5EEFE" stroke="none" stroke-width="0"/>
+  <path d="M115 282A70 70 0 0 0 101 240" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M147 282A102 102 0 0 0 106.2 200.4" fill="none" stroke="#087668" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <path d="M45 282L253 126" fill="none" stroke="#2055B4" stroke-width="3" marker-end="url(#arrow2055B4)"/>
+  <path d="M45 282L201 74" fill="none" stroke="#087668" stroke-width="3" marker-end="url(#arrow087668)"/>
+  <path d="M45 282L97 282" fill="none" stroke="#122942" stroke-width="3.5" marker-end="url(#arrow122942)"/>
+  <text x="201" y="54" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Y  (3, 4)</text>
+  <text x="265" y="111" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">X  (4, 3)</text>
+  <text x="95" y="312" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Q  (1, 0)</text>
+  <path d="M342 28L342 316" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="369" y="51" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Cosine similarity</text>
+  <text x="369" y="97" text-anchor="start" font-size="20" font-weight="700" fill="#2055B4">X</text>
+  <text x="410" y="97" text-anchor="start" font-size="19" font-weight="550" fill="#122942">4 ÷ 5</text>
+  <rect x="481" y="83" width="135" height="13" rx="2" fill="#ECF1F7" stroke="none" stroke-width="1.5"/>
+  <rect x="481" y="83" width="108" height="13" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="680" y="97" text-anchor="end" font-size="19" font-weight="700" fill="#2055B4">0.8</text>
+  <text x="369" y="141" text-anchor="start" font-size="20" font-weight="700" fill="#087668">Y</text>
+  <text x="410" y="141" text-anchor="start" font-size="19" font-weight="550" fill="#122942">3 ÷ 5</text>
+  <rect x="481" y="127" width="135" height="13" rx="2" fill="#ECF1F7" stroke="none" stroke-width="1.5"/>
+  <rect x="481" y="127" width="81" height="13" rx="2" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="680" y="141" text-anchor="end" font-size="19" font-weight="700" fill="#087668">0.6</text>
+  <text x="369" y="197" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Cosine distance</text>
+  <text x="369" y="228" text-anchor="start" font-size="17" font-weight="500" fill="#456079">1 − cosine similarity</text>
+  <text x="369" y="268" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">X    0.2</text>
+  <text x="482" y="268" text-anchor="start" font-size="20" font-weight="600" fill="#122942">&lt;</text>
+  <text x="530" y="268" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Y    0.4</text>
+  <text x="369" y="309" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Read X first, then check the text.</text>
+</svg>

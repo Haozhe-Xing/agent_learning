@@ -1,89 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="415" viewBox="0 0 720 415" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">How six sources enter the context window</title>
+  <desc id="desc">Keep instructions, progress and the current request. Use the middle for relevant passages, summarized history and selected tool results.</desc>
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#f0f4f8;stop-opacity:1"/>
-      <stop offset="100%" style="stop-color:#e8eef5;stop-opacity:1"/>
-    </linearGradient>
-    <filter id="shadow">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.12"/>
-    </filter>
-    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#4a90d9"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-4B627A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#4B627A"/></marker>
   </defs>
-
-  <rect width="900" height="520" fill="url(#bgGrad)" rx="12"/>
-
-  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#1a365d">Six Information Sources for Agent Context</text>
-  <text x="450" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#718096">Each LLM reasoning call's information input = optimal combination of six sources</text>
-
-  <!-- Central LLM box -->
-  <rect x="350" y="200" width="200" height="100" rx="16" fill="#4a90d9" filter="url(#shadow)"/>
-  <text x="450" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="white">🧠</text>
-  <text x="450" y="260" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="white">LLM Reasoning Call</text>
-  <text x="450" y="280" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#bee3f8">Context window = limited space</text>
-
-  <!-- Source 1: System Instructions (top-left) -->
-  <rect x="40" y="75" width="230" height="90" rx="12" fill="white" stroke="#e74c3c" stroke-width="2" filter="url(#shadow)"/>
-  <circle cx="65" cy="100" r="14" fill="#e74c3c"/>
-  <text x="65" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="white">1</text>
-  <text x="85" y="100" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">System Instructions</text>
-  <text x="85" y="116" font-family="system-ui, sans-serif" font-size="9" fill="#999">System Instructions</text>
-  <text x="55" y="138" font-family="system-ui, sans-serif" font-size="10" fill="#666">Role definition · Behavior rules · Output format</text>
-  <text x="55" y="153" font-family="system-ui, sans-serif" font-size="9" fill="#e74c3c">⚡ Static · Must preserve fully · ~1K tokens</text>
-  <line x1="270" y1="130" x2="350" y2="220" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
-
-  <!-- Source 2: User Input (top-right) -->
-  <rect x="630" y="75" width="230" height="90" rx="12" fill="white" stroke="#9b59b6" stroke-width="2" filter="url(#shadow)"/>
-  <circle cx="655" cy="100" r="14" fill="#9b59b6"/>
-  <text x="655" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="white">2</text>
-  <text x="675" y="100" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#9b59b6">User Input</text>
-  <text x="675" y="116" font-family="system-ui, sans-serif" font-size="9" fill="#999">User Message</text>
-  <text x="645" y="138" font-family="system-ui, sans-serif" font-size="10" fill="#666">Current turn's user request and instructions</text>
-  <text x="645" y="153" font-family="system-ui, sans-serif" font-size="9" fill="#9b59b6">⚡ Changes each turn · Must keep · Place at end</text>
-  <line x1="630" y1="130" x2="550" y2="220" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
-
-  <!-- Source 3: Conversation Memory (left) -->
-  <rect x="20" y="220" width="230" height="90" rx="12" fill="white" stroke="#f39c12" stroke-width="2" filter="url(#shadow)"/>
-  <circle cx="45" cy="245" r="14" fill="#f39c12"/>
-  <text x="45" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="white">3</text>
-  <text x="65" y="245" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#f39c12">Conversation Memory</text>
-  <text x="65" y="261" font-family="system-ui, sans-serif" font-size="9" fill="#999">Conversation Memory</text>
-  <text x="35" y="283" font-family="system-ui, sans-serif" font-size="10" fill="#666">Key info and summaries from past dialogue</text>
-  <text x="35" y="298" font-family="system-ui, sans-serif" font-size="9" fill="#f39c12">📈 Grows continuously · Needs trimming · Newer = more important</text>
-  <line x1="250" y1="260" x2="350" y2="250" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
-
-  <!-- Source 4: Tool Results (right) -->
-  <rect x="650" y="220" width="230" height="90" rx="12" fill="white" stroke="#27ae60" stroke-width="2" filter="url(#shadow)"/>
-  <circle cx="675" cy="245" r="14" fill="#27ae60"/>
-  <text x="675" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="white">4</text>
-  <text x="695" y="245" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">Tool State</text>
-  <text x="695" y="261" font-family="system-ui, sans-serif" font-size="9" fill="#999">Tool Results</text>
-  <text x="665" y="283" font-family="system-ui, sans-serif" font-size="10" fill="#666">API responses · SQL results · Search content</text>
-  <text x="665" y="298" font-family="system-ui, sans-serif" font-size="9" fill="#27ae60">📦 May be very long · Needs structured summary · Keep latest</text>
-  <line x1="650" y1="260" x2="550" y2="250" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
-
-  <!-- Source 5: Retrieved Knowledge (bottom-left) -->
-  <rect x="80" y="370" width="230" height="90" rx="12" fill="white" stroke="#3498db" stroke-width="2" filter="url(#shadow)"/>
-  <circle cx="105" cy="395" r="14" fill="#3498db"/>
-  <text x="105" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="white">5</text>
-  <text x="125" y="395" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#3498db">Retrieved Knowledge</text>
-  <text x="125" y="411" font-family="system-ui, sans-serif" font-size="9" fill="#999">Retrieved Knowledge (RAG)</text>
-  <text x="95" y="433" font-family="system-ui, sans-serif" font-size="10" fill="#666">Relevant document chunks from vector store</text>
-  <text x="95" y="448" font-family="system-ui, sans-serif" font-size="9" fill="#3498db">🔍 Filtered by relevance · May contain noise · top-k</text>
-  <line x1="250" y1="400" x2="380" y2="300" stroke="#3498db" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
-
-  <!-- Source 6: Task State (bottom-right) -->
-  <rect x="590" y="370" width="230" height="90" rx="12" fill="white" stroke="#e67e22" stroke-width="2" filter="url(#shadow)"/>
-  <circle cx="615" cy="395" r="14" fill="#e67e22"/>
-  <text x="615" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="white">6</text>
-  <text x="635" y="395" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">Task State</text>
-  <text x="635" y="411" font-family="system-ui, sans-serif" font-size="9" fill="#999">Task State</text>
-  <text x="605" y="433" font-family="system-ui, sans-serif" font-size="10" fill="#666">Execution progress · Intermediate results · Notes</text>
-  <text x="605" y="448" font-family="system-ui, sans-serif" font-size="9" fill="#e67e22">📊 Structured · Always keep · Place in high-attention zone</text>
-  <line x1="640" y1="370" x2="520" y2="300" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
-
-  <!-- Bottom annotation -->
-  <rect x="200" y="480" width="500" height="30" rx="8" fill="#edf2f7"/>
-  <text x="450" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#4a5568">Core task of context engineering: Build the optimal information subset from six sources within a limited window</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="415" rx="0" fill="#F8FAFC"/>
+  <text x="32" y="40" text-anchor="start" font-size="18" font-weight="700" fill="#4B627A">Source</text>
+  <text x="254" y="40" text-anchor="start" font-size="18" font-weight="700" fill="#4B627A">Selection policy</text>
+  <text x="583" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#4B627A">Current context</text>
+  <g transform="translate(46 85) scale(0.82)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-12 -13H-5 M5 -13H12V17H-12V-13 M-5 -16H5V-10H-5Z M-7 -2H-6 M-1 -2H6 M-7 5H-6 M-1 5H6 M-7 12H-6 M-1 12H3"/>
+  </g>
+  <text x="79" y="91" text-anchor="start" font-size="17" font-weight="700" fill="#122942">Instructions</text>
+  <text x="254" y="91" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Keep in full</text>
+  <path d="M426 85H464" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="476" y="61" width="214" height="48" rx="3" fill="#E2ECFF"/>
+  <text x="583" y="91" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Role and rules</text>
+  <g transform="translate(46 139) scale(0.82)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M12 0A13 13 0 1 1 0 -12 M6 0A7 7 0 1 1 0 -6 M0 0L11 -11 M8 -8V-13L15 -19V-13H20L14 -8Z"/>
+  </g>
+  <text x="79" y="145" text-anchor="start" font-size="17" font-weight="700" fill="#122942">Task state</text>
+  <path d="M31 112L415 112" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="254" y="145" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Update progress</text>
+  <path d="M426 139H464" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="476" y="115" width="214" height="48" rx="3" fill="#E2ECFF"/>
+  <text x="583" y="145" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Goal and progress</text>
+  <g transform="translate(46 193) scale(0.82)" stroke="#4B627A" fill="none" stroke-width="2.3">
+  <path d="M-13 -17H5L13 -9V17H-13Z M5 -17V-9H13 M-7 -3H6 M-7 3H6 M-7 9H0"/>
+  </g>
+  <text x="79" y="199" text-anchor="start" font-size="17" font-weight="700" fill="#122942">Retrieved text</text>
+  <path d="M31 166L415 166" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="254" y="199" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Rank by relevance</text>
+  <path d="M426 193H464" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)"/>
+  <rect x="476" y="169" width="214" height="48" rx="3" fill="#EBF0F6"/>
+  <text x="583" y="199" text-anchor="middle" font-size="17" font-weight="700" fill="#4B627A">Relevant passages</text>
+  <g transform="translate(46 247) scale(0.82)" stroke="#4B627A" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="79" y="253" text-anchor="start" font-size="17" font-weight="700" fill="#122942">Chat history</text>
+  <path d="M31 220L415 220" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="254" y="253" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Summarize old turns</text>
+  <path d="M426 247H464" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)"/>
+  <rect x="476" y="223" width="214" height="48" rx="3" fill="#EBF0F6"/>
+  <text x="583" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#4B627A">Prior turns</text>
+  <g transform="translate(46 301) scale(0.82)" stroke="#4B627A" fill="none" stroke-width="2.3">
+  <path d="M-17 -13H17V13H-17Z M-10 -5L-4 0L-10 5 M1 5H9"/>
+  </g>
+  <text x="79" y="307" text-anchor="start" font-size="17" font-weight="700" fill="#122942">Tool output</text>
+  <path d="M31 274L415 274" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="254" y="307" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Extract key data</text>
+  <path d="M426 301H464" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)"/>
+  <rect x="476" y="277" width="214" height="48" rx="3" fill="#EBF0F6"/>
+  <text x="583" y="307" text-anchor="middle" font-size="17" font-weight="700" fill="#4B627A">Key results</text>
+  <g transform="translate(46 355) scale(0.82)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-7 -9a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M-14 15V12C-14 -1 14 -1 14 12V15Z"/>
+  </g>
+  <text x="79" y="361" text-anchor="start" font-size="17" font-weight="700" fill="#122942">User input</text>
+  <path d="M31 328L415 328" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="254" y="361" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Keep the request</text>
+  <path d="M426 355H464" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="476" y="331" width="214" height="48" rx="3" fill="#DAF2EC"/>
+  <text x="583" y="361" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Current question</text>
+  </g>
 </svg>

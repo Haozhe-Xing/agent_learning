@@ -1,50 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380">
-  <rect width="760" height="380" fill="#f0f4f8" rx="14"/>
-  <text x="380" y="32" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">AI Coding Assistant Agent Architecture</text>
-
-  <!-- User input -->
-  <rect x="280" y="50" width="200" height="40" rx="14" fill="#9b59b6"/>
-  <text x="380" y="75" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="white">👩‍💻 User Requirements</text>
-
-  <line x1="380" y1="90" x2="380" y2="115" stroke="#95a5a6" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- Core Agent -->
-  <rect x="200" y="115" width="360" height="50" rx="14" fill="#3498db"/>
-  <text x="380" y="145" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="white">🧠 Coding Agent (LLM Reasoning Core)</text>
-
-  <!-- Three lines to lower layer -->
-  <line x1="260" y1="165" x2="130" y2="200" stroke="#95a5a6" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="380" y1="165" x2="380" y2="200" stroke="#95a5a6" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="500" y1="165" x2="630" y2="200" stroke="#95a5a6" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- Code understanding -->
-  <rect x="40" y="200" width="180" height="70" rx="14" fill="#27ae60"/>
-  <text x="130" y="225" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">🔍 Code Understanding</text>
-  <text x="130" y="245" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">AST parsing · Semantic search</text>
-  <text x="130" y="260" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">Dependency analysis · Context building</text>
-
-  <!-- Code generation -->
-  <rect x="290" y="200" width="180" height="70" rx="14" fill="#e67e22"/>
-  <text x="380" y="225" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">✍️ Code Generation</text>
-  <text x="380" y="245" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">Feature impl · Code completion</text>
-  <text x="380" y="260" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">Refactoring · API integration</text>
-
-  <!-- Test and fix -->
-  <rect x="540" y="200" width="180" height="70" rx="14" fill="#e74c3c"/>
-  <text x="630" y="225" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">🐛 Testing &amp; Fixing</text>
-  <text x="630" y="245" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">Test case generation · Bug diagnosis</text>
-  <text x="630" y="260" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">Auto-fix · Regression testing</text>
-
-  <!-- Tool layer -->
-  <rect x="40" y="300" width="680" height="50" rx="14" fill="#34495e" opacity="0.1" stroke="#34495e" stroke-width="1"/>
-  <text x="60" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="#34495e">🔧 Tool Layer:</text>
-  <text x="145" y="330" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7f8c8d">File R/W · Shell execution · Git ops · LSP integration · Search engine · Doc retrieval</text>
-
-  <text x="380" y="370" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#95a5a6">Core loop: Understand requirements → Analyze code → Generate solution → Apply changes → Verify results</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="342" viewBox="0 0 720 342" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">The coding assistant’s work cycle</title>
+  <desc id="desc">Read the request and code, edit the implementation and verify. Test failures feed back into the next edit.</desc>
   <defs>
-    <marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
   </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="342" rx="0" fill="#F8FAFC"/>
+  <circle cx="110" cy="54" r="29" fill="#E2ECFF"/>
+  <g transform="translate(110 54) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-7 -9a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M-14 15V12C-14 -1 14 -1 14 12V15Z"/>
+  </g>
+  <text x="110" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Read request</text>
+  <text x="110" y="145" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Goals and limits</text>
+  <circle cx="277" cy="54" r="29" fill="#E2ECFF"/>
+  <g transform="translate(277 54) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M6 5L16 15 M-15 -4a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/>
+  </g>
+  <text x="277" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Inspect code</text>
+  <text x="277" y="145" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">AST and imports</text>
+  <path d="M150 54H237" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="443" cy="54" r="29" fill="#E2ECFF"/>
+  <g transform="translate(443 54) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="443" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Edit code</text>
+  <text x="443" y="145" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Apply changes</text>
+  <path d="M316 54H403" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="610" cy="54" r="29" fill="#DAF2EC"/>
+  <g transform="translate(610 54) scale(1.05)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-17 -13H17V13H-17Z M-10 -5L-4 0L-10 5 M1 5H9"/>
+  </g>
+  <text x="610" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Verify</text>
+  <text x="610" y="145" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Run tests</text>
+  <path d="M484 54H570" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M610 164V204Q610 219 595 219H459Q444 219 444 204V164" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="408" y="225" text-anchor="end" font-size="17" font-weight="600" fill="#BF501E">Use failure details to revise the code</text>
+  <rect x="24" y="265" width="672" height="50" rx="6" fill="#E2ECFF"/>
+  <text x="360" y="296.0" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Tools provide file access, search, version control and sandboxed runs.</text>
+  </g>
 </svg>

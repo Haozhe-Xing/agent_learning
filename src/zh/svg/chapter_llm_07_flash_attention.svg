@@ -1,40 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" width="520" height="280" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
-  </defs>
-  <rect width="520" height="280" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">普通 Softmax vs 在线 Softmax</text>
-
-  <!-- 普通 softmax -->
-  <rect x="16" y="46" width="230" height="140" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="131" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">普通 Softmax</text>
-  <text x="131" y="80" text-anchor="middle" font-size="11" fill="#ef4444">需要两遍扫描</text>
-  <rect x="28" y="88" width="206" height="22" rx="4" fill="#fca5a5" stroke="#f87171" stroke-width="1"/>
-  <text x="131" y="104" text-anchor="middle" font-size="10" fill="#7f1d1d">第1遍：找最大值 max_s</text>
-  <rect x="28" y="114" width="206" height="22" rx="4" fill="#fca5a5" stroke="#f87171" stroke-width="1"/>
-  <text x="131" y="130" text-anchor="middle" font-size="10" fill="#7f1d1d">第2遍：计算 exp(s_i - max_s) / Σ</text>
-  <rect x="28" y="148" width="206" height="30" rx="4" fill="#fecaca" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="131" y="163" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">⚠️ 必须把所有分数存在内存里</text>
-  <text x="131" y="175" text-anchor="middle" font-size="10" fill="#ef4444">N=1M 时需要 4TB 显存！</text>
-
-  <!-- 在线 softmax -->
-  <rect x="274" y="46" width="230" height="140" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="389" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">在线 Softmax</text>
-  <text x="389" y="80" text-anchor="middle" font-size="11" fill="#22c55e">只需一遍扫描</text>
-  <rect x="286" y="88" width="206" height="22" rx="4" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="389" y="104" text-anchor="middle" font-size="10" fill="#166534">维护状态：当前最大值 m，指数和 d</text>
-  <rect x="286" y="114" width="206" height="22" rx="4" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="389" y="130" text-anchor="middle" font-size="10" fill="#166534">新分数 s_new 来时：增量更新 m 和 d</text>
-  <rect x="286" y="148" width="206" height="30" rx="4" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="389" y="163" text-anchor="middle" font-size="10" font-weight="bold" fill="#14532d">✅ 不需要存储所有分数</text>
-  <text x="389" y="175" text-anchor="middle" font-size="10" fill="#166534">O(1) 内存，支持分块计算！</text>
-
-  <!-- FlashAttention 结论 -->
-  <rect x="16" y="198" width="488" height="70" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="260" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#3730a3">FlashAttention：在线 Softmax + 分块计算</text>
-  <text x="260" y="234" text-anchor="middle" font-size="11" fill="#4338ca">Q/K/V 分成小块 → 每次只加载一块到 GPU SRAM（快速缓存）</text>
-  <text x="260" y="250" text-anchor="middle" font-size="11" fill="#4338ca">HBM 读写次数从 O(N²) 降至 O(N) → 速度提升 2-4x</text>
-  <text x="260" y="264" text-anchor="middle" font-size="10" fill="#6366f1">内存从 O(N²) 降至 O(N)，支持百万级上下文长度</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="490" viewBox="0 0 720 490" role="img" aria-labelledby="title">
+  <title id="title">FlashAttention 如何节省显存？</title>
+  <rect width="720" height="490" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">FlashAttention 如何节省显存？</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">以一行注意力分数为例，目标是求出归一化的加权和。</text>
+    <rect x="20" y="96" width="334" height="44" rx="10" fill="#e5efff" stroke="none"/>
+    <text x="187" y="125" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">常规实现：保留整张分数表</text>
+    <rect x="366" y="96" width="334" height="44" rx="10" fill="#dcf4ec" stroke="none"/>
+    <text x="533" y="125" text-anchor="middle" fill="#006e5c" font-size="19" font-weight="700">分块实现：边读边更新</text>
+    <rect x="20" y="150" width="334" height="199" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="60" y="163" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="92" y="163" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="124" y="163" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="156" y="163" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="188" y="163" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="220" y="163" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="252" y="163" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="284" y="163" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="60" y="182" width="30" height="17" rx="2" fill="#2259a2" stroke="none"/>
+    <rect x="92" y="182" width="30" height="17" rx="2" fill="#2259a2" stroke="none"/>
+    <rect x="124" y="182" width="30" height="17" rx="2" fill="#2259a2" stroke="none"/>
+    <rect x="156" y="182" width="30" height="17" rx="2" fill="#2259a2" stroke="none"/>
+    <rect x="188" y="182" width="30" height="17" rx="2" fill="#2259a2" stroke="none"/>
+    <rect x="220" y="182" width="30" height="17" rx="2" fill="#2259a2" stroke="none"/>
+    <rect x="252" y="182" width="30" height="17" rx="2" fill="#2259a2" stroke="none"/>
+    <rect x="284" y="182" width="30" height="17" rx="2" fill="#2259a2" stroke="none"/>
+    <rect x="60" y="201" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="92" y="201" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="124" y="201" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="156" y="201" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="188" y="201" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="220" y="201" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="252" y="201" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="284" y="201" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="60" y="220" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="92" y="220" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="124" y="220" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="156" y="220" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="188" y="220" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="220" y="220" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="252" y="220" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <rect x="284" y="220" width="30" height="17" rx="2" fill="#e5efff" stroke="none"/>
+    <text x="187" y="270" text-anchor="middle" fill="#172e4c" font-size="16" font-weight="500">算出并写入 N × N 个分数</text>
+    <text x="187" y="300" text-anchor="middle" fill="#172e4c" font-size="16" font-weight="500">逐行减去最大值，再做 softmax</text>
+    <text x="187" y="330" text-anchor="middle" fill="#172e4c" font-size="16" font-weight="500">用得到的权重对 V 求加权和</text>
+    <rect x="366" y="150" width="334" height="199" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="406" y="163" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="438" y="163" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="470" y="163" width="30" height="17" rx="2" fill="#dcf4ec" stroke="none"/>
+    <rect x="502" y="163" width="30" height="17" rx="2" fill="#dcf4ec" stroke="none"/>
+    <rect x="534" y="163" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="566" y="163" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="598" y="163" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="630" y="163" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="406" y="182" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="438" y="182" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="470" y="182" width="30" height="17" rx="2" fill="#006e5c" stroke="none"/>
+    <rect x="502" y="182" width="30" height="17" rx="2" fill="#006e5c" stroke="none"/>
+    <rect x="534" y="182" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="566" y="182" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="598" y="182" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="630" y="182" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="406" y="201" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="438" y="201" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="470" y="201" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="502" y="201" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="534" y="201" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="566" y="201" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="598" y="201" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="630" y="201" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="406" y="220" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="438" y="220" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="470" y="220" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="502" y="220" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="534" y="220" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="566" y="220" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="598" y="220" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <rect x="630" y="220" width="30" height="17" rx="2" fill="#f1f5f9" stroke="#dce6ef"/>
+    <text x="533" y="270" text-anchor="middle" fill="#172e4c" font-size="16" font-weight="500">只载入当前需要的 Q、K、V 块</text>
+    <text x="533" y="300" text-anchor="middle" fill="#172e4c" font-size="16" font-weight="500">更新最大值、指数和、加权和</text>
+    <text x="533" y="330" text-anchor="middle" fill="#172e4c" font-size="16" font-weight="500">处理完所有块后再归一化</text>
+    <text x="360" y="381" text-anchor="middle" fill="#172e4c" font-size="19" font-weight="700">为什么分块后结果仍然一致？</text>
+    <text x="360" y="410" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">若最大值从 m 升到 M，先把已有的指数和与加权和都乘以 exp(m − M)。</text>
+    <text x="360" y="436" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">这样新旧分数就有了相同的基准，可以相加。</text>
+    <text x="360" y="468" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">完整注意力的计算量仍随 N² 增长，但显存中省去了整张分数表。</text>
+  </g>
 </svg>

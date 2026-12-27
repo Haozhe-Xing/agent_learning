@@ -1,58 +1,38 @@
 # 2.1 How Does an LLM Work? (A Complete Deconstruction of Intuition and Underlying Logic)
 
-> 🧠 *"You don't need to be an engine engineer to drive well — but understanding how every gear meshes together lets you execute a perfect drift in extreme conditions. Building excellent AI Agents is no different."*
+Send “Today the weather is” to the same large language model (LLM) twice. One reply might start with “good” and the other with “sunny”. What changed between the two runs?
 
-Large Language Models (LLMs) are the core breakthrough of modern AI. Many developers treat LLMs as a black-box API: send a Prompt, receive a response. But in real Agent development, you'll encounter all kinds of strange phenomena: Why do models hallucinate? Why does the same Prompt give different answers each time? Why does the model "forget" things when the context gets long?
-
-This section won't make you derive painful partial differential equations. Instead, through intuition, analogy, and analysis of underlying logic, it will help you truly understand how LLMs work — the essential path from "framework user" to top-tier Agent architect.
+We’ll follow one prediction, then look at how the model uses earlier words. By the end you should be able to explain why lowering the temperature can make answers more consistent without making them more accurate.
 
 ## 1. A Simple Starting Point: Autoregressive "Next Token" Prediction
 
-The first step to lifting the veil on LLM intelligence is accepting a fact that sounds counterintuitive: **it isn't "thinking" about how to answer your question globally — it's just doing extreme probability prediction.**
+A model generates one **token** at a time. A token might be a whole word or part of one. For this example, assume each candidate word takes one token.
 
-Traditional discriminative algorithms (like typical pCTR or pCVR prediction models) usually output a single continuous probability between 0 and 1, used for binary or multi-class classification of "click" or "conversion." An LLM is a **generative model** — at each step, it faces a super multi-class problem with tens of thousands or even hundreds of thousands of Tokens (word pieces).
+Given “Today the weather is”, suppose the model assigns 70% to “good”, 15% to “nice” and 10% to “sunny”. All other candidates share the remaining 5%.
 
-Imagine you're playing an endless word-chain game:
+![Example predictions for the next token. Good gets 70%, nice 15%, sunny 10% and all others 5% combined.](../svg/chapter_llm_01_token_predict.svg)
 
-```text
-Input: "Artificial intelligence is advancing at an astonishing rate of ___"
-
-Model's internal probability distribution (Logits after Softmax):
-1. "development" (85.2%)
-2. "change"      (10.1%)
-3. "growth"      (3.5%)
-4. "destruction" (0.8%)
-...
-(The remaining 99,996 tokens in the vocabulary have negligible probability)
-```
-
-After choosing “development”, the model predicts the next token in a context that now includes “development”. Choosing “change” would give it a different context. Feeding each choice back into the next prediction is called **autoregressive generation**.
-
-![LLM Token Prediction Diagram](../svg/chapter_llm_01_token_predict.svg)
+If the model picks “good”, its next input becomes “Today the weather is good”. It computes fresh probabilities using this longer context. Appending each chosen token before predicting the next is called **autoregressive generation**.
 
 At each step the model scores candidate tokens. These scores are called **logits**. Greedy decoding picks a highest-scoring token. Sampling draws from probabilities obtained by dividing the scores by a positive temperature T and applying softmax. An API setting of T=0 typically requests greedy decoding. Never divide by zero.
 
 Will the rare option C become more likely at T=0.8? Suppose A, B and C have probabilities 0.6, 0.3 and 0.1 at T=1. The odds of C relative to A drop from 1/6 to $(1/6)^{1.25}$, about 0.106, at T=0.8 and to 1/36 at T=0.5. Lower temperatures concentrate the distribution. Values above 1 flatten it relative to the baseline. Even always picking A cannot guarantee that A is true.
 
-## 2. Transformer: Attention Is All You Need
+## 2. How Attention Uses Context {#2-transformer-attention-is-all-you-need}
 
 ![LLM Working Principle Diagram](../svg/chapter_llm_01_llm_overview.svg)
 
-The foundation of modern LLMs is the **Transformer** architecture, proposed in 2017. Before it, RNN/LSTM models read text word by word from left to right, like reading a book, and easily "forgot" things in long sentences. Transformer completely abandoned sequential reading. Its core soul is the **Self-Attention mechanism**, which lets the model **survey the entire context simultaneously**.
+Read the sentence “She put the apple in the basket, then took **it** away.” What did she take? Try adding “She took a bite” or “She lifted the basket by its handle.” Both readings are possible.
 
-An analogy to understand attention:
-Imagine you're reading this sentence — *"She put the apple in the basket, then took **it** away."*
+When a decoder processes “it”, it can use that position and the ones before it. In standard **self-attention**, three kinds of vectors determine how the decoder combines that information.
 
-What does "it" refer to? Your brain automatically "attends to" "basket" in the preceding text (not "apple"). Transformer elegantly implements this as a database-query-like system:
-* **Query (Q)**: The paging signal actively sent out by the word currently being processed ("it").
-* **Key (K)**: The labels attached to all preceding words ("I am apple," "I am basket").
-* **Value (V)**: The true deep semantic content of those words.
+- A **query (Q)** represents what the current position is looking for.
+- Each visible position offers a **key (K)** to match against the query. Scaling the match scores and applying softmax gives a weight for each position.
+- Each position also supplies a **value (V)**. The weighted sum of these vectors is the output of one attention head.
 
-The current word's Q computes a dot product with the K of every preceding word. The higher the match, the more that word's V is blended into the current word's understanding.
+![Illustrative weights for one head. Apple receives 20%, basket 60% and all other positions 20% combined.](../svg/chapter_llm_01_attention.svg)
 
-![Attention Mechanism Diagram](../svg/chapter_llm_01_attention.svg)
-
-To capture all-around relationships, the model runs multiple sets of attention mechanisms simultaneously (**Multi-Head Attention**) — some heads find verb-object pairings, others resolve pronoun references. This extreme extraction of context forms the underlying foundation for Agents to understand complex Prompts.
+The 60% tells us how this head weighted the value at “basket”. It cannot settle what “it” refers to. In **multi-head attention**, each head computes its own weights and the model combines the outputs.
 
 ## 3. From Pre-training to Conversation: The Three Stages of LLM "Alchemy"
 

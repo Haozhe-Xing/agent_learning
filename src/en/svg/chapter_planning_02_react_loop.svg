@@ -1,59 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How an observation changes the next ReAct step</title>
+  <desc id="desc">Assess what is missing, call a tool if needed and use its observation to reassess. Answer when there is enough evidence.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="600" height="440" fill="#f8f9fa" rx="12"/>
-  <text x="300" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">ReAct: Reasoning + Acting Loop</text>
-
-  <!-- User question -->
-  <rect x="200" y="50" width="200" height="45" rx="10" fill="#4dabf7" opacity="0.25" stroke="#4dabf7" stroke-width="2"/>
-  <text x="300" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">👤 User Question</text>
-
-  <!-- Arrow -->
-  <path d="M 300 97 L 300 118" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Thought 1 -->
-  <rect x="150" y="121" width="300" height="55" rx="10" fill="#fff3bf" stroke="#f39c12" stroke-width="2"/>
-  <text x="300" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">💡 Thought</text>
-  <text x="300" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">I need to search X first, then compute Y from results</text>
-
-  <!-- Arrow -->
-  <path d="M 300 178 L 300 198" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Action 1 -->
-  <rect x="150" y="201" width="300" height="50" rx="10" fill="#e8f5e9" stroke="#27ae60" stroke-width="2"/>
-  <text x="300" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">🔧 Action</text>
-  <text x="300" y="241" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">search('X')</text>
-
-  <!-- Arrow -->
-  <path d="M 300 253 L 300 273" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Observation 1 -->
-  <rect x="150" y="276" width="300" height="50" rx="10" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
-  <text x="300" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">📊 Observation</text>
-  <text x="300" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">[Search result returned]</text>
-
-  <!-- Arrow -->
-  <path d="M 300 328 L 300 348" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Thought 2 -->
-  <rect x="150" y="351" width="300" height="50" rx="10" fill="#fff3bf" stroke="#f39c12" stroke-width="2"/>
-  <text x="300" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">💡 Thought</text>
-  <text x="300" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Based on results, now I need to compute...</text>
-
-  <!-- Loop arrow -->
-  <line x1="453" y1="300" x2="490" y2="300" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3" fill="none"/>
-  <line x1="490" y1="300" x2="490" y2="225" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3" fill="none"/>
-  <line x1="490" y1="225" x2="453" y2="225" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)" fill="none"/>
-  <text x="510" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c" transform="rotate(90, 510, 265)">Loop until done</text>
-
-  <!-- Final answer -->
-  <path d="M 300 403 L 300 418" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <rect x="175" y="420" width="250" height="14" rx="6" fill="#d3f9d8" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="300" y="431" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">✅ Final Answer</text>
+  <rect x="0" y="0" width="720" height="302" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(58,82) scale(1.08)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="58" y="138" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">Question</text>
+  <path d="M98 82L147 82" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="155" y="37" width="229" height="91" rx="11" fill="#E5EEFE" stroke="#2055B4" stroke-width="1.5"/>
+  <text x="269" y="73" text-anchor="middle" font-size="21" font-weight="700" fill="#2055B4">Thought</text>
+  <text x="269" y="104" text-anchor="middle" font-size="18" font-weight="500" fill="#122942">What is still missing?</text>
+  <path d="M393 82L584 82" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="489" y="65" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Enough evidence</text>
+  <g transform="translate(638,82) scale(1.2)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="638" y="138" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">Answer</text>
+  <path d="M269 135V164Q269 179 284 179H552Q566 179 566 193V207" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="415" y="166" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Need a tool</text>
+  <rect x="458.5" y="216.5" width="215" height="53" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="566" y="249" text-anchor="middle" font-size="19" font-weight="650" fill="#FFFFFF">Action</text>
+  <path d="M450 243L400 243" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="146" y="212" width="246" height="62" rx="9" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="269" y="238" text-anchor="middle" font-size="19" font-weight="700" fill="#087668">Observation</text>
+  <text x="269" y="260" text-anchor="middle" font-size="16" font-weight="500" fill="#122942">Read the tool result</text>
+  <path d="M139 243H110Q94 243 94 227V184Q94 169 109 169H174Q191 169 191 152V135" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
 </svg>

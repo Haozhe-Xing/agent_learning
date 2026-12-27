@@ -1,27 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320">
-  <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="680" height="320" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">The 4 Modules of Claude Code's System Prompt (~915 lines)</text>
-
-  <rect x="40" y="52" width="600" height="56" rx="8" fill="#2c3e50"/>
-  <text x="60" y="76" font-size="13" font-weight="bold" fill="white">M1: Identity</text>
-  <text x="60" y="95" font-size="11" fill="#bdc3c7">role · long-term identity · scope constraints · user authority</text>
-  <text x="620" y="85" text-anchor="end" font-size="11" fill="#f1c40f">~80 lines</text>
-
-  <rect x="40" y="116" width="600" height="56" rx="8" fill="#3498db"/>
-  <text x="60" y="140" font-size="13" font-weight="bold" fill="white">M2: Tool Use Spec</text>
-  <text x="60" y="159" font-size="11" fill="#d6eaf8">JSON-first · retry limits · dangerous-command blacklist · write protection</text>
-  <text x="620" y="149" text-anchor="end" font-size="11" fill="#f1c40f">~280 lines</text>
-
-  <rect x="40" y="180" width="600" height="56" rx="8" fill="#e67e22"/>
-  <text x="60" y="204" font-size="13" font-weight="bold" fill="white">M3: Behavioral Contracts</text>
-  <text x="60" y="223" font-size="11" fill="#fdebd0">read before edit · concise first · no fake success · disclose risk</text>
-  <text x="620" y="213" text-anchor="end" font-size="11" fill="#f1c40f">~320 lines (longest)</text>
-
-  <rect x="40" y="244" width="600" height="56" rx="8" fill="#9b59b6"/>
-  <text x="60" y="268" font-size="13" font-weight="bold" fill="white">M4: Workflow Contracts</text>
-  <text x="60" y="287" font-size="11" fill="#e8daef">plan before act · when to spawn sub-agents · when to interrupt · long-command timeout</text>
-  <text x="620" y="277" text-anchor="end" font-size="11" fill="#f1c40f">~235 lines</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 368" width="720" height="368" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Four parts of a system prompt</title>
+  <desc id="desc">Identity sets scope. Tool rules guide calls. Behavior and workflow rules govern reporting and order.</desc>
+  <rect x="0" y="0" width="720" height="368" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Four parts of a system prompt</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 86.5) scale(1.20833)" d="M20 11A9 9 0 1 1 13 4M15 12A4 4 0 1 1 11 8M11 13L21 3M16 3H21V8" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="107" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Identity</text>
+  <text x="319" y="107" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Define the task and its boundaries.</text>
+  <path d="M28 137L692 137" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 157.5) scale(1.20833)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="84" y="178" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Tool use</text>
+  <text x="319" y="178" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Specify operations and arguments.</text>
+  <path d="M28 208L692 208" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 228.5) scale(1.20833)" d="M2 2H19V8M2 2V20H9M6 7H14M6 12H9M20 15A4.5 4.5 0 1 1 11 15A4.5 4.5 0 1 1 20 15M19 19L22 22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="249" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Behavior</text>
+  <text x="319" y="249" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Report evidence and limitations.</text>
+  <path d="M28 279L692 279" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 299.5) scale(1.20833)" d="M2 2H9V9H2ZM15 15H22V22H15ZM9 5.5H18.5V12M15 9L18.5 12L22 9M5 13V18H11" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="84" y="320" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Workflow</text>
+  <text x="319" y="320" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Read before editing. Verify changes.</text>
 </svg>

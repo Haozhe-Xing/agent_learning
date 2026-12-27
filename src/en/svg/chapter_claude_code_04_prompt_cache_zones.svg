@@ -1,24 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260">
-  <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="680" height="260" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Prompt Cache: Three-Zone Partitioning</text>
-
-  <rect x="40" y="48" width="600" height="56" rx="8" fill="#27ae60"/>
-  <text x="60" y="72" font-size="13" font-weight="bold" fill="white">[Static] System Prompt + Tools Schema</text>
-  <text x="60" y="91" font-size="11" fill="#d5f5e3">tagged cache_control: ephemeral · highest cache hit</text>
-  <text x="620" y="80" text-anchor="end" font-size="11" fill="#f1c40f">~30% hit</text>
-
-  <rect x="40" y="112" width="600" height="56" rx="8" fill="#3498db"/>
-  <text x="60" y="136" font-size="13" font-weight="bold" fill="white">[Stable] CLAUDE.md + Skills.md</text>
-  <text x="60" y="155" font-size="11" fill="#d6eaf8">project-level · occasionally changes · reused when stable</text>
-  <text x="620" y="144" text-anchor="end" font-size="11" fill="#f1c40f">~20%</text>
-
-  <rect x="40" y="176" width="600" height="56" rx="8" fill="#7f8c8d"/>
-  <text x="60" y="200" font-size="13" font-weight="bold" fill="white">[Dynamic] User messages + tool history</text>
-  <text x="60" y="219" font-size="11" fill="#ecf0f1">changes every turn · no cache tag · billed live</text>
-  <text x="620" y="208" text-anchor="end" font-size="11" fill="#f1c40f">~50%</text>
-
-  <text x="340" y="250" text-anchor="middle" font-size="11" fill="#7f8c8d">Isolating the static zone and keeping it byte-stable cuts ~30% of token cost</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 349" width="720" height="349" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How a cache hit affects input cost</title>
+  <desc id="desc">If 30% of the input hits a cache at one tenth the normal price, the input costs 73% of the uncached amount.</desc>
+  <rect x="0" y="0" width="720" height="349" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">How a cache hit affects input cost</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">Example</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="29" y="103" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">Share of input tokens</text>
+  <rect x="30" y="122" width="198" height="46" rx="0" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <text x="129.0" y="151" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">Static 30%</text>
+  <rect x="228" y="122" width="132" height="46" rx="0" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="294.0" y="151" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">Project 20%</text>
+  <rect x="360" y="122" width="330" height="46" rx="0" fill="#112C46" stroke="none" stroke-width="1.4"/>
+  <text x="525.0" y="151" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">History and results 50%</text>
+  <text x="29" y="208" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">Only the static part hits, at 10% of the regular rate</text>
+  <rect x="30" y="226" width="19.8" height="44" rx="0" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="49.8" y="226" width="132" height="44" rx="0" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="181.8" y="226" width="330" height="44" rx="0" fill="#112C46" stroke="none" stroke-width="1.4"/>
+  <rect x="511.8" y="226" width="178.2" height="44" rx="0" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="346" y="254" text-anchor="middle" font-weight="600" font-size="17" fill="#FFFFFF">Cost 73%</text>
+  <text x="600" y="254" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Saved 27%</text>
+  <text x="360" y="318" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="19" fill="#112C46">30% × 0.10 + 20% + 50% = 73%</text>
 </svg>

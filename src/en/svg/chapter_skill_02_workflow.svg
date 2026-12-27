@@ -1,71 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-    <marker id="arr3r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-    <marker id="arr3g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-  </defs>
-  <rect width="700" height="230" fill="#f0f4f8" rx="14"/>
-  <text x="350" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Data Analysis Workflow Skill</text>
-
-  <!-- Load data -->
-  <rect x="30" y="55" width="90" height="45" rx="8" fill="#3498db"/>
-  <text x="75" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Load</text>
-  <text x="75" y="91" text-anchor="middle" font-size="11" fill="#d6eaf8">Data</text>
-
-  <!-- Arrow 1 -->
-  <line x1="120" y1="77" x2="160" y2="77" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr3)"/>
-
-  <!-- Check quality -->
-  <rect x="162" y="55" width="90" height="45" rx="8" fill="#f39c12"/>
-  <text x="207" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Check</text>
-  <text x="207" y="91" text-anchor="middle" font-size="11" fill="#fef9e7">Quality</text>
-
-  <!-- Condition: quality < 0.9 → clean -->
-  <line x1="252" y1="67" x2="330" y2="67" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arr3r)"/>
-  <text x="291" y="60" text-anchor="middle" font-size="10" fill="#e74c3c">quality &lt; 0.9</text>
-
-  <!-- Clean data -->
-  <rect x="332" y="45" width="90" height="45" rx="8" fill="#e74c3c"/>
-  <text x="377" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Clean</text>
-  <text x="377" y="81" text-anchor="middle" font-size="11" fill="#fadbd8">Data</text>
-
-  <!-- Condition: quality >= 0.9 → analyze directly -->
-  <line x1="207" y1="100" x2="207" y2="140" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="207" y1="140" x2="330" y2="140" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr3g)"/>
-  <text x="260" y="135" text-anchor="middle" font-size="10" fill="#27ae60">quality ≥ 0.9</text>
-
-  <!-- After cleaning also goes to analyze -->
-  <line x1="377" y1="90" x2="377" y2="140" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="377" y1="140" x2="377" y2="155" stroke="#2c3e50" stroke-width="1.5"/>
-
-  <!-- Analyze data -->
-  <rect x="332" y="120" width="90" height="45" rx="8" fill="#27ae60"/>
-  <text x="377" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Analyze</text>
-  <text x="377" y="156" text-anchor="middle" font-size="11" fill="#d5f5e3">Data</text>
-
-  <!-- Arrow -->
-  <line x1="422" y1="142" x2="462" y2="142" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr3)"/>
-
-  <!-- Visualize -->
-  <rect x="464" y="120" width="90" height="45" rx="8" fill="#9b59b6"/>
-  <text x="509" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Visualize</text>
-
-  <!-- Arrow -->
-  <line x1="554" y1="142" x2="594" y2="142" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr3)"/>
-
-  <!-- Report generation -->
-  <rect x="596" y="120" width="80" height="45" rx="8" fill="#2c3e50"/>
-  <text x="636" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Report</text>
-  <text x="636" y="156" text-anchor="middle" font-size="11" fill="#bdc3c7">Generate</text>
-
-  <!-- Note -->
-  <rect x="30" y="190" width="640" height="28" rx="6" fill="#ecf0f1"/>
-  <text x="350" y="209" text-anchor="middle" font-size="11" fill="#555">📌 Conditional routing: if data quality is below threshold, auto-enter cleaning; otherwise proceed directly to analysis</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 343" width="720" height="343" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">The quality score controls the route</title>
+  <desc id="desc">Scores below 0.9 trigger cleaning. Scores of 0.9 or more go straight to analysis. Both paths then plot the results and produce a report.</desc>
+  <rect x="0" y="0" width="720" height="343" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">The quality score controls the route</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(48.5 127.5) scale(1.45833)" d="M3 4H21V20H3ZM3 10H21M10 10V20M3 15H21M3 7H21" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="66" y="198" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Load</text>
+  <path transform="translate(189.5 127.5) scale(1.45833)" d="M2 2H19V8M2 2V20H9M6 7H14M6 12H9M20 15A4.5 4.5 0 1 1 11 15A4.5 4.5 0 1 1 20 15M19 19L22 22" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="207" y="198" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Check</text>
+  <path transform="translate(414.5 127.5) scale(1.45833)" d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10ZM15 15L22 22" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="432" y="198" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Analyze</text>
+  <path transform="translate(531.5 127.5) scale(1.45833)" d="M2 21H22M5 17V13H8V17ZM11 17V4H14V17ZM17 17V9H20V17Z" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="549" y="198" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Plot</text>
+  <path transform="translate(643.5 127.5) scale(1.45833)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="661" y="198" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Report</text>
+  <path d="M102 145L167 145" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M160 150L167 145L160 140" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <path d="M247 145L393 145" stroke="#036E61" stroke-width="2.8" fill="none"/>
+  <path d="M386 150L393 145L386 140" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="320" y="124" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="650" font-size="19" fill="#036E61">≥ 0.9</text>
+  <path d="M471 145L510 145" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M503 150L510 145L503 140" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <path d="M586 145L623 145" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M616 150L623 145L616 140" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <path d="M262 145V264Q262 280 278 280H304" stroke="#B64B19" stroke-width="2.5" fill="none"/>
+  <path d="M297 285L304 280L297 275" stroke="#B64B19" stroke-width="2.35" fill="none"/>
+  <circle cx="262" cy="145" r="4.5" fill="#B64B19" stroke="none" stroke-width="1.5"/>
+  <text x="246" y="249" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="650" font-size="18" fill="#B64B19">&lt; 0.9</text>
+  <rect x="314" y="254" width="104" height="52" rx="10" fill="#FCEBE0" stroke="none" stroke-width="1.4"/>
+  <text x="366" y="286" text-anchor="middle" font-weight="600" font-size="18" fill="#B64B19">Clean</text>
+  <path d="M418 280H464Q481 280 481 263V239Q481 226 468 226H432V211" stroke="#B64B19" stroke-width="2.4" fill="none"/>
+  <path d="M437 218L432 211L427 218" stroke="#B64B19" stroke-width="2.35" fill="none"/>
 </svg>

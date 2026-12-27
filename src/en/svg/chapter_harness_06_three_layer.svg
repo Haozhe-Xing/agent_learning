@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="355" viewBox="0 0 720 355" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Three checks on an extracted age</title>
+  <desc id="desc">Constrain age to an integer. The validator rejects a value of −5 because the allowed range is greater than 0 and less than 150. Retry with the error and the original text, which gives Alice’s age as 30.</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="355" rx="0" fill="#F8FAFC"/>
+  <circle cx="53" cy="57" r="25" fill="#E2ECFF"/>
+  <g transform="translate(53 57) scale(0.92)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="94" y="53" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Constrain output</text>
+  <text x="94" y="79" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Require an integer</text>
+  <circle cx="53" cy="157" r="25" fill="#DAF2EC"/>
+  <g transform="translate(53 157) scale(0.92)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M0 -17L14 -11V-1Q14 11 0 18Q-14 11 -14 -1V-11Z M-7 0L-2 5L7 -5"/>
+  </g>
+  <text x="94" y="153" text-anchor="start" font-size="18" font-weight="700" fill="#087668">Validate the value</text>
+  <text x="94" y="179" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Check the age range</text>
+  <path d="M94 106L666 106" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="53" cy="257" r="25" fill="#FCE9DE"/>
+  <g transform="translate(53 257) scale(0.92)" stroke="#BF501E" fill="none" stroke-width="2.3">
+  <path d="M14 -4A14 14 0 0 0 -13 -5 M7 -4H15V-12 M-14 4A14 14 0 0 0 13 5 M-7 4H-15V12"/>
+  </g>
+  <text x="94" y="253" text-anchor="start" font-size="18" font-weight="700" fill="#BF501E">Retry with the error</text>
+  <text x="94" y="279" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Read the source again</text>
+  <path d="M94 206L666 206" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="382" y="63" text-anchor="middle" font-size="18" font-weight="500" fill="#2055B4" font-family="Menlo, Consolas, monospace">{&quot;age&quot;: -5}</text>
+  <text x="488" y="63" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Valid integer</text>
+  <text x="382" y="163" text-anchor="middle" font-size="18" font-weight="500" fill="#087668" font-family="Menlo, Consolas, monospace">0 &lt; age &lt; 150</text>
+  <text x="488" y="163" text-anchor="start" font-size="17" font-weight="600" fill="#BF501E">Out of range</text>
+  <text x="382" y="263" text-anchor="middle" font-size="18" font-weight="500" fill="#087668" font-family="Menlo, Consolas, monospace">{&quot;age&quot;: 30}</text>
+  <text x="488" y="263" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Matches the source</text>
+  <path d="M662 258H682V158H662" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="360" y="327" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">Raise an error if the final attempt still fails validation.</text>
+  </g>
+</svg>

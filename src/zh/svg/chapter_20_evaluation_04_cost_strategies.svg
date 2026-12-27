@@ -1,36 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
-  <rect width="760" height="320" fill="#f0f4f8" rx="14"/>
-  <text x="380" y="32" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Agent 成本优化策略矩阵</text>
-
-  <!-- 策略1 -->
-  <rect x="40" y="55" width="330" height="115" rx="14" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1.5"/>
-  <text x="60" y="80" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#3498db">🎯 智能模型路由</text>
-  <text x="60" y="102" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">简单问题 → GPT-4o-mini（$0.15/1M）</text>
-  <text x="60" y="120" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">复杂推理 → GPT-4o（$2.50/1M）</text>
-  <text x="60" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">💰 预估节省：40-60% Token 费用</text>
-  <text x="60" y="158" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#95a5a6">难度低 → 小模型，难度高 → 大模型</text>
-
-  <!-- 策略2 -->
-  <rect x="390" y="55" width="330" height="115" rx="14" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="410" y="80" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">📦 Prompt 缓存</text>
-  <text x="410" y="102" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">相似查询复用已有回复</text>
-  <text x="410" y="120" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">语义缓存（Semantic Cache）</text>
-  <text x="410" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">💰 预估节省：20-40% API 调用</text>
-  <text x="410" y="158" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#95a5a6">适用于高重复率的客服/FAQ 场景</text>
-
-  <!-- 策略3 -->
-  <rect x="40" y="185" width="330" height="115" rx="14" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="60" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">✂️ Token 优化</text>
-  <text x="60" y="232" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">精简 System Prompt</text>
-  <text x="60" y="250" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">压缩对话历史（摘要替代全文）</text>
-  <text x="60" y="268" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">💰 预估节省：15-30% Token 消耗</text>
-  <text x="60" y="288" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#95a5a6">限制工具描述长度 · 按需加载上下文</text>
-
-  <!-- 策略4 -->
-  <rect x="390" y="185" width="330" height="115" rx="14" fill="#9b59b6" opacity="0.12" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="410" y="210" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">🔄 循环控制</text>
-  <text x="410" y="232" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">设定最大循环步数</text>
-  <text x="410" y="250" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">死循环检测与提前终止</text>
-  <text x="410" y="268" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2c3e50">💰 预估节省：避免 10x 意外开销</text>
-  <text x="410" y="288" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#95a5a6">设预算上限 · 监控异常消耗 · 自动告警</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="346" viewBox="0 0 720 346" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">三种优化方式的预估节省范围</title>
+  <desc id="desc">本章规划假设为模型路由节省 40% 至 60%，语义缓存 20% 至 50%，提示词压缩 10% 至 30%。这些估算不能直接相加。另可限制循环步数和总预算。</desc>
+  <rect x="0" y="0" width="720" height="346" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">本章预估节省范围</text>
+  <text x="691" y="41" text-anchor="end" font-size="16" font-weight="550" fill="#456079">独立估算，不能相加</text>
+  <path d="M280 93L280 246" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <text x="280" y="78" text-anchor="middle" font-size="16" font-weight="600" fill="#456079">0%</text>
+  <path d="M409 93L409 207" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <text x="409" y="78" text-anchor="middle" font-size="16" font-weight="600" fill="#456079">20%</text>
+  <path d="M538 93L538 246" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <text x="538" y="78" text-anchor="middle" font-size="16" font-weight="600" fill="#456079">40%</text>
+  <path d="M667 93L667 246" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <text x="667" y="78" text-anchor="middle" font-size="16" font-weight="600" fill="#456079">60%</text>
+  <text x="28" y="118" text-anchor="start" font-size="18" font-weight="650" fill="#122942">模型路由</text>
+  <rect x="526.0" y="99" width="153.0" height="26" rx="13" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <path d="M538.0 112L563.5 112" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M641.5 112L667.0 112" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="538.0" cy="112" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="667.0" cy="112" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="602.5" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#2055B4">40–60%</text>
+  <text x="28" y="176" text-anchor="start" font-size="18" font-weight="650" fill="#122942">语义缓存</text>
+  <rect x="397.0" y="157" width="217.5" height="26" rx="13" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <path d="M409.0 170L466.8 170" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M544.8 170L602.5 170" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="409.0" cy="170" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="602.5" cy="170" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="505.8" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#2055B4">20–50%</text>
+  <text x="28" y="234" text-anchor="start" font-size="18" font-weight="650" fill="#122942">提示词压缩</text>
+  <rect x="332.5" y="215" width="153.0" height="26" rx="13" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <path d="M344.5 228L370.0 228" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M448.0 228L473.5 228" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="344.5" cy="228" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="473.5" cy="228" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="409.0" y="234" text-anchor="middle" font-size="16" font-weight="700" fill="#2055B4">10–30%</text>
+  <path d="M27 269L692 269" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <g transform="translate(48,306) scale(0.77)">
+  <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M0 -12V0L9 7" fill="none" stroke="#087668" stroke-width="2.5"/>
+  </g>
+  <text x="86" y="313" text-anchor="start" font-size="18" font-weight="600" fill="#087668">限制循环步数并设置预算上限，防止反复调用。</text>
 </svg>

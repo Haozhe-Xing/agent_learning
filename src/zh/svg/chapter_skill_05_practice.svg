@@ -1,67 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="sk" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#27ae60"/>
-    </marker>
-  </defs>
-  <rect width="800" height="380" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">可复用技能系统架构</text>
-
-  <!-- 技能定义层 -->
-  <text x="400" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#888">技能定义</text>
-  <rect x="20" y="70" width="245" height="95" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="142" y="93" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">📄 SKILL.md 定义</text>
-  <text x="32" y="113" font-size="11" fill="#444">• Prompt-based 技能</text>
-  <text x="32" y="131" font-size="11" fill="#444">• 自然语言描述能力</text>
-  <text x="32" y="149" font-size="11" fill="#444">• 零代码可定义</text>
-
-  <rect x="278" y="70" width="245" height="95" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="400" y="93" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">🐍 Python 实现</text>
-  <text x="290" y="113" font-size="11" fill="#444">• Code-based 技能</text>
-  <text x="290" y="131" font-size="11" fill="#444">• 复杂逻辑/API 调用</text>
-  <text x="290" y="149" font-size="11" fill="#444">• 类型安全 + 测试</text>
-
-  <rect x="536" y="70" width="244" height="95" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="658" y="93" text-anchor="middle" font-size="13" font-weight="bold" fill="#8e44ad">🔌 MCP 工具包装</text>
-  <text x="548" y="113" font-size="11" fill="#444">• 标准协议集成</text>
-  <text x="548" y="131" font-size="11" fill="#444">• 跨框架复用</text>
-  <text x="548" y="149" font-size="11" fill="#444">• Server/Client 解耦</text>
-
-  <!-- 技能管理层 -->
-  <text x="400" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#888">技能管理</text>
-  <rect x="60" y="200" width="300" height="55" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="210" y="222" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">SkillRegistry 注册中心</text>
-  <text x="210" y="242" text-anchor="middle" font-size="11" fill="#444">加载 → 注册 → 发现 → 版本管理</text>
-
-  <rect x="440" y="200" width="300" height="55" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="590" y="222" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">SkillSelector 自动选择</text>
-  <text x="590" y="242" text-anchor="middle" font-size="11" fill="#444">语义匹配 → 评分排序 → 按需加载</text>
-
-  <line x1="360" y1="227" x2="438" y2="227" stroke="#27ae60" stroke-width="1.5" marker-end="url(#sk)"/>
-
-  <!-- 运行时 -->
-  <text x="400" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#888">运行时</text>
-  <rect x="100" y="290" width="600" height="75" rx="8" fill="#2980b9" opacity="0.10" stroke="#2980b9" stroke-width="1.5"/>
-  
-  <rect x="120" y="305" width="130" height="45" rx="6" fill="#2980b9" opacity="0.15"/>
-  <text x="185" y="323" text-anchor="middle" font-size="11" font-weight="bold" fill="#2980b9">用户任务</text>
-  <text x="185" y="340" text-anchor="middle" font-size="10" fill="#666">"帮我分析数据"</text>
-
-  <text x="270" y="328" text-anchor="middle" font-size="14" fill="#2980b9">→</text>
-
-  <rect x="290" y="305" width="130" height="45" rx="6" fill="#27ae60" opacity="0.15"/>
-  <text x="355" y="323" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">技能匹配</text>
-  <text x="355" y="340" text-anchor="middle" font-size="10" fill="#666">data_analysis ✓</text>
-
-  <text x="440" y="328" text-anchor="middle" font-size="14" fill="#27ae60">→</text>
-
-  <rect x="460" y="305" width="130" height="45" rx="6" fill="#e67e22" opacity="0.15"/>
-  <text x="525" y="323" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">技能执行</text>
-  <text x="525" y="340" text-anchor="middle" font-size="10" fill="#666">注入 Prompt/代码</text>
-
-  <text x="610" y="328" text-anchor="middle" font-size="14" fill="#e67e22">→</text>
-
-  <rect x="630" y="305" width="55" height="45" rx="6" fill="#8e44ad" opacity="0.15"/>
-  <text x="657" y="332" text-anchor="middle" font-size="11" font-weight="bold" fill="#8e44ad">输出</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 453" width="720" height="453" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">一条请求如何选中技能</title>
+  <desc id="desc">技能管理器读取各个 SKILL.md。模型先根据摘要选择技能，选不到时尝试关键词匹配，仍未命中则使用通用提示。</desc>
+  <rect x="0" y="0" width="720" height="453" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">一条请求如何选中技能</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">SkillManager</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(110.5 94.5) scale(1.37500)" d="M2 5H10L12 8H22V20H2ZM2 11H22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="127" y="160" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">读取技能目录</text>
+  <text x="127" y="187" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#49627A">SKILL.md</text>
+  <path transform="translate(343.5 94.5) scale(1.37500)" d="M2 4Q7 2 12 5Q17 2 22 4V20Q17 18 12 21Q7 18 2 20ZM12 5V21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="360" y="160" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">整理技能摘要</text>
+  <text x="360" y="187" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#49627A">SkillManager</text>
+  <path d="M206 112L281 112" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M274 117L281 112L274 107" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path transform="translate(576.5 94.5) scale(1.37500)" d="M20 11A9 9 0 1 1 13 4M15 12A4 4 0 1 1 11 8M11 13L21 3M16 3H21V8" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="593" y="160" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">根据请求选择</text>
+  <text x="593" y="187" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#49627A">_select_skill</text>
+  <path d="M439 112L514 112" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M507 117L514 112L507 107" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path d="M593 204V245H402" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M409 240L402 245L409 250" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="493" y="232" text-anchor="middle" font-weight="600" font-size="15" fill="#B64B19">未选中</text>
+  <rect x="205" y="220" width="186" height="50" rx="7" fill="#FCEBE0" stroke="none" stroke-width="1.4"/>
+  <text x="298" y="251" text-anchor="middle" font-weight="600" font-size="17" fill="#B64B19">尝试关键词匹配</text>
+  <path d="M205 245H123Q108 245 108 260V330" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M103 323L108 330L113 323" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="122" y="302" text-anchor="start" font-weight="500" font-size="15" fill="#49627A">仍未命中</text>
+  <path d="M298 270V298Q298 314 314 314H447V330M593 245V298Q593 314 578 314H447" stroke="#036E61" stroke-width="2.2" fill="none"/>
+  <path d="M442 323L447 330L452 323" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <circle cx="593" cy="245" r="4" fill="#112C46" stroke="none" stroke-width="1.5"/>
+  <circle cx="447" cy="314" r="4" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="319" y="301" text-anchor="start" font-weight="600" font-size="16" fill="#036E61">命中</text>
+  <text x="605" y="288" text-anchor="start" font-weight="600" font-size="15" fill="#036E61">已选中</text>
+  <rect x="28" y="341" width="184" height="60" rx="8" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="120" y="378" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">通用提示</text>
+  <rect x="255" y="341" width="437" height="60" rx="8" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <text x="473" y="378" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">通用提示 + 选中技能的正文</text>
+  <text x="360" y="433" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">把构建好的系统提示和对话历史一起发给模型。</text>
 </svg>

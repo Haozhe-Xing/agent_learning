@@ -1,39 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <rect width="520" height="260" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">三种分词方案对比："unbelievable"</text>
-
-  <!-- 字符级 -->
-  <rect x="16" y="44" width="150" height="100" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="91" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">字符级</text>
-  <text x="91" y="78" text-anchor="middle" font-size="10" fill="#ef4444">词表极小（~256）</text>
-  <text x="91" y="92" text-anchor="middle" font-size="10" fill="#ef4444">无 OOV 问题</text>
-  <text x="91" y="106" text-anchor="middle" font-size="10" fill="#b91c1c">❌ 序列太长</text>
-  <text x="91" y="120" text-anchor="middle" font-size="9" fill="#ef4444">[u,n,b,e,l,i,e,v,a,b,l,e]</text>
-  <text x="91" y="134" text-anchor="middle" font-size="9" fill="#ef4444">→ 12 个 Token</text>
-
-  <!-- 词级 -->
-  <rect x="185" y="44" width="150" height="100" rx="8" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="260" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#a16207">词级</text>
-  <text x="260" y="78" text-anchor="middle" font-size="10" fill="#a16207">序列短</text>
-  <text x="260" y="92" text-anchor="middle" font-size="10" fill="#a16207">语义完整</text>
-  <text x="260" y="106" text-anchor="middle" font-size="10" fill="#b91c1c">❌ 词表巨大</text>
-  <text x="260" y="120" text-anchor="middle" font-size="9" fill="#a16207">["unbelievable"]</text>
-  <text x="260" y="134" text-anchor="middle" font-size="9" fill="#a16207">→ 1 个 Token，但新词 [UNK]</text>
-
-  <!-- BPE -->
-  <rect x="354" y="44" width="150" height="100" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="429" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">BPE（折中）</text>
-  <text x="429" y="78" text-anchor="middle" font-size="10" fill="#22c55e">词表可控（32K~150K）</text>
-  <text x="429" y="92" text-anchor="middle" font-size="10" fill="#22c55e">无 OOV 问题</text>
-  <text x="429" y="106" text-anchor="middle" font-size="10" fill="#15803d">✅ 子词共享语义</text>
-  <text x="429" y="120" text-anchor="middle" font-size="9" fill="#22c55e">["un", "believ", "able"]</text>
-  <text x="429" y="134" text-anchor="middle" font-size="9" fill="#22c55e">→ 3 个 Token</text>
-
-  <!-- BPE 合并过程 -->
-  <rect x="16" y="158" width="488" height="90" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="260" y="176" text-anchor="middle" font-size="12" font-weight="bold" fill="#3730a3">BPE 合并过程（直觉示例）</text>
-  <text x="30" y="194" font-size="10" fill="#4338ca">初始：[u, n, b, e, l, i, e, v, a, b, l, e]</text>
-  <text x="30" y="210" font-size="10" fill="#4338ca">第1次合并："ab" 高频 → [u, n, b, e, l, i, e, v, ab, l, e]</text>
-  <text x="30" y="226" font-size="10" fill="#4338ca">第2次合并："le" 高频 → [u, n, b, e, l, i, e, v, ab, le]</text>
-  <text x="30" y="242" font-size="10" fill="#3730a3">...最终结果：["un", "believ", "able"]  ← 3 个 Token</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="313" viewBox="0 0 720 313" role="img" aria-labelledby="title desc">
+  <title id="title">用 unbelievable 比较三种切分</title>
+  <desc id="desc">按字符切成十二段，按整词保留一段，示例 BPE 合并后留下三个片段。</desc>
+  <rect width="720" height="313" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="30" y="62" text-anchor="start" fill="#122942" font-size="18" font-weight="700">字符</text>
+    <rect x="166" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="182.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">u</text>
+    <rect x="203" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="219.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">n</text>
+    <rect x="240" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="256.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">b</text>
+    <rect x="277" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="293.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">e</text>
+    <rect x="314" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="330.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">l</text>
+    <rect x="351" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="367.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">i</text>
+    <rect x="388" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="404.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">e</text>
+    <rect x="425" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="441.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">v</text>
+    <rect x="462" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="478.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">a</text>
+    <rect x="499" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="515.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">b</text>
+    <rect x="536" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="552.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">l</text>
+    <rect x="573" y="34" width="33" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="589.5" y="63" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">e</text>
+    <text x="660" y="63" text-anchor="middle" fill="#2055B4" font-size="22" font-weight="700">12</text>
+    <text x="30" y="140" text-anchor="start" fill="#122942" font-size="18" font-weight="700">BPE</text>
+    <rect x="166" y="112" width="70" height="44" rx="4" fill="#DDF3EE" stroke="none" stroke-width="1.6"/>
+    <text x="201.0" y="141" text-anchor="middle" fill="#087668" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">un</text>
+    <rect x="240" y="112" width="218" height="44" rx="4" fill="#DDF3EE" stroke="none" stroke-width="1.6"/>
+    <text x="349.0" y="141" text-anchor="middle" fill="#087668" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">believ</text>
+    <rect x="462" y="112" width="144" height="44" rx="4" fill="#DDF3EE" stroke="none" stroke-width="1.6"/>
+    <text x="534.0" y="141" text-anchor="middle" fill="#087668" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">able</text>
+    <text x="660" y="141" text-anchor="middle" fill="#087668" font-size="22" font-weight="700">3</text>
+    <text x="30" y="218" text-anchor="start" fill="#122942" font-size="18" font-weight="700">整词</text>
+    <rect x="166" y="190" width="440" height="44" rx="4" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="386.0" y="219" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">unbelievable</text>
+    <text x="660" y="219" text-anchor="middle" fill="#2055B4" font-size="22" font-weight="700">1</text>
+    <path d="M166 83v24" stroke="#95B0D6" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+    <path d="M240 83v24" stroke="#95B0D6" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+    <path d="M462 83v24" stroke="#95B0D6" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+    <path d="M606 83v24" stroke="#95B0D6" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+    <text x="360" y="270" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">BPE 在训练语料中反复合并高频相邻片段。</text>
+    <text x="360" y="295" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">中间一行为示意，具体切分取决于词表。</text>
+  </g>
 </svg>

@@ -1,82 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Task dependencies in a competitor analysis</title>
+  <desc id="desc">Plan four steps. Extraction depends on search results. Comparison uses both search and extraction. The report depends on comparison.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="380" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Plan-and-Execute Task Decomposition Pattern</text>
-
-  <!-- Complex goal -->
-  <rect x="30" y="80" width="120" height="50" rx="8" fill="#2c3e50"/>
-  <text x="90" y="102" text-anchor="middle" font-size="11" fill="white" font-weight="bold">🎯 Complex Goal</text>
-  <text x="90" y="118" text-anchor="middle" font-size="9" fill="#bdc3c7">"Analyze competitor data"</text>
-
-  <line x1="150" y1="105" x2="190" y2="105" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#a4)"/>
-
-  <!-- Plan phase -->
-  <rect x="195" y="55" width="190" height="110" rx="10" fill="#3498db" opacity="0.08" stroke="#3498db" stroke-width="2"/>
-  <text x="290" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">📋 Plan</text>
-  <text x="290" y="98" text-anchor="middle" font-size="10" fill="#555">LLM generates execution plan</text>
-  <rect x="210" y="108" width="160" height="18" rx="3" fill="#3498db" opacity="0.1"/><text x="290" y="121" text-anchor="middle" font-size="9" fill="#3498db">Step 1 → Step 2 → ... → Step N</text>
-  <text x="290" y="148" text-anchor="middle" font-size="9" fill="#7f8c8d">With dependencies and expected outputs</text>
-
-  <line x1="385" y1="105" x2="420" y2="105" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#a4)"/>
-
-  <!-- Execute phase -->
-  <rect x="425" y="50" width="230" height="120" rx="10" fill="#27ae60" opacity="0.08" stroke="#27ae60" stroke-width="2"/>
-  <text x="540" y="73" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">⚡ Execute</text>
-
-  <rect x="440" y="82" width="95" height="35" rx="5" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="488" y="97" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">Step 1</text>
-  <text x="488" y="110" text-anchor="middle" font-size="8" fill="#555">Search competitors</text>
-
-  <rect x="545" y="82" width="95" height="35" rx="5" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="593" y="97" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">Step 2</text>
-  <text x="593" y="110" text-anchor="middle" font-size="8" fill="#555">Extract data</text>
-
-  <rect x="440" y="122" width="95" height="35" rx="5" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="488" y="137" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">Step 3</text>
-  <text x="488" y="150" text-anchor="middle" font-size="8" fill="#555">Comparative analysis</text>
-
-  <rect x="545" y="122" width="95" height="35" rx="5" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="593" y="137" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">Step 4</text>
-  <text x="593" y="150" text-anchor="middle" font-size="8" fill="#555">Generate report</text>
-
-  <line x1="655" y1="105" x2="690" y2="105" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#a4)"/>
-
-  <!-- Result -->
-  <rect x="695" y="80" width="80" height="50" rx="8" fill="#2c3e50"/>
-  <text x="735" y="102" text-anchor="middle" font-size="11" fill="white" font-weight="bold">📊 Result</text>
-  <text x="735" y="118" text-anchor="middle" font-size="9" fill="#bdc3c7">Competitor report</text>
-
-  <!-- Dependency tree -->
-  <rect x="100" y="195" width="600" height="140" rx="10" fill="#e67e22" opacity="0.06" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="400" y="218" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">🌳 Task Dependency Tree (JSON structured output)</text>
-
-  <rect x="320" y="232" width="160" height="25" rx="4" fill="#e67e22" opacity="0.2"/>
-  <text x="400" y="249" text-anchor="middle" font-size="10" fill="#e67e22" font-weight="bold">Goal: Competitor data analysis</text>
-
-  <rect x="120" y="275" width="130" height="22" rx="4" fill="white" stroke="#e67e22" stroke-width="1"/>
-  <text x="185" y="290" text-anchor="middle" font-size="9" fill="#555">Step1: Search competitors</text>
-
-  <rect x="260" y="275" width="130" height="22" rx="4" fill="white" stroke="#e67e22" stroke-width="1"/>
-  <text x="325" y="290" text-anchor="middle" font-size="9" fill="#555">Step2: Extract key data</text>
-
-  <rect x="400" y="275" width="130" height="22" rx="4" fill="white" stroke="#e67e22" stroke-width="1"/>
-  <text x="465" y="290" text-anchor="middle" font-size="9" fill="#555">Step3: Comparative analysis</text>
-
-  <rect x="540" y="275" width="130" height="22" rx="4" fill="white" stroke="#e67e22" stroke-width="1"/>
-  <text x="605" y="290" text-anchor="middle" font-size="9" fill="#555">Step4: Generate report</text>
-
-  <line x1="350" y1="257" x2="185" y2="275" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,2"/>
-  <line x1="380" y1="257" x2="325" y2="275" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,2"/>
-  <line x1="420" y1="257" x2="465" y2="275" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,2"/>
-  <line x1="450" y1="257" x2="605" y2="275" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,2"/>
-
-  <text x="185" y="314" text-anchor="middle" font-size="8" fill="#7f8c8d">depends: []</text>
-  <text x="325" y="314" text-anchor="middle" font-size="8" fill="#7f8c8d">depends: [1]</text>
-  <text x="465" y="314" text-anchor="middle" font-size="8" fill="#7f8c8d">depends: [1,2]</text>
-  <text x="605" y="314" text-anchor="middle" font-size="8" fill="#7f8c8d">depends: [3]</text>
-
-  <text x="400" y="365" text-anchor="middle" font-size="11" fill="#95a5a6">Make a complete plan first, then execute step by step following dependencies — predictable and debuggable</text>
+  <rect x="0" y="0" width="720" height="302" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Plan</text>
+  <text x="135" y="41" text-anchor="start" font-size="19" font-weight="600" fill="#122942">Analyze competitors and prepare a report.</text>
+  <path d="M28 61L692 61" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="28" y="98" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Execute</text>
+  <text x="135" y="98" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Use each result once its prerequisites are ready.</text>
+  <circle cx="87" cy="195" r="29" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(87,195) scale(0.74)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="87" y="249" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">1  Find rivals</text>
+  <text x="87" y="276" text-anchor="middle" font-size="15" font-weight="500" fill="#456079">depends_on  [ ]</text>
+  <path d="M125 195L230 195" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="268" cy="195" r="29" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(268,195) scale(0.74)">
+  <path d="M-23 -10L0 -21L23 -10L0 1Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-23 0l23 11l23 -11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-23 10l23 11l23 -11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <text x="268" y="249" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">2  Extract data</text>
+  <text x="268" y="276" text-anchor="middle" font-size="15" font-weight="500" fill="#456079">depends_on  [1]</text>
+  <path d="M306 195L411 195" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="449" cy="195" r="29" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(449,195) scale(0.74)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="449" y="249" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">3  Compare</text>
+  <text x="449" y="276" text-anchor="middle" font-size="15" font-weight="500" fill="#456079">depends_on  [1, 2]</text>
+  <path d="M487 195L592 195" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="630" cy="195" r="29" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(630,195) scale(0.74)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="630" y="249" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">4  Write report</text>
+  <text x="630" y="276" text-anchor="middle" font-size="15" font-weight="500" fill="#456079">depends_on  [3]</text>
+  <path d="M87 157V146Q87 132 101 132H435Q449 132 449 146V158" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow087668)"/>
 </svg>

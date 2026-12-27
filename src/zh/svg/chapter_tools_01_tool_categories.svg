@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">从任务选择工具</title>
+  <desc id="desc">查资料时搜索网页或查询数据库，计算时调用计算器，查看网页时使用浏览器，获准后可发送通知或写入文件。</desc>
+  <defs>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="336" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(89,141) scale(1.2)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="89" y="197" text-anchor="middle" font-size="21" font-weight="700" fill="#2055B4">任务</text>
+  <path d="M140 167C181 167 178 45 224 45" fill="none" stroke="#2055B4" stroke-width="1.8" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(267,45) scale(0.75)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="313" y="51" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">查资料</text>
+  <text x="447" y="51" text-anchor="start" font-size="17" font-weight="500" fill="#122942">搜索网页或查询数据库</text>
+  <path d="M140 167C181 167 178 106 224 106" fill="none" stroke="#2055B4" stroke-width="1.8" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(267,106) scale(0.75)">
+  <rect x="-16" y="-22" width="32" height="44" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.5"/>
+  <rect x="-10" y="-15" width="20" height="8" rx="2" fill="#E5EEFE" stroke="#2055B4" stroke-width="1.5"/>
+  <circle cx="-9" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="-9" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="-9" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="313" y="112" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">算结果</text>
+  <text x="447" y="112" text-anchor="start" font-size="17" font-weight="500" fill="#122942">用计算器求值</text>
+  <path d="M140 167C181 167 178 167 224 167" fill="none" stroke="#2055B4" stroke-width="1.8" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(267,167) scale(0.75)">
+  <circle cx="0" cy="0" r="21" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M0 -21C-18 -18 -18 18 0 21C18 18 18 -18 0 -21M-20 -7H20M-20 7H20" fill="none" stroke="#2055B4" stroke-width="1.8"/>
+  </g>
+  <text x="313" y="173" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">读网页</text>
+  <text x="447" y="173" text-anchor="start" font-size="17" font-weight="500" fill="#122942">用浏览器打开指定页面</text>
+  <path d="M140 167C181 167 178 228 224 228" fill="none" stroke="#2055B4" stroke-width="1.8" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(267,228) scale(0.75)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="313" y="234" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">发通知</text>
+  <text x="447" y="234" text-anchor="start" font-size="17" font-weight="500" fill="#122942">确认后调用消息接口</text>
+  <path d="M140 167C181 167 178 289 224 289" fill="none" stroke="#2055B4" stroke-width="1.8" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(267,289) scale(0.75)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="313" y="295" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">存文件</text>
+  <text x="447" y="295" text-anchor="start" font-size="17" font-weight="500" fill="#122942">将内容写入获准的目录</text>
+</svg>

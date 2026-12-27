@@ -75,7 +75,7 @@ $$\theta^* = \arg\max_\theta \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}
 
 ### Agent 交互循环的形式化描述
 
-![Agent 交互循环 MDP](../svg/chapter_agentic_rl_01_overview.svg)
+![Agent 交互循环 MDP](../svg/chapter_agentic_rl_01_mdp_loop.svg)
 
 ### 六大核心能力维度
 
@@ -95,6 +95,8 @@ $$\theta^* = \arg\max_\theta \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}
 ## 两阶段训练范式
 
 当代主流的 Agentic-RL 训练遵循 **SFT → RL** 的两阶段范式 [3]，两个阶段各有其不可替代的作用。
+
+![从提示设计到 SFT 与 GRPO 两阶段训练](../svg/chapter_agentic_rl_01_overview.svg)
 
 ### 阶段一：SFT（监督微调）—— 策略初始化
 

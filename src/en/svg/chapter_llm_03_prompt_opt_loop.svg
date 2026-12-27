@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="292" viewBox="0 0 720 292" role="img" aria-labelledby="title desc">
+  <title id="title">The automatic prompt optimization loop</title>
+  <desc id="desc">Score the outputs, inspect errors and revise the prompt. Compare versions on the same tasks while keeping model weights fixed.</desc>
+  <defs>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
+  </defs>
+  <rect width="720" height="292" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(90 56) scale(1)">
+    <path d="M-17 -22H5L17 -10V22H-17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M5 -22V-10H17" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    <path d="M-9 -9H-3M-9 0H9M-9 8H6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="90" y="117" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Draft</text>
+    <text x="90" y="146" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Define the task</text>
+    <g transform="translate(270 56) scale(1)">
+    <path d="M-22 19H22M-17 13V1H-10V13M-4 13V-8H3V13M10 13V-20H17V13" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <text x="270" y="117" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Evaluate</text>
+    <text x="270" y="146" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Score the answers</text>
+    <g transform="translate(450 56) scale(1)">
+    <circle cx="-4" cy="-4" r="15" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.8"/>
+    <path d="M7 7L20 20M-12 -5Q-11 -11 -5 -12" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="450" y="117" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Analyze</text>
+    <text x="450" y="146" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Inspect errors</text>
+    <g transform="translate(630 56) scale(1)">
+    <path d="M-20 20L-16 7L10 -19Q13 -22 16 -19L20 -15Q22 -13 20 -10L-6 16Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M-16 7L-6 16M5 -14L15 -5M3 20H21" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="630" y="117" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Revise</text>
+    <text x="630" y="146" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Use the feedback</text>
+    <path d="M138 56h84" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M318 56h84" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M498 56h84" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M630 168V184Q630 204 610 204H578" stroke="#087668" stroke-width="2.4" fill="none"/>
+    <path d="M322 204H290Q270 204 270 184V168" stroke="#087668" stroke-width="2.4" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="450" y="210" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">Retest on the same tasks</text>
+    <path d="M31 237H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="32" y="270" text-anchor="start" fill="#122942" font-size="17" font-weight="400">Keep the model weights fixed. Retain the prompt that scores best.</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="396" viewBox="0 0 720 396" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Branches, joins and loops in three workflows</title>
+  <desc id="desc">An order status picks the return path. Code review brings specialist findings together. An unsafe SQL query goes back for regeneration.</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="396" rx="0" fill="#F8FAFC"/>
+  <text x="29" y="75" text-anchor="start" font-size="18" font-weight="700" fill="#122942">Returns</text>
+  <rect x="162.5" y="46.0" width="133" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="229" y="74" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Check order</text>
+  <path d="M29 133L691 133" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="29" y="205" text-anchor="start" font-size="18" font-weight="700" fill="#122942">Code review</text>
+  <rect x="162.5" y="176.0" width="133" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="229" y="204" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Inspect code</text>
+  <path d="M29 263L691 263" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="29" y="335" text-anchor="start" font-size="18" font-weight="700" fill="#122942">Data analysis</text>
+  <rect x="162.5" y="306.0" width="133" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="229" y="334" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Write SQL</text>
+  <path d="M304 68Q328 32 354 32" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="429" y="38" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Shipped</text>
+  <path d="M502 32H545" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="621" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">Start return</text>
+  <path d="M304 68Q328 68 354 68" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="429" y="74" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Unshipped</text>
+  <path d="M502 68H545" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="621" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">Cancel order</text>
+  <path d="M304 68Q328 104 354 104" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="429" y="110" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Window closed</text>
+  <path d="M502 104H545" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="621" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">Escalate</text>
+  <path d="M304 198Q329 171 347 171" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="353.5" y="152.5" width="143" height="37" rx="7" fill="#E2ECFF"/>
+  <text x="425" y="177" text-anchor="middle" font-size="16" font-weight="700" fill="#2055B4">Security check</text>
+  <path d="M504 171Q537 171 552 184" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M304 198Q329 225 347 225" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="353.5" y="206.5" width="143" height="37" rx="7" fill="#E2ECFF"/>
+  <text x="425" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#2055B4">Performance</text>
+  <path d="M504 225Q537 225 552 211" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="559.0" y="176.0" width="130" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="624" y="204" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Report</text>
+  <path d="M304 328H344" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="351.5" y="306.0" width="137" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="420" y="334" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Safety check</text>
+  <path d="M496 328H558" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="527" y="314" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">Safe</text>
+  <rect x="566.0" y="306.0" width="120" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="626" y="334" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Run query</text>
+  <path d="M420 357Q420 375 402 375H247Q229 375 229 357" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="324" y="361" text-anchor="middle" font-size="16" font-weight="700" fill="#BF501E">Unsafe</text>
+  </g>
+</svg>

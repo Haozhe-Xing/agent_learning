@@ -349,7 +349,7 @@ def distill_skill(
 
 DeepSeek-R1（2025）的蒸馏实验证明了技能蒸馏的巨大潜力：
 
-![DeepSeek-R1 蒸馏链](../svg/chapter_skill_03_deepseek_distill.svg)
+![DeepSeek-R1 生成推理样本，分别微调 32B 和 7B 学生模型](../svg/chapter_skill_03_deepseek_distill.svg)
 
 ---
 

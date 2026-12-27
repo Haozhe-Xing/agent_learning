@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="311" viewBox="0 0 720 311" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Comparing variants and checking for regressions</title>
+  <desc id="desc">Run both versions on the same cases and compare the results. Check existing capabilities against a fixed baseline. The CI/CD quality gate blocks a merge when the checks fail.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrowBF501E" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#BF501E"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="311" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="25" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">A/B test</text>
+  <text x="281" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Regression test</text>
+  <text x="566" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#087668">CI/CD</text>
+  <path d="M25 60L695 60" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <rect x="26.0" y="87.0" width="118" height="44" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="85" y="115" text-anchor="middle" font-size="18" font-weight="650" fill="#2055B4">Version A</text>
+  <path d="M152 109C183 109 180 150 204 150" fill="none" stroke="#2055B4" stroke-width="1.9"/>
+  <rect x="26.0" y="168.0" width="118" height="44" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="85" y="196" text-anchor="middle" font-size="18" font-weight="650" fill="#2055B4">Version B</text>
+  <path d="M152 190C183 190 180 150 204 150" fill="none" stroke="#2055B4" stroke-width="1.9"/>
+  <g transform="translate(235,150) scale(0.84)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <path d="M268 150L326 150" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(369,150) scale(1.12)">
+  <rect x="-18" y="-20" width="36" height="41" rx="3" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <rect x="-9" y="-24" width="18" height="8" rx="3" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -7L9 -7" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-10 2L9 2" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-10 11L1 11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <path d="M413 150L457 150" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="465.0" y="126.0" width="128" height="48" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="529" y="156" text-anchor="middle" font-size="17" font-weight="650" fill="#FFFFFF">Quality gate</text>
+  <path d="M600 150Q616 150 616 101H634" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="644" y="107" text-anchor="start" font-size="16" font-weight="650" fill="#087668">Merge</text>
+  <path d="M600 150Q616 150 616 196H634" fill="none" stroke="#BF501E" stroke-width="2" marker-end="url(#arrowBF501E)"/>
+  <text x="644" y="202" text-anchor="start" font-size="16" font-weight="650" fill="#BF501E">Block</text>
+  <text x="26" y="254" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Repeat the same tasks</text>
+  <text x="26" y="280" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Compare quality and cost</text>
+  <text x="263" y="254" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Retest baseline cases</text>
+  <text x="263" y="280" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Check for lost capabilities</text>
+  <text x="503" y="254" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Review test results</text>
+  <text x="503" y="280" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Block failing changes</text>
+</svg>

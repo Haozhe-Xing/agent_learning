@@ -1,56 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" width="500" height="340" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="292" viewBox="0 0 720 292" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">直接回答与先推理再回答</title>
+  <desc id="desc">推理模型可先检查结论，但缺乏依据时仍要查证。</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="500" height="340" rx="12" fill="#f8fafc"/>
-  <text x="250" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">传统模型 vs 推理模型</text>
-
-  <!-- 传统模型 -->
-  <rect x="20" y="48" width="210" height="200" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
-  <text x="125" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#be123c">传统模型</text>
-
-  <rect x="40" y="82" width="170" height="34" rx="6" fill="#fecdd3" stroke="#fb7185" stroke-width="1"/>
-  <text x="125" y="104" text-anchor="middle" font-size="12" fill="#9f1239">问题输入</text>
-
-  <line x1="125" y1="116" x2="125" y2="134" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="40" y="136" width="170" height="34" rx="6" fill="#fecdd3" stroke="#fb7185" stroke-width="1"/>
-  <text x="125" y="158" text-anchor="middle" font-size="12" fill="#9f1239">直接生成答案</text>
-
-  <line x1="125" y1="170" x2="125" y2="188" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="40" y="190" width="170" height="44" rx="6" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="125" y="208" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">可能"自信地犯错"</text>
-  <text x="125" y="226" text-anchor="middle" font-size="10" fill="#b91c1c">错误率：GPT-4o 38.2%</text>
-
-  <!-- 推理模型 -->
-  <rect x="270" y="48" width="210" height="200" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="375" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">推理模型</text>
-
-  <rect x="290" y="82" width="170" height="34" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="375" y="104" text-anchor="middle" font-size="12" fill="#166534">问题输入</text>
-
-  <line x1="375" y1="116" x2="375" y2="134" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="290" y="136" width="170" height="54" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="375" y="153" text-anchor="middle" font-size="11" fill="#166534">内部推理链：</text>
-  <text x="375" y="168" text-anchor="middle" font-size="10" fill="#166534">"这个信息我确定吗？"</text>
-  <text x="375" y="181" text-anchor="middle" font-size="10" fill="#166534">"让我从另一个角度验证..."</text>
-
-  <line x1="375" y1="190" x2="375" y2="208" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="290" y="210" width="170" height="34" rx="6" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="375" y="228" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">经过验证的答案</text>
-
-  <!-- 数据对比 -->
-  <rect x="20" y="262" width="460" height="64" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="250" y="280" text-anchor="middle" font-size="12" font-weight="bold" fill="#3730a3">SimpleQA 基准错误率对比</text>
-  <text x="120" y="300" text-anchor="middle" font-size="11" fill="#4338ca">GPT-4o：38.2%</text>
-  <text x="250" y="300" text-anchor="middle" font-size="11" fill="#4338ca">o1：16.0%（↓58%）</text>
-  <text x="380" y="300" text-anchor="middle" font-size="11" fill="#4338ca">o3-mini：12.8%（↓66%）</text>
-  <rect x="100" y="288" width="80" height="16" rx="3" fill="#c7d2fe" opacity="0.5"/>
-  <rect x="228" y="288" width="44" height="16" rx="3" fill="#a5b4fc" opacity="0.5"/>
-  <rect x="358" y="288" width="44" height="16" rx="3" fill="#818cf8" opacity="0.5"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="292" rx="0" fill="#F8FAFC"/>
+  <text x="31" y="65" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">直接回答</text>
+  <rect x="193.0" y="37.0" width="116" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="251" y="65" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">问题</text>
+  <path d="M318 59H555" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="564.5" y="37.0" width="119" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="624" y="65" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">回答</text>
+  <text x="31" y="166" text-anchor="start" font-size="18" font-weight="700" fill="#087668">先推理再回答</text>
+  <rect x="193.0" y="138.0" width="116" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="251" y="166" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">问题</text>
+  <path d="M318 160H352" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="360.5" y="138.0" width="153" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="437" y="166" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">推理与自检</text>
+  <path d="M521 160H555" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="564.5" y="138.0" width="119" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="624" y="166" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">回答</text>
+  <path d="M32 109L688 109" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <rect x="24" y="219" width="672" height="49" rx="6" fill="#DAF2EC"/>
+  <text x="360" y="249.5" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">两条路径都可能出错。缺少依据时，应检索资料或说明不确定性。</text>
+  </g>
 </svg>

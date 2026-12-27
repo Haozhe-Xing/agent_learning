@@ -1,36 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280">
-  <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="680" height="280" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Cross-Channel Identity: Session Merge</text>
-
-  <rect x="220" y="46" width="240" height="40" rx="8" fill="#2c3e50"/>
-  <text x="340" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="white">UserIdentity.phone = "+1-555-0123"</text>
-
-  <line x1="340" y1="86" x2="340" y2="106" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="80" y="108" width="210" height="34" rx="6" fill="#27ae60"/>
-  <text x="185" y="130" text-anchor="middle" font-size="11" font-weight="bold" fill="white">whatsapp:+1-555-0123</text>
-  <rect x="80" y="146" width="210" height="34" rx="6" fill="#3498db"/>
-  <text x="185" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="white">telegram:+1-555-0123</text>
-  <rect x="80" y="184" width="210" height="34" rx="6" fill="#16a085"/>
-  <text x="185" y="206" text-anchor="middle" font-size="11" font-weight="bold" fill="white">signal:+1-555-0123</text>
-
-  <line x1="290" y1="125" x2="330" y2="125" stroke="#7f8c8d" stroke-width="1.6"/>
-  <line x1="290" y1="163" x2="330" y2="163" stroke="#7f8c8d" stroke-width="1.6"/>
-  <line x1="290" y1="201" x2="330" y2="201" stroke="#7f8c8d" stroke-width="1.6"/>
-  <line x1="330" y1="125" x2="330" y2="201" stroke="#7f8c8d" stroke-width="1.6"/>
-  <line x1="330" y1="163" x2="350" y2="163" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="360" y="130" width="240" height="66" rx="8" fill="#8e44ad"/>
-  <text x="480" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="white">unified session</text>
-  <text x="480" y="170" text-anchor="middle" font-size="11" fill="#e8daef">user:phone-555-0123</text>
-  <text x="480" y="186" text-anchor="middle" font-size="10" fill="#d2b4de">three channels share one session</text>
-
-  <text x="340" y="236" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Shared: Memory · Skills · Persona (consistent)</text>
-  <text x="340" y="256" text-anchor="middle" font-size="10" fill="#7f8c8d">No matter which channel the user messages from, the Agent remembers the same person, skills, and tone</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 342" width="720" height="342" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Continuing a task across channels</title>
+  <desc id="desc">Use a shared session only when the accounts are verified and session sharing is enabled. Otherwise keep separate sessions.</desc>
+  <rect x="0" y="0" width="720" height="342" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Continuing a task across channels</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="122" text-anchor="start" font-weight="650" font-size="18" fill="#2055B4">WhatsApp</text>
+  <text x="28" y="150" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">Create Q3-plan</text>
+  <text x="28" y="217" text-anchor="start" font-weight="650" font-size="18" fill="#2055B4">Telegram</text>
+  <text x="28" y="245" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">Find that folder</text>
+  <path d="M211 126H237V221H211M237 174H286" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M279 179L286 174L279 169" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="377" y="165" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Check identity</text>
+  <text x="377" y="191" text-anchor="middle" font-weight="600" font-size="16" fill="#49627A">Check sharing</text>
+  <path d="M458 174H480V125H520M480 174V230H520" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M513 130L520 125L513 120" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="540" y="120" text-anchor="start" font-weight="650" font-size="16" fill="#036E61">Both pass</text>
+  <text x="540" y="146" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Resume session</text>
+  <path d="M513 235L520 230L513 225" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="540" y="225" text-anchor="start" font-weight="650" font-size="16" fill="#B64B19">Otherwise</text>
+  <text x="540" y="251" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Keep separate</text>
+  <path d="M28 280L692 280" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="315" text-anchor="middle" font-weight="600" font-size="16" fill="#49627A">Matching display names alone cannot establish identity.</text>
 </svg>

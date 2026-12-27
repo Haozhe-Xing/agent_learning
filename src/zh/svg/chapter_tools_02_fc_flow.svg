@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">模型何时需要再次调用工具？</title>
+  <desc id="desc">声明工具，发送问题和工具定义。模型可直接回答，也可提出调用。应用校验后执行并返回结果，再由模型决定下一步。</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="306" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <circle cx="74" cy="69" r="32" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(74,69) scale(0.85)">
+  <path d="M-11 -12L-23 0L-11 12M11 -12L23 0L11 12M5 -19L-5 19" fill="none" stroke="#2055B4" stroke-width="3"/>
+  </g>
+  <text x="74" y="127" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">1  定义工具</text>
+  <circle cx="261" cy="69" r="32" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(261,69) scale(0.85)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="261" y="127" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">2  发送请求</text>
+  <circle cx="449" cy="69" r="32" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(449,69) scale(0.85)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="449" y="127" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">3  需要工具吗？</text>
+  <circle cx="449" cy="220" r="32" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(449,220) scale(0.85)">
+  <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-6 -10L10 0L-6 10Z" fill="#087668" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="449" y="278" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">4  检查并执行</text>
+  <circle cx="261" cy="220" r="32" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(261,220) scale(0.85)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="261" y="278" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">5  返回结果</text>
+  <path d="M116 69L218 69" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M304 69L405 69" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M494 69L604 69" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="549" y="54" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">否</text>
+  <g transform="translate(649,69) scale(1.05)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="649" y="127" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">回复</text>
+  <path d="M488 82C578 107 578 198 492 216" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="580" y="158" text-anchor="start" font-size="17" font-weight="650" fill="#2055B4">是</text>
+  <path d="M404 220L306 220" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M285 189C310 152 364 118 406 90" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="80" y="199" text-anchor="start" font-size="16" font-weight="650" fill="#087668">读入新结果</text>
+  <text x="80" y="224" text-anchor="start" font-size="16" font-weight="650" fill="#087668">重新判断</text>
+</svg>

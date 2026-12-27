@@ -1,76 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="362" viewBox="0 0 720 362" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Passing context and the question to the model</title>
+  <desc id="desc">Parallel branches retrieve context and keep the original question. The two fields fill a template before model inference and parsing.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="lp" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#3498db"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-122942" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#122942"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="340" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">LCEL Pipeline Architecture: Data Flow × Composition Patterns</text>
-
-  <!-- [CN] Flow-->
-  <rect x="30" y="55" width="110" height="50" rx="8" fill="#3498db" opacity="0.25" stroke="#3498db" stroke-width="2"/>
-  <text x="85" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">Prompt</text>
-  <text x="85" y="93" text-anchor="middle" font-size="10" fill="#666">Template filling</text>
-
-  <line x1="140" y1="80" x2="168" y2="80" stroke="#3498db" stroke-width="2" marker-end="url(#lp)"/>
-  <text x="154" y="73" text-anchor="middle" font-size="14" fill="#3498db" font-weight="bold">|</text>
-
-  <rect x="170" y="55" width="110" height="50" rx="8" fill="#e67e22" opacity="0.25" stroke="#e67e22" stroke-width="2"/>
-  <text x="225" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">LLM</text>
-  <text x="225" y="93" text-anchor="middle" font-size="10" fill="#666">Model inference</text>
-
-  <line x1="280" y1="80" x2="308" y2="80" stroke="#e67e22" stroke-width="2" marker-end="url(#lp)"/>
-  <text x="294" y="73" text-anchor="middle" font-size="14" fill="#e67e22" font-weight="bold">|</text>
-
-  <rect x="310" y="55" width="110" height="50" rx="8" fill="#27ae60" opacity="0.25" stroke="#27ae60" stroke-width="2"/>
-  <text x="365" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">Parser</text>
-  <text x="365" y="93" text-anchor="middle" font-size="10" fill="#666">Output parsing</text>
-
-  <line x1="420" y1="80" x2="448" y2="80" stroke="#27ae60" stroke-width="2" marker-end="url(#lp)"/>
-  <text x="434" y="73" text-anchor="middle" font-size="14" fill="#27ae60" font-weight="bold">|</text>
-
-  <rect x="450" y="55" width="110" height="50" rx="8" fill="#8e44ad" opacity="0.25" stroke="#8e44ad" stroke-width="2"/>
-  <text x="505" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">Result</text>
-  <text x="505" y="93" text-anchor="middle" font-size="10" fill="#666">Structured output</text>
-
-  <!-- [CN] -->
-  <rect x="590" y="50" width="190" height="60" rx="8" fill="#2980b9" opacity="0.12" stroke="#2980b9" stroke-width="1.5"/>
-  <text x="685" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#2980b9">Auto-gained capabilities</text>
-  <text x="685" y="88" text-anchor="middle" font-size="10" fill="#555">stream | batch | async</text>
-  <text x="685" y="102" text-anchor="middle" font-size="10" fill="#555">retry | fallback</text>
-
-  <!--Core [CN] -->
-  <text x="400" y="135" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Runnable Protocol Core Components</text>
-
-  <rect x="20" y="150" width="185" height="90" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="112" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">RunnablePassthrough</text>
-  <text x="32" y="195" font-size="11" fill="#444">• Pass input as-is</text>
-  <text x="32" y="215" font-size="11" fill="#444">• Preserve original data</text>
-  <text x="32" y="232" font-size="10" fill="#888">Best for: parallel processing branches</text>
-
-  <rect x="215" y="150" width="185" height="90" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="307" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">RunnableLambda</text>
-  <text x="227" y="195" font-size="11" fill="#444">• Wraps Python functions</text>
-  <text x="227" y="215" font-size="11" fill="#444">• Insert custom logic</text>
-  <text x="227" y="232" font-size="10" fill="#888">Best for: data preprocessing</text>
-
-  <rect x="410" y="150" width="185" height="90" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="502" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">RunnableParallel</text>
-  <text x="422" y="195" font-size="11" fill="#444">• Execute multiple chains in parallel</text>
-  <text x="422" y="215" font-size="11" fill="#444">• Merge output results</text>
-  <text x="422" y="232" font-size="10" fill="#888">Best for: multi-path queries</text>
-
-  <rect x="605" y="150" width="175" height="90" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="692" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">RunnableBranch</text>
-  <text x="617" y="195" font-size="11" fill="#444">• Conditional routing</text>
-  <text x="617" y="215" font-size="11" fill="#444">• Dynamically select branch</text>
-  <text x="617" y="232" font-size="10" fill="#888">Best for: routing after intent classification</text>
-
-  <!-- Unix pipe analogy -->
-  <rect x="20" y="255" width="760" height="70" rx="8" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="400" y="278" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">Unix pipe analogy</text>
-  <text x="140" y="303" text-anchor="middle" font-size="12" fill="#555" font-family="monospace">cat file | grep "err"</text>
-  <text x="400" y="303" text-anchor="middle" font-size="12" fill="#e74c3c">≈</text>
-  <text x="600" y="303" text-anchor="middle" font-size="12" fill="#555" font-family="monospace">prompt | llm | parser</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="362" rx="0" fill="#F8FAFC"/>
+  <text x="32" y="38" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">Prepare both inputs</text>
+  <text x="680" y="38" text-anchor="end" font-size="17" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">RunnableParallel</text>
+  <circle cx="85" cy="137" r="27" fill="#E2ECFF"/>
+  <g transform="translate(85 137) scale(1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="85" y="192" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Question</text>
+  <path d="M122 137Q149 96 205 96" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="213.5" y="74.0" width="203" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="315" y="102" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Retrieve context</text>
+  <path d="M425 96H481" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="547" y="102" text-anchor="middle" font-size="17" font-weight="500" fill="#2055B4" font-family="Menlo, Consolas, monospace">context</text>
+  <path d="M608 96Q642 96 642 136" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M122 137Q149 179 205 179" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="213.5" y="157.0" width="203" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="315" y="185" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Keep the question</text>
+  <path d="M425 179H481" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="547" y="185" text-anchor="middle" font-size="17" font-weight="500" fill="#087668" font-family="Menlo, Consolas, monospace">question</text>
+  <path d="M608 179Q642 179 642 136" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="642" cy="137" r="7" fill="#122942"/>
+  <path d="M650 137H676V234H88Q74 234 74 248V269" fill="none" stroke="#122942" stroke-width="2.2" marker-end="url(#arrow-122942)"/>
+  <text x="102" y="298" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Prompt</text>
+  <text x="102" y="329" text-anchor="middle" font-size="16" font-weight="500" fill="#087668" font-family="Menlo, Consolas, monospace">prompt</text>
+  <text x="230" y="330" text-anchor="middle" font-size="22" font-weight="700" fill="#2055B4">|</text>
+  <path d="M188 292H272" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="356" y="298" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Model</text>
+  <text x="356" y="329" text-anchor="middle" font-size="16" font-weight="500" fill="#087668" font-family="Menlo, Consolas, monospace">llm</text>
+  <text x="470" y="330" text-anchor="middle" font-size="22" font-weight="700" fill="#2055B4">|</text>
+  <path d="M428 292H512" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="599" y="298" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Parse</text>
+  <text x="599" y="329" text-anchor="middle" font-size="16" font-weight="500" fill="#087668" font-family="Menlo, Consolas, monospace">StrOutputParser()</text>
+  </g>
 </svg>

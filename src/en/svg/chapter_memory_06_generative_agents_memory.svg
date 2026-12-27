@@ -1,39 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340">
-  <rect width="520" height="340" fill="#f8f9fa" rx="12"/>
-  <text x="260" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Generative Agents — Three-Layer Memory Architecture</text>
-
-  <!-- Layer 1: Memory Stream -->
-  <rect x="30" y="48" width="460" height="80" rx="10" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="2"/>
-  <text x="50" y="70" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">📝 1. Memory Stream</text>
-  <text x="50" y="88" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Records all agent experiences (observations, conversations, actions)</text>
-  <text x="50" y="104" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Each memory entry has a timestamp and importance score</text>
-  <text x="50" y="120" font-family="Arial, sans-serif" font-size="10" fill="#888">└── Serves as the "raw data layer" of the memory system</text>
-
-  <!-- Layer 2: Reflection -->
-  <rect x="30" y="138" width="460" height="80" rx="10" fill="#9b59b6" opacity="0.1" stroke="#9b59b6" stroke-width="2"/>
-  <text x="50" y="160" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">🧠 2. Reflection</text>
-  <text x="50" y="178" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Triggered periodically (when accumulated importance exceeds threshold)</text>
-  <text x="50" y="194" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Distills higher-level insights from recent memories</text>
-  <text x="50" y="210" font-family="Arial, sans-serif" font-size="10" fill="#888">└── Reflection results are stored back in the memory stream (hierarchical)</text>
-
-  <!-- Example -->
-  <rect x="310" y="164" width="170" height="40" rx="6" fill="#9b59b6" opacity="0.08"/>
-  <text x="395" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#9b59b6">Observed "Klaus is painting" multiple times</text>
-  <text x="395" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#9b59b6">→ "Klaus is passionate about art"</text>
-
-  <!-- Layer 3: Retrieval -->
-  <rect x="30" y="228" width="460" height="100" rx="10" fill="#27ae60" opacity="0.1" stroke="#27ae60" stroke-width="2"/>
-  <text x="50" y="250" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">🔍 3. Retrieval</text>
-  <text x="50" y="268" font-family="Arial, sans-serif" font-size="10" fill="#555">├── When the agent needs to make a decision, relevant memories are retrieved</text>
-  <text x="50" y="284" font-family="Arial, sans-serif" font-size="10" fill="#555">└── Retrieval uses a weighted combination of three dimensions:</text>
-
-  <!-- Three dimensions -->
-  <rect x="70" y="292" width="130" height="28" rx="6" fill="#e74c3c" opacity="0.1" stroke="#e74c3c" stroke-width="1"/>
-  <text x="135" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e74c3c">⏱️ Recency</text>
-
-  <rect x="210" y="292" width="130" height="28" rx="6" fill="#f39c12" opacity="0.1" stroke="#f39c12" stroke-width="1"/>
-  <text x="275" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e67e22">⭐ Importance</text>
-
-  <rect x="350" y="292" width="130" height="28" rx="6" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="1"/>
-  <text x="415" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#3498db">🎯 Relevance</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="335" viewBox="0 0 720 335" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">A stream of observations and reflections</title>
+  <desc id="desc">Repeated observations of Klaus drawing suggest an interest in art. Store this reflection, then retrieve memories by recency, importance and relevance.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow456079" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#456079"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="335" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="29" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Observe</text>
+  <text x="29" y="71" text-anchor="start" font-size="18" font-weight="500" fill="#122942">Klaus keeps drawing.</text>
+  <text x="385" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Reflect</text>
+  <text x="385" y="71" text-anchor="start" font-size="18" font-weight="500" fill="#122942">He may be interested in art.</text>
+  <path d="M265 52H366" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M49 97L49 114" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M154 97L154 114" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M245 97L245 114" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M29 125L688 125" fill="none" stroke="#456079" stroke-width="2.2" marker-end="url(#arrow456079)"/>
+  <circle cx="49" cy="125" r="8" fill="#2055B4" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="91" cy="125" r="5" fill="#7893AD" stroke="none" stroke-width="2"/>
+  <circle cx="154" cy="125" r="8" fill="#2055B4" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="197" cy="125" r="5" fill="#7893AD" stroke="none" stroke-width="2"/>
+  <circle cx="245" cy="125" r="8" fill="#2055B4" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="351" cy="125" r="5" fill="#7893AD" stroke="none" stroke-width="2"/>
+  <circle cx="429" cy="125" r="10" fill="#087668" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="549" cy="125" r="5" fill="#7893AD" stroke="none" stroke-width="2"/>
+  <circle cx="622" cy="125" r="5" fill="#7893AD" stroke="none" stroke-width="2"/>
+  <path d="M429 82L429 111" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="28" y="161" text-anchor="start" font-size="18" font-weight="700" fill="#122942">Memory stream</text>
+  <text x="690" y="161" text-anchor="end" font-size="16" font-weight="500" fill="#456079">Each entry records time and importance.</text>
+  <path d="M29 185L691 185" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="29" y="225" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Retrieve</text>
+  <text x="29" y="256" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Score before acting</text>
+  <g transform="translate(263,230) scale(0.8)">
+  <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M0 -12V0L9 7" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  </g>
+  <text x="263" y="274" text-anchor="middle" font-size="16" font-weight="650" fill="#122942">Recency</text>
+  <text x="327" y="237" text-anchor="middle" font-size="22" font-weight="600" fill="#7893AD">+</text>
+  <g transform="translate(391,230) scale(0.8)">
+  <path d="M-23 -10L0 -21L23 -10L0 1Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-23 0l23 11l23 -11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-23 10l23 11l23 -11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <text x="391" y="274" text-anchor="middle" font-size="16" font-weight="650" fill="#122942">Importance</text>
+  <text x="455" y="237" text-anchor="middle" font-size="22" font-weight="600" fill="#7893AD">+</text>
+  <g transform="translate(519,230) scale(0.8)">
+  <path d="M-5 -1L6 -12A9 9 0 1 1 18 0L7 11M5 1L-6 12A9 9 0 1 1 -18 0L-7 -11M-5 5L5 -5" fill="none" stroke="#2055B4" stroke-width="3"/>
+  </g>
+  <text x="519" y="274" text-anchor="middle" font-size="16" font-weight="650" fill="#122942">Relevance</text>
+  <path d="M571 234L608 234" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <g transform="translate(653,230) scale(0.8)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#087668" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="653" y="274" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">Decide</text>
+  <path d="M218 289V299H564V289" fill="none" stroke="#7893AD" stroke-width="1.6"/>
 </svg>

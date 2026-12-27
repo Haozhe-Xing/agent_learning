@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 358" width="720" height="358" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Taking turns to write and run code</title>
+  <desc id="desc">AssistantAgent writes Python. CodeExecutorAgent runs it in Docker and reports back. The example stops at TERMINATE or the turn limit.</desc>
+  <rect x="0" y="0" width="720" height="358" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Taking turns to write and run code</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">AutoGen 0.4</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="105" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#2055B4">RoundRobinGroupChat</text>
+  <circle cx="149" cy="159" r="35" fill="#E4EDFE" stroke="none" stroke-width="1.5"/>
+  <path transform="translate(130 140) scale(1.58333)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="149" y="228" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="18" fill="#2055B4">AssistantAgent</text>
+  <text x="149" y="255" text-anchor="middle" font-weight="500" font-size="17" fill="#112C46">Write or revise Python</text>
+  <circle cx="571" cy="159" r="35" fill="#DCF3ED" stroke="none" stroke-width="1.5"/>
+  <path transform="translate(552 140) scale(1.58333)" d="M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="571" y="228" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="18" fill="#036E61">CodeExecutorAgent</text>
+  <text x="571" y="255" text-anchor="middle" font-weight="500" font-size="17" fill="#112C46">Run in Docker</text>
+  <path d="M223 157L496 157" stroke="#2055B4" stroke-width="2.2" fill="none"/>
+  <path d="M489 162L496 157L489 152" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <text x="360" y="143" text-anchor="middle" font-weight="600" font-size="16" fill="#2055B4">Send code</text>
+  <path d="M496 193L223 193" stroke="#036E61" stroke-width="2.2" fill="none" stroke-dasharray="5 5"/>
+  <path d="M230 188L223 193L230 198" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="360" y="219" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">Output or error</text>
+  <path d="M28 287L692 287" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="326" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">This example stops on TERMINATE or after 10 turns.</text>
+</svg>

@@ -1,20 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" width="560" height="160" font-family="'Courier New', 'PingFang SC', monospace">
-  <rect width="560" height="160" rx="12" fill="#1e1e2e"/>
-  <text x="24" y="30" font-size="13" font-weight="bold" fill="#cdd6f4">hello_agent/</text>
-  <!-- .env -->
-  <text x="24" y="56" font-size="12" fill="#6c7086">├──</text>
-  <text x="60" y="56" font-size="12" fill="#a6e3a1">.env</text>
-  <text x="130" y="56" font-size="12" fill="#585b70"># API Key</text>
-  <!-- agent.py -->
-  <text x="24" y="80" font-size="12" fill="#6c7086">├──</text>
-  <text x="60" y="80" font-size="12" fill="#89b4fa">agent.py</text>
-  <text x="160" y="80" font-size="12" fill="#585b70"># Agent main logic</text>
-  <!-- tools.py -->
-  <text x="24" y="104" font-size="12" fill="#6c7086">├──</text>
-  <text x="60" y="104" font-size="12" fill="#89b4fa">tools.py</text>
-  <text x="160" y="104" font-size="12" fill="#585b70"># Tool definitions</text>
-  <!-- main.py -->
-  <text x="24" y="128" font-size="12" fill="#6c7086">└──</text>
-  <text x="60" y="128" font-size="12" fill="#89b4fa">main.py</text>
-  <text x="160" y="128" font-size="12" fill="#585b70"># Entry point</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="342" viewBox="0 0 720 342" role="img" aria-labelledby="title desc">
+  <title id="title">Three Python files in the hello_agent folder</title>
+  <desc id="desc">main.py creates HelloAgent. agent.py manages the conversation and uses functions from tools.py. Supply the API key in the environment or a local .env file.</desc>
+  <rect width="720" height="342" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(48 43) scale(0.87)">
+    <path d="M-20 -15H-6L-1 -10H20V16H-20Z" stroke="#2055B4" stroke-width="2.2" fill="#E7EFFC"/>
+    <path d="M-20 -5H20" stroke="#2055B4" stroke-width="2.2" fill="none"/>
+    </g>
+    <text x="86" y="51" text-anchor="start" fill="#122942" font-size="22" font-weight="700" font-family="Menlo, Consolas, monospace">hello_agent/</text>
+    <path d="M49 72V242Q49 254 61 254H86M49 108H86M49 181H86" stroke="#95B0D6" stroke-width="2.1" fill="none"/>
+    <g transform="translate(115 108) scale(0.72)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="152" y="115" text-anchor="start" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">main.py</text>
+    <text x="304" y="104" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Entry point</text>
+    <text x="304" y="129" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Create HelloAgent and read input.</text>
+    <g transform="translate(115 181) scale(0.72)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="152" y="188" text-anchor="start" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">agent.py</text>
+    <text x="304" y="177" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Conversation loop</text>
+    <text x="304" y="202" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Call the model, run tools and log results.</text>
+    <g transform="translate(115 254) scale(0.72)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="152" y="261" text-anchor="start" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">tools.py</text>
+    <text x="304" y="250" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Tool functions</text>
+    <text x="304" y="275" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Calculate, check the time, search or take notes.</text>
+    <path d="M31 292H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <g transform="translate(48 317) scale(0.64)">
+    <rect x="-17" y="-3" width="34" height="25" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M-11 -3V-10A11 11 0 0 1 11 -10V-3M0 7V13" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="82" y="324" text-anchor="start" fill="#087668" font-size="17" font-weight="600">Read OPENAI_API_KEY from the environment or a local .env file.</text>
+  </g>
 </svg>

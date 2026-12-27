@@ -19,15 +19,9 @@ Each Skill in Superpowers is essentially a `SKILL.md` file. This file is not an 
 - Common anti-patterns and Red Flags
 - Collaborative relationships with other Skills
 
-When Claude Code determines that the current task requires a certain capability, it **loads the corresponding Skill's context on demand**. This design solves a core contradiction:
+The agent can use short descriptions to choose a skill, then load the full instructions for the task at hand. For a test run, the planning and review guides can stay out of the context.
 
-```
-❌ Traditional approach: stuff all specifications into the main System Prompt
-   → Context too long → Model degradation → AI forgets to follow specifications
-
-✅ Superpowers approach: SKILL.md injected on demand
-   → Only load the Skill needed for the current task → Focused context → Specifications effectively executed
-```
+![An on-demand context contains a short index and the selected test instructions.](../svg/chapter_skill_08_skill_loading.svg)
 
 ### Installation
 
@@ -80,25 +74,7 @@ This rule sounds strict, but its design motivation is clear: AI always tends to 
 
 ### Skill Invocation Workflow
 
-```
-Receive user message
-    ↓
-About to enter EnterPlanMode?
-    └─ Already Brainstormed?
-           ├─ No → First invoke brainstorming skill
-           └─ Yes → Continue
-
-Any possibly applicable Skill (even 1%)?
-    ├─ Yes → Invoke Skill tool
-    │       ↓
-    │   Announce: "Using [skill] to [purpose]"
-    │       ↓
-    │   Skill has checklist?
-    │       ├─ Yes → Create TodoWrite item for each item
-    │       └─ No → Execute strictly per Skill
-    │
-    └─ Absolutely none → Respond directly
-```
+![Check for applicable skills. Load a relevant skill, turn any checklist into tasks and follow the instructions. Respond directly if none applies.](../svg/chapter_skill_08_skill_flow.svg)
 
 ### Red Flags: You're Making Excuses
 
@@ -149,48 +125,13 @@ Brainstorm → Write Plans → Setup Worktree
 
 ## 4. Five-Layer Capability Architecture
 
-From a higher level, Superpowers' 14 Skills form a **five-layer architecture**:
+The following five categories group skills by the decisions they help a developer make.
 
-![Superpowers Five-Layer Capability Architecture](../svg/chapter_skill_08_architecture.svg)
+![Meta, structure, isolation, execution and quality skills, with examples of each.](../svg/chapter_skill_08_architecture.svg)
 
-```
-┌──────────────────────────────────────────────────┐
-│                  Meta Layer                       │
-│   using-superpowers · writing-skills              │
-│   · self-improving-agent                          │
-│   Define invocation rules · Write new Skills      │
-│   · Continuous self-evolution                     │
-├──────────────────────────────────────────────────┤
-│                  Structure Layer                  │
-│   brainstorming → writing-plans                   │
-│   Establish clear problem understanding and       │
-│   executable plans before starting                │
-├──────────────────────────────────────────────────┤
-│                  Isolation Layer                  │
-│   using-git-worktrees                             │
-│   Create independent workspace for each           │
-│   implementation, prevent main branch pollution   │
-├──────────────────────────────────────────────────┤
-│                  Execution Layer                  │
-│   subagent-driven-development (preferred)         │
-│   executing-plans (alternative)                   │
-│   dispatching-parallel-agents (parallel)          │
-│   Tests as objective acceptance criteria,         │
-│   dual-phase review ensures quality               │
-├──────────────────────────────────────────────────┤
-│                  Quality Layer                    │
-│   TDD · systematic-debugging · verification       │
-│   · code-review (bidirectional)                   │
-│   Root cause analysis + technical rigor =         │
-│   non-negotiable quality standards                │
-├──────────────────────────────────────────────────┤
-│                  Completion Layer                 │
-│   finishing-a-development-branch                  │
-│   Verify tests → 4-option completion              │
-│   → Clean up Worktree                             │
-└──────────────────────────────────────────────────┘
-              ↑ self-improving-agent runs throughout ↑
-```
+Consider an export button that should include only the visible rows of a sales table. That requirement shapes the plan, the code and the tests.
+
+![Plan a PNG export, implement it in a separate worktree and check that hidden rows are excluded.](../svg/chapter_skill_08_five_layer.svg)
 
 ---
 
@@ -281,32 +222,9 @@ npm test  # or other test commands
 
 Subagents have **isolated context** — they don't inherit the main session's history; the coordinator precisely constructs the minimum necessary context for them. This ensures both the subagent's focus and prevents the main session's context from being exhausted.
 
-**Complete execution workflow**:
+The coordinator sends the task and its context to the implementer. After the implementer tests, commits and checks the change, one reviewer checks the requirements and another checks code quality.
 
-```
-Read plan, extract all tasks, create TodoWrite
-    ↓
-(Loop for each task)
-    ├─ Dispatch implementation subagent (provide complete task text + context)
-    │         ↓
-    │     Subagent implements, tests, commits, self-reviews
-    │         ↓
-    │     ┌─ Dispatch specification review subagent ←────────────────┐
-    │     │         ↓                                               │ Issues found, fix and re-review
-    │     │     Spec compliant? No → Implementation subagent fixes ──┘
-    │     │         ↓ Yes
-    │     │     ┌─ Dispatch code quality review subagent ←──────────┐
-    │     │     │         ↓                                         │ Issues found, fix and re-review
-    │     │     │     Quality pass? No → Fix quality ───────────────┘
-    │     │     │         ↓ Yes
-    │     │     │     Mark task complete
-    │
-(All tasks complete)
-    ↓
-Dispatch final code review subagent
-    ↓
-Invoke finishing-a-development-branch
-```
+![Fix issues and repeat the relevant review. After all tasks pass, review the complete change before finishing the branch.](../svg/chapter_skill_08_review.svg)
 
 **Comparison with executing-plans**:
 
@@ -545,7 +463,7 @@ git worktree add .worktrees/feature-name -b feature/name
 | **Design philosophy** | SKILL.md loaded on demand, focused context, not placed in main System Prompt |
 | **Meta-rule** | 1% probability must invoke; user instructions > Skills > default system prompt |
 | **Complete workflow** | Brainstorm → Plans → Worktree → Dev → Debug → Verify → Review → Finish |
-| **Five-layer architecture** | Meta / Structure / Isolation / Execution / Quality / Completion layers |
+| **Five-layer architecture** | Meta / Structure / Isolation / Execution / Quality, followed by the completion stage |
 | **Most critical Skill** | `subagent-driven-development` (dual-phase review is the quality core) |
 | **Most easily overlooked Skill** | `receiving-code-review` (Performative Agreement anti-pattern is very common) |
 | **Self-evolution** | `self-improving-agent` continuously evolves the entire Skills ecosystem through three-layer memory architecture |

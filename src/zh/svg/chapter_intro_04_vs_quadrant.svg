@@ -1,59 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400">
-  <rect width="760" height="400" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">传统程序 vs Agent 适用场景</text>
-
-  <!-- Axes -->
-  <line x1="100" y1="310" x2="700" y2="310" stroke="#bdc3c7" stroke-width="2"/>
-  <text x="100" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">任务规则清晰</text>
-  <text x="700" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">任务模糊开放</text>
-  <text x="400" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7f8c8d">→ 任务开放程度</text>
-
-  <line x1="100" y1="60" x2="100" y2="310" stroke="#bdc3c7" stroke-width="2"/>
-  <text x="55" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">低</text>
-  <text x="55" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">高</text>
-  <text x="30" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7f8c8d" transform="rotate(-90, 30, 185)">↑ 可靠性要求</text>
-
-  <!-- Quadrant dividers -->
-  <line x1="100" y1="185" x2="700" y2="185" stroke="#ecf0f1" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <line x1="400" y1="60" x2="400" y2="310" stroke="#ecf0f1" stroke-width="1.5" stroke-dasharray="6,4"/>
-
-  <!-- Quadrant labels -->
-  <text x="250" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3498db" font-weight="bold">传统程序领域</text>
-  <text x="550" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60" font-weight="bold">需要混合方案</text>
-  <text x="250" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#bdc3c7">不适合任何方案</text>
-  <text x="550" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60" font-weight="bold">Agent 领域</text>
-
-  <!-- Data points -->
-  <circle cx="150" cy="100" r="16" fill="#3498db" opacity="0.85"/>
-  <text x="150" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">计算</text>
-  <text x="150" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">计算工资</text>
-
-  <circle cx="200" cy="120" r="16" fill="#3498db" opacity="0.85"/>
-  <text x="200" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">导入</text>
-  <text x="200" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">数据导入</text>
-
-  <circle cx="160" cy="80" r="16" fill="#3498db" opacity="0.85"/>
-  <text x="160" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">金融</text>
-  <text x="160" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">金融交易</text>
-
-  <circle cx="600" cy="240" r="16" fill="#27ae60" opacity="0.85"/>
-  <text x="600" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">客服</text>
-  <text x="600" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">客服对话</text>
-
-  <circle cx="650" cy="220" r="16" fill="#27ae60" opacity="0.85"/>
-  <text x="650" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">研究</text>
-  <text x="650" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">智能研究</text>
-
-  <circle cx="580" cy="130" r="16" fill="#e67e22" opacity="0.85"/>
-  <text x="580" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">需求</text>
-  <text x="580" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">需求分析</text>
-
-  <!-- Legend -->
-  <rect x="100" y="365" width="560" height="25" rx="6" fill="#ecf0f1"/>
-  <circle cx="130" cy="377" r="7" fill="#3498db" opacity="0.85"/>
-  <text x="145" y="381" font-family="Arial, sans-serif" font-size="11" fill="#555">传统程序适合</text>
-  <circle cx="280" cy="377" r="7" fill="#27ae60" opacity="0.85"/>
-  <text x="295" y="381" font-family="Arial, sans-serif" font-size="11" fill="#555">Agent 适合</text>
-  <circle cx="420" cy="377" r="7" fill="#e67e22" opacity="0.85"/>
-  <text x="435" y="381" font-family="Arial, sans-serif" font-size="11" fill="#555">混合方案</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="456" viewBox="0 0 720 456" role="img" aria-labelledby="title desc">
+  <title id="title">哪些任务适合交给 Agent？</title>
+  <desc id="desc">工资计算按固定规则校验。起草回复可以交给 Agent。涉及合同条款时保留人工复核。</desc>
+  <rect width="720" height="456" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">哪些任务适合交给 Agent？</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">先看规则是否明确，再看出错的代价。</text>
+    <rect x="116" y="100" width="279" height="143" rx="10" fill="#e5efff" stroke="none"/>
+    <rect x="405" y="100" width="279" height="143" rx="10" fill="#fff1db" stroke="none"/>
+    <rect x="116" y="253" width="279" height="124" rx="10" fill="#e9eef4" stroke="none"/>
+    <rect x="405" y="253" width="279" height="124" rx="10" fill="#dcf4ec" stroke="none"/>
+    <path d="M102 390L102 95m-5.6 7.0L102 95l5.6 7.0" stroke="#63809b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M102 390L690 390m-7.0 -5.6L690 390l-7.0 5.6" stroke="#63809b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="53" y="126" text-anchor="middle" fill="#425b78" font-size="16" font-weight="700">高</text>
+    <text x="53" y="364" text-anchor="middle" fill="#425b78" font-size="16" font-weight="700">低</text>
+    <text x="53" y="235" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="700">出错</text>
+    <text x="53" y="258" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="700">代价</text>
+    <text x="246" y="424" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="700">规则明确</text>
+    <text x="551" y="424" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="700">任务开放</text>
+    <text x="138" y="135" text-anchor="start" fill="#2259a2" font-size="18" font-weight="700">按规则执行并校验</text>
+    <circle cx="143" cy="163" r="5" fill="#2259a2" stroke="none"/>
+    <text x="160" y="169" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">计算工资</text>
+    <circle cx="143" cy="194" r="5" fill="#2259a2" stroke="none"/>
+    <text x="160" y="200" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">核对交易金额</text>
+    <text x="427" y="135" text-anchor="start" fill="#995412" font-size="18" font-weight="700">结合人工复核</text>
+    <circle cx="432" cy="163" r="5" fill="#995412" stroke="none"/>
+    <text x="449" y="169" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">整理合同需求</text>
+    <circle cx="432" cy="194" r="5" fill="#995412" stroke="none"/>
+    <text x="449" y="200" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">确认关键条款</text>
+    <text x="138" y="288" text-anchor="start" fill="#2259a2" font-size="18" font-weight="700">用简单脚本</text>
+    <circle cx="143" cy="316" r="5" fill="#2259a2" stroke="none"/>
+    <text x="160" y="322" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">导入一份练习数据</text>
+    <text x="427" y="288" text-anchor="start" fill="#006e5c" font-size="18" font-weight="700">让 Agent 先试做</text>
+    <circle cx="432" cy="316" r="5" fill="#006e5c" stroke="none"/>
+    <text x="449" y="322" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">起草客服回复</text>
+    <circle cx="432" cy="347" r="5" fill="#006e5c" stroke="none"/>
+    <text x="449" y="353" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">整理调研线索</text>
+  </g>
 </svg>

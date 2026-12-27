@@ -1,68 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">全栈项目的专业分工</title>
+  <desc id="desc">路由器按专长拆解任务，汇总 Agent 整合各项成果并检查质量。</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="400" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">专业化 Agent 角色分工架构</text>
-
-  <!-- 任务输入 -->
-  <rect x="30" y="160" width="100" height="50" rx="8" fill="#2c3e50"/>
-  <text x="80" y="182" text-anchor="middle" font-size="11" fill="white" font-weight="bold">📝 用户任务</text>
-  <text x="80" y="198" text-anchor="middle" font-size="10" fill="#bdc3c7">全栈项目开发</text>
-
-  <!-- 路由器 -->
-  <rect x="170" y="130" width="120" height="110" rx="10" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="230" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">🎯 任务路由器</text>
-  <text x="230" y="178" text-anchor="middle" font-size="10" fill="#555">分析任务类型</text>
-  <text x="230" y="195" text-anchor="middle" font-size="10" fill="#555">匹配专业角色</text>
-  <text x="230" y="212" text-anchor="middle" font-size="10" fill="#555">分配子任务</text>
-
-  <line x1="130" y1="185" x2="170" y2="185" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arr3)"/>
-
-  <!-- 专业Agent们 -->
-  <rect x="340" y="50" width="160" height="55" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="420" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">🎨 前端 Agent</text>
-  <text x="420" y="90" text-anchor="middle" font-size="10" fill="#555">React/Vue 开发专家</text>
-
-  <rect x="340" y="120" width="160" height="55" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="420" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">⚙️ 后端 Agent</text>
-  <text x="420" y="160" text-anchor="middle" font-size="10" fill="#555">Python/Node.js 专家</text>
-
-  <rect x="340" y="190" width="160" height="55" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="420" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">🗄️ DBA Agent</text>
-  <text x="420" y="230" text-anchor="middle" font-size="10" fill="#555">SQL/NoSQL 数据库设计</text>
-
-  <rect x="340" y="260" width="160" height="55" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="420" y="282" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">🔒 安全 Agent</text>
-  <text x="420" y="300" text-anchor="middle" font-size="10" fill="#555">安全审计与渗透测试</text>
-
-  <!-- 路由器到Agent的连线 -->
-  <line x1="290" y1="165" x2="340" y2="77" stroke="#3498db" stroke-width="1.5" marker-end="url(#arr3)" stroke-dasharray="4,3"/>
-  <line x1="290" y1="180" x2="340" y2="147" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr3)" stroke-dasharray="4,3"/>
-  <line x1="290" y1="195" x2="340" y2="217" stroke="#8e44ad" stroke-width="1.5" marker-end="url(#arr3)" stroke-dasharray="4,3"/>
-  <line x1="290" y1="210" x2="340" y2="287" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arr3)" stroke-dasharray="4,3"/>
-
-  <!-- 汇总Agent -->
-  <rect x="560" y="145" width="120" height="80" rx="10" fill="#2980b9" opacity="0.12" stroke="#2980b9" stroke-width="2"/>
-  <text x="620" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#2980b9">📊 汇总 Agent</text>
-  <text x="620" y="192" text-anchor="middle" font-size="10" fill="#555">整合各组件</text>
-  <text x="620" y="208" text-anchor="middle" font-size="10" fill="#555">质量检查</text>
-
-  <line x1="500" y1="77" x2="560" y2="170" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr3)"/>
-  <line x1="500" y1="147" x2="560" y2="180" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr3)"/>
-  <line x1="500" y1="217" x2="560" y2="190" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr3)"/>
-  <line x1="500" y1="287" x2="560" y2="200" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr3)"/>
-
-  <!-- 输出 -->
-  <rect x="720" y="160" width="60" height="50" rx="8" fill="#2c3e50"/>
-  <text x="750" y="182" text-anchor="middle" font-size="11" fill="white" font-weight="bold">🎯</text>
-  <text x="750" y="198" text-anchor="middle" font-size="10" fill="#bdc3c7">完整项目</text>
-  <line x1="680" y1="185" x2="720" y2="185" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arr3)"/>
-
-  <!-- 底部说明 -->
-  <text x="400" y="360" text-anchor="middle" font-size="11" fill="#7f8c8d">每个 Agent 只处理与其专业领域相关的工作，超出范围时请求其他 Agent 协助</text>
-  <text x="400" y="380" text-anchor="middle" font-size="11" fill="#95a5a6">角色定义通过 System Prompt 中的 role / goal / expertise 三要素实现</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="350" rx="0" fill="#F8FAFC"/>
+  <path d="M148 174C191 174 172 53 214 53" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="250" cy="53" r="25" fill="#E2ECFF"/>
+  <g transform="translate(250 53) scale(0.92)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -13H16V13H-16Z M-16 -5H16 M-10 -9h.2 M-5 -9h.2 M-10 1H-3V7H-10Z M2 1H10 M2 7H7"/>
+  </g>
+  <text x="291" y="50" text-anchor="start" font-size="18" font-weight="700" fill="#122942">前端</text>
+  <text x="291" y="74" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">页面与交互</text>
+  <path d="M507 53C544 53 537 174 562 174" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M225 93L498 93" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M148 174C191 174 172 134 214 134" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="250" cy="134" r="25" fill="#E2ECFF"/>
+  <g transform="translate(250 134) scale(0.92)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -14H16V-3H-16Z M-16 3H16V14H-16Z M-10 -9H-9 M-10 8H-9 M-3 -9H9 M-3 8H9"/>
+  </g>
+  <text x="291" y="131" text-anchor="start" font-size="18" font-weight="700" fill="#122942">后端</text>
+  <text x="291" y="155" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">服务与接口</text>
+  <path d="M507 134C544 134 537 174 562 174" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M225 174L498 174" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M148 174C191 174 172 215 214 215" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="250" cy="215" r="25" fill="#DAF2EC"/>
+  <g transform="translate(250 215) scale(0.92)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-15 -10C-15 -18 15 -18 15 -10S-15 -2 -15 -10V10C-15 18 15 18 15 10V-10 M-15 0C-15 8 15 8 15 0"/>
+  </g>
+  <text x="291" y="212" text-anchor="start" font-size="18" font-weight="700" fill="#122942">数据库</text>
+  <text x="291" y="236" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">表结构与查询</text>
+  <path d="M507 215C544 215 537 174 562 174" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M225 255L498 255" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M148 174C191 174 172 296 214 296" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="250" cy="296" r="25" fill="#DAF2EC"/>
+  <g transform="translate(250 296) scale(0.92)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M0 -17L14 -11V-1Q14 11 0 18Q-14 11 -14 -1V-11Z M-7 0L-2 5L7 -5"/>
+  </g>
+  <text x="291" y="293" text-anchor="start" font-size="18" font-weight="700" fill="#122942">安全</text>
+  <text x="291" y="317" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">审查风险</text>
+  <path d="M507 296C544 296 537 174 562 174" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M562 174H580" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="89" cy="174" r="42" fill="#E2ECFF"/>
+  <g transform="translate(89 174) scale(1.4)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 0H-7Q0 0 0 -8Q0 -12 6 -12H16 M-7 0Q0 0 0 8Q0 12 6 12H16 M11 -17L16 -12L11 -7 M11 7L16 12L11 17"/>
+  </g>
+  <text x="89" y="111" text-anchor="middle" font-size="20" font-weight="700" fill="#2055B4">任务路由器</text>
+  <text x="89" y="249" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">分派子任务</text>
+  <circle cx="632" cy="174" r="42" fill="#DAF2EC"/>
+  <g transform="translate(632 174) scale(1.4)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-15 -12H-10C-2 -12 -4 0 6 0H16 M-15 12H-10C-2 12 -4 0 6 0 M10 -6L16 0L10 6"/>
+  </g>
+  <text x="632" y="111" text-anchor="middle" font-size="20" font-weight="700" fill="#087668">汇总 Agent</text>
+  <text x="632" y="249" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">整合并检查</text>
+  </g>
 </svg>

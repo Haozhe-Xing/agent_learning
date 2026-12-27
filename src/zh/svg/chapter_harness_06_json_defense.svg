@@ -1,66 +1,44 @@
-<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="396" viewBox="0 0 720 396" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">JSON 解析与失败重试</title>
+  <desc id="desc">先修复格式，再解析 JSON 并校验业务规则。失败后把具体错误反馈给模型重试，次数用完仍失败则抛出异常。</desc>
   <defs>
-    <marker id="arrd" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#4A90D9"/>
-    </marker>
-    <marker id="arrfail" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#E74C3C"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
   </defs>
-
-  <rect width="680" height="420" fill="#F8FAFC" rx="12"/>
-
-  <!-- 标题 -->
-  <text x="340" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1A2340">JSON 解析四层防线（推荐叠加顺序）</text>
-
-  <!-- 输入 -->
-  <rect x="255" y="50" width="170" height="36" rx="6" fill="#2C3E6B"/>
-  <text x="340" y="73" text-anchor="middle" font-size="13" fill="white" font-weight="bold">模型输出原始文本</text>
-
-  <!-- 箭头1 -->
-  <line x1="340" y1="86" x2="340" y2="107" stroke="#4A90D9" stroke-width="2" marker-end="url(#arrd)"/>
-
-  <!-- 层1 -->
-  <rect x="185" y="107" width="310" height="52" rx="8" fill="#EBF5FB" stroke="#3498DB" stroke-width="2"/>
-  <text x="340" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A5276">① jsonrepair.repair_json()</text>
-  <text x="340" y="147" text-anchor="middle" font-size="12" fill="#5D6D7E">修复格式错误（截断、多余逗号、引号不匹配等）</text>
-
-  <!-- 箭头2 -->
-  <line x1="340" y1="159" x2="340" y2="180" stroke="#4A90D9" stroke-width="2" marker-end="url(#arrd)"/>
-
-  <!-- 层2 -->
-  <rect x="185" y="180" width="310" height="52" rx="8" fill="#E9F7EF" stroke="#27AE60" stroke-width="2"/>
-  <text x="340" y="201" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E8449">② json.loads()</text>
-  <text x="340" y="220" text-anchor="middle" font-size="12" fill="#5D6D7E">将修复后的 JSON 字符串转为 Python 对象</text>
-
-  <!-- 箭头3 -->
-  <line x1="340" y1="232" x2="340" y2="253" stroke="#4A90D9" stroke-width="2" marker-end="url(#arrd)"/>
-
-  <!-- 层3 -->
-  <rect x="185" y="253" width="310" height="52" rx="8" fill="#FEF9E7" stroke="#F39C12" stroke-width="2"/>
-  <text x="340" y="274" text-anchor="middle" font-size="13" font-weight="bold" fill="#7D6608">③ Pydantic.model_validate()</text>
-  <text x="340" y="293" text-anchor="middle" font-size="12" fill="#5D6D7E">类型验证 + 业务规则（字段值域、逻辑一致性）</text>
-
-  <!-- 失败路径 -->
-  <line x1="185" y1="279" x2="90" y2="279" stroke="#E74C3C" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="90" y="266" text-anchor="middle" font-size="11" fill="#E74C3C">验证失败</text>
-  <line x1="90" y1="279" x2="90" y2="340" stroke="#E74C3C" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <line x1="90" y1="340" x2="185" y2="340" stroke="#E74C3C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrfail)"/>
-  <text x="90" y="330" text-anchor="middle" font-size="11" fill="#E74C3C">携带错误</text>
-  <text x="90" y="342" text-anchor="middle" font-size="11" fill="#E74C3C">上下文重试</text>
-
-  <!-- 箭头4 -->
-  <line x1="340" y1="305" x2="340" y2="326" stroke="#4A90D9" stroke-width="2" marker-end="url(#arrd)"/>
-
-  <!-- 层4 -->
-  <rect x="185" y="326" width="310" height="52" rx="8" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2"/>
-  <text x="340" y="347" text-anchor="middle" font-size="13" font-weight="bold" fill="#922B21">④ 携带错误上下文重试</text>
-  <text x="340" y="366" text-anchor="middle" font-size="12" fill="#5D6D7E">将上次输出 + 具体错误信息反馈给模型，最多 2~3 次</text>
-
-  <!-- 箭头5 -->
-  <line x1="340" y1="378" x2="340" y2="395" stroke="#27AE60" stroke-width="2" marker-end="url(#arrd)"/>
-
-  <!-- 输出 -->
-  <rect x="240" y="395" width="200" height="20" rx="5" fill="#27AE60"/>
-  <text x="340" y="410" text-anchor="middle" font-size="12" fill="white" font-weight="bold">✅ 结构化对象（类型安全）</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="396" rx="0" fill="#F8FAFC"/>
+  <rect x="34" y="23" width="244" height="66" rx="6" fill="#E2ECFF"/>
+  <text x="156" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">尝试修复格式</text>
+  <text x="156" y="76" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">repair_json()</text>
+  <path d="M156 93V114" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="34" y="119" width="244" height="66" rx="6" fill="#E2ECFF"/>
+  <text x="156" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">解析为对象</text>
+  <text x="156" y="172" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">json.loads()</text>
+  <path d="M156 189V210" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="34" y="215" width="244" height="66" rx="6" fill="#E2ECFF"/>
+  <text x="156" y="244" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">校验字段和业务规则</text>
+  <text x="156" y="268" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">model_validate()</text>
+  <path d="M156 285V306" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="34" y="311" width="244" height="52" rx="6" fill="#DAF2EC"/>
+  <text x="156" y="343" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">返回校验后的对象</text>
+  <path d="M286 152H370Q388 152 388 170V200" fill="none" stroke="#BF501E" stroke-width="2.2"/>
+  <text x="338" y="137" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">解析失败</text>
+  <path d="M286 248H370Q388 248 388 230V200" fill="none" stroke="#BF501E" stroke-width="2.2"/>
+  <text x="338" y="233" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">校验失败</text>
+  <path d="M388 200H445" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <rect x="459.5" y="178.0" width="219" height="44" rx="7" fill="#FCE9DE"/>
+  <text x="569" y="206" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">还有重试次数吗？</text>
+  <path d="M569 169V98" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="584" y="140" text-anchor="start" font-size="16" font-weight="500" fill="#BF501E">有</text>
+  <rect x="448" y="23" width="242" height="65" rx="6" fill="#FCE9DE"/>
+  <text x="569" y="49" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">反馈错误，重新生成</text>
+  <text x="569" y="73" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">附上上次输出和失败原因</text>
+  <path d="M438 56H286" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M569 230V302" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="585" y="272" text-anchor="start" font-size="16" font-weight="500" fill="#BF501E">没有</text>
+  <rect x="448" y="313" width="242" height="65" rx="6" fill="#FCE9DE"/>
+  <text x="569" y="340" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">抛出异常</text>
+  <text x="569" y="364" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">保留最后一次错误信息</text>
+  </g>
 </svg>

@@ -1,41 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="357" viewBox="0 0 720 357" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Fixed pipeline and dynamic loop</title>
+  <desc id="desc">The fixed pipeline retries just the query. An agent uses each observation to choose a tool or finish.</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="560" height="280" rx="12" fill="#f8fafc"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Pipeline vs Agent Loop Architecture</text>
-
-  <!-- Pipeline -->
-  <rect x="16" y="46" width="528" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="280" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">Pipeline Architecture — Our Choice</text>
-  <text x="30" y="84" font-size="10" fill="#3b82f6">User Question</text>
-  <text x="100" y="84" font-size="10" fill="#3b82f6">→ Text-to-SQL</text>
-  <text x="195" y="84" font-size="10" fill="#3b82f6">→ Execute Query</text>
-  <text x="270" y="84" font-size="10" fill="#3b82f6">→ Statistical Analysis</text>
-  <text x="345" y="84" font-size="10" fill="#3b82f6">→ Chart Generation</text>
-  <text x="420" y="84" font-size="10" fill="#3b82f6">→ Insight Extraction</text>
-  <text x="495" y="84" font-size="10" fill="#3b82f6">→ Report</text>
-  <text x="280" y="100" text-anchor="middle" font-size="10" fill="#60a5fa">Fixed Sequence · Debuggable · Predictable Latency</text>
-
-  <!-- Agent Loop -->
-  <rect x="16" y="118" width="528" height="60" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="280" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Agent Loop Architecture (ReAct Loop)</text>
-  <text x="30" y="156" font-size="10" fill="#22c55e">User Question</text>
-  <text x="100" y="156" font-size="10" fill="#22c55e">→ Think</text>
-  <text x="150" y="156" font-size="10" fill="#22c55e">→ Select Tool</text>
-  <text x="225" y="156" font-size="10" fill="#22c55e">→ Execute</text>
-  <text x="270" y="156" font-size="10" fill="#22c55e">→ Observe Result</text>
-  <text x="355" y="156" font-size="10" fill="#22c55e">→ Think</text>
-  <text x="400" y="156" font-size="10" fill="#22c55e">→ ...</text>
-  <text x="440" y="156" font-size="10" fill="#22c55e">→ Final Answer</text>
-  <text x="280" y="172" text-anchor="middle" font-size="10" fill="#4ade80">Flexible &amp; Smart · Unpredictable Latency · Higher Cost</text>
-
-  <!-- Comparison Table -->
-  <rect x="16" y="190" width="528" height="80" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
-  <text x="280" y="208" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">Key Comparison</text>
-  <text x="30" y="226" font-size="10" fill="#475569">LLM Calls: Pipeline ~3 vs Agent Loop 5-10+</text>
-  <text x="30" y="242" font-size="10" fill="#475569">Cost per Call: Pipeline ~$0.05 vs Agent Loop ~$0.15-0.50</text>
-  <text x="30" y="258" font-size="10" fill="#475569">Debuggability: Pipeline step outputs inspectable vs Agent Loop requires full trace</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="357" rx="0" fill="#F8FAFC"/>
+  <text x="30" y="38" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">Fixed pipeline in this chapter</text>
+  <rect x="50.5" y="67.5" width="123" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="112" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Question</text>
+  <rect x="216.5" y="67.5" width="123" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="278" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Query</text>
+  <path d="M179.5 90H210.5" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="380.5" y="67.5" width="123" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="442" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Plot data</text>
+  <path d="M345.5 90H374.5" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="546.5" y="67.5" width="123" height="45" rx="7" fill="#DAF2EC"/>
+  <text x="608" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Report</text>
+  <path d="M509.5 90H540.5" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M245 121V140H310V121" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="329" y="144" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Up to three query attempts in the resilient version</text>
+  <path d="M30 173L690 173" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="30" y="215" text-anchor="start" font-size="19" font-weight="700" fill="#087668">Agent loop</text>
+  <rect x="29.5" y="238.5" width="123" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="91" y="267" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Question</text>
+  <rect x="234.5" y="238.5" width="169" height="45" rx="7" fill="#DAF2EC"/>
+  <text x="319" y="267" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Choose action</text>
+  <path d="M158.5 261H228.5" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="494.0" y="238.5" width="170" height="45" rx="7" fill="#DAF2EC"/>
+  <text x="579" y="267" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Use tool</text>
+  <path d="M409.5 261H488.0" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M579 293V329H366V293" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="451" y="317" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">Observe result</text>
+  <path d="M319 291V326H177" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="103" y="332" text-anchor="middle" font-size="17" font-weight="500" fill="#087668">Answer</text>
+  </g>
 </svg>

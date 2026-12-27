@@ -1,40 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330">
-  <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow-down" markerWidth="8" markerHeight="8" refX="3" refY="6" orient="auto">
-      <path d="M0,0 L6,0 L3,8 z" fill="#3498db"/>
-    </marker>
-    <marker id="arrow-up" markerWidth="8" markerHeight="8" refX="3" refY="0" orient="auto">
-      <path d="M0,8 L6,8 L3,0 z" fill="#27ae60"/>
-    </marker>
-  </defs>
-  <rect width="640" height="330" rx="14" fill="#f0f4f8"/>
-  <text x="320" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Long-term Memory (memdir)</text>
-
-  <rect x="30" y="48" width="580" height="104" rx="10" fill="#d4edda" stroke="#28a745" stroke-width="2"/>
-  <text x="320" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#155724">💾 Long-term memory layer (persists across sessions)</text>
-
-  <rect x="50" y="82" width="250" height="54" rx="8" fill="#28a745"/>
-  <text x="175" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="white">~/.claude/CLAUDE.md</text>
-  <text x="175" y="122" text-anchor="middle" font-size="11" fill="#d5f5e3">global permanent memory · always loaded</text>
-
-  <rect x="340" y="82" width="250" height="54" rx="8" fill="#28a745"/>
-  <text x="465" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="white">project / CLAUDE.md</text>
-  <text x="465" y="122" text-anchor="middle" font-size="11" fill="#d5f5e3">project-level permanent memory · loaded in this project</text>
-
-  <rect x="30" y="196" width="580" height="92" rx="10" fill="#eaf4fb" stroke="#3498db" stroke-width="2"/>
-  <text x="320" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="#2980b9">⏱️ Session state layer (temporary, per session)</text>
-
-  <rect x="160" y="230" width="320" height="42" rx="8" fill="#3498db"/>
-  <text x="320" y="250" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Context window</text>
-  <text x="320" y="266" text-anchor="middle" font-size="11" fill="#d6eaf8">current dialogue history · managed by compaction</text>
-
-  <line x1="180" y1="152" x2="180" y2="226" stroke="#3498db" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-down)"/>
-  <text x="190" y="192" font-size="11" fill="#3498db" font-weight="bold">auto-loaded at session start ↓</text>
-
-  <line x1="460" y1="230" x2="460" y2="156" stroke="#27ae60" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-up)"/>
-  <text x="470" y="196" font-size="11" fill="#27ae60" font-weight="bold"># shortcut / /memory write ↑</text>
-
-  <rect x="30" y="298" width="580" height="24" rx="6" fill="#e8f4fd"/>
-  <text x="320" y="314" text-anchor="middle" font-size="11" fill="#2980b9">💡 Save key decisions to memdir with the # shortcut, and they auto-load next session — no need to re-explain context</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 337" width="720" height="337" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Project instructions and session history</title>
+  <desc id="desc">Personal and project instructions can be read in later sessions. Conversation history belongs to the current session. Save lasting decisions explicitly.</desc>
+  <rect x="0" y="0" width="720" height="337" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Project instructions and session history</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(168 93) scale(1.33333)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="184" y="157" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Personal preferences</text>
+  <text x="184" y="185" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#2055B4">~/.claude/CLAUDE.md</text>
+  <path transform="translate(520 93) scale(1.33333)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="536" y="157" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Project instructions</text>
+  <text x="536" y="185" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#2055B4">CLAUDE.md</text>
+  <path d="M184 203V220H536V203M360 220V246" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M355 239L360 246L365 239" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <rect x="28" y="257" width="664" height="60" rx="7" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <text x="360" y="294" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">Current session  /  Instructions + conversation + tool results</text>
 </svg>

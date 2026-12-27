@@ -1,63 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="267" viewBox="0 0 720 267" role="img" aria-labelledby="title desc">
+  <title id="title">没有接入天气工具的对话模型</title>
+  <desc id="desc">只用已有上下文时，模型可以理解带伞的提问，给出一般建议。没有最新预报，就不能核实北京明天是否有雨。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-dash" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="760" height="340" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">第三代：LLM 对话 AI 的特点与局限</text>
-
-  <!-- User -->
-  <rect x="50" y="70" width="120" height="55" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="110" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">👤 用户输入</text>
-  <text x="110" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">自然语言请求</text>
-
-  <!-- Arrow -->
-  <path d="M 173 97 L 215 97" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- LLM -->
-  <rect x="218" y="55" width="160" height="85" rx="12" fill="#4dabf7" opacity="0.2" stroke="#4dabf7" stroke-width="2.5"/>
-  <text x="298" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2980b9">🧠 大语言模型</text>
-  <text x="298" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">GPT-4 / Claude 等</text>
-  <text x="298" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">理解能力强，知识丰富</text>
-  <text x="298" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">但只能生成文本</text>
-
-  <!-- Arrow to text output -->
-  <path d="M 378 97 L 420 97" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Text output -->
-  <rect x="423" y="70" width="130" height="55" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="488" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">💬 文本回复</text>
-  <text x="488" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">生成式文字输出</text>
-
-  <!-- Dashed arrows to impossible actions -->
-  <line x1="378" y1="80" x2="560" y2="165" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <line x1="378" y1="97" x2="560" y2="210" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <line x1="378" y1="115" x2="560" y2="255" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="6,4"/>
-
-  <!-- Cannot do boxes -->
-  <rect x="563" y="148" width="150" height="35" rx="8" fill="#ffe3e3" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="638" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e74c3c">❌ 无法查天气</text>
-
-  <rect x="563" y="193" width="150" height="35" rx="8" fill="#ffe3e3" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="638" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e74c3c">❌ 无法订机票</text>
-
-  <rect x="563" y="238" width="150" height="35" rx="8" fill="#ffe3e3" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="638" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e74c3c">❌ 无法发邮件</text>
-
-  <!-- Cannot labels -->
-  <text x="490" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">无法执行</text>
-  <text x="490" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">无法执行</text>
-  <text x="490" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">无法执行</text>
-
-  <!-- Key insight box -->
-  <rect x="50" y="195" width="380" height="120" rx="10" fill="#fff3e0" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="240" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">💡 关键洞察</text>
-  <text x="70" y="242" font-family="Arial, sans-serif" font-size="11" fill="#555">LLM 知识渊博，但只能"纸上谈兵"</text>
-  <text x="70" y="262" font-family="Arial, sans-serif" font-size="11" fill="#555">• 知识截止日期：不了解最新事件</text>
-  <text x="70" y="282" font-family="Arial, sans-serif" font-size="11" fill="#555">• 幻觉问题：可能自信地给出错误答案</text>
-  <text x="70" y="302" font-family="Arial, sans-serif" font-size="11" fill="#555">• 无法执行操作：只能输出文字，不能行动</text>
+  <rect width="720" height="267" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(50 44) scale(0.9)">
+    <path d="M-24 3C-22 -23 22 -23 24 3Q16 -2 8 3Q0 -2 -8 3Q-16 -2 -24 3Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    <path d="M0 -17V-21M0 -16Q-7 -11 -8 2M0 -16Q7 -11 8 2M0 2V16Q0 26 -8 21L-10 18" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="93" y="51" text-anchor="start" fill="#122942" font-size="22" font-weight="700">明天在北京出门，需要带伞吗？</text>
+    <path d="M31 79H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <g transform="translate(85 152) scale(1.05)">
+    <rect x="-16" y="-16" width="32" height="32" rx="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-9 -22v6M-9 16v6M-22 -9h6M16 -9h6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <path d="M0 -22v6M0 16v6M-22 0h6M16 0h6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <path d="M9 -22v6M9 16v6M-22 9h6M16 9h6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.6"/>
+    </g>
+    <text x="85" y="208" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">对话模型</text>
+    <path d="M130 153H155Q174 153 174 134V132Q174 113 193 113H230" stroke="#087668" stroke-width="2.4" fill="none"/>
+    <path d="M230 113H256" stroke="#087668" stroke-width="2.4" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M155 153Q174 153 174 172V181Q174 200 193 200H209M246 200H256" stroke="#BF501E" stroke-width="2.4" fill="none" stroke-dasharray="4 5"/>
+    <path d="M219 192L235 208M219 208L235 192" stroke="#BF501E" stroke-width="2.8" fill="none"/>
+    <g transform="translate(291 113) scale(0.73)">
+    <path d="M-16 -17H16Q22 -17 22 -11V8Q22 14 16 14H-2L-13 22V14H-16Q-22 14 -22 8V-11Q-22 -17 -16 -17Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="-10" cy="-1" r="2.3" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="-1" r="2.3" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="10" cy="-1" r="2.3" fill="#087668" stroke="none" stroke-width="2"/>
+    </g>
+    <g transform="translate(291 200) scale(0.73)">
+    <path d="M-12 13C-26 13 -26 -6 -14 -6C-9 -24 15 -19 15 -3C27 -1 25 13 15 13Z" stroke="#BF501E" stroke-width="2.7" fill="#FFFFFF"/>
+    </g>
+    <text x="340" y="115" text-anchor="start" fill="#087668" font-size="19" font-weight="700">可以给一般建议</text>
+    <text x="340" y="141" text-anchor="start" fill="#122942" font-size="17" font-weight="400">“出门前先查一下降雨预报。”</text>
+    <text x="340" y="202" text-anchor="start" fill="#BF501E" font-size="19" font-weight="700">没有实时天气数据</text>
+    <text x="340" y="228" text-anchor="start" fill="#122942" font-size="17" font-weight="400">还无法确认明天是否会下雨。</text>
+  </g>
 </svg>

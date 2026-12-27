@@ -1,48 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="317" viewBox="0 0 720 317" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">MemRL 如何更新记忆价值</title>
+  <desc id="desc">先找语义相近的经验，再考虑过去的效用。环境反馈改变经验的估值，语言模型权重保持冻结。</desc>
   <defs>
-    <marker id="mr_arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
   </defs>
-  <rect width="760" height="340" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#2c3e50">MemRL：检索不只看"像不像"，还看"有没有用"</text>
-
-  <text x="200" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#7f8c8d">传统 RAG 检索</text>
-  <rect x="60" y="78" width="280" height="70" rx="9" fill="#95a5a6" opacity="0.12" stroke="#7f8c8d" stroke-width="1.4"/>
-  <text x="200" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#555">只按语义相似度排序</text>
-  <text x="200" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#555">"像"就召回，不管当年成没成</text>
-
-  <text x="560" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1d9e75">MemRL 检索（把检索建模成 MDP）</text>
-  <rect x="420" y="78" width="280" height="70" rx="9" fill="#1d9e75" opacity="0.12" stroke="#0f6e56" stroke-width="1.4"/>
-  <text x="560" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0f6e56">相似度 + 历史成功率联合打分</text>
-  <text x="560" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0f6e56">用过、成功过的经验权重更高</text>
-
-  <text x="380" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">运行时非参数强化学习循环（LLM 权重全程冻结）</text>
-
-  <g font-family="Arial, sans-serif">
-    <rect x="55" y="205" width="150" height="52" rx="9" fill="#3498db" opacity="0.13" stroke="#2471a3" stroke-width="1.5"/>
-    <text x="130" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2471a3">检索记忆</text>
-    <text x="130" y="245" text-anchor="middle" font-size="11" fill="#555">按当前状态选经验</text>
-
-    <rect x="245" y="205" width="150" height="52" rx="9" fill="#3498db" opacity="0.13" stroke="#2471a3" stroke-width="1.5"/>
-    <text x="320" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2471a3">执行任务</text>
-    <text x="320" y="245" text-anchor="middle" font-size="11" fill="#555">冻结 LLM 产出动作</text>
-
-    <rect x="435" y="205" width="150" height="52" rx="9" fill="#3498db" opacity="0.13" stroke="#2471a3" stroke-width="1.5"/>
-    <text x="510" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2471a3">拿到成败</text>
-    <text x="510" y="245" text-anchor="middle" font-size="11" fill="#555">环境返回 reward</text>
-
-    <rect x="605" y="205" width="120" height="52" rx="9" fill="#e67e22" opacity="0.13" stroke="#b9690e" stroke-width="1.5"/>
-    <text x="665" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b9690e">更新权重</text>
-    <text x="665" y="245" text-anchor="middle" font-size="11" fill="#555">调记忆分值</text>
-  </g>
-
-  <line x1="205" y1="231" x2="239" y2="231" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#mr_arrow)"/>
-  <line x1="395" y1="231" x2="429" y2="231" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#mr_arrow)"/>
-  <line x1="585" y1="231" x2="599" y2="231" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#mr_arrow)"/>
-
-  <path d="M 665 257 L 665 292 L 130 292 L 130 259" fill="none" stroke="#8e44ad" stroke-width="1.8" marker-end="url(#mr_arrow)"/>
-  <text x="397" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#7d3c98">调的是"记忆条目的价值权重"，不是模型参数——所以不需要微调、不会灾难性遗忘</text>
-
-  <text x="380" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#95a5a6">类比：给天才（冻结 LLM）配一本会自己打分的笔记本，只优化笔记，不给大脑做手术</text>
+  <rect x="0" y="0" width="720" height="317" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">相似度检索</text>
+  <text x="691" y="41" text-anchor="end" font-size="17" font-weight="600" fill="#456079">按语义接近程度排序</text>
+  <path d="M26 64L693 64" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="102" text-anchor="start" font-size="21" font-weight="700" fill="#087668">MemRL</text>
+  <text x="691" y="102" text-anchor="end" font-size="17" font-weight="600" fill="#456079">相似性与历史效用共同决定选择</text>
+  <rect x="24.0" y="133.0" width="132" height="44" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="90" y="161" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">检索经验</text>
+  <rect x="204.0" y="133.0" width="132" height="44" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="270" y="161" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">执行任务</text>
+  <path d="M163 155L196 155" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="384.0" y="133.0" width="132" height="44" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="450" y="161" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">收到奖励</text>
+  <path d="M343 155L376 155" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="564.0" y="133.0" width="132" height="44" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="630" y="161" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">更新估值</text>
+  <path d="M523 155L556 155" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M630 185V241H90V185" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="360" y="223" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">下一轮使用新的记忆估值</text>
+  <text x="360" y="287" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">语言模型权重保持冻结。</text>
 </svg>

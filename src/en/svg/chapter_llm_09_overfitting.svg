@@ -1,42 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="334" viewBox="0 0 720 334" role="img" aria-labelledby="title desc">
+  <title id="title">Recognizing prompt overfitting</title>
+  <desc id="desc">As optimization continues, the training score rises while the validation score falls. Check performance on unseen examples.</desc>
   <defs>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L0,8 L9,4 z" fill="#4f46e5"/>
-    </marker>
+    <marker id="arrow465F78" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#465F78"/></marker>
   </defs>
-  <rect width="800" height="420" rx="18" fill="#f8fafc"/>
-  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Prompt Overfitting: Good Score ≠ Usable</text>
-  <text x="400" y="58" text-anchor="middle" font-size="13" fill="#64748b">Training set scores keep rising, but new problems break it—identical to ML overfitting</text>
-
-  <!-- Training set curves -->
-  <rect x="80" y="85" width="640" height="260" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="400" y="108" text-anchor="middle" font-size="12" fill="#64748b">Optimization Rounds</text>
-
-  <!-- Y-axis label -->
-  <text x="60" y="210" text-anchor="middle" font-size="12" fill="#64748b" transform="rotate(-90,60,210)">Score</text>
-
-  <!-- Training set curve - continuously rising -->
-  <path d="M120 290 C200 280 280 220 360 170 C440 120 520 100 660 95" fill="none" stroke="#3b82f6" stroke-width="3"/>
-  <circle cx="660" cy="95" r="5" fill="#3b82f6"/>
-  <text x="680" y="95" font-size="12" font-weight="bold" fill="#3b82f6">Training Set</text>
-  <text x="680" y="112" font-size="10" fill="#3b82f6">Continuously rising ✅</text>
-
-  <!-- Validation set curve - rises then falls -->
-  <path d="M120 300 C200 285 280 210 350 175 C420 145 480 155 530 180 C580 210 620 250 660 280" fill="none" stroke="#ef4444" stroke-width="3"/>
-  <circle cx="660" cy="280" r="5" fill="#ef4444"/>
-  <text x="680" y="275" font-size="12" font-weight="bold" fill="#ef4444">Validation Set</text>
-  <text x="680" y="292" font-size="10" fill="#ef4444">Rises then falls ❌</text>
-
-  <!-- Optimal stopping point -->
-  <line x1="400" y1="155" x2="400" y2="340" stroke="#22c55e" stroke-width="2" stroke-dasharray="5,4"/>
-  <text x="400" y="355" text-anchor="middle" font-size="11" font-weight="bold" fill="#22c55e">Optimal Stop Point</text>
-
-  <!-- Overfitting region -->
-  <rect x="400" y="120" width="270" height="210" rx="0" fill="#fef2f2" opacity="0.3"/>
-  <text x="535" y="138" text-anchor="middle" font-size="11" fill="#ef4444">⚠ Overfitting Zone</text>
-
-  <!-- Cause annotation -->
-  <rect x="80" y="355" width="640" height="55" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="400" y="377" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Signs of Overfitting</text>
-  <text x="400" y="397" text-anchor="middle" font-size="11" fill="#64748b">Prompt contains training sample specifics · Only works for certain phrasing · Fails when reworded</text>
+  <rect width="720" height="334" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="31" y="40" text-anchor="start" fill="#122942" font-size="22" font-weight="700">When training and validation scores diverge</text>
+    <text x="684" y="40" text-anchor="end" fill="#465F78" font-size="16" font-weight="500">Illustration</text>
+    <rect x="353" y="72" width="187" height="167" rx="0" fill="#FEF2EB" stroke="none" stroke-width="1.6"/>
+    <path d="M82 242V77" stroke="#465F78" stroke-width="2" fill="none" marker-end="url(#arrow465F78)"/>
+    <path d="M82 242H553" stroke="#465F78" stroke-width="2" fill="none" marker-end="url(#arrow465F78)"/>
+    <text x="45" y="99" text-anchor="middle" fill="#465F78" font-size="16" font-weight="600">Score</text>
+    <text x="317" y="270" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Optimization rounds</text>
+    <path d="M101 214C161 200 197 150 252 130S389 85 533 80" stroke="#2055B4" stroke-width="3.6" fill="none"/>
+    <path d="M101 223C180 184 251 110 353 110S471 170 533 208" stroke="#BF501E" stroke-width="3.6" fill="none"/>
+    <path d="M353 110V241" stroke="#465F78" stroke-width="1.8" fill="none" stroke-dasharray="4 6"/>
+    <circle cx="353" cy="110" r="6" fill="#FFFFFF" stroke="#BF501E" stroke-width="3"/>
+    <circle cx="533" cy="80" r="6" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <circle cx="533" cy="208" r="6" fill="#FFFFFF" stroke="#BF501E" stroke-width="3"/>
+    <text x="564" y="87" text-anchor="start" fill="#2055B4" font-size="18" font-weight="700">Training</text>
+    <text x="564" y="215" text-anchor="start" fill="#BF501E" font-size="18" font-weight="700">Validation</text>
+    <text x="413" y="201" text-anchor="middle" fill="#BF501E" font-size="17" font-weight="700">Overfitting</text>
+    <text x="360" y="310" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Check whether the new prompt also improves results on unseen examples.</text>
+  </g>
 </svg>

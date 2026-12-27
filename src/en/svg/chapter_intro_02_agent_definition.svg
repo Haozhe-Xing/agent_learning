@@ -1,42 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="700" height="320">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#4dabf7"/>
-    </marker>
-  </defs>
-  <rect width="700" height="320" fill="#f8f9fa" rx="12"/>
-  <text x="350" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Four Key Elements of the Agent Definition</text>
-
-  <!-- Center target -->
-  <circle cx="350" cy="175" r="45" fill="#4dabf7" opacity="0.9"/>
-  <text x="350" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="white">🎯 Specific</text>
-  <text x="350" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="white">Goal</text>
-
-  <!-- Autonomy - top left -->
-  <rect x="50" y="60" width="160" height="80" rx="10" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="130" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e74c3c">🧠 Autonomy</text>
-  <text x="130" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Doesn't need humans to</text>
-  <text x="130" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">guide step by step</text>
-  <path d="M 210 115 L 308 155" stroke="#e74c3c" stroke-width="1.8" marker-end="url(#arrow)" opacity="0.7"/>
-
-  <!-- Perception - top right -->
-  <rect x="490" y="60" width="160" height="80" rx="10" fill="#9b59b6" opacity="0.12" stroke="#9b59b6" stroke-width="2"/>
-  <text x="570" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9b59b6">👁️ Perception</text>
-  <text x="570" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Receives external</text>
-  <text x="570" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">information input</text>
-  <path d="M 490 115 L 392 155" stroke="#9b59b6" stroke-width="1.8" marker-end="url(#arrow)" opacity="0.7"/>
-
-  <!-- Reasoning - bottom left -->
-  <rect x="50" y="210" width="160" height="80" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="130" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#27ae60">💡 Reasoning</text>
-  <text x="130" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Analyze information</text>
-  <text x="130" y="274" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Formulate plans</text>
-  <path d="M 210 235 L 308 195" stroke="#27ae60" stroke-width="1.8" marker-end="url(#arrow)" opacity="0.7"/>
-
-  <!-- Action - bottom right -->
-  <rect x="490" y="210" width="160" height="80" rx="10" fill="#f39c12" opacity="0.12" stroke="#f39c12" stroke-width="2"/>
-  <text x="570" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f39c12">💪 Action</text>
-  <text x="570" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Execute operations</text>
-  <text x="570" y="274" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Change the environment</text>
-  <path d="M 490 235 L 392 195" stroke="#f39c12" stroke-width="1.8" marker-end="url(#arrow)" opacity="0.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="339" viewBox="0 0 720 339" role="img" aria-labelledby="title desc">
+  <title id="title">Four capabilities behind an agent’s goal</title>
+  <desc id="desc">An agent chooses steps toward a goal, observes its environment, reasons over the information and acts through tools.</desc>
+  <rect width="720" height="339" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M302 126L254 87h-35" stroke="#95B0D6" stroke-width="2.4" fill="none"/>
+    <circle cx="219" cy="87" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <path d="M418 126L466 87h35" stroke="#95B0D6" stroke-width="2.4" fill="none"/>
+    <circle cx="501" cy="87" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <path d="M302 212L254 251h-35" stroke="#95B0D6" stroke-width="2.4" fill="none"/>
+    <circle cx="219" cy="251" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <path d="M418 212L466 251h35" stroke="#95B0D6" stroke-width="2.4" fill="none"/>
+    <circle cx="501" cy="251" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <circle cx="360" cy="169" r="84" fill="#FFFFFF" stroke="#C6D5E3" stroke-width="2"/>
+    <circle cx="360" cy="169" r="72" fill="#E7EFFC" stroke="none" stroke-width="2"/>
+    <g transform="translate(360 153) scale(1.4)">
+    <circle cx="-2" cy="2" r="19" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <circle cx="-2" cy="2" r="10" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.5"/>
+    <path d="M-2 2L17 -17M11 -11L12 -20L20 -27L20 -20L27 -20L20 -12Z" stroke="#2055B4" stroke-width="2.4" fill="#FFFFFF"/>
+    </g>
+    <text x="360" y="214" text-anchor="middle" fill="#2055B4" font-size="21" font-weight="700">Goal</text>
+    <g transform="translate(125 65) scale(0.95)">
+    <circle cx="-16" cy="13" r="5" fill="#FFFFFF" stroke="#087668" stroke-width="2.8"/>
+    <path d="M-11 13H11Q22 13 22 5Q22 -3 11 -3H-12Q-22 -3 -22 -11Q-22 -19 -12 -19H10M4 -25L11 -19L4 -13" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="125" y="111" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Autonomy</text>
+    <text x="125" y="139" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Choose the next step</text>
+    <g transform="translate(595 65) scale(0.95)">
+    <path d="M-25 0Q0 -31 25 0Q0 31 -25 0Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="0" cy="0" r="8" fill="#DDF3EE" stroke="#087668" stroke-width="2.7"/>
+    <circle cx="0" cy="0" r="3" fill="#087668" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="595" y="111" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Perception</text>
+    <text x="595" y="139" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Read external signals</text>
+    <g transform="translate(125 229) scale(0.95)">
+    <path d="M-16 17V1Q-16 -5 -10 -5H13M-16 -16V1M5 -13L14 -5L5 3" stroke="#087668" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-17" r="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <circle cx="-16" cy="17" r="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    </g>
+    <text x="125" y="275" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Reasoning</text>
+    <text x="125" y="303" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Break down the goal</text>
+    <g transform="translate(595 229) scale(0.95)">
+    <path d="M-13 -15L20 -1L7 4L17 17L9 23L-1 10L-8 21Z" stroke="#087668" stroke-width="2.7" fill="#DDF3EE"/>
+    <path d="M-20 -22L-23 -25M-10 -23L-9 -27M-21 -11L-26 -10" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="595" y="275" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Action</text>
+    <text x="595" y="303" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Use a tool to act</text>
+  </g>
 </svg>

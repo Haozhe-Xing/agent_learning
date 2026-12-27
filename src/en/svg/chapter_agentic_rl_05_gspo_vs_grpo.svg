@@ -1,85 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420">
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="680" height="420" fill="#f8f9fa" rx="12"/>
-  <text x="340" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">GRPO vs GSPO: Token-level vs Sequence-level Importance Sampling</text>
-
-  <!-- ===== Left: GRPO (Token-level) ===== -->
-  <rect x="20" y="45" width="310" height="360" rx="10" fill="#e74c3c" opacity="0.04" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="175" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e74c3c">GRPO — Token-level</text>
-
-  <!-- Token sequence -->
-  <text x="40" y="100" font-family="Arial, sans-serif" font-size="11" fill="#555">Output sequence y = [t₁, t₂, t₃, t₄, t₅]</text>
-
-  <!-- Independent ρ per token -->
-  <rect x="40" y="112" width="50" height="36" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.2"/>
-  <text x="65" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#e74c3c">ρ₁=1.3</text>
-  <text x="65" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#888">t₁</text>
-
-  <rect x="96" y="112" width="50" height="36" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.2"/>
-  <text x="121" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#e74c3c">ρ₂=0.4</text>
-  <text x="121" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#888">t₂</text>
-
-  <rect x="152" y="112" width="50" height="36" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.2"/>
-  <text x="177" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#e74c3c">ρ₃=2.8</text>
-  <text x="177" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#888">t₃</text>
-
-  <rect x="208" y="112" width="50" height="36" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.2"/>
-  <text x="233" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#e74c3c">ρ₄=0.7</text>
-  <text x="233" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#888">t₄</text>
-
-  <rect x="264" y="112" width="50" height="36" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.2"/>
-  <text x="289" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#e74c3c">ρ₅=1.9</text>
-  <text x="289" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#888">t₅</text>
-
-  <!-- Problem description -->
-  <text x="40" y="170" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c" font-weight="bold">⚠ Problem: Each token has different update magnitude</text>
-  <text x="40" y="186" font-family="Arial, sans-serif" font-size="9.5" fill="#777">• Token gradient with ρ₃=2.8 is 7× that of ρ₂=0.4</text>
-  <text x="40" y="200" font-family="Arial, sans-serif" font-size="9.5" fill="#777">• Inconsistent token updates → high variance noise</text>
-  <text x="40" y="214" font-family="Arial, sans-serif" font-size="9.5" fill="#777">• Noise accumulates in long sequences → unstable training</text>
-  <text x="40" y="228" font-family="Arial, sans-serif" font-size="9.5" fill="#777">• Prone to catastrophic collapse in MoE models</text>
-
-  <!-- Gradient variance illustration (wavy line) -->
-  <text x="40" y="255" font-family="Arial, sans-serif" font-size="10" fill="#555" font-weight="bold">Gradient update magnitude:</text>
-  <path d="M40,275 Q60,255 80,275 Q100,295 120,275 Q140,250 160,280 Q180,300 200,265 Q220,245 240,280 Q260,300 280,260 L300,275" fill="none" stroke="#e74c3c" stroke-width="2" opacity="0.7"/>
-  <text x="170" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e74c3c">Wild fluctuation — High variance</text>
-
-  <!-- Clip description -->
-  <rect x="40" y="325" width="270" height="65" rx="8" fill="#e74c3c" opacity="0.06" stroke="#e74c3c" stroke-width="1" stroke-dasharray="4,2"/>
-  <text x="175" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e74c3c">Token-level Clip</text>
-  <text x="175" y="358" text-anchor="middle" font-family="monospace, sans-serif" font-size="9" fill="#666">clip(ρ_{i,t}, 1-ε, 1+ε) per-token clipping</text>
-  <text x="175" y="373" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">ε ≈ 0.1~0.2, cannot eliminate accumulated drift</text>
-
-  <!-- ===== Right: GSPO (Sequence-level) ===== -->
-  <rect x="350" y="45" width="310" height="360" rx="10" fill="#27ae60" opacity="0.04" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="505" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#27ae60">GSPO — Sequence-level</text>
-
-  <!-- Token sequence - unified coefficient -->
-  <text x="370" y="100" font-family="Arial, sans-serif" font-size="11" fill="#555">Output sequence y = [t₁, t₂, t₃, t₄, t₅]</text>
-
-  <!-- Unified ρ_seq for all tokens -->
-  <rect x="370" y="112" width="270" height="36" rx="6" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="505" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">ρ_seq = exp(mean(log ρ₁..ρ₅)) ≈ 1.12</text>
-  <text x="505" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#888">All tokens share the same sequence-level coefficient</text>
-
-  <!-- Advantage description -->
-  <text x="370" y="170" font-family="Arial, sans-serif" font-size="10" fill="#27ae60" font-weight="bold">✅ Advantage: Unified coefficient, eliminates token inconsistency</text>
-  <text x="370" y="186" font-family="Arial, sans-serif" font-size="9.5" fill="#777">• All tokens multiply by the same ρ_seq</text>
-  <text x="370" y="200" font-family="Arial, sans-serif" font-size="9.5" fill="#777">• Sequence-level averaging eliminates per-token noise</text>
-  <text x="370" y="214" font-family="Arial, sans-serif" font-size="9.5" fill="#777">• Optimization unit aligns with reward unit (both sequence-level)</text>
-  <text x="370" y="228" font-family="Arial, sans-serif" font-size="9.5" fill="#777">• Fundamentally stabilizes RL training on MoE models</text>
-
-  <!-- Gradient variance illustration (smooth line) -->
-  <text x="370" y="255" font-family="Arial, sans-serif" font-size="10" fill="#555" font-weight="bold">Gradient update magnitude:</text>
-  <path d="M370,275 Q400,270 430,275 Q460,280 490,274 Q520,268 550,276 Q580,282 610,273 L630,275" fill="none" stroke="#27ae60" stroke-width="2" opacity="0.7"/>
-  <text x="500" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">Smooth and consistent — Low variance</text>
-
-  <!-- Clip description -->
-  <rect x="370" y="325" width="270" height="65" rx="8" fill="#27ae60" opacity="0.06" stroke="#27ae60" stroke-width="1" stroke-dasharray="4,2"/>
-  <text x="505" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#27ae60">Sequence-level Clip</text>
-  <text x="505" y="358" text-anchor="middle" font-family="monospace, sans-serif" font-size="9" fill="#666">clip(ρ_seq, 1-ε, 1+ε) whole-sequence clipping</text>
-  <text x="505" y="373" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">ε ≈ 3e-4~4e-4, tighter control</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Five importance ratios before clipping</title>
+  <desc id="desc">GRPO uses a ratio per token. GSPO takes their geometric mean, about 1.14 for these five tokens.</desc>
+  <rect x="0" y="0" width="720" height="340" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="30" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">GRPO</text>
+  <text x="30" y="71" text-anchor="start" font-size="16" font-weight="500" fill="#456079">A ratio per token</text>
+  <path d="M30 237L332 237" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <rect x="44" y="178.5" width="32" height="58.5" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="60" y="168.5" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">1.3</text>
+  <text x="60" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t1</text>
+  <rect x="104" y="219.0" width="32" height="18.0" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="120" y="209.0" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">0.4</text>
+  <text x="120" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t2</text>
+  <rect x="164" y="111.0" width="32" height="126.0" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="180" y="101.0" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">2.8</text>
+  <text x="180" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t3</text>
+  <rect x="224" y="205.5" width="32" height="31.5" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="240" y="195.5" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">0.7</text>
+  <text x="240" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t4</text>
+  <rect x="284" y="151.5" width="32" height="85.5" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="300" y="141.5" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">1.9</text>
+  <text x="300" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t5</text>
+  <text x="387" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#087668">GSPO</text>
+  <text x="387" y="71" text-anchor="start" font-size="16" font-weight="500" fill="#456079">One sequence ratio</text>
+  <path d="M387 237L689 237" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <rect x="401" y="185.64" width="32" height="51.36" rx="2" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="417" y="175.64" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">1.14</text>
+  <text x="417" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t1</text>
+  <rect x="461" y="185.64" width="32" height="51.36" rx="2" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="477" y="175.64" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">1.14</text>
+  <text x="477" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t2</text>
+  <rect x="521" y="185.64" width="32" height="51.36" rx="2" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="537" y="175.64" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">1.14</text>
+  <text x="537" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t3</text>
+  <rect x="581" y="185.64" width="32" height="51.36" rx="2" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="597" y="175.64" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">1.14</text>
+  <text x="597" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t4</text>
+  <rect x="641" y="185.64" width="32" height="51.36" rx="2" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="657" y="175.64" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">1.14</text>
+  <text x="657" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">t5</text>
+  <path d="M360 22L360 268" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M28 280L692 280" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="360" y="313" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">exp(mean(log ρ)) = (1.3 × 0.4 × 2.8 × 0.7 × 1.9)^(1/5) ≈ 1.14</text>
 </svg>

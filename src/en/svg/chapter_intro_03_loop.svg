@@ -1,67 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 480" width="500" height="480">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" role="img" aria-labelledby="title desc">
+  <title id="title">Two turns of the weather loop</title>
+  <desc id="desc">The first tool call returns sunny weather and 15°C in Beijing. The next turn uses this observation to advise on current conditions or check the evening forecast.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#4dabf7"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="500" height="480" fill="#f8f9fa" rx="12"/>
-  <text x="250" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Perceive - Think - Act Loop</text>
-
-  <!-- Goal -->
-  <rect x="175" y="55" width="150" height="50" rx="10" fill="#4dabf7" opacity="0.25" stroke="#4dabf7" stroke-width="2.5"/>
-  <text x="250" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2980b9">🎯 Goal</text>
-  <text x="250" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">User's task request</text>
-
-  <!-- Arrow down -->
-  <path d="M 250 107 L 250 135" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Perceive -->
-  <rect x="155" y="138" width="190" height="65" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="250" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3498db">👁️ Perceive</text>
-  <text x="250" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Acquire info / Update state</text>
-  <text x="250" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">User messages / Tool results / Environment</text>
-
-  <!-- Arrow down -->
-  <path d="M 250 205 L 250 233" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Think -->
-  <rect x="155" y="236" width="190" height="65" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="250" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9b59b6">🧠 Think</text>
-  <text x="250" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">LLM reasoning / Make decisions</text>
-  <text x="250" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Analyze / Choose tools / Plan steps</text>
-
-  <!-- Arrow down -->
-  <path d="M 250 303 L 250 331" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Act -->
-  <rect x="155" y="334" width="190" height="65" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="250" y="358" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#27ae60">🦸 Act</text>
-  <text x="250" y="376" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Call tools / Execute actions</text>
-  <text x="250" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Search / Compute / API call / Code run</text>
-
-  <!-- Arrow down to decision -->
-  <path d="M 250 401 L 250 420" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Decision diamond -->
-  <polygon points="250,423 310,445 250,467 190,445" fill="#fff3bf" stroke="#f39c12" stroke-width="2"/>
-  <text x="250" y="441" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">Goal</text>
-  <text x="250" y="456" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">Reached?</text>
-
-  <!-- Yes arrow - right to finish -->
-  <path d="M 310 445 L 380 445" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <text x="345" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Yes</text>
-  <rect x="383" y="428" width="80" height="34" rx="8" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="423" y="449" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">🏁 Done</text>
-
-  <!-- No arrow - left back to Perceive -->
-  <line x1="190" y1="445" x2="55" y2="445" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3" fill="none"/>
-  <line x1="55" y1="445" x2="55" y2="170" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3" fill="none"/>
-  <line x1="55" y1="170" x2="153" y2="170" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow)" fill="none"/>
-  <text x="42" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#e74c3c" transform="rotate(-90, 42, 310)">No → Continue loop</text>
+  <rect width="720" height="370" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(103 38) scale(0.67)">
+    <path d="M-25 0Q0 -31 25 0Q0 31 -25 0Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="0" cy="0" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.7"/>
+    <circle cx="0" cy="0" r="3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="135" y="45" text-anchor="start" fill="#122942" font-size="20" font-weight="700">Perceive</text>
+    <g transform="translate(322 38) scale(0.67)">
+    <path d="M-16 17V1Q-16 -5 -10 -5H13M-16 -16V1M5 -13L14 -5L5 3" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-17" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <circle cx="-16" cy="17" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    </g>
+    <text x="354" y="45" text-anchor="start" fill="#122942" font-size="20" font-weight="700">Think</text>
+    <g transform="translate(535 38) scale(0.67)">
+    <path d="M-13 -15L20 -1L7 4L17 17L9 23L-1 10L-8 21Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    <path d="M-20 -22L-23 -25M-10 -23L-9 -27M-21 -11L-26 -10" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="567" y="45" text-anchor="start" fill="#122942" font-size="20" font-weight="700">Act</text>
+    <path d="M28 74H692" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <circle cx="34" cy="127" r="16" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="34" y="133" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">1</text>
+    <text x="158" y="124" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Umbrella today?</text>
+    <text x="158" y="149" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Location is Beijing</text>
+    <text x="375" y="124" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Weather unknown</text>
+    <text x="375" y="149" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Check conditions</text>
+    <text x="586" y="124" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Call the weather tool</text>
+    <text x="586" y="149" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Look up Beijing</text>
+    <path d="M252 127h23" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M471 127h23" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <circle cx="34" cy="267" r="16" fill="#087668" stroke="none" stroke-width="2"/>
+    <text x="34" y="273" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">2</text>
+    <text x="158" y="264" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Beijing, sunny, 15°C</text>
+    <text x="158" y="289" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">From the tool</text>
+    <text x="375" y="264" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">No need for one now</text>
+    <text x="375" y="289" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Evening unknown</text>
+    <text x="586" y="264" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">Answer for now</text>
+    <text x="586" y="289" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">State the time frame</text>
+    <path d="M252 267h23" stroke="#087668" stroke-width="2.3" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M471 267h23" stroke="#087668" stroke-width="2.3" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M584 166V182Q584 197 569 197H483" stroke="#087668" stroke-width="2.6" fill="none"/>
+    <path d="M237 197H172Q157 197 157 212V224" stroke="#087668" stroke-width="2.6" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="360" y="203" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">Carry the result forward</text>
+    <path d="M28 315H692" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <g transform="translate(65 342) scale(0.67)">
+    <path d="M-24 3C-22 -23 22 -23 24 3Q16 -2 8 3Q0 -2 -8 3Q-16 -2 -24 3Z" stroke="#087668" stroke-width="2.7" fill="#DDF3EE"/>
+    <path d="M0 -17V-21M0 -16Q-7 -11 -8 2M0 -16Q7 -11 8 2M0 2V16Q0 26 -8 21L-10 18" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="100" y="348" text-anchor="start" fill="#122942" font-size="17" font-weight="400">If the user will stay out late, check the evening rain forecast.</text>
+  </g>
 </svg>

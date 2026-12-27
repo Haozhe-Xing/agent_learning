@@ -1,57 +1,47 @@
-<svg width="980" height="560" viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="327" viewBox="0 0 720 327" role="img" aria-labelledby="title desc">
+  <title id="title">Which actions will the assistant take?</title>
+  <desc id="desc">Pick a chat, coding or office tool by the action you need. Team workflows may also require permission checks, execution controls and traces.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#8AA4CC"/>
-    </marker>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#B7C5D8" flood-opacity="0.32"/>
-    </filter>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="980" height="560" rx="28" fill="#F8FBFF"/>
-  <text x="490" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#243B64">Choosing between chat assistants and agent tools</text>
-  <text x="490" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#5E6D82">Choose a tool by the actions, memory and permissions your task requires.</text>
-
-  <g font-family="Arial, sans-serif" text-anchor="middle">
-    <rect x="365" y="112" width="250" height="68" rx="22" fill="#385FA8" filter="url(#shadow)"/>
-    <text x="490" y="142" font-size="18" font-weight="700" fill="#FFFFFF">What are you trying to do?</text>
-    <text x="490" y="166" font-size="13" fill="#E9F1FF">Choose a tool category first</text>
-
-    <g filter="url(#shadow)">
-      <rect x="70" y="245" width="250" height="88" rx="22" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="195" y="274" font-size="18" font-weight="700" fill="#243B64">Chat, write or summarize</text>
-      <text x="195" y="302" font-size="13" fill="#5E6D82">ChatGPT / Claude / Gemini</text>
-      <text x="195" y="322" font-size="13" fill="#5E6D82">Kimi / Doubao / Qwen / DeepSeek</text>
-
-      <rect x="365" y="245" width="250" height="88" rx="22" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="490" y="274" font-size="18" font-weight="700" fill="#243B64">Write or edit code</text>
-      <text x="490" y="302" font-size="13" fill="#5E6D82">Claude Code / Codex</text>
-      <text x="490" y="322" font-size="13" fill="#5E6D82">Cursor / Trae / Copilot</text>
-
-      <rect x="660" y="245" width="250" height="88" rx="22" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="785" y="274" font-size="18" font-weight="700" fill="#243B64">Automate office tasks</text>
-      <text x="785" y="302" font-size="13" fill="#5E6D82">WorkBuddy / OpenClaw</text>
-      <text x="785" y="322" font-size="13" fill="#5E6D82">Files, slides and spreadsheets</text>
-
-      <rect x="205" y="395" width="250" height="88" rx="22" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="330" y="424" font-size="18" font-weight="700" fill="#243B64">Build your own agent</text>
-      <text x="330" y="452" font-size="13" fill="#5E6D82">Harness / OpenClaw Skills</text>
-      <text x="330" y="472" font-size="13" fill="#5E6D82">MCP, tool orchestration, evaluation</text>
-
-      <rect x="525" y="395" width="250" height="88" rx="22" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="650" y="424" font-size="18" font-weight="700" fill="#243B64">Work as a team</text>
-      <text x="650" y="452" font-size="13" fill="#5E6D82">Trae / Agent Trace / enterprise tools</text>
-      <text x="650" y="472" font-size="13" fill="#5E6D82">Access control, logs and audits</text>
+  <rect width="720" height="327" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="360" y="39" text-anchor="middle" fill="#122942" font-size="22" font-weight="700">What do you want the assistant to do?</text>
+    <path d="M360 56V66H132Q119 66 119 79V86M360 66H588Q601 66 601 79V86" stroke="#2055B4" stroke-width="2.1" fill="none"/>
+    <path d="M360 65V92" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M119 85V92" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M601 85V92" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(119 126) scale(0.85)">
+    <path d="M-16 -17H16Q22 -17 22 -11V8Q22 14 16 14H-2L-13 22V14H-16Q-22 14 -22 8V-11Q-22 -17 -16 -17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="-10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
     </g>
+    <text x="119" y="176" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Read and write</text>
+    <text x="119" y="200" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Summarize an article</text>
+    <text x="119" y="232" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">Chat assistant</text>
+    <g transform="translate(360 126) scale(0.85)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="360" y="176" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Edit a project</text>
+    <text x="360" y="200" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Edit files and run tests</text>
+    <text x="360" y="232" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">Coding agent</text>
+    <g transform="translate(601 126) scale(0.85)">
+    <rect x="-22" y="-18" width="44" height="36" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -7H22M-22 5H22M-6 -6V18M9 -6V18" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="601" y="176" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Work with files</text>
+    <text x="601" y="200" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Update tables or slides</text>
+    <text x="601" y="232" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">Office agent</text>
+    <path d="M31 255H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <g transform="translate(55 290) scale(0.87)">
+    <rect x="-17" y="-3" width="34" height="25" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M-11 -3V-10A11 11 0 0 1 11 -10V-3M0 7V13" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="95" y="285" text-anchor="start" fill="#087668" font-size="18" font-weight="700">For team tasks, define permissions and keep a record.</text>
+    <text x="95" y="310" text-anchor="start" fill="#122942" font-size="17" font-weight="400">A harness controls execution. Traces record calls and results.</text>
   </g>
-
-  <g stroke="#8AA4CC" stroke-width="3" fill="none">
-    <path d="M490 180 V210 M195 210 H785"/>
-    <path d="M195 210 V238" marker-end="url(#arrow)"/>
-    <path d="M490 210 V238" marker-end="url(#arrow)"/>
-    <path d="M785 210 V238" marker-end="url(#arrow)"/>
-    <path d="M342 210 V388" marker-end="url(#arrow)"/>
-    <path d="M638 210 V388" marker-end="url(#arrow)"/>
-  </g>
-
-  <text x="490" y="528" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#385FA8">Start with chat. Add coding tools for projects and audit logs for team workflows.</text>
 </svg>

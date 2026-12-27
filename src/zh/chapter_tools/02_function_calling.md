@@ -1,24 +1,18 @@
 # 3.2 Function Calling 机制
 
-> 🎯 **本节目标**：理解 Function Calling 的完整流程，能写出最小可运行的示例。
+北京和上海，哪座城市更暖和？模型可以在同一轮提出两次 `get_weather` 请求。如果上海的查询先完成，你怎么知道这条结果对应哪次请求？
 
----
-
-## 先看懂"发生了什么"
-
-在深入代码之前，让我们用一个日常对话来模拟整个过程：
+**先找调用编号。** 函数名告诉程序要做什么，调用编号告诉程序结果属于哪一次请求。我们先看单次调用，再用 [2.4 节的两种接口](../chapter_llm/04_api_basics.md)查两座城市。
 
 ![Function Calling 完整流程](../svg/chapter_tools_02_function_calling_flow.svg)
 
-**注意这个循环中的角色分工**：
+## 一次调用经过哪五步 {#完整流程5-步}
 
-| 角色 | 做什么 | 不做什么 |
-|------|--------|---------|
-| **LLM** | 决定是否需要工具、选择哪个工具、生成参数 | 不实际调用任何 API |
-| **你的代码** | 执行真正的函数/API 调用 | 不做决策 |
-| **工具定义（JSON Schema）** | 告诉 LLM 有哪些工具可用、每个工具怎么用 | 不包含实现逻辑 |
-
-## 完整流程：5 步
+1. 开发者声明工具名、用途和参数格式。
+2. 应用把用户的问题和可用工具一起交给模型。
+3. 模型可以直接回答，也可以提出一次或多次调用。
+4. 应用检查权限和参数，然后执行允许的操作。
+5. 应用把每次调用的结果交回模型。模型可能给出答案，也可能还需要别的工具。
 
 ![Function Calling 流程](../svg/chapter_tools_02_function_calling.svg)
 
@@ -31,129 +25,118 @@
 >
 > <a href="../animations/function_calling.html" target="_blank" style="display:inline-block;padding:8px 16px;background:#9C27B0;color:white;border-radius:6px;text-decoration:none;font-weight:bold;">▶ 打开 Function Calling 交互动画</a>
 
-![Function Calling 5 步流程](../svg/chapter_tools_02_function_calling_flow.svg)
+![Function Calling 五步流程，返回结果后如需继续调用则回到模型决策](../svg/chapter_tools_02_fc_flow.svg)
 
-这个流程可能会循环多次。比如用户说"如果下雨就发邮件提醒"——先查天气，再决定是否发邮件。
+## 先跑一次，再把上海的数据拿掉
 
----
+在仓库根目录运行以下命令。脚本只用 Python 标准库。`replay` 模拟模型的回复，`get_weather` 查的是本地样例数据。即使环境里配有密钥，运行这两条命令也不会联网。
 
-## 机制优先：先理解，不急着写完整代码
+```bash
+python3 examples/chapter03/weather_tools.py
+python3 examples/chapter03/weather_tools.py --missing
+```
 
-Function Calling 的核心不是某段 Python，而是一次**由模型发起、由程序执行、再把结果交还给模型**的消息往返。初学者可以先把它理解为下面这个分工流程：
+第一遍，北京 15°C，上海 18°C，两种接口都回答上海比北京高 3°C。第二遍，观察 `call_bj` 和 `call_sh`。北京的结果还在，上海那条变成了 `{"error": "No sample for this city"}`。缺一条数据就没法比较，程序也不会把缺失值当作 0°C。
 
-| 步骤 | 谁负责 | 发生了什么 | 读者需要抓住的重点 |
-|---|---|---|---|
-| 1. 定义工具 | 开发者 | 告诉模型有哪些工具、每个工具需要什么参数 | 工具定义是"说明书"，不是函数实现 |
-| 2. 用户提问 | 用户 | 提出一个可能需要外部能力的问题 | 模型先判断是否需要工具 |
-| 3. 生成调用意图 | LLM | 输出"我要调用哪个工具，以及参数是什么" | 模型只生成指令，不亲自执行 |
-| 4. 执行工具 | 你的程序 | 调用真实函数、API 或数据库 | 这里才发生真实世界的动作 |
-| 5. 返回结果 | 你的程序 → LLM | 把工具结果放回对话历史 | 模型基于结果组织最终回答 |
-
-以"北京和上海天气怎么样？"为例，模型不会自己查天气。它会先生成两个查询意图：一个查北京，一个查上海；程序执行查询后，把两个城市的结果交回模型；模型再用自然语言总结给用户。
-
-### 三个关键对象
-
-| 对象 | 可以用一句话理解为 | 常见内容 |
+| 追踪同一次上海查询 | Responses API | Chat Completions |
 |---|---|---|
-| 工具函数 | 真正干活的"手" | 查天气、搜网页、读数据库、发邮件 |
-| 工具 Schema | 写给模型看的"说明书" | 工具名、用途、参数、必填字段 |
-| Agent 循环 | 让模型和工具反复协作的"调度器" | 判断是否继续调用工具，或是否结束回答 |
+| 工具名写在哪 | `tools[0]["name"]` | `tools[0]["function"]["name"]` |
+| 从哪里取参数 | `item.arguments` | `call.function.arguments` |
+| 哪个编号用于配对 | `item.call_id` 为 `call_sh` | `call.id` 为 `call_sh` |
+| 怎么回传 | `type="function_call_output"`，`call_id="call_sh"` | `role="tool"`，`tool_call_id="call_sh"` |
+| 结果放在哪 | `output` | `content` |
 
-### 一次调用的消息形态
+### 两个接口共用一个天气工具
 
-不必急着看完整 SDK 代码，先看消息在系统里的形态：
+下面的代码直接取自 `examples/chapter03/weather_tools.py`。先看 `FUNCTION` 在两个工具列表里的位置。Responses 把名称、描述和参数放在工具的第一层，Chat Completions 多包了一层 `function`。两者传来的 `arguments` 都是 JSON 字符串，需要先解析。
 
-| 阶段 | 消息含义 | 示例 |
-|---|---|---|
-| 用户输入 | 用户提出目标 | "北京和上海的天气怎么样？" |
-| 模型输出 | 模型请求工具 | 调用 `get_weather`，参数分别是 `北京`、`上海` |
-| 工具结果 | 程序返回观察结果 | 北京晴，上海多云 |
-| 最终回答 | 模型整合结果 | "北京今天晴，上海多云……" |
+```python
+{{#include ../../../examples/chapter03/weather_tools.py:weather}}
+```
 
-### 伪流程
+[严格模式](https://developers.openai.com/api/docs/guides/function-calling#strict-mode)约束参数的形状。这里显式开启 `strict`，在每个对象里禁止额外字段，并把所有属性列入 `required`。即使 `{"city":"London"}` 完全符合格式，也不能保证资料里有伦敦。应用仍要决定能执行哪些函数、怎样处理查不到的城市。
 
-1. 收到用户问题。
-2. 把用户问题和工具说明一起发给模型。
-3. 如果模型选择直接回答，就结束。
-4. 如果模型请求工具调用，程序解析工具名和参数。
-5. 程序执行真实工具，并把结果写回对话历史。
-6. 再次请求模型，让它基于工具结果继续回答或继续调用工具。
+### 谁负责并发
 
-> 💡 **为什么是循环？** 因为一次工具调用可能不够。"查天气然后发邮件"这样的任务就需要两轮：第一轮查天气，第二轮根据天气结果决定是否发邮件。
+`parallel_tool_calls=True` 允许模型在一轮里提出多个请求。下面的线程池负责把两个查询提交给工作线程。先把任务全部提交，再按编号取结果。即使上海先查完，它也一直对应 `call_sh`。
 
-完整的 SDK 代码将在第 3.5 节实战中统一展开。本节先把机制讲清楚：**LLM 决策，代码执行，结果再反馈给 LLM。**
+```python
+{{#include ../../../examples/chapter03/weather_tools.py:batch}}
+```
 
----
+这里最多同时跑两个查询，整道题最多执行四次函数调用。查两个城市用掉两次。编号缺失、重复或整批会超出预算时，应用会在执行这一批之前停下。查本地字典用不上线程池，这里是为了演示等候多个独立查询时如何配对。接真实服务时，还要给每个请求设超时，并限制任务总耗时。
 
-## 关键设计决策
+### Responses 如何接着上一轮查
 
-### tool_choice：控制模型的工具使用策略
+假设模型先说“我来查一下”，又提出两次调用。`output_text` 有文字，任务却还没结束。下面先检查响应状态，再用 `history.extend(response.output)` 保留本轮所有输出，最后才筛出要执行的 `function_call`。
 
-`tool_choice` 决定模型是否可以使用工具，以及是否必须使用工具。常见策略如下：
+```python
+{{#include ../../../examples/chapter03/weather_tools.py:responses}}
+```
 
-| 设置 | 含义 | 适合场景 |
-|---|---|---|
-| `auto` | 让模型自己判断是否用工具 | 通用对话型 Agent，最常用 |
-| `none` | 禁止工具调用，只输出文本 | 纯聊天、角色扮演、无需外部数据的任务 |
-| `required` | 强制至少调用一个工具 | 明确需要实时数据或外部动作的任务 |
-| 指定工具名 | 强制调用某个特定工具 | 测试工具、构建固定流程 |
+试着在上海这条模拟请求中找出两个编号。
 
-| 场景 | 推荐设置 |
-|------|---------|
-| 通用对话型 Agent | `auto` |
-| 纯聊天 / 角色扮演 | `none` |
-| 明确知道需要数据的场景 | `required` |
-| 测试某个特定工具 | 指定工具名 |
+```json
+{
+  "type": "function_call",
+  "id": "fc_Shanghai",
+  "call_id": "call_sh",
+  "name": "get_weather",
+  "arguments": "{\"city\": \"Shanghai\"}"
+}
+```
 
-### strict 模式：生产环境必开
+`fc_Shanghai` 是输出项的 `id`，回填 `function_call_output` 时用的是 `call_id`，也就是 `call_sh`。每次调用都要有一条结果。下一轮还可能有新调用，所以要继续检查。
 
-OpenAI 在 2024 年推出了 Structured Outputs 功能。可以把 `strict` 理解为"参数格式强校验"：开启后，模型输出的参数必须符合你声明的 JSON Schema。
+我们让应用自己维护历史，设置了 `store=False`。如果输出里有 `reasoning` 项，连同里面的加密内容一起按原顺序传回即可。助手消息上的 `phase` 也要保留。标为 `commentary` 的文字只是进度提示，所以最后拼接答案时要跳过它。参见 OpenAI 的[函数调用流程](https://developers.openai.com/api/docs/guides/function-calling)和[推理项续接说明](https://developers.openai.com/api/docs/guides/reasoning)。
 
-开启严格模式时要注意三点：
+### Chat Completions 如何处理同一批查询
 
-- **声明 `strict: true`**：告诉模型必须严格遵守 Schema。
-- **禁止额外字段**：通常需要设置 `additionalProperties: false`，避免模型凭空加参数。
-- **完整声明参数类型**：每个字段都要有明确的类型、含义和必填规则。
+这次调用请求都在助手消息的 `tool_calls` 里。先追加完整的助手消息，再为每个 `call.id` 追加一条带 `tool_call_id` 的工具消息。只保存 `message.content` 会丢掉请求本身。
 
-**生产环境强烈建议开启**，它可以显著减少因参数格式错误导致的运行时崩溃。
+```python
+{{#include ../../../examples/chapter03/weather_tools.py:chat}}
+```
 
-### 并行工具调用：独立任务同时做
+两段代码里的 `create` 都是传进来的函数。脚本传入 `replay`，所以可以离线跑。要对接 SDK，可以使用 [2.4 节](../chapter_llm/04_api_basics.md)配置好的 `client`，在仓库根目录选择下面一种写法。取消注释后会向模型发送真实请求，可能产生费用。温度仍取自本地样例，查询结果会发给模型。
 
-当多个工具之间没有依赖关系时，可以让模型一次返回多个调用指令：
+```python
+from examples.chapter03.weather_tools import QUESTION, run_chat, run_responses
 
-> 用户："同时查一下北京、上海、广州的天气" → 模型一次性返回 3 个 tool_calls → 你的代码并行执行 3 个查询（用 ThreadPoolExecutor 或 asyncio）→ 总等待时间 ≈ 最慢的那一个（而不是三个相加）
+# print(run_responses(client.responses.create, QUESTION))
+# print(run_chat(client.chat.completions.create, QUESTION))
+```
 
-适用条件：**工具之间互相独立**。如果有依赖（先查天气→再决定是否发邮件），应设 `parallel_tool_calls=False`。
+真实模型可以分两轮查询，编号和措辞也会变化。两种接口的示例模型沿用[官方函数调用指南](https://developers.openai.com/api/docs/guides/function-calling)。换模型时，先查清它在哪个接口支持工具调用，再检查推理参数是否可用。
 
----
+## 何时继续，何时停下
 
-## 错误处理：让 LLM 自己解决问题
-
-这是初学者最容易忽略的设计要点：**工具不要让异常直接炸掉整个 Agent，而要把可理解的错误返回给模型。**
-
-| 错误做法 | 更好的做法 |
+| 遇到的情况 | 应用怎么做 |
 |---|---|
-| 网络超时后直接抛异常，整个 Agent 中断 | 返回"搜索超时，请换更短的关键词或稍后重试" |
-| 参数非法时只说 `Invalid input` | 返回哪个字段错了、期望格式是什么、收到的值是什么 |
-| 权限不足时隐藏细节 | 告诉模型需要用户授权或更换工具 |
+| 查询独立的两座城市 | 可以在同一轮执行，收齐结果再交回模型 |
+| 先查天气，再视情况发邮件 | 分轮处理。可设 `parallel_tool_calls=False` 限制每轮最多一次调用，应用还要验证查询结果和发送授权 |
+| 城市查不到、参数缺失或查询超时 | 把简短的错误放进该次调用的结果里，保留其他查询的结果 |
+| 模型拒绝、响应被截断、调用编号有问题 | 停下来报告原因，避免执行不完整或无法配对的指令 |
 
-**为什么这样设计？** 因为错误信息会出现在 LLM 的上下文中。一个聪明的 LLM 看到"搜索超时"后，可能会尝试缩短关键词重试；看到"API Key 无效"后会告知用户检查配置。这比直接抛异常优雅得多。
+默认的 `tool_choice="auto"` 让模型决定是否需要调用工具。`"none"` 禁用工具，`"required"` 要求至少一次调用。如果只想确保第一轮查询，后面记得恢复 `"auto"`，给模型直接回答的机会。要指定函数时，Responses 用 `{"type":"function","name":"get_weather"}`，Chat Completions 用 `{"type":"function","function":{"name":"get_weather"}}`。
+
+## 动手检查
+
+试着把 `WEATHER` 里的北京温度改成 19，再跑第一条命令。两种接口都应该回答北京高 1°C。改回 15 后，在仓库根目录运行测试。
+
+```bash
+python3 -m unittest examples.chapter03.test_weather_tools
+```
+
+测试还会让北京的查询等一等，直到上海的查询开始返回数据。可以打开 `test_out_of_order_workers_keep_their_ids`，看看它怎样验证配对。
 
 ---
 
 ## Function Calling 与 MCP 的关系
 
-学完基础机制后，你会听到 **MCP（Model Context Protocol）** 这个概念——Anthropic 于 2024 年底推出的工具调用标准协议。
+本例中，模型通过 Function Calling 提出查询，应用直接执行本地的 `get_weather`。如果天气数据由 MCP 服务器提供，应用也可以通过 [MCP 工具协议](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)的 `tools/list` 发现工具，用 `tools/call` 请求查询。
 
-| 对比项 | Function Calling | MCP |
-|-------|-----------------|-----|
-| 本质 | 单平台的 API 能力 | 跨平台的标准协议 |
-| 工具绑定 | 写死在代码里 | 以独立服务运行，任何客户端可用 |
-| 适合场景 | 快速原型、单模型项目 | 多模型共享、团队协作、生态复用 |
-
-可以把它们理解为：**Function Calling 是"自己做饭"，MCP 是"点外卖"**。前者灵活自由，后者标准化可复用。掌握了 Function Calling 后，理解 MCP 会非常自然——本质上就是把工具的定义和执行从代码中抽离出来变成独立服务。
-
-详细内容见 [第19章 Agent 通信协议](../chapter_19_protocol/README.md)。
+这时有两次配对。MCP 客户端用 JSON-RPC 的 `id` 找到服务器的回复。应用再用模型给出的调用编号，把结果交回相应的对话。详见[第 19.1 节](../chapter_19_protocol/01_mcp_protocol.md)。
 
 ---
 
@@ -199,14 +182,7 @@ OpenAI 在 2024 年推出了 Structured Outputs 功能。可以把 `strict` 理�
 
 ## 小结
 
-| 要点 | 一句话记住 |
-|------|-----------|
-| 核心思想 | LLM 当大脑做决策，代码当手脚去执行 |
-| 5 步流程 | 定义 → 发送 → 决策 → 执行 → 回答 |
-| 最重要的事 | **工具的 description 写得好不好，决定了 Agent 的智商** |
-| 安全兜底 | 错误信息返回给 LLM 而非抛异常 |
-| 生产必开 | `strict: true` + `additionalProperties: false` |
-| 进阶方向 | MCP 协议实现跨平台工具复用 |
+调试时沿着同一个编号看三处。模型提出了什么调用？应用实际查到了什么？下一次请求里能否同时找到原调用和对应结果？[第 3.5 节](./05_practice_search_calc.md)会把两个独立的查询换成有先后依赖的搜索和计算。
 
 ---
 

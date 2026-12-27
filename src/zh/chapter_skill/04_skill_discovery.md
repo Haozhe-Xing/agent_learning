@@ -1,132 +1,106 @@
 # 9.4 技能发现与注册
 
-前面几节我们学会了定义技能和学习技能。但在多 Agent 系统中，还需要解决一个关键问题：**Agent 如何知道其他 Agent 有什么技能？如何找到并调用合适的技能？**
+数据分析 Agent 可以把同一份销售表做成文字摘要，也可以把它画成柱状图。把这些能力和支持的文件格式登记到目录里，叫作**技能注册**。协调 Agent 根据任务要求查找合适的能力，叫作**技能发现**。
 
-这就是技能发现与注册机制要解决的问题。
+## 按输入和输出格式筛选技能 {#为什么需要技能发现}
 
-## 为什么需要技能发现？
+![同一份表格的三个数值为 12、30 和 21。统计技能可以返回合计 63，绘图技能可以返回 PNG 柱状图。](../svg/chapter_skill_04_agents_skills.svg)
 
-![企业多 Agent 技能全景图](../svg/chapter_skill_04_agents_skills.svg)
-
-没有技能发现机制，协调 Agent 就不知道该找谁、谁有什么能力。
+这次需要一张能插入幻灯片的 PNG 图表。两项技能都能读取 CSV，只有 `data-visualization` 能输出 PNG。
 
 ## 方式一：Agent Card——静态技能声明
 
 ### A2A 协议中的技能声明
 
-Google 的 A2A（Agent-to-Agent）协议中，每个 Agent 通过 **Agent Card** 声明自己的技能：
+在 [A2A v1.0.1](https://a2a-protocol.org/v1.0.1/specification/) 中，Agent 用 **Agent Card** 说明自己能做什么、接受哪些媒体类型、支持哪些接口。已知域名时，可从 `https://data-agent.example.com/.well-known/agent-card.json` 获取卡片。也可以从目录或本地配置读取。
+
+在下面的卡片中，先看 `skills` 和输入输出类型，再从 `supportedInterfaces` 中按顺序选择客户端支持的第一个接口。
 
 ```json
 {
   "name": "数据分析 Agent",
-  "description": "专业的数据分析与可视化服务",
-  "url": "https://data-agent.example.com",
+  "description": "将表格数据转换成统计摘要、图表或报告。",
   "version": "2.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://data-agent.example.com/a2a",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {},
+  "securitySchemes": {
+    "accessToken": {"httpAuthSecurityScheme": {"scheme": "Bearer"}}
+  },
+  "securityRequirements": [{"schemes": {"accessToken": {}}}],
+  "defaultInputModes": ["text/csv"],
+  "defaultOutputModes": ["text/plain"],
   "skills": [
     {
       "id": "csv-analysis",
       "name": "CSV 数据分析",
-      "description": "对 CSV 文件进行数据清洗、统计分析和趋势识别",
-      "input_modes": ["text", "file"],
-      "output_modes": ["text", "file", "image"],
-      "tags": ["data", "analysis", "csv", "statistics"]
+      "description": "清理 CSV 中的缺失值，返回各列的统计摘要。",
+      "tags": ["csv", "statistics"]
     },
     {
       "id": "data-visualization",
       "name": "数据可视化",
-      "description": "根据数据自动选择合适的图表类型并生成可视化",
-      "input_modes": ["text", "file"],
-      "output_modes": ["image", "file"],
-      "tags": ["visualization", "chart", "plot"]
+      "description": "读取 CSV 数据并绘制 PNG 图表。",
+      "outputModes": ["image/png"],
+      "tags": ["csv", "chart"]
     },
     {
       "id": "report-generation",
       "name": "分析报告生成",
-      "description": "基于分析结果生成结构化的 Markdown 或 PDF 报告",
-      "input_modes": ["text"],
-      "output_modes": ["text", "file"],
-      "tags": ["report", "document", "summary"]
+      "description": "将文字摘要整理成 Markdown 或 PDF 报告。",
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/markdown", "application/pdf"],
+      "tags": ["report", "summary"]
     }
-  ],
-  "authentication": {
-    "type": "bearer_token"
-  }
+  ]
 }
 ```
 
-### 技能发现流程
+`version` 是服务版本。`protocolVersion` 使用协议的主次版本号 `1.0`。技能可以用 `inputModes`、`outputModes` 分别覆盖整张卡片的默认值。图表技能继承了 `text/csv` 输入，输出改为 `image/png`。卡片还声明了 Bearer 认证方式，凭据由客户端另行获取。
+
+### 在本地注册和筛选技能
+
+将上面的 JSON 保存为当前目录的 `agent-card.json`。下面的脚本只读取本地文件，假设客户端只支持 `HTTP+JSON` 绑定和 A2A `1.0`。注册表用标签和媒体类型筛选候选项，这套筛选规则由应用决定。
 
 ```python
-# A2A 技能发现流程
-class AgentRegistry:
-    """Agent 注册中心"""
-    
-    def __init__(self):
-        self.agents = {}  # agent_url → agent_card
-    
-    def register(self, agent_url: str):
-        """注册 Agent：获取其 Agent Card"""
-        card = self._fetch_agent_card(agent_url)
-        self.agents[agent_url] = card
-        print(f"✅ 注册成功: {card['name']} "
-              f"(技能: {[s['name'] for s in card['skills']]})")
-    
-    def discover_by_skill(self, skill_query: str) -> list:
-        """根据技能描述发现合适的 Agent"""
-        results = []
-        for url, card in self.agents.items():
-            for skill in card["skills"]:
-                # 匹配技能描述或标签
-                if (skill_query.lower() in skill["description"].lower() or
-                    any(skill_query.lower() in tag for tag in skill["tags"])):
-                    results.append({
-                        "agent_name": card["name"],
-                        "agent_url": url,
-                        "skill": skill
-                    })
-        return results
-    
-    def _fetch_agent_card(self, url: str) -> dict:
-        """从 Agent 的 well-known 端点获取 Agent Card"""
-        import requests
-        response = requests.get(f"{url}/.well-known/agent.json")
-        return response.json()
+import json
+from pathlib import Path
 
-# 使用示例
-registry = AgentRegistry()
-registry.register("https://data-agent.example.com")
-registry.register("https://finance-agent.example.com")
 
-# 发现能做"数据分析"的 Agent
-agents = registry.discover_by_skill("数据分析")
-# → [{"agent_name": "数据分析 Agent", "skill": {...}}]
+def discover(registry, tag, input_type, output_type):
+    for card in registry:
+        interface = next((
+            item for item in card["supportedInterfaces"]
+            if item["protocolBinding"] == "HTTP+JSON"
+            and item["protocolVersion"] == "1.0"
+        ), None)
+        if interface is None:
+            continue
+        for skill in card["skills"]:
+            inputs = skill.get("inputModes", card["defaultInputModes"])
+            outputs = skill.get("outputModes", card["defaultOutputModes"])
+            if tag in skill["tags"] and input_type in inputs and output_type in outputs:
+                yield skill["id"], interface
+
+
+registry = [json.loads(Path("agent-card.json").read_text(encoding="utf-8"))]
+for skill_id, interface in discover(registry, "csv", "text/csv", "image/png"):
+    print(skill_id, interface["url"])
+# data-visualization https://data-agent.example.com/a2a
 ```
 
-### Agent Card 的最佳实践
+试着把输出改为 `text/plain`，命中的技能会变成 `csv-analysis`。两个技能共用同一个接口，`skill.id` 用来标识技能。真正委托任务时，先核验接口来源和调用权限，再按 [19.2 的绑定示例](../chapter_19_protocol/02_a2a_protocol.md)向该接口发送消息。
 
-![好的与差的技能描述对比](../svg/chapter_skill_04_good_bad_desc.svg)
+### 如何写清楚技能描述
 
-```
-✅ 好的技能描述：
-  {
-    "name": "CSV 数据分析",
-    "description": "对 CSV 格式的表格数据进行数据清洗（缺失值处理、异常值检测）、
-                    描述统计（均值、中位数、标准差）、趋势分析和相关性分析",
-    "tags": ["csv", "data", "analysis", "statistics", "trend"]
-  }
+![把“分析数据”拆成输入、处理和输出，并标明对应的匹配字段](../svg/chapter_skill_04_good_bad_desc.svg)
 
-❌ 差的技能描述：
-  {
-    "name": "分析",
-    "description": "分析数据",
-    "tags": ["data"]
-  }
-
-关键原则：
-  1. 描述要具体——说明输入、处理过程、输出
-  2. 标签要丰富——覆盖同义词和相关概念
-  3. 区分输入/输出模式——文本、文件、图片等
-```
+比较两条描述。只写“分析数据”，协调 Agent 很难判断服务是否接受 CSV、能否生成图表。改成“读取 CSV，按列统计缺失值并返回纯文本摘要”，输入、处理方式和交付物都清楚了。再用 `tags` 补充 `csv`、`statistics` 等关键词，用媒体类型声明支持的格式。
 
 ---
 
@@ -215,13 +189,13 @@ results = discovery.discover("我想看看哪些客户可能要流失了")
 
 ## 方式三：MCP 与技能生态
 
-在第 15 章中我们将详细介绍 MCP 协议。这里先了解 MCP 如何支撑技能生态：
+[19.1 节](../chapter_19_protocol/01_mcp_protocol.md)介绍 MCP。主机通过 `tools/list` 发现工具，再决定把哪些工具提供给模型。
 
-![MCP 与技能的关系](../svg/chapter_skill_04_mcp_skill.svg)
+![协调者通过 A2A 委托绘图，数据分析 Agent 通过 MCP 查询并调用工具，最后把 PNG 交还协调者](../svg/chapter_skill_04_mcp_skill.svg)
 
 ### MCP 与 A2A 的协作
 
-MCP 与 A2A 的协作关系已在上图中展示：MCP 负责 Agent 与工具/数据之间的垂直扩展，A2A 负责 Agent 之间的水平协作，两者结合实现完整的技能生态。
+例如，协调 Agent 可以通过 A2A 委托数据分析 Agent 绘图。后者可用 MCP 调用本地绘图工具，最后将 PNG 作为任务产物返回。
 
 ---
 
@@ -331,10 +305,10 @@ class SkillOrchestrator:
 |---------|------|------|------|
 | **Agent Card** | 静态声明 | 标准化、可靠 | 需要预先定义 |
 | **语义检索** | 向量相似度 | 灵活、智能 | 依赖嵌入质量 |
-| **MCP 生态** | 协议发现 | 工具即技能 | 需要 MCP Server |
+| **MCP 工具发现** | `tools/list` | 获取工具及参数定义 | 需要主机筛选和授权 |
 | **混合方式** | 以上结合 | 最全面 | 复杂度高 |
 
-> 💡 **行业趋势**：2025 年，技能发现正在标准化。Google 的 A2A 协议定义了 Agent Card 中的技能声明格式，Anthropic 的 SKILL.md 定义了技能的描述格式，社区项目 [add-skill](https://add-skill.org/) 提供了跨平台的技能安装工具。未来，Agent 的技能生态可能像今天的 npm/pip 包管理一样，形成标准化的发现、安装和共享体系。
+> **自测**：如果图表服务换了接口地址，应该更新哪里？先刷新 Agent Card，再读取 `supportedInterfaces` 里的 URL。服务地址和技能 ID 可以独立变化。
 
 ---
 

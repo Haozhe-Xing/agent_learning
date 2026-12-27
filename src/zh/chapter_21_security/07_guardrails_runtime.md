@@ -818,7 +818,7 @@ print(processed)
 
 > ⚠️ **fail-closed 是安全默认值**：任何一层（尤其是 LLM 审查）解析失败、超时或返回不确定结果时，**必须默认阻断，而不是默认放行**。很多人会把"LLM 审核器解析失败"写成 `passed: True`，这等于把安全闸门在异常时悄悄打开——这是第 21 章最不该犯的错误。仓库 `reference-agent/src/reference_agent/security/guardrails.py` 提供了一个**已测试、fail-closed** 的最小注入守卫，可作为基准实现。
 
-![Guardrails 双层过滤机制](../svg/chapter_21_security_07_guardrails_chain.svg)
+![Guardrails 双层过滤机制](../svg/chapter_21_security_07_dual_review.svg)
 
 两层都要通过。本例要求明确布尔真值、安全类别、非空理由和至少 0.9 的自报置信度。0.9 仅是演示门槛，自报分数需要校准。审核器缺失、超时、结果矛盾或格式错误时暂停并转人工。
 

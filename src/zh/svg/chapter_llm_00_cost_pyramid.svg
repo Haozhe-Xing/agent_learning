@@ -1,13 +1,27 @@
-<svg width="980" height="520" viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg">
-  <rect width="980" height="520" rx="28" fill="#F8FBFF"/>
-  <text x="490" y="52" text-anchor="middle" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700" fill="#243B64">不同任务的 token 消耗阶梯</text>
-  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" font-size="17" font-weight="700">
-    <rect x="360" y="100" width="260" height="48" rx="14" fill="#FFE1E1"/><text x="490" y="131" fill="#914044">Agent 自动执行几十步</text>
-    <rect x="320" y="160" width="340" height="48" rx="14" fill="#FFE8C2"/><text x="490" y="191" fill="#8A641A">阅读整个代码库</text>
-    <rect x="280" y="220" width="420" height="48" rx="14" fill="#FFF3D7"/><text x="490" y="251" fill="#8A641A">分析几十页 PDF</text>
-    <rect x="240" y="280" width="500" height="48" rx="14" fill="#E7F0FF"/><text x="490" y="311" fill="#385FA8">总结一篇长文章</text>
-    <rect x="200" y="340" width="580" height="48" rx="14" fill="#EAF7EF"/><text x="490" y="371" fill="#2D7A46">写一篇短文</text>
-    <rect x="160" y="400" width="660" height="48" rx="14" fill="#F1F5FA"/><text x="490" y="431" fill="#5E6D82">简单问答</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="319" viewBox="0 0 720 319" role="img" aria-labelledby="title desc">
+  <title id="title">哪些任务会用掉更多 token？</title>
+  <desc id="desc">简短问答通常消耗少。长材料增加输入，长草稿增加输出，多轮 Agent 还可能反复发送上下文。图示不按比例。</desc>
+  <rect width="720" height="319" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="31" y="41" text-anchor="start" fill="#122942" font-size="22" font-weight="700">哪些任务会用掉更多 token？</text>
+    <text x="688" y="40" text-anchor="end" fill="#465F78" font-size="16" font-weight="500">相对示意</text>
+    <path d="M31 263H689" stroke="#C6D5E3" stroke-width="1.6" fill="none"/>
+    <rect x="32" y="225" width="160" height="38" rx="1" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <path d="M32 225h160" stroke="#2055B4" stroke-width="3" fill="none"/>
+    <text x="112" y="184" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">简短问答</text>
+    <text x="112" y="210" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">输入、输出都短</text>
+    <rect x="196" y="191" width="160" height="72" rx="1" fill="#D7E5FA" stroke="none" stroke-width="1.6"/>
+    <path d="M196 191h160" stroke="#2055B4" stroke-width="3" fill="none"/>
+    <text x="276" y="150" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">起草文章</text>
+    <text x="276" y="176" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">生成的内容变长</text>
+    <rect x="360" y="157" width="160" height="106" rx="1" fill="#ACC8F1" stroke="none" stroke-width="1.6"/>
+    <path d="M360 157h160" stroke="#2055B4" stroke-width="3" fill="none"/>
+    <text x="440" y="116" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">分析长文档</text>
+    <text x="440" y="142" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">读入更多材料</text>
+    <rect x="524" y="123" width="160" height="140" rx="1" fill="#83ADDF" stroke="none" stroke-width="1.6"/>
+    <path d="M524 123h160" stroke="#2055B4" stroke-width="3" fill="none"/>
+    <text x="604" y="82" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">多轮执行</text>
+    <text x="604" y="108" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">多次发送上下文</text>
+    <text x="360" y="296" text-anchor="middle" fill="#087668" font-size="17" font-weight="600">对话很长时，可以先总结要点，再把摘要带到新对话。</text>
   </g>
-  <text x="490" y="486" text-anchor="middle" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#5E6D82">越长的输入、越长的输出、越多的自动循环，成本越需要关注</text>
 </svg>

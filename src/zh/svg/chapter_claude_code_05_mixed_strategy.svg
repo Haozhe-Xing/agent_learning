@@ -1,66 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-  </defs>
-  <rect width="680" height="280" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">混合使用策略（推荐）</text>
-
-  <!-- 开发场景 -->
-  <rect x="260" y="48" width="160" height="36" rx="8" fill="#2c3e50"/>
-  <text x="340" y="71" text-anchor="middle" font-size="12" font-weight="bold" fill="white">开发场景</text>
-
-  <!-- 4个分支 -->
-  <line x1="340" y1="84" x2="340" y2="100" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="80" y1="100" x2="600" y2="100" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="80" y1="100" x2="80" y2="120" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="260" y1="100" x2="260" y2="120" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="440" y1="100" x2="440" y2="120" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="600" y1="100" x2="600" y2="120" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- 场景标签 -->
-  <rect x="20" y="123" width="120" height="36" rx="6" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="80" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#2980b9">日常开发</text>
-
-  <rect x="200" y="123" width="120" height="36" rx="6" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="260" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#2980b9">复杂任务</text>
-
-  <rect x="380" y="123" width="120" height="36" rx="6" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="440" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#2980b9">CI/CD 流水线</text>
-
-  <rect x="540" y="123" width="120" height="36" rx="6" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="600" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#2980b9">代码审查</text>
-
-  <!-- 箭头向下 -->
-  <line x1="80" y1="159" x2="80" y2="183" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="260" y1="159" x2="260" y2="183" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="440" y1="159" x2="440" y2="183" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="600" y1="159" x2="600" y2="183" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- 工具推荐 -->
-  <rect x="20" y="186" width="120" height="52" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="80" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">🖥️ Cursor</text>
-  <text x="80" y="222" text-anchor="middle" font-size="10" fill="#3b82f6">IDE 内补全</text>
-  <text x="80" y="235" text-anchor="middle" font-size="10" fill="#3b82f6">高效流畅</text>
-
-  <rect x="200" y="186" width="120" height="52" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
-  <text x="260" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#7e22ce">🤖 Claude Code</text>
-  <text x="260" y="222" text-anchor="middle" font-size="10" fill="#9333ea">终端 Agent</text>
-  <text x="260" y="235" text-anchor="middle" font-size="10" fill="#9333ea">自主执行</text>
-
-  <rect x="380" y="186" width="120" height="52" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
-  <text x="440" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#7e22ce">⚙️ Claude Code</text>
-  <text x="440" y="222" text-anchor="middle" font-size="10" fill="#9333ea">Headless 模式</text>
-  <text x="440" y="235" text-anchor="middle" font-size="10" fill="#9333ea">自动化</text>
-
-  <rect x="540" y="186" width="120" height="52" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
-  <text x="600" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#7e22ce">📋 Claude Code</text>
-  <text x="600" y="222" text-anchor="middle" font-size="10" fill="#9333ea">结构化报告</text>
-  <text x="600" y="235" text-anchor="middle" font-size="10" fill="#9333ea">PR 审查</text>
-
-  <!-- 说明 -->
-  <rect x="20" y="248" width="640" height="22" rx="6" fill="#e8f4fd"/>
-  <text x="340" y="263" text-anchor="middle" font-size="11" fill="#2980b9">💡 推荐混合使用：日常开发用 Cursor，复杂任务和 CI/CD 用 Claude Code</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 368" width="720" height="368" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">按工作位置选用编程工具</title>
+  <desc id="desc">编辑器适合局部补全，跨文件任务可在工作区运行，流水线可执行自动检查，合并由人把关。</desc>
+  <rect x="0" y="0" width="720" height="368" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">按工作位置选用编程工具</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 86.5) scale(1.20833)" d="M4 15L16 3L21 8L9 20L3 21ZM13 6L18 11M13 21H22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="107" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">编辑器</text>
+  <text x="319" y="107" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">补全当前函数或修改选中区域</text>
+  <path d="M28 137L692 137" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 157.5) scale(1.20833)" d="M2 5H10L12 8H22V20H2ZM2 11H22" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="84" y="178" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">终端与工作区</text>
+  <text x="319" y="178" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">跨文件重构并运行测试</text>
+  <path d="M28 208L692 208" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 228.5) scale(1.20833)" d="M2 2H9V9H2ZM15 15H22V22H15ZM9 5.5H18.5V12M15 9L18.5 12L22 9M5 13V18H11" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="249" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">流水线</text>
+  <text x="319" y="249" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">对每次变更执行相同的检查</text>
+  <path d="M28 279L692 279" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 299.5) scale(1.20833)" d="M2 2H19V8M2 2V20H9M6 7H14M6 12H9M20 15A4.5 4.5 0 1 1 11 15A4.5 4.5 0 1 1 20 15M19 19L22 22" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="84" y="320" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">审查页面</text>
+  <text x="319" y="320" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">核实证据，决定是否接受改动</text>
 </svg>

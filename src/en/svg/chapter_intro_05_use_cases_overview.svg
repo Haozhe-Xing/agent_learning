@@ -1,70 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="700" height="340" rx="16" fill="#f0f4f8"/>
-  <text x="350" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Agent Use Cases Overview</text>
-
-  <!-- Row 1 -->
-  <rect x="40" y="55" width="140" height="70" rx="10" fill="#3498db"/>
-  <text x="110" y="82" text-anchor="middle" font-size="22">💻</text>
-  <text x="110" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Coding &amp; Dev</text>
-  <text x="110" y="118" text-anchor="middle" font-size="11" fill="#d6eaf8">Code gen / review</text>
-
-  <rect x="200" y="55" width="140" height="70" rx="10" fill="#27ae60"/>
-  <text x="270" y="82" text-anchor="middle" font-size="22">📊</text>
-  <text x="270" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Data Analysis</text>
-  <text x="270" y="118" text-anchor="middle" font-size="11" fill="#d5f5e3">Smart analyst</text>
-
-  <rect x="360" y="55" width="140" height="70" rx="10" fill="#8e44ad"/>
-  <text x="430" y="82" text-anchor="middle" font-size="22">🎓</text>
-  <text x="430" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Education</text>
-  <text x="430" y="118" text-anchor="middle" font-size="11" fill="#e8daef">AI personal tutor</text>
-
-  <rect x="520" y="55" width="140" height="70" rx="10" fill="#e67e22"/>
-  <text x="590" y="82" text-anchor="middle" font-size="22">💼</text>
-  <text x="590" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Office Automation</text>
-  <text x="590" y="118" text-anchor="middle" font-size="11" fill="#fdebd0">Smart assistant</text>
-
-  <!-- Row 2 -->
-  <rect x="40" y="145" width="140" height="70" rx="10" fill="#e74c3c"/>
-  <text x="110" y="172" text-anchor="middle" font-size="22">🏥</text>
-  <text x="110" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Healthcare</text>
-  <text x="110" y="208" text-anchor="middle" font-size="11" fill="#fadbd8">Assisted diagnosis</text>
-
-  <rect x="200" y="145" width="140" height="70" rx="10" fill="#f39c12"/>
-  <text x="270" y="172" text-anchor="middle" font-size="22">💰</text>
-  <text x="270" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Finance &amp; Invest</text>
-  <text x="270" y="208" text-anchor="middle" font-size="11" fill="#fef9e7">Smart research</text>
-
-  <rect x="360" y="145" width="140" height="70" rx="10" fill="#16a085"/>
-  <text x="430" y="172" text-anchor="middle" font-size="22">🛒</text>
-  <text x="430" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="white">E-Commerce</text>
-  <text x="430" y="208" text-anchor="middle" font-size="11" fill="#d1f2eb">Smart customer service</text>
-
-  <rect x="520" y="145" width="140" height="70" rx="10" fill="#2980b9"/>
-  <text x="590" y="172" text-anchor="middle" font-size="22">🔬</text>
-  <text x="590" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Research Assistant</text>
-  <text x="590" y="208" text-anchor="middle" font-size="11" fill="#d6eaf8">Literature research</text>
-
-  <!-- Row 3 -->
-  <rect x="40" y="235" width="140" height="70" rx="10" fill="#7f8c8d"/>
-  <text x="110" y="262" text-anchor="middle" font-size="22">🎮</text>
-  <text x="110" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Games &amp; Entertainment</text>
-  <text x="110" y="298" text-anchor="middle" font-size="11" fill="#eaecee">Smart NPC</text>
-
-  <rect x="200" y="235" width="140" height="70" rx="10" fill="#1abc9c"/>
-  <text x="270" y="262" text-anchor="middle" font-size="22">📱</text>
-  <text x="270" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Social Media</text>
-  <text x="270" y="298" text-anchor="middle" font-size="11" fill="#d1f2eb">Content ops</text>
-
-  <rect x="360" y="235" width="140" height="70" rx="10" fill="#d35400"/>
-  <text x="430" y="262" text-anchor="middle" font-size="22">🏭</text>
-  <text x="430" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Industrial Mfg</text>
-  <text x="430" y="298" text-anchor="middle" font-size="11" fill="#fdebd0">Fault prediction</text>
-
-  <rect x="520" y="235" width="140" height="70" rx="10" fill="#95a5a6"/>
-  <text x="590" y="262" text-anchor="middle" font-size="22">🤖</text>
-  <text x="590" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="white">More Domains</text>
-  <text x="590" y="298" text-anchor="middle" font-size="11" fill="#eaecee">Expanding...</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="341" viewBox="0 0 720 341" role="img" aria-labelledby="title desc">
+  <title id="title">Six common agent applications</title>
+  <desc id="desc">Examples of observable results in coding, analytics, teaching, office work, retail and research.</desc>
+  <rect width="720" height="341" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M246 28V313M474 28V313M31 170H689" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <g transform="translate(132 62) scale(1.11)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="132" y="118" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Programming</text>
+    <text x="132" y="146" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Fix a bug and run tests</text>
+    <g transform="translate(360 62) scale(1.11)">
+    <path d="M-22 19H22M-17 13V1H-10V13M-4 13V-8H3V13M10 13V-20H17V13" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <text x="360" y="118" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Analytics</text>
+    <text x="360" y="146" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Plot customer churn</text>
+    <g transform="translate(588 62) scale(1.11)">
+    <path d="M0 -14Q-9 -20 -22 -17V15Q-10 12 0 18Q10 12 22 15V-17Q9 -20 0 -14Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M0 -14V18M-15 -8L-7 -6M7 -6L15 -8M-15 0L-7 2M7 2L15 0" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="588" y="118" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Tutoring</text>
+    <text x="588" y="146" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Adapt practice to errors</text>
+    <g transform="translate(132 221) scale(1.11)">
+    <rect x="-22" y="-13" width="44" height="32" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M-9 -13V-20H9V-13M-22 -2Q0 8 22 -2M0 0V7" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="132" y="277" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Office work</text>
+    <text x="132" y="305" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Turn notes into tasks</text>
+    <g transform="translate(360 221) scale(1.11)">
+    <path d="M-24 -17H-18L-12 10H15L22 -9H-16" stroke="#087668" stroke-width="2.7" fill="#DDF3EE"/>
+    <path d="M-7 0H12" stroke="#087668" stroke-width="2.7" fill="none"/>
+    <circle cx="-9" cy="18" r="3" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <circle cx="12" cy="18" r="3" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    </g>
+    <text x="360" y="277" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Retail</text>
+    <text x="360" y="305" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Check orders for returns</text>
+    <g transform="translate(588 221) scale(1.11)">
+    <circle cx="-4" cy="-4" r="15" fill="#DDF3EE" stroke="#087668" stroke-width="2.8"/>
+    <path d="M7 7L20 20M-12 -5Q-11 -11 -5 -12" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="588" y="277" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Research</text>
+    <text x="588" y="305" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Compare study methods</text>
+  </g>
 </svg>

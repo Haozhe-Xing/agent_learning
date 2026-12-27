@@ -1,43 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" width="880" height="230">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="299" viewBox="0 0 720 299" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">从一次失败中提取可复用经验</title>
+  <desc id="desc">替换失败后记录原因，提议先读取最新文件。测试通过后，在下一次同类任务中复用。</desc>
   <defs>
-    <marker id="sa_arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="880" height="230" fill="#f8f9fa" rx="12"/>
-  <text x="440" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">自进化 Agent 的工作闭环</text>
-
-  <!-- 4 个节点 -->
-  <g font-family="Arial, sans-serif">
-    <!-- 1. 用户交互 -->
-    <rect x="30" y="80" width="130" height="56" rx="10" fill="#3498db" opacity="0.13" stroke="#2471a3" stroke-width="1.6"/>
-    <text x="95" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="#2471a3">用户交互</text>
-    <text x="95" y="122" text-anchor="middle" font-size="10.5" fill="#555">接收任务</text>
-
-    <!-- 2. 构建记忆 -->
-    <rect x="215" y="80" width="130" height="56" rx="10" fill="#3498db" opacity="0.13" stroke="#2471a3" stroke-width="1.6"/>
-    <text x="280" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="#2471a3">构建记忆</text>
-    <text x="280" y="122" text-anchor="middle" font-size="10.5" fill="#555">沉淀经验</text>
-
-    <!-- 3. 抽取 Skill（节点稍宽，因下方有子项） -->
-    <rect x="400" y="56" width="240" height="104" rx="10" fill="#e67e22" opacity="0.13" stroke="#b9690e" stroke-width="1.8"/>
-    <text x="520" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#b9690e">抽取有价值的记忆作为 Skill</text>
-    <text x="520" y="96" text-anchor="middle" font-size="10" fill="#555">（或"经验"等）</text>
-    <text x="520" y="118" text-anchor="middle" font-size="11" fill="#b9690e">· 多次出现的操作</text>
-    <text x="520" y="138" text-anchor="middle" font-size="11" fill="#b9690e">· 纠正的错误操作</text>
-    <text x="520" y="155" text-anchor="middle" font-size="9" fill="#999" font-style="italic">（经 L2 层验证门后入 Skill 库）</text>
-
-    <!-- 4. 下次遇到复用 Skill -->
-    <rect x="695" y="80" width="160" height="56" rx="10" fill="#27ae60" opacity="0.13" stroke="#1e8449" stroke-width="1.6"/>
-    <text x="775" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e8449">下次遇到复用 Skill</text>
-    <text x="775" y="122" text-anchor="middle" font-size="10.5" fill="#555">检索 / 注入 / 内化</text>
+  <rect x="0" y="0" width="720" height="299" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">示例：替换文件内容</text>
+  <circle cx="95" cy="102" r="31" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(95,102) scale(0.82)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
   </g>
-
-  <!-- 箭头 -->
-  <line x1="160" y1="108" x2="208" y2="108" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#sa_arrow)"/>
-  <line x1="345" y1="108" x2="393" y2="108" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#sa_arrow)"/>
-  <line x1="640" y1="108" x2="688" y2="108" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#sa_arrow)"/>
-
-  <!-- 底部说明 -->
-  <text x="440" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7f8c8d">每一圈循环，Agent 在经验池上"长出"新本事，且全过程 base 模型可冻结</text>
+  <text x="95" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">执行失败</text>
+  <text x="95" y="183" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">内容已过期</text>
+  <circle cx="272" cy="102" r="31" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(272,102) scale(0.82)">
+  <rect x="-18" y="-20" width="36" height="41" rx="3" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <rect x="-9" y="-24" width="18" height="8" rx="3" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -7L9 -7" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-10 2L9 2" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-10 11L1 11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <text x="272" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">写入记忆</text>
+  <text x="272" y="183" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">记录失败原因</text>
+  <path d="M137 102L230 102" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="448" cy="102" r="31" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(448,102) scale(0.82)">
+  <path d="M-18 18L-15 7L9 -17Q13 -21 17 -17T17 -9L-7 15ZM-15 7L-7 15M7 -15L15 -7M0 19H20" fill="#D9F3ED" stroke="#087668" stroke-width="2.4"/>
+  </g>
+  <text x="448" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">技能草案</text>
+  <text x="448" y="183" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">先读最新文件</text>
+  <path d="M313 102L406 102" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="625" cy="102" r="31" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(625,102) scale(0.82)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="625" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">验证草案</text>
+  <text x="625" y="183" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">检查其他案例</text>
+  <path d="M490 102L583 102" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M625 202V259H95V202" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="360" y="240" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">通过后，在下次编辑时复用</text>
 </svg>

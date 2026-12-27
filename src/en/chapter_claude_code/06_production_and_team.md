@@ -231,7 +231,8 @@ _Last updated: 2026-04-01 | Applies to: All AI Agents working in this codebase_
 
 ### Layering Rules
 
-![Layered Architecture Dependency Rules](../svg/chapter_claude_code_05_layer_deps.svg)
+- Follow the dependency order `server.ts` → `api/routes/` → `services/` → `lib/db/` → `types/`.
+- Keep `types/` independent of other internal modules.
 
 ### Forbidden Operations List
 - ❌ Modify prisma/schema.prisma without creating a migration
@@ -282,6 +283,8 @@ pnpm type-check       # Type check
 
 _This file is maintained in sync with the codebase. Update immediately if you find outdated content._
 ````
+
+![Layered Architecture Dependency Rules](../svg/chapter_claude_code_05_layer_deps.svg)
 
 ---
 

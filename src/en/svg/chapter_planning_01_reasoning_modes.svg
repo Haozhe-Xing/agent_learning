@@ -1,61 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="385" viewBox="0 0 720 385" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Four directions of reasoning</title>
+  <desc id="desc">Deduction applies a rule. Induction infers a pattern. Abduction proposes a cause. Analogy transfers a method to a similar case.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="680" height="320" rx="14" fill="#f8f9fa"/>
-  <text x="340" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Four Types of Reasoning Modes</text>
-
-  <!-- Deductive -->
-  <rect x="20" y="50" width="150" height="120" rx="10" fill="#3498db"/>
-  <text x="95" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Deductive</text>
-  <text x="95" y="92" text-anchor="middle" font-size="11" fill="#d6eaf8">Reasoning</text>
-  <line x1="30" y1="100" x2="160" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-  <text x="95" y="116" text-anchor="middle" font-size="10" fill="white">From general to specific</text>
-  <text x="95" y="132" text-anchor="middle" font-size="10" fill="#d6eaf8">"All Python functions</text>
-  <text x="95" y="148" text-anchor="middle" font-size="10" fill="#d6eaf8">have a return value"</text>
-  <text x="95" y="162" text-anchor="middle" font-size="10" fill="#aed6f1">→ Logically certain</text>
-
-  <!-- Inductive -->
-  <rect x="185" y="50" width="150" height="120" rx="10" fill="#27ae60"/>
-  <text x="260" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Inductive</text>
-  <text x="260" y="92" text-anchor="middle" font-size="11" fill="#d5f5e3">Reasoning</text>
-  <line x1="195" y1="100" x2="325" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-  <text x="260" y="116" text-anchor="middle" font-size="10" fill="white">From specific to general</text>
-  <text x="260" y="132" text-anchor="middle" font-size="10" fill="#d5f5e3">"Seen 100 quicksort</text>
-  <text x="260" y="148" text-anchor="middle" font-size="10" fill="#d5f5e3">implementations..."</text>
-  <text x="260" y="162" text-anchor="middle" font-size="10" fill="#a9dfbf">→ Generalize a pattern</text>
-
-  <!-- Abductive -->
-  <rect x="350" y="50" width="150" height="120" rx="10" fill="#8e44ad"/>
-  <text x="425" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Abductive</text>
-  <text x="425" y="92" text-anchor="middle" font-size="11" fill="#e8daef">Reasoning</text>
-  <line x1="360" y1="100" x2="490" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-  <text x="425" y="116" text-anchor="middle" font-size="10" fill="white">Best explanation inference</text>
-  <text x="425" y="132" text-anchor="middle" font-size="10" fill="#e8daef">"The program crashed,</text>
-  <text x="425" y="148" text-anchor="middle" font-size="10" fill="#e8daef">maybe a null pointer"</text>
-  <text x="425" y="162" text-anchor="middle" font-size="10" fill="#d2b4de">→ Verify hypothesis</text>
-
-  <!-- Analogical -->
-  <rect x="515" y="50" width="150" height="120" rx="10" fill="#e67e22"/>
-  <text x="590" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Analogical</text>
-  <text x="590" y="92" text-anchor="middle" font-size="11" fill="#fdebd0">Reasoning</text>
-  <line x1="525" y1="100" x2="655" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-  <text x="590" y="116" text-anchor="middle" font-size="10" fill="white">Transfer from similar problems</text>
-  <text x="590" y="132" text-anchor="middle" font-size="10" fill="#fdebd0">"This problem is similar</text>
-  <text x="590" y="148" text-anchor="middle" font-size="10" fill="#fdebd0">to the previous XX"</text>
-  <text x="590" y="162" text-anchor="middle" font-size="10" fill="#f0b27a">→ Transfer the solution</text>
-
-  <!-- Bottom: Agent combining modes -->
-  <rect x="20" y="195" width="640" height="100" rx="10" fill="white" stroke="#bdc3c7" stroke-width="1.2"/>
-  <text x="340" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">Agent Combines Multiple Reasoning Modes</text>
-  <text x="340" y="240" text-anchor="middle" font-size="11" fill="#7f8c8d">When facing complex problems, agents flexibly switch reasoning modes:</text>
-  <text x="340" y="258" text-anchor="middle" font-size="11" fill="#3498db">Deductive</text>
-  <text x="390" y="258" text-anchor="middle" font-size="11" fill="#7f8c8d">(verify logic) →</text>
-  <text x="450" y="258" text-anchor="middle" font-size="11" fill="#27ae60">Inductive</text>
-  <text x="500" y="258" text-anchor="middle" font-size="11" fill="#7f8c8d">(find patterns) →</text>
-  <text x="560" y="258" text-anchor="middle" font-size="11" fill="#8e44ad">Abductive</text>
-  <text x="615" y="258" text-anchor="middle" font-size="11" fill="#7f8c8d">(diagnose) →</text>
-  <text x="560" y="275" text-anchor="middle" font-size="11" fill="#e67e22">Analogical</text>
-  <text x="615" y="275" text-anchor="middle" font-size="11" fill="#7f8c8d">(transfer)</text>
-  <text x="340" y="280" text-anchor="middle" font-size="11" fill="#95a5a6">Metacognition: knowing what you don't know, choosing the right reasoning style</text>
+  <rect x="0" y="0" width="720" height="385" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <path d="M360 25L360 360" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M26 193L694 193" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="32" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Deduction</text>
+  <text x="32" y="70" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Apply a rule to a case.</text>
+  <rect x="56" y="108" width="74" height="28" rx="5" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M69 122L116 122" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M145 122L254 122" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="277" cy="122" r="13" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="93" y="169" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Rule</text>
+  <text x="277" y="169" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">Case</text>
+  <text x="390" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Induction</text>
+  <text x="390" y="70" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Infer a pattern from examples.</text>
+  <circle cx="428" cy="122" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="451" cy="112" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="451" cy="132" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="474" cy="122" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <path d="M499 122L584 122" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="5 4"/>
+  <rect x="598" y="108" width="74" height="28" rx="5" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M611 122L659 122" fill="none" stroke="#087668" stroke-width="3"/>
+  <text x="451" y="169" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Cases</text>
+  <text x="635" y="169" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">Pattern</text>
+  <text x="32" y="223" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Abduction</text>
+  <text x="32" y="251" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Propose a cause to test.</text>
+  <circle cx="93" cy="303" r="13" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <path d="M117 303L220 290" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="4 5"/>
+  <circle cx="237" cy="290" r="8" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M117 303L220 316" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="4 5"/>
+  <circle cx="237" cy="316" r="8" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M117 303L264 303" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="4 5"/>
+  <circle cx="281" cy="303" r="8" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <text x="93" y="350" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Effect</text>
+  <text x="277" y="350" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">Possible cause</text>
+  <text x="390" y="223" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Analogy</text>
+  <text x="390" y="251" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Reuse a method in a similar case.</text>
+  <path d="M429 316l22 -28l22 28Z" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="429" cy="316" r="6" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="451" cy="288" r="6" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="473" cy="316" r="6" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <path d="M613 316l22 -28l22 28Z" fill="none" stroke="#087668" stroke-width="2"/>
+  <circle cx="613" cy="316" r="6" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="635" cy="288" r="6" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="657" cy="316" r="6" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M498 303L584 303" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="5 4"/>
+  <text x="451" y="350" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Known case</text>
+  <text x="635" y="350" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">New case</text>
 </svg>

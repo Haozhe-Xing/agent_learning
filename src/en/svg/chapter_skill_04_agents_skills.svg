@@ -1,49 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr10" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-  </defs>
-  <rect width="720" height="340" fill="#f0f4f8" rx="14"/>
-  <text x="360" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Enterprise Multi-Agent Skill Landscape</text>
-
-  <!-- Four Agents -->
-  <rect x="20" y="45" width="155" height="130" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1.5"/>
-  <text x="97" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">💰 Finance Agent</text>
-  <text x="40" y="90" font-size="11" fill="#555">· Report analysis</text>
-  <text x="40" y="110" font-size="11" fill="#555">· Budget planning</text>
-  <text x="40" y="130" font-size="11" fill="#555">· Tax calculation</text>
-
-  <rect x="192" y="45" width="155" height="130" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="269" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">👥 HR Agent</text>
-  <text x="212" y="90" font-size="11" fill="#555">· Resume screening</text>
-  <text x="212" y="110" font-size="11" fill="#555">· Interview scheduling</text>
-  <text x="212" y="130" font-size="11" fill="#555">· Payroll calculation</text>
-
-  <rect x="364" y="45" width="155" height="130" rx="10" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="441" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">💻 Tech Agent</text>
-  <text x="384" y="90" font-size="11" fill="#555">· Code review</text>
-  <text x="384" y="110" font-size="11" fill="#555">· Architecture design</text>
-  <text x="384" y="130" font-size="11" fill="#555">· Troubleshooting</text>
-
-  <rect x="536" y="45" width="165" height="130" rx="10" fill="#9b59b6" opacity="0.12" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="618" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#9b59b6">📈 Sales Agent</text>
-  <text x="556" y="90" font-size="11" fill="#555">· Customer analysis</text>
-  <text x="556" y="110" font-size="11" fill="#555">· Quote generation</text>
-  <text x="556" y="130" font-size="11" fill="#555">· Trend forecasting</text>
-
-  <!-- User request -->
-  <rect x="60" y="195" width="600" height="38" rx="8" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="360" y="219" text-anchor="middle" font-size="12" fill="#2c3e50">👤 User: "Analyze labor cost trends over the last 3 months and give Q4 recruitment budget recommendations"</text>
-
-  <!-- Coordinator Agent -->
-  <rect x="140" y="250" width="440" height="75" rx="10" fill="#2c3e50" opacity="0.08" stroke="#2c3e50" stroke-width="1.5"/>
-  <text x="360" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">🤖 Coordinator Agent needs to know:</text>
-  <text x="160" y="295" font-size="11" fill="#27ae60">→ "Payroll calculation" is in HR Agent</text>
-  <text x="340" y="295" font-size="11" fill="#9b59b6">→ "Trend forecasting" in Sales Agent</text>
-  <text x="520" y="295" font-size="11" fill="#3498db">→ "Budget planning" in Finance Agent</text>
-
-  <!-- Connection line -->
-  <line x1="360" y1="233" x2="360" y2="248" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr10)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" width="720" height="356" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">One CSV, two possible outputs</title>
+  <desc id="desc">Both skills accept CSV. Only data-visualization returns the requested PNG chart.</desc>
+  <rect x="0" y="0" width="720" height="356" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">One CSV, two possible outputs</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">Agent Card</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="100" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Input</text>
+  <text x="260" y="100" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Skills accepting CSV</text>
+  <text x="506" y="100" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Output</text>
+  <rect x="28" y="137" width="142" height="150" rx="9" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <rect x="29" y="138" width="140" height="36" rx="8" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="49" y="162" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#2055B4">sales.csv</text>
+  <text x="51" y="202" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="17" fill="#49627A">A</text>
+  <text x="144" y="202" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">12</text>
+  <path d="M41 213L157 213" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="51" y="235" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="17" fill="#49627A">B</text>
+  <text x="144" y="235" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">30</text>
+  <path d="M41 246L157 246" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="51" y="268" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="17" fill="#49627A">C</text>
+  <text x="144" y="268" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">21</text>
+  <path d="M90 178L90 276" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M170 212H192Q208 212 208 196V165Q208 149 224 149H245" stroke="#91A8BA" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+  <path d="M238 154L245 149L238 144" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <path d="M170 212H192Q208 212 208 228V259Q208 275 224 275H245" stroke="#036E61" stroke-width="3" fill="none"/>
+  <path d="M238 280L245 275L238 270" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <circle cx="192" cy="212" r="5" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="260" y="145" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">csv-analysis</text>
+  <text x="260" y="173" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Column statistics</text>
+  <path d="M462 149L490 149" stroke="#49627A" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+  <path d="M483 154L490 149L483 144" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="506" y="145" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="16" fill="#49627A">text/plain</text>
+  <text x="506" y="173" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Total 63</text>
+  <rect x="247" y="218" width="445" height="113" rx="12" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <text x="260" y="265" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">data-visualization</text>
+  <text x="260" y="294" text-anchor="start" font-weight="500" font-size="17" fill="#036E61">Draw a bar chart</text>
+  <path d="M462 275L490 275" stroke="#036E61" stroke-width="2.7" fill="none"/>
+  <path d="M483 280L490 275L483 270" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="506" y="265" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#036E61">image/png</text>
+  <text x="506" y="294" text-anchor="start" font-weight="600" font-size="16" fill="#036E61">Requested</text>
+  <rect x="600" y="268" width="20" height="22" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="610" y="312" text-anchor="middle" font-weight="600" font-size="14" fill="#112C46">A</text>
+  <rect x="629" y="235" width="20" height="55" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <text x="639" y="312" text-anchor="middle" font-weight="600" font-size="14" fill="#112C46">B</text>
+  <rect x="658" y="251.5" width="20" height="38.5" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="668" y="312" text-anchor="middle" font-weight="600" font-size="14" fill="#112C46">C</text>
+  <path d="M596 290L684 290" stroke="#112C46" stroke-width="1.5" fill="none"/>
 </svg>

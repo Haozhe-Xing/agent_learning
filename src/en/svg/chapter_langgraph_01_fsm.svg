@@ -1,34 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="284" viewBox="0 0 720 284" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">State transitions between reasoning and tool execution</title>
+  <desc id="desc">Start with reasoning, call a tool if needed, then return with the observation. A response without tool calls ends the loop.</desc>
   <defs>
-    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-122942" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#122942"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="760" height="320" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#2c3e50">Agent as a Finite State Machine (FSM)</text>
-
-  <rect x="40" y="120" width="110" height="56" rx="10" fill="#95a5a6" opacity="0.15" stroke="#7f8c8d" stroke-width="1.5"/>
-  <text x="95" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#5f6a6a">START</text>
-
-  <rect x="240" y="120" width="130" height="56" rx="10" fill="#3498db" opacity="0.14" stroke="#3498db" stroke-width="1.8"/>
-  <text x="305" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2471a3">Thinking</text>
-  <text x="305" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">LLM reasoning</text>
-
-  <rect x="540" y="120" width="130" height="56" rx="10" fill="#e67e22" opacity="0.14" stroke="#e67e22" stroke-width="1.8"/>
-  <text x="605" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#b9690e">Execute Tool</text>
-  <text x="605" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Tool / Function</text>
-
-  <rect x="240" y="240" width="130" height="56" rx="10" fill="#27ae60" opacity="0.14" stroke="#27ae60" stroke-width="1.8"/>
-  <text x="305" y="273" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e8449">End</text>
-
-  <line x1="150" y1="148" x2="234" y2="148" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <line x1="370" y1="140" x2="534" y2="140" stroke="#e67e22" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="452" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#b9690e">has tool call</text>
-
-  <path d="M 605 120 L 605 80 L 305 80 L 305 116" fill="none" stroke="#8e44ad" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="455" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7d3c98">return observation → keep reasoning (loop!)</text>
-
-  <line x1="305" y1="176" x2="305" y2="234" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="315" y="210" text-anchor="start" font-family="Arial, sans-serif" font-size="11" fill="#1e8449">no tool call (direct answer)</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="284" rx="0" fill="#F8FAFC"/>
+  <g transform="translate(43 0)">
+  <circle cx="66" cy="120" r="11" fill="#122942"/>
+  <text x="66" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#122942">START</text>
+  <path d="M86 120H161" fill="none" stroke="#122942" stroke-width="2.2" marker-end="url(#arrow-122942)"/>
+  <circle cx="233" cy="120" r="62" fill="#E2ECFF" stroke="#2055B4" stroke-width="2.2"/>
+  <g transform="translate(233 104) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M0 -8L-12 8H12L0 -8 M-5 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M-17 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="#FFFFFF"/>
+  </g>
+  <text x="233" y="149" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Reason</text>
+  <circle cx="503" cy="120" r="62" fill="#DAF2EC" stroke="#087668" stroke-width="2.2"/>
+  <g transform="translate(503 104) scale(1.05)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M6 -4L14 -12C17 -1 12 4 4 4L-8 16L-15 9L-3 -3C-4 -12 3 -17 11 -15L3 -7Z"/>
+  </g>
+  <text x="503" y="149" text-anchor="middle" font-size="19" font-weight="700" fill="#087668">Run tool</text>
+  <path d="M281 68C319 21 419 21 456 68" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M456 173C419 219 319 219 281 173" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="368" y="87" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Tool call</text>
+  <text x="368" y="163" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Observation</text>
+  <path d="M233 190V237Q233 251 219 251H88" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="66" cy="251" r="14" fill="#FFFFFF" stroke="#087668" stroke-width="2.5"/>
+  <circle cx="66" cy="251" r="9" fill="#087668"/>
+  <text x="66" y="222" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">END</text>
+  <text x="154" y="232" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">Answer</text>
+  </g>
+  </g>
 </svg>

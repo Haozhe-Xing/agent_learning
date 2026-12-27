@@ -10,6 +10,8 @@ When you change a prompt, adjust a tool description, or switch model versions â€
 
 Traditional software has unit tests: you change the code and run the tests to find out. But an Agent's output is non-deterministic, so "running it once" cannot give a statistically reliable conclusion. We need **rigorous A/B testing** to verify the effect of every change.
 
+![Compare variants on the same tasks, retest existing capabilities and use the CI/CD quality gate to allow or block a merge.](../svg/chapter_20_evaluation_07_ab_pipeline.svg)
+
 ### Common Scenarios
 
 | Change Type | Risk | Value of A/B Testing |

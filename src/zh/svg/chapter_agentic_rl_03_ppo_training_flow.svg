@@ -1,63 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 500" width="580" height="500">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="401" viewBox="0 0 720 401" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">PPO 如何从采样走到更新</title>
+  <desc id="desc">记录旧策略概率，计算奖励、价值、优势和新旧概率比。用带裁剪及 KL 项的目标更新策略，另更新 Critic，最后同步旧策略。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
   </defs>
-  <rect width="580" height="500" fill="#f8f9fa" rx="12"/>
-  <text x="270" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">PPO 完整训练迭代流程</text>
-
-  <!-- Step 1: 采样 -->
-  <rect x="120" y="42" width="300" height="42" rx="10" fill="#4dabf7" opacity="0.15" stroke="#4dabf7" stroke-width="2"/>
-  <text x="135" y="60" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2980b9">①</text>
-  <text x="155" y="60" font-family="Arial, sans-serif" font-size="11" fill="#555">Policy 模型采样生成回答</text>
-  <text x="155" y="77" font-family="Arial, sans-serif" font-size="9" fill="#888">y ~ π_θ_old(·|x)，记录 log π_θ_old(y_t|...)</text>
-  <path d="M 270 86 L 270 100" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 2: 奖励 -->
-  <rect x="120" y="103" width="300" height="42" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="2"/>
-  <text x="135" y="121" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#e67e22">②</text>
-  <text x="155" y="121" font-family="Arial, sans-serif" font-size="11" fill="#555">奖励模型评分</text>
-  <text x="155" y="138" font-family="Arial, sans-serif" font-size="9" fill="#888">r = R(x, y)，获取每条回答的奖励标量</text>
-  <path d="M 270 147 L 270 161" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 3: Critic -->
-  <rect x="120" y="164" width="300" height="50" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="135" y="184" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9b59b6">③</text>
-  <text x="155" y="184" font-family="Arial, sans-serif" font-size="11" fill="#555">Critic 模型估计状态价值</text>
-  <text x="155" y="199" font-family="Arial, sans-serif" font-size="9" fill="#888">V_φ(s_t) 对每个时间步估计累积奖励期望</text>
-  <text x="155" y="210" font-family="Arial, sans-serif" font-size="9" fill="#e74c3c">⚠️ 需要额外 7B+ 参数模型</text>
-  <path d="M 270 216 L 270 230" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 4: GAE -->
-  <rect x="100" y="233" width="340" height="50" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="115" y="253" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">④</text>
-  <text x="135" y="253" font-family="Arial, sans-serif" font-size="11" fill="#555">计算 GAE 优势函数</text>
-  <text x="135" y="268" font-family="Arial, sans-serif" font-size="9" fill="#888">δ_t = r_t + γV(s_{t+1}) - V(s_t)</text>
-  <text x="135" y="279" font-family="Arial, sans-serif" font-size="9" fill="#888">A_t = Σ(γλ)^l · δ_{t+l}，融合多步 TD 误差</text>
-  <path d="M 270 285 L 270 299" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 5: 比率 -->
-  <rect x="120" y="302" width="300" height="42" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="135" y="320" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#3498db">⑤</text>
-  <text x="155" y="320" font-family="Arial, sans-serif" font-size="11" fill="#555">计算重要性采样比率</text>
-  <text x="155" y="337" font-family="Arial, sans-serif" font-size="9" fill="#888">ρ_t = π_θ(y_t|...) / π_θ_old(y_t|...)，衡量策略变化</text>
-  <path d="M 270 346 L 270 360" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 6: Clip 更新 -->
-  <rect x="80" y="363" width="380" height="50" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="2"/>
-  <text x="95" y="383" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#e74c3c">⑥</text>
-  <text x="115" y="383" font-family="Arial, sans-serif" font-size="11" fill="#555">PPO Clip 损失 + KL 惩罚</text>
-  <text x="115" y="398" font-family="Arial, sans-serif" font-size="9" fill="#888">L = -min(ρ·A, clip(ρ,1-ε,1+ε)·A) + β·KL(π_θ‖π_ref)</text>
-  <text x="115" y="409" font-family="Arial, sans-serif" font-size="9" fill="#888">同时更新 Policy θ 和 Critic φ</text>
-  <path d="M 270 415 L 270 432" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 7: 同步 -->
-  <rect x="120" y="435" width="300" height="35" rx="10" fill="#2c3e50" opacity="0.1" stroke="#2c3e50" stroke-width="1.5"/>
-  <text x="135" y="457" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2c3e50">⑦</text>
-  <text x="155" y="457" font-family="Arial, sans-serif" font-size="11" fill="#555">同步旧策略 θ_old ← θ</text>
-
-  <!-- Loop arrow -->
-  <path d="M 422 452 L 500 452 L 500 63 L 422 63" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="6,3" fill="none" marker-end="url(#arrow)"/>
-  <text x="530" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c" transform="rotate(90, 530, 260)">下一迭代</text>
+  <rect x="0" y="0" width="720" height="401" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <path d="M45 54L45 78" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 106L45 130" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 158L45 182" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 210L45 234" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 262L45 286" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 314L45 338" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <circle cx="45" cy="40" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="76" y="46" text-anchor="start" font-size="17" font-weight="650" fill="#122942">旧策略采样</text>
+  <text x="258" y="46" text-anchor="start" font-size="17" font-weight="500" fill="#456079">y ~ πold(· ∣ x)</text>
+  <circle cx="45" cy="92" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="98" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="76" y="98" text-anchor="start" font-size="17" font-weight="650" fill="#122942">计算奖励</text>
+  <text x="258" y="98" text-anchor="start" font-size="17" font-weight="500" fill="#456079">r = R(x, y)</text>
+  <circle cx="45" cy="144" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="76" y="150" text-anchor="start" font-size="17" font-weight="650" fill="#122942">估计价值</text>
+  <text x="258" y="150" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Vφ(sₜ)</text>
+  <circle cx="45" cy="196" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="202" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="76" y="202" text-anchor="start" font-size="17" font-weight="650" fill="#122942">GAE 的 TD 误差</text>
+  <text x="258" y="202" text-anchor="start" font-size="17" font-weight="500" fill="#456079">δₜ = rₜ + γV(sₜ₊₁) − V(sₜ)</text>
+  <circle cx="45" cy="248" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="254" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="76" y="254" text-anchor="start" font-size="17" font-weight="650" fill="#122942">新旧概率比</text>
+  <text x="258" y="254" text-anchor="start" font-size="17" font-weight="500" fill="#456079">ρₜ = πθ(aₜ ∣ sₜ) / πold(aₜ ∣ sₜ)</text>
+  <circle cx="45" cy="300" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="306" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="76" y="306" text-anchor="start" font-size="17" font-weight="650" fill="#122942">更新策略与价值</text>
+  <text x="258" y="306" text-anchor="start" font-size="17" font-weight="500" fill="#456079">PPO Clip + β · KL     /     价值损失</text>
+  <circle cx="45" cy="352" r="14" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="45" y="358" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">7</text>
+  <text x="76" y="358" text-anchor="start" font-size="17" font-weight="650" fill="#122942">同步旧策略</text>
+  <text x="258" y="358" text-anchor="start" font-size="17" font-weight="500" fill="#456079">πold ← πθ</text>
+  <path d="M466 352H663Q677 352 677 338V54Q677 40 663 40H428" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="5 5"/>
 </svg>

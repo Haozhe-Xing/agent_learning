@@ -1,57 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360" width="500" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" role="img" aria-labelledby="title desc">
+  <title id="title">HelloAgent 如何使用计算器</title>
+  <desc id="desc">模型请求计算器。计算结果作为工具消息写入历史，模型据此回答。示例代码最多运行十轮。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="500" height="360" fill="#f8f9fa" rx="12"/>
-  <text x="250" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">ReAct 模式：Agent 核心循环</text>
-
-  <!-- User Input -->
-  <rect x="175" y="45" width="150" height="40" rx="10" fill="#4dabf7" opacity="0.2" stroke="#4dabf7" stroke-width="2"/>
-  <text x="250" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">📝 用户输入</text>
-
-  <path d="M 250 87 L 250 110" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- LLM Reasoning -->
-  <rect x="145" y="113" width="210" height="50" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="250" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">🧠 LLM 推理</text>
-  <text x="250" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">决定是否需要工具</text>
-
-  <!-- Decision diamond -->
-  <path d="M 250 165 L 250 185" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  <polygon points="250,188 315,215 250,242 185,215" fill="#fff3bf" stroke="#f39c12" stroke-width="2"/>
-  <text x="250" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">需要</text>
-  <text x="250" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">工具？</text>
-
-  <!-- No → Direct answer -->
-  <path d="M 315 215 L 400 215" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <text x="358" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">否</text>
-  <rect x="403" y="200" width="80" height="30" rx="8" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="443" y="219" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">🏁 回答</text>
-
-  <!-- Yes → Tool Call -->
-  <path d="M 250 244 L 250 268" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrow-red)"/>
-  <text x="268" y="260" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">是</text>
-
-  <!-- Execute Tool -->
-  <rect x="145" y="271" width="210" height="40" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="2"/>
-  <text x="250" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">⚡ 执行工具</text>
-  <text x="250" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="0" fill="#888"></text>
-
-  <!-- Arrow to feedback -->
-  <path d="M 250 313 L 250 328" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="250" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">📋 将结果反馈给 LLM</text>
-
-  <!-- Loop back -->
-  <line x1="143" y1="291" x2="80" y2="291" stroke="#3498db" stroke-width="2" stroke-dasharray="6,3"/>
-  <line x1="80" y1="291" x2="80" y2="138" stroke="#3498db" stroke-width="2" stroke-dasharray="6,3"/>
-  <line x1="80" y1="138" x2="143" y2="138" stroke="#3498db" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow)"/>
-  <text x="62" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#3498db" transform="rotate(-90, 62, 220)">继续推理 🔄</text>
+  <rect width="720" height="352" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(49 40) scale(0.77)">
+    <path d="M-16 -17H16Q22 -17 22 -11V8Q22 14 16 14H-2L-13 22V14H-16Q-22 14 -22 8V-11Q-22 -17 -16 -17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="-10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="85" y="47" text-anchor="start" fill="#122942" font-size="22" font-weight="700">请计算 (123 × 456 + 789) ÷ 3</text>
+    <path d="M31 75H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <rect x="37" y="109" width="208" height="76" rx="7" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="141" y="140" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">模型判断</text>
+    <text x="141" y="166" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">还需要工具吗？</text>
+    <path d="M252 147H454" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="353" y="133" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="700" font-family="Menlo, Consolas, monospace">tool_calls</text>
+    <g transform="translate(496 148) scale(0.86)">
+    <rect x="-16" y="-22" width="32" height="44" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <rect x="-10" y="-16" width="20" height="10" rx="2" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.2"/>
+    <circle cx="-9" cy="1" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-9" cy="8" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-9" cy="15" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="1" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="8" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="15" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="9" cy="1" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="9" cy="8" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="9" cy="15" r="1.7" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="539" y="141" text-anchor="start" fill="#122942" font-size="19" font-weight="700">计算器</text>
+    <text x="539" y="166" text-anchor="start" fill="#087668" font-size="19" font-weight="700">18,959</text>
+    <path d="M497 179V207Q497 225 479 225H460" stroke="#087668" stroke-width="2.5" fill="none"/>
+    <path d="M249 225H222Q204 225 204 207V191" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="351" y="231" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">将结果写入对话历史</text>
+    <path d="M86 192V258" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="102" y="232" text-anchor="start" fill="#087668" font-size="17" font-weight="700" font-family="Menlo, Consolas, monospace">stop</text>
+    <g transform="translate(86 280) scale(0.76)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-10 0L-3 7L11 -7" stroke="#087668" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="124" y="286" text-anchor="start" fill="#122942" font-size="18" font-weight="700">回复用户，计算结果为 18,959。</text>
+    <path d="M31 306H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="32" y="334" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">示例最多执行 10 轮。用完轮数仍未完成，程序就返回超时提示。</text>
+  </g>
 </svg>

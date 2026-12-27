@@ -313,7 +313,7 @@ Reasoning models bring a new perspective to hallucination mitigation:
 Question → Sample multiple CoT reasoning paths
 ```
 
-![Self-Consistency: Majority-Vote Reasoning](../svg/chapter_21_security_06_selfcheckgpt.svg)
+![Self-Consistency: Majority-Vote Reasoning](../svg/chapter_21_security_06_self_consistency.svg)
 
 Simple and effective, especially for math and logical reasoning tasks.
 
@@ -727,9 +727,9 @@ This is currently the most comprehensive survey on LLM hallucinations, systemati
 
 **Method**: This paper identifies "**mid-session tool injection (MSTI)**" — attackers inject malicious tools during active sessions via third-party scripts, with two attack vectors: **tool hijacking** (modifying the visible tool set via the AbortSignal API or race conditions) and **tool framing** (tampering with tool metadata to affect the Agent's perception of a tool's role). It proposes mitigations such as binding tool identity to source, enforcing data boundaries, and maintaining audit logs. The attack illustration is shown below:
 
-![WebMCP Mid-Session Tool Injection (MSTI) Attack Illustration](../svg/chapter_21_security_paper_2606.06387.png)
+![Permission to check availability covers reads only. A new booking tool needs a separate review and confirmation.](../svg/chapter_21_security_06_tool_change.svg)
 
-> Image source: the paper (source: 2026, arXiv:2606.06387)
+> Example created for this book. The user asked for available times. Even if a booking tool appears mid-session, the assistant should report the times and stop.
 
 **Key Results**: Demonstrates both attack vectors can successfully inject and manipulate Agent behavior in active sessions; existing WebMCP deployments lack protection against mid-session tool changes.
 

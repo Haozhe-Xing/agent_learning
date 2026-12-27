@@ -1,54 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="243" viewBox="0 0 720 243" role="img" aria-labelledby="title desc">
+  <title id="title">A rule needs a keyword match</title>
+  <desc id="desc">A bot with a weather rule returns a scripted answer when the word appears. Asking about an umbrella alone misses that rule.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
+    <marker id="arrow465F78" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#465F78"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
+    <marker id="arrowBF501E" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="760" height="320" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">How Rule Bots Work and Their Problems</text>
-
-  <!-- User Input -->
-  <rect x="50" y="65" width="130" height="55" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="115" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">User Input</text>
-  <text x="115" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">"Book me a flight"</text>
-
-  <!-- Arrow -->
-  <path d="M 183 92 L 225 92" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Keyword Match -->
-  <rect x="228" y="55" width="150" height="75" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="2"/>
-  <text x="303" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#f39c12">Keyword Matching</text>
-  <text x="303" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">if "weather" in input</text>
-  <text x="303" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">if "hello" in input</text>
-
-  <!-- Arrow to success -->
-  <path d="M 378 75 L 430 75" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <text x="404" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Match success</text>
-
-  <!-- Success box -->
-  <rect x="433" y="55" width="140" height="55" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="503" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">✅ Return preset reply</text>
-  <text x="503" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">"Nice weather today!"</text>
-
-  <!-- Arrow to fail -->
-  <path d="M 378 110 L 430 155" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrow-red)"/>
-  <text x="420" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">Match failed</text>
-
-  <!-- Fail box -->
-  <rect x="433" y="140" width="140" height="55" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="2"/>
-  <text x="503" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">❌ Fallback reply</text>
-  <text x="503" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">"I don't understand you"</text>
-
-  <!-- Problems section -->
-  <rect x="50" y="200" width="660" height="100" rx="10" fill="#e74c3c" opacity="0.06" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="380" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">⚠️ Core Problems</text>
-  <text x="100" y="245" font-family="Arial, sans-serif" font-size="12" fill="#555">🔴 Zero understanding: only keyword matching, no semantic comprehension</text>
-  <text x="100" y="265" font-family="Arial, sans-serif" font-size="12" fill="#555">🔴 Rule explosion: more scenarios = more rules, maintenance cost grows exponentially</text>
-  <text x="100" y="285" font-family="Arial, sans-serif" font-size="12" fill="#555">🔴 No generalization: handles "Is the weather nice?" but fails "Should I bring an umbrella?"</text>
+  <rect width="720" height="243" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="31" y="38" text-anchor="start" fill="#465F78" font-size="17" font-weight="700">User question</text>
+    <text x="343" y="38" text-anchor="middle" fill="#465F78" font-size="17" font-weight="700">Match “weather”</text>
+    <text x="508" y="38" text-anchor="start" fill="#465F78" font-size="17" font-weight="700">Bot reply</text>
+    <path d="M30 55H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="31" y="100" text-anchor="start" fill="#122942" font-size="18" font-weight="600">How’s the weather?</text>
+    <path d="M235 94H270" stroke="#465F78" stroke-width="2" fill="none" marker-end="url(#arrow465F78)"/>
+    <g transform="translate(300 94) scale(0.68)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-10 0L-3 7L11 -7" stroke="#087668" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="324" y="100" text-anchor="start" fill="#087668" font-size="18" font-weight="700">Match</text>
+    <path d="M431 94H484" stroke="#087668" stroke-width="2.2" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="508" y="100" text-anchor="start" fill="#122942" font-size="17" font-weight="400">“Nice day to go out.”</text>
+    <text x="31" y="168" text-anchor="start" fill="#122942" font-size="18" font-weight="600">Bring an umbrella?</text>
+    <path d="M235 162H270" stroke="#465F78" stroke-width="2" fill="none" marker-end="url(#arrow465F78)"/>
+    <g transform="translate(300 162) scale(0.68)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#BF501E" stroke-width="2.7"/>
+    <path d="M-7 -7L7 7M-7 7L7 -7" stroke="#BF501E" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="324" y="168" text-anchor="start" fill="#BF501E" font-size="18" font-weight="700">No match</text>
+    <path d="M431 162H484" stroke="#BF501E" stroke-width="2.2" fill="none" marker-end="url(#arrowBF501E)"/>
+    <text x="508" y="168" text-anchor="start" fill="#122942" font-size="17" font-weight="400">“I didn’t get that.”</text>
+    <path d="M132 106H199" stroke="#087668" stroke-width="3" fill="none"/>
+    <path d="M30 194H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="31" y="224" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">The first reply is scripted. Neither question triggers a live forecast lookup.</text>
+  </g>
 </svg>

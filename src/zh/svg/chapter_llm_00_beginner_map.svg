@@ -1,58 +1,83 @@
-<svg width="980" height="360" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" role="img" aria-labelledby="title desc">
+  <title id="title">用图书馆通知练习提问</title>
+  <desc id="desc">先把图书馆通知交给模型，再问周六八点半能否还书和进馆。核对室外还书箱的开放时间与九点开馆的通知。</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F8FBFF"/>
-      <stop offset="100%" stop-color="#EEF5FF"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#B7C5D8" flood-opacity="0.35"/>
-    </filter>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#5A7BB8"/>
-    </marker>
+    <marker id="arrow95B0D6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#95B0D6"/></marker>
   </defs>
-  <rect width="980" height="360" rx="28" fill="url(#bg)"/>
-  <text x="490" y="54" text-anchor="middle" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700" fill="#243B64">零基础读者进入大模型世界的路线图</text>
-  <text x="490" y="86" text-anchor="middle" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#5E6D82">先会用，再理解原理，最后再做系统</text>
-  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" text-anchor="middle">
-    <g filter="url(#shadow)">
-      <rect x="45" y="145" width="120" height="82" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="105" y="180" fill="#243B64">第一次接触</text>
-      <text x="105" y="205" fill="#243B64">大模型</text>
+  <rect width="720" height="344" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(18 4) scale(1)">
+    <path d="M14 189H279M54 198H189" stroke="#C6D5E3" stroke-width="2" fill="none"/>
+    <path d="M71 79V175H245V79" stroke="#2055B4" stroke-width="2.4" fill="#E7EFFC"/>
+    <path d="M57 80L157 25L258 80Z" stroke="#2055B4" stroke-width="3" fill="#FFFFFF"/>
+    <path d="M78 73L157 34L237 73" stroke="#95B0D6" stroke-width="1.8" fill="none"/>
+    <path d="M62 81V92H253V81Z" stroke="#2055B4" stroke-width="2.5" fill="#FFFFFF"/>
+    <rect x="84" y="92" width="13" height="73" rx="1" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.3"/>
+    <rect x="80" y="92" width="21" height="6" rx="1" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <rect x="80" y="160" width="21" height="7" rx="1" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <rect x="122" y="92" width="13" height="73" rx="1" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.3"/>
+    <rect x="118" y="92" width="21" height="6" rx="1" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <rect x="118" y="160" width="21" height="7" rx="1" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <rect x="179" y="92" width="13" height="73" rx="1" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.3"/>
+    <rect x="175" y="92" width="21" height="6" rx="1" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <rect x="175" y="160" width="21" height="7" rx="1" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <rect x="217" y="92" width="13" height="73" rx="1" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.3"/>
+    <rect x="213" y="92" width="21" height="6" rx="1" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <rect x="213" y="160" width="21" height="7" rx="1" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <rect x="143" y="113" width="29" height="53" rx="1" fill="#F8FAFC" stroke="#2055B4" stroke-width="2.2"/>
+    <path d="M157 114V165" stroke="#2055B4" stroke-width="2.2" fill="none"/>
+    <circle cx="152" cy="141" r="1.8" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="162" cy="141" r="1.8" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <rect x="71" y="167" width="173" height="7" rx="1" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.1"/>
+    <rect x="64" y="174" width="187" height="7" rx="1" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.1"/>
+    <rect x="57" y="181" width="201" height="7" rx="1" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.1"/>
+    <circle cx="157" cy="58" r="14" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M157 48V58H148" stroke="#087668" stroke-width="2.5" fill="none"/>
+    <path d="M12 144L22 130H59L69 144V188H12Z" stroke="#087668" stroke-width="2.6" fill="#DDF3EE"/>
+    <path d="M12 144H69M24 152H57" stroke="#087668" stroke-width="3" fill="none"/>
+    <g transform="translate(40 171) scale(0.48)">
+    <path d="M0 -14Q-9 -20 -22 -17V15Q-10 12 0 18Q10 12 22 15V-17Q9 -20 0 -14Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M0 -14V18M-15 -8L-7 -6M7 -6L15 -8M-15 0L-7 2M7 2L15 0" stroke="#087668" stroke-width="2.7" fill="none"/>
     </g>
-    <g filter="url(#shadow)">
-      <rect x="205" y="145" width="120" height="82" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="265" y="180" fill="#243B64">知道它</text>
-      <text x="265" y="205" fill="#243B64">能做什么</text>
+    <path d="M258 132C241 135 241 119 247 113Q246 96 260 96Q274 96 273 113C280 126 271 135 258 132Z" stroke="#087668" stroke-width="2.5" fill="#DDF3EE"/>
+    <path d="M259 113V185M259 124L266 117" stroke="#087668" stroke-width="2.5" fill="none"/>
     </g>
-    <g filter="url(#shadow)">
-      <rect x="365" y="145" width="120" height="82" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="425" y="180" fill="#243B64">学会怎样</text>
-      <text x="425" y="205" fill="#243B64">提问</text>
+    <text x="331" y="49" text-anchor="start" fill="#122942" font-size="24" font-weight="700">先读一张图书馆通知</text>
+    <text x="331" y="86" text-anchor="start" fill="#122942" font-size="19" font-weight="400">这周六早上 8:30 到，</text>
+    <text x="331" y="115" text-anchor="start" fill="#122942" font-size="19" font-weight="400">能还书吗？能进馆自习吗？</text>
+    <path d="M331 137H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="331" y="163" text-anchor="start" fill="#087668" font-size="17" font-weight="700">把回答和通知里的两条信息对照</text>
+    <text x="331" y="191" text-anchor="start" fill="#122942" font-size="17" font-weight="400">室外还书箱全天可用，馆门 9:00 开。</text>
+    <path d="M31 219H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <g transform="translate(95 252) scale(0.73)">
+    <path d="M-17 -22H5L17 -10V22H-17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M5 -22V-10H17" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    <path d="M-9 -9H-3M-9 0H9M-9 8H6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
     </g>
-    <g filter="url(#shadow)">
-      <rect x="525" y="145" width="120" height="82" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="585" y="180" fill="#243B64">理解 token</text>
-      <text x="585" y="205" fill="#243B64">和成本</text>
+    <text x="95" y="296" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">给材料</text>
+    <text x="95" y="321" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">贴上通知原文</text>
+    <g transform="translate(271 252) scale(0.73)">
+    <path d="M-16 -17H16Q22 -17 22 -11V8Q22 14 16 14H-2L-13 22V14H-16Q-22 14 -22 8V-11Q-22 -17 -16 -17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="-10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
     </g>
-    <g filter="url(#shadow)">
-      <rect x="685" y="145" width="120" height="82" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="745" y="180" fill="#243B64">知道如何</text>
-      <text x="745" y="205" fill="#243B64">选择模型</text>
+    <text x="271" y="296" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">问清任务</text>
+    <text x="271" y="321" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">分开问两件事</text>
+    <g transform="translate(449 252) scale(0.73)">
+    <circle cx="-4" cy="-4" r="15" fill="#DDF3EE" stroke="#087668" stroke-width="2.8"/>
+    <path d="M7 7L20 20M-12 -5Q-11 -11 -5 -12" stroke="#087668" stroke-width="2.7" fill="none"/>
     </g>
-    <g filter="url(#shadow)">
-      <rect x="845" y="145" width="90" height="82" rx="18" fill="#385FA8"/>
-      <text x="890" y="180" fill="#FFFFFF">进入</text>
-      <text x="890" y="205" fill="#FFFFFF">进阶</text>
+    <text x="449" y="296" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">查依据</text>
+    <text x="449" y="321" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">核对时间和地点</text>
+    <g transform="translate(624 252) scale(0.73)">
+    <path d="M-20 20L-16 7L10 -19Q13 -22 16 -19L20 -15Q22 -13 20 -10L-6 16Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M-16 7L-6 16M5 -14L15 -5M3 20H21" stroke="#087668" stroke-width="2.7" fill="none"/>
     </g>
+    <text x="624" y="296" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">再追问</text>
+    <text x="624" y="321" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">请它改写消息</text>
+    <path d="M136 252h90" stroke="#95B0D6" stroke-width="2.5" fill="none" marker-end="url(#arrow95B0D6)"/>
+    <path d="M313 252h90" stroke="#95B0D6" stroke-width="2.5" fill="none" marker-end="url(#arrow95B0D6)"/>
+    <path d="M491 252h90" stroke="#95B0D6" stroke-width="2.5" fill="none" marker-end="url(#arrow95B0D6)"/>
   </g>
-  <g stroke="#5A7BB8" stroke-width="3" fill="none" marker-end="url(#arrow)">
-    <path d="M165 186 H198"/>
-    <path d="M325 186 H358"/>
-    <path d="M485 186 H518"/>
-    <path d="M645 186 H678"/>
-    <path d="M805 186 H838"/>
-  </g>
-  <rect x="160" y="280" width="660" height="42" rx="21" fill="#E2EDFF"/>
-  <text x="490" y="307" text-anchor="middle" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#385FA8">不需要一开始懂技术：先把 AI 当成日常工具用起来</text>
 </svg>

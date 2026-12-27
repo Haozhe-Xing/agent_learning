@@ -1,48 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" width="520" height="280" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="324" viewBox="0 0 720 324" role="img" aria-labelledby="title desc">
+  <title id="title">Scaled dot-product attention</title>
+  <desc id="desc">Independent projections produce Q, K and V. Scaled query–key scores become weights for combining the values.</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="520" height="280" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Scaled Dot-Product Attention: Q/K/V Origin</text>
-
-  <!-- Input -->
-  <rect x="200" y="44" width="120" height="28" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="260" y="63" text-anchor="middle" font-size="12" fill="#1d4ed8">Input vector x</text>
-
-  <!-- Three projections -->
-  <line x1="260" y1="72" x2="260" y2="88" stroke="#6366f1" stroke-width="1.5"/>
-  <line x1="100" y1="88" x2="420" y2="88" stroke="#6366f1" stroke-width="1.5"/>
-  <line x1="100" y1="88" x2="100" y2="104" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="260" y1="88" x2="260" y2="104" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="420" y1="88" x2="420" y2="104" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="36" y="106" width="128" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="100" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">Q = xW_Q</text>
-  <text x="100" y="140" text-anchor="middle" font-size="10" fill="#3b82f6">"What am I looking for?"</text>
-
-  <rect x="196" y="106" width="128" height="44" rx="6" fill="#bbf7d0" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="260" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">K = xW_K</text>
-  <text x="260" y="140" text-anchor="middle" font-size="10" fill="#22c55e">"What labels can I provide?"</text>
-
-  <rect x="356" y="106" width="128" height="44" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="420" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="#9d174d">V = xW_V</text>
-  <text x="420" y="140" text-anchor="middle" font-size="10" fill="#ec4899">"The actual content I carry"</text>
-
-  <!-- Computation steps -->
-  <line x1="100" y1="150" x2="100" y2="166" stroke="#6366f1" stroke-width="1.5"/>
-  <line x1="260" y1="150" x2="260" y2="166" stroke="#6366f1" stroke-width="1.5"/>
-  <line x1="100" y1="166" x2="260" y2="166" stroke="#6366f1" stroke-width="1.5"/>
-  <line x1="180" y1="166" x2="180" y2="182" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="60" y="184" width="240" height="28" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="180" y="203" text-anchor="middle" font-size="11" fill="#3730a3">QK^T / √d_k → softmax → Attention weights</text>
-  <line x1="180" y1="212" x2="180" y2="228" stroke="#6366f1" stroke-width="1.5"/>
-  <line x1="420" y1="150" x2="420" y2="228" stroke="#6366f1" stroke-width="1.5"/>
-  <line x1="180" y1="228" x2="420" y2="228" stroke="#6366f1" stroke-width="1.5"/>
-  <line x1="300" y1="228" x2="300" y2="244" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="160" y="246" width="280" height="28" rx="6" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="300" y="265" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Output = Attention weights × V (weighted sum)</text>
+  <rect width="720" height="324" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="360" y="39" text-anchor="middle" fill="#122942" font-size="22" font-weight="700">Three projections of the same input X</text>
+    <path d="M360 54V72M360 63H129Q119 63 119 73M360 63H591Q601 63 601 73" stroke="#2055B4" stroke-width="2.1" fill="none"/>
+    <path d="M119 72V89" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="119" y="119" text-anchor="middle" font-size="21" fill="#2055B4" font-weight="700">Q = X W<tspan dy="5" font-size="16">Q</tspan></text>
+    <text x="119" y="148" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Query · What to find</text>
+    <path d="M360 72V89" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="360" y="119" text-anchor="middle" font-size="21" fill="#2055B4" font-weight="700">K = X W<tspan dy="5" font-size="16">K</tspan></text>
+    <text x="360" y="148" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Key · What to match</text>
+    <path d="M601 72V89" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="601" y="119" text-anchor="middle" font-size="21" fill="#087668" font-weight="700">V = X W<tspan dy="5" font-size="16">V</tspan></text>
+    <text x="601" y="148" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Value · What to use</text>
+    <path d="M119 163V175Q119 186 130 186H350Q360 186 360 175V163" stroke="#2055B4" stroke-width="2.5" fill="none"/>
+    <path d="M240 186V204" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <rect x="62" y="210" width="356" height="51" rx="7" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="240" y="242" text-anchor="middle" fill="#2055B4" font-size="20" font-weight="700">A = softmax(QKᵀ / √d<tspan dy="5" font-size="16">k</tspan><tspan dy="-5">)</tspan></text>
+    <path d="M421 235H499" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M601 163V204" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <rect x="503" y="210" width="186" height="51" rx="7" fill="#DDF3EE" stroke="none" stroke-width="1.6"/>
+    <text x="596" y="242" text-anchor="middle" fill="#087668" font-size="20" font-weight="700">Y = A × V</text>
+    <text x="360" y="299" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Each row of A weights the values for one query.</text>
+  </g>
 </svg>

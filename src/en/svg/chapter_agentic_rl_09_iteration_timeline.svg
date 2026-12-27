@@ -1,94 +1,31 @@
-<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#4A90D9"/>
-    </marker>
-  </defs>
-
-  <rect width="760" height="360" fill="#F8FAFC" rx="12"/>
-
-  <!-- Title -->
-  <rect x="0" y="0" width="760" height="52" rx="12" fill="#2C3E6B"/>
-  <rect x="0" y="40" width="760" height="12" fill="#2C3E6B"/>
-  <text x="380" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="white">Typical Iteration Cadence (Production Team)</text>
-
-  <!-- Timeline axis -->
-  <line x1="110" y1="295" x2="700" y2="295" stroke="#4A90D9" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="710" y="299" font-size="12" fill="#4A90D9">Time</text>
-
-  <!-- Weekly card data -->
-  <!-- Week 1 -->
-  <rect x="120" y="180" width="95" height="108" rx="8" fill="#EBF5FB" stroke="#4A90D9" stroke-width="1.5"/>
-  <rect x="120" y="180" width="95" height="28" rx="8" fill="#4A90D9"/>
-  <rect x="120" y="196" width="95" height="12" fill="#4A90D9"/>
-  <text x="167" y="199" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Week 1</text>
-  <text x="167" y="222" text-anchor="middle" font-size="11" fill="#1A5276">Basic Agent</text>
-  <text x="167" y="237" text-anchor="middle" font-size="11" fill="#1A5276">goes online</text>
-  <text x="167" y="257" text-anchor="middle" font-size="12" fill="#2471A3" font-weight="bold">~5,000</text>
-  <text x="167" y="272" text-anchor="middle" font-size="11" fill="#5D6D7E">trajectories collected</text>
-  <!-- Bottom vertical line -->
-  <line x1="167" y1="288" x2="167" y2="295" stroke="#4A90D9" stroke-width="2"/>
-  <circle cx="167" cy="295" r="5" fill="#4A90D9"/>
-
-  <!-- Week 2 -->
-  <rect x="235" y="150" width="95" height="138" rx="8" fill="#E9F7EF" stroke="#27AE60" stroke-width="1.5"/>
-  <rect x="235" y="150" width="95" height="28" rx="8" fill="#27AE60"/>
-  <rect x="235" y="166" width="95" height="12" fill="#27AE60"/>
-  <text x="282" y="169" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Week 2</text>
-  <text x="282" y="194" text-anchor="middle" font-size="11" fill="#1E8449">Filter &amp; selection</text>
-  <text x="282" y="212" text-anchor="middle" font-size="12" fill="#1A5276" font-weight="bold">~3,000</text>
-  <text x="282" y="227" text-anchor="middle" font-size="11" fill="#5D6D7E">high-quality samples</text>
-  <text x="282" y="247" text-anchor="middle" font-size="11" fill="#1E8449">↓ SFT fine-tuning</text>
-  <text x="282" y="263" text-anchor="middle" font-size="12" fill="#27AE60" font-weight="bold">v0.2</text>
-  <line x1="282" y1="288" x2="282" y2="295" stroke="#27AE60" stroke-width="2"/>
-  <circle cx="282" cy="295" r="5" fill="#27AE60"/>
-
-  <!-- Weeks 3-4 -->
-  <rect x="350" y="120" width="95" height="168" rx="8" fill="#FEF9E7" stroke="#F39C12" stroke-width="1.5"/>
-  <rect x="350" y="120" width="95" height="28" rx="8" fill="#F39C12"/>
-  <rect x="350" y="136" width="95" height="12" fill="#F39C12"/>
-  <text x="397" y="139" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Weeks 3-4</text>
-  <text x="397" y="164" text-anchor="middle" font-size="11" fill="#7D6608">v0.2 better trajectories</text>
-  <text x="397" y="181" text-anchor="middle" font-size="12" fill="#E67E22" font-weight="bold">2× success rate</text>
-  <text x="397" y="200" text-anchor="middle" font-size="11" fill="#5D6D7E">Continuous accumulation</text>
-  <text x="397" y="217" text-anchor="middle" font-size="12" fill="#E67E22" font-weight="bold">10,000</text>
-  <text x="397" y="235" text-anchor="middle" font-size="11" fill="#5D6D7E">trajectories</text>
-  <line x1="397" y1="288" x2="397" y2="295" stroke="#F39C12" stroke-width="2"/>
-  <circle cx="397" cy="295" r="5" fill="#F39C12"/>
-
-  <!-- Weeks 5-6 -->
-  <rect x="465" y="100" width="95" height="188" rx="8" fill="#F9EBF8" stroke="#8E44AD" stroke-width="1.5"/>
-  <rect x="465" y="100" width="95" height="28" rx="8" fill="#8E44AD"/>
-  <rect x="465" y="116" width="95" height="12" fill="#8E44AD"/>
-  <text x="512" y="119" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Weeks 5-6</text>
-  <text x="512" y="144" text-anchor="middle" font-size="11" fill="#6C3483">Filter &amp; selection</text>
-  <text x="512" y="162" text-anchor="middle" font-size="11" fill="#6C3483">+ DPO comparison</text>
-  <text x="512" y="181" text-anchor="middle" font-size="11" fill="#5D6D7E">Add failure trajectories</text>
-  <text x="512" y="199" text-anchor="middle" font-size="11" fill="#5D6D7E">Positive/negative contrastive training</text>
-  <text x="512" y="219" text-anchor="middle" font-size="11" fill="#8E44AD">↓ DPO fine-tuning</text>
-  <text x="512" y="238" text-anchor="middle" font-size="12" fill="#8E44AD" font-weight="bold">v0.3</text>
-  <line x1="512" y1="288" x2="512" y2="295" stroke="#8E44AD" stroke-width="2"/>
-  <circle cx="512" cy="295" r="5" fill="#8E44AD"/>
-
-  <!-- Weeks 7-8+ -->
-  <rect x="580" y="80" width="95" height="208" rx="8" fill="#FDEDEC" stroke="#E74C3C" stroke-width="1.5"/>
-  <rect x="580" y="80" width="95" height="28" rx="8" fill="#E74C3C"/>
-  <rect x="580" y="96" width="95" height="12" fill="#E74C3C"/>
-  <text x="627" y="99" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Week 7-8+</text>
-  <text x="627" y="125" text-anchor="middle" font-size="11" fill="#922B21">v0.3 significantly better</text>
-  <text x="627" y="142" text-anchor="middle" font-size="11" fill="#922B21">than v0.1</text>
-  <text x="627" y="163" text-anchor="middle" font-size="11" fill="#5D6D7E">Continuously collect</text>
-  <text x="627" y="180" text-anchor="middle" font-size="11" fill="#5D6D7E">higher quality trajectories...</text>
-  <text x="627" y="204" text-anchor="middle" font-size="12" fill="#E74C3C">Every 2-4 weeks</text>
-  <text x="627" y="221" text-anchor="middle" font-size="11" fill="#E74C3C">a new version</text>
-  <text x="627" y="240" text-anchor="middle" font-size="11" fill="#922B21">capability steadily improves</text>
-  <text x="627" y="258" text-anchor="middle" font-size="12" fill="#E74C3C" font-weight="bold">→ v0.4, v1.0...</text>
-  <line x1="627" y1="288" x2="627" y2="295" stroke="#E74C3C" stroke-width="2"/>
-  <circle cx="627" cy="295" r="5" fill="#E74C3C"/>
-
-  <!-- Bottom annotation -->
-  <rect x="40" y="318" width="680" height="32" rx="6" fill="#EBF5FB"/>
-  <text x="380" y="336" text-anchor="middle" font-size="12" fill="#2471A3" font-weight="bold">💡 Key Principle:</text>
-  <text x="380" y="336" text-anchor="middle" font-size="12" fill="#2471A3"> </text>
-  <text x="170" y="336" text-anchor="start" font-size="12" fill="#5D6D7E">Models get stronger → trajectories get better → data gets better → training improves → positive compounding flywheel</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">An example release cadence</title>
+  <desc id="desc">Filter the initial traces for SFT. Accumulate new traces, build preference pairs for DPO and evaluate the next release.</desc>
+  <rect x="0" y="0" width="720" height="322" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Example timeline</text>
+  <text x="691" y="40" text-anchor="end" font-size="16" font-weight="500" fill="#456079">Illustrative sample sizes</text>
+  <text x="120" y="93" text-anchor="end" font-size="17" font-weight="600" fill="#456079">Week 1</text>
+  <circle cx="147" cy="87" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="177" y="93" text-anchor="start" font-size="18" font-weight="650" fill="#122942">v0.1</text>
+  <text x="345" y="93" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Collect about 5,000 traces</text>
+  <text x="120" y="143" text-anchor="end" font-size="17" font-weight="600" fill="#456079">Week 2</text>
+  <path d="M147 94L147 130" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <circle cx="147" cy="137" r="7" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="177" y="143" text-anchor="start" font-size="18" font-weight="650" fill="#122942">SFT → v0.2</text>
+  <text x="345" y="143" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Keep about 3,000 examples</text>
+  <text x="120" y="193" text-anchor="end" font-size="17" font-weight="600" fill="#456079">Week 3–4</text>
+  <path d="M147 144L147 180" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <circle cx="147" cy="187" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="177" y="193" text-anchor="start" font-size="18" font-weight="650" fill="#122942">v0.2</text>
+  <text x="345" y="193" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Accumulate about 10,000 traces</text>
+  <text x="120" y="243" text-anchor="end" font-size="17" font-weight="600" fill="#456079">Week 5–6</text>
+  <path d="M147 194L147 230" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <circle cx="147" cy="237" r="7" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="177" y="243" text-anchor="start" font-size="18" font-weight="650" fill="#122942">DPO → v0.3</text>
+  <text x="345" y="243" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Pair successes and failures</text>
+  <text x="120" y="293" text-anchor="end" font-size="17" font-weight="600" fill="#456079">Week 7–8+</text>
+  <path d="M147 244L147 280" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <circle cx="147" cy="287" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="177" y="293" text-anchor="start" font-size="18" font-weight="650" fill="#122942">v0.3</text>
+  <text x="345" y="293" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Evaluate and keep collecting</text>
 </svg>

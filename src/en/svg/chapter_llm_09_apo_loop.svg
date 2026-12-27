@@ -1,45 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="343" viewBox="0 0 720 343" role="img" aria-labelledby="title desc">
+  <title id="title">How can a prompt improve?</title>
+  <desc id="desc">Evaluate replies, identify an error, revise the instruction and test the new version.</desc>
   <defs>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L0,8 L9,4 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="760" height="360" rx="18" fill="#f8fafc"/>
-  <text x="380" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Auto Prompt Optimization Loop</text>
-  <text x="380" y="58" text-anchor="middle" font-size="13" fill="#64748b">Like a teacher grading wrong answers: run, observe errors, reflect, edit instructions, retest</text>
-
-  <rect x="55" y="95" width="150" height="58" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="130" y="119" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">Initial Prompt</text>
-  <text x="130" y="139" text-anchor="middle" font-size="11" fill="#2563eb">First edition written by human</text>
-
-  <rect x="305" y="95" width="150" height="58" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="380" y="119" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">Run Task</text>
-  <text x="380" y="139" text-anchor="middle" font-size="11" fill="#16a34a">Trial run on training samples</text>
-
-  <rect x="555" y="95" width="150" height="58" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
-  <text x="630" y="119" text-anchor="middle" font-size="14" font-weight="bold" fill="#c2410c">Collect Feedback</text>
-  <text x="630" y="139" text-anchor="middle" font-size="11" fill="#ea580c">Scores, error cases, textual critique</text>
-
-  <rect x="555" y="225" width="150" height="58" rx="12" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="630" y="249" text-anchor="middle" font-size="14" font-weight="bold" fill="#be185d">Reflect on Cause</text>
-  <text x="630" y="269" text-anchor="middle" font-size="11" fill="#db2777">Locate what wasn't clear</text>
-
-  <rect x="305" y="225" width="150" height="58" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="380" y="249" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">Rewrite Prompt</text>
-  <text x="380" y="269" text-anchor="middle" font-size="11" fill="#4f46e5">Add more explicit rules</text>
-
-  <rect x="55" y="225" width="150" height="58" rx="12" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
-  <text x="130" y="249" text-anchor="middle" font-size="14" font-weight="bold" fill="#0e7490">Evaluate New Version</text>
-  <text x="130" y="269" text-anchor="middle" font-size="11" fill="#0891b2">Keep the better Prompt</text>
-
-  <line x1="205" y1="124" x2="296" y2="124" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="455" y1="124" x2="546" y2="124" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="630" y1="153" x2="630" y2="216" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="555" y1="254" x2="464" y2="254" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="305" y1="254" x2="214" y2="254" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-  <path d="M130 225 C88 200 88 178 130 153" fill="none" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arr)"/>
-
-  <rect x="190" y="168" width="380" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="380" y="187" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Core Insight</text>
-  <text x="380" y="204" text-anchor="middle" font-size="11" fill="#64748b">Don't just look at "what score", understand "why wrong, how to fix"</text>
+  <rect width="720" height="343" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="30" y="41" text-anchor="start" fill="#122942" font-size="22" font-weight="700">An answer overlooked the year in the question</text>
+    <path d="M30 65H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="176" y="113" text-anchor="middle" fill="#2055B4" font-size="20" font-weight="700">Run the task</text>
+    <text x="176" y="142" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Answer from the documents</text>
+    <text x="541" y="113" text-anchor="middle" fill="#BF501E" font-size="20" font-weight="700">Check the answer</text>
+    <text x="541" y="142" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">The evidence has the wrong year</text>
+    <text x="541" y="243" text-anchor="middle" fill="#087668" font-size="20" font-weight="700">Revise the prompt</text>
+    <text x="541" y="272" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Prioritize evidence from that year</text>
+    <text x="176" y="243" text-anchor="middle" fill="#2055B4" font-size="20" font-weight="700">Test the revision</text>
+    <text x="176" y="272" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Check other examples too</text>
+    <path d="M288 110H427" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M541 159V211" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M427 238H288" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M176 211V159" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="360" y="183" text-anchor="middle" fill="#465F78" font-size="17" font-weight="600">Diagnose the error</text>
+    <path d="M30 294H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="323" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Keep validated changes and repeat with the next batch.</text>
+  </g>
 </svg>

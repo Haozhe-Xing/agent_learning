@@ -1,114 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="364" viewBox="0 0 720 364" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">长时程任务的三种上下文策略</title>
+  <desc id="desc">压缩历史记录、单独维护笔记，或让不同子代理在独立窗口工作并回传结果。</desc>
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#f0f4f8;stop-opacity:1"/>
-      <stop offset="100%" style="stop-color:#e8eef5;stop-opacity:1"/>
-    </linearGradient>
-    <filter id="shadow">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.12"/>
-    </filter>
-    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#4a90d9"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  
-  <rect width="900" height="440" fill="url(#bgGrad)" rx="12"/>
-  
-  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#1a365d">长时程任务的三大上下文策略</text>
-  <text x="450" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#718096">从被动应对到主动管理，再到架构级解决</text>
-  
-  <!-- Strategy 1: Compaction -->
-  <rect x="30" y="80" width="270" height="280" rx="14" fill="white" stroke="#e74c3c" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="30" y="80" width="270" height="45" rx="14" fill="#e74c3c"/>
-  <rect x="30" y="111" width="270" height="14" fill="#e74c3c"/>
-  <text x="165" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="bold" fill="white">📦 压缩整合</text>
-  
-  <text x="50" y="150" font-family="system-ui, sans-serif" font-size="11" fill="#555" font-weight="bold">Compaction</text>
-  <text x="50" y="170" font-family="system-ui, sans-serif" font-size="10" fill="#666">定期将冗长上下文压缩为摘要</text>
-  
-  <!-- Compaction diagram -->
-  <rect x="55" y="185" width="100" height="25" rx="4" fill="#fff5f5" stroke="#e74c3c" stroke-width="1"/>
-  <text x="105" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#e74c3c">长对话历史</text>
-  <text x="175" y="202" font-family="system-ui, sans-serif" font-size="14" fill="#999">→</text>
-  <rect x="195" y="185" width="80" height="25" rx="4" fill="#fff5f5" stroke="#e74c3c" stroke-width="1"/>
-  <text x="235" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#e74c3c">精炼摘要</text>
-  
-  <text x="50" y="235" font-family="system-ui, sans-serif" font-size="10" fill="#666">✅ 实现简单，成本低</text>
-  <text x="50" y="252" font-family="system-ui, sans-serif" font-size="10" fill="#666">✅ 5:1 ~ 10:1 压缩比</text>
-  <text x="50" y="269" font-family="system-ui, sans-serif" font-size="10" fill="#666">⚠️ 细节可能丢失</text>
-  <text x="50" y="286" font-family="system-ui, sans-serif" font-size="10" fill="#666">⚠️ 被动触发（事后补救）</text>
-  
-  <rect x="45" y="302" width="240" height="22" rx="4" fill="#fff5f5"/>
-  <text x="165" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#e74c3c" font-weight="bold">代表：ChatGPT 对话压缩</text>
-  
-  <rect x="45" y="330" width="240" height="20" rx="4" fill="#fce4ec"/>
-  <text x="165" y="344" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#c62828">适合：20~50 轮的中等任务</text>
-  
-  <!-- Strategy 2: Structured Notes -->
-  <rect x="315" y="80" width="270" height="280" rx="14" fill="white" stroke="#27ae60" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="315" y="80" width="270" height="45" rx="14" fill="#27ae60"/>
-  <rect x="315" y="111" width="270" height="14" fill="#27ae60"/>
-  <text x="450" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="bold" fill="white">📓 结构化笔记</text>
-  
-  <text x="335" y="150" font-family="system-ui, sans-serif" font-size="11" fill="#555" font-weight="bold">Structured Notes</text>
-  <text x="335" y="170" font-family="system-ui, sans-serif" font-size="10" fill="#666">Agent 主动维护关键信息笔记</text>
-  
-  <!-- Notes diagram -->
-  <rect x="340" y="185" width="220" height="60" rx="4" fill="#eafaf1" stroke="#27ae60" stroke-width="1"/>
-  <text x="350" y="200" font-family="monospace" font-size="9" fill="#2d7a3a">📌 目标: 分析留存率</text>
-  <text x="350" y="214" font-family="monospace" font-size="9" fill="#2d7a3a">✅ 步骤1: 数据查询</text>
-  <text x="350" y="228" font-family="monospace" font-size="9" fill="#2d7a3a">🔄 步骤2: 趋势分析</text>
-  <text x="350" y="240" font-family="monospace" font-size="9" fill="#2d7a3a">📊 7日留存: 38% (↓12%)</text>
-  
-  <text x="335" y="268" font-family="system-ui, sans-serif" font-size="10" fill="#666">✅ ~500 tokens 替代 10K+</text>
-  <text x="335" y="285" font-family="system-ui, sans-serif" font-size="10" fill="#666">✅ 信息精确可控</text>
-  <text x="335" y="302" font-family="system-ui, sans-serif" font-size="10" fill="#666">✅ 主动提炼（实时更新）</text>
-  
-  <rect x="330" y="314" width="240" height="22" rx="4" fill="#eafaf1"/>
-  <text x="450" y="329" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#27ae60" font-weight="bold">代表：Claude Agent NoteTool</text>
-  
-  <rect x="330" y="342" width="240" height="20" rx="4" fill="#e8f5e9"/>
-  <text x="450" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#1b5e20">适合：多步骤分析和持续任务</text>
-  
-  <!-- Strategy 3: Sub-agent -->
-  <rect x="600" y="80" width="270" height="280" rx="14" fill="white" stroke="#3498db" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="600" y="80" width="270" height="45" rx="14" fill="#3498db"/>
-  <rect x="600" y="111" width="270" height="14" fill="#3498db"/>
-  <text x="735" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="bold" fill="white">🤖 子代理架构</text>
-  
-  <text x="620" y="150" font-family="system-ui, sans-serif" font-size="11" fill="#555" font-weight="bold">Sub-agent Architecture</text>
-  <text x="620" y="170" font-family="system-ui, sans-serif" font-size="10" fill="#666">分而治之，独立上下文</text>
-  
-  <!-- Sub-agent diagram -->
-  <rect x="690" y="185" width="70" height="25" rx="4" fill="#ebf8ff" stroke="#3498db" stroke-width="1"/>
-  <text x="725" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#3498db">主 Agent</text>
-  
-  <line x1="690" y1="210" x2="650" y2="225" stroke="#3498db" stroke-width="1"/>
-  <line x1="725" y1="210" x2="725" y2="225" stroke="#3498db" stroke-width="1"/>
-  <line x1="760" y1="210" x2="800" y2="225" stroke="#3498db" stroke-width="1"/>
-  
-  <rect x="620" y="225" width="65" height="20" rx="3" fill="#ebf8ff" stroke="#3498db" stroke-width="1"/>
-  <text x="652" y="239" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#3498db">搜索 Agent</text>
-  <rect x="693" y="225" width="65" height="20" rx="3" fill="#ebf8ff" stroke="#3498db" stroke-width="1"/>
-  <text x="725" y="239" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#3498db">分析 Agent</text>
-  <rect x="766" y="225" width="65" height="20" rx="3" fill="#ebf8ff" stroke="#3498db" stroke-width="1"/>
-  <text x="798" y="239" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#3498db">写作 Agent</text>
-  
-  <text x="620" y="268" font-family="system-ui, sans-serif" font-size="10" fill="#666">✅ 每个子 Agent 零腐蚀</text>
-  <text x="620" y="285" font-family="system-ui, sans-serif" font-size="10" fill="#666">✅ 天然支持并行执行</text>
-  <text x="620" y="302" font-family="system-ui, sans-serif" font-size="10" fill="#666">⚠️ 实现复杂度高</text>
-  
-  <rect x="615" y="314" width="240" height="22" rx="4" fill="#ebf8ff"/>
-  <text x="735" y="329" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#3498db" font-weight="bold">代表：Devin 多模块架构</text>
-  
-  <rect x="615" y="342" width="240" height="20" rx="4" fill="#e3f2fd"/>
-  <text x="735" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#0d47a1">适合：可分解的复杂大型任务</text>
-  
-  <!-- Bottom: progression arrow -->
-  <rect x="100" y="390" width="700" height="35" rx="8" fill="#edf2f7"/>
-  <text x="160" y="412" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#e74c3c" font-weight="bold">被动应对</text>
-  <text x="350" y="412" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#999">→</text>
-  <text x="450" y="412" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#27ae60" font-weight="bold">主动管理</text>
-  <text x="560" y="412" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#999">→</text>
-  <text x="700" y="412" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#3498db" font-weight="bold">架构级解决</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="364" rx="0" fill="#F8FAFC"/>
+  <text x="32" y="58" text-anchor="start" font-size="20" font-weight="700" fill="#122942">压缩整合</text>
+  <text x="32" y="87" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">用摘要替代较早的对话</text>
+  <path d="M32 122L688 122" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="177" text-anchor="start" font-size="20" font-weight="700" fill="#122942">结构化笔记</text>
+  <text x="32" y="206" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">随任务更新目标和发现</text>
+  <path d="M32 241L688 241" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="296" text-anchor="start" font-size="20" font-weight="700" fill="#122942">子代理</text>
+  <text x="32" y="325" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">分开处理，只汇总结果</text>
+  <rect x="327" y="36" width="112" height="5" rx="2" fill="#2055B4"/>
+  <rect x="327" y="44" width="94" height="5" rx="2" fill="#2055B4"/>
+  <rect x="327" y="52" width="78" height="5" rx="2" fill="#2055B4"/>
+  <rect x="327" y="60" width="115" height="5" rx="2" fill="#2055B4"/>
+  <rect x="327" y="68" width="88" height="5" rx="2" fill="#2055B4"/>
+  <rect x="327" y="76" width="63" height="5" rx="2" fill="#2055B4"/>
+  <rect x="327" y="84" width="100" height="5" rx="2" fill="#2055B4"/>
+  <path d="M462 63H527" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="550" y="45" width="85" height="8" rx="2" fill="#087668"/>
+  <rect x="550" y="59" width="109" height="8" rx="2" fill="#087668"/>
+  <rect x="550" y="73" width="62" height="8" rx="2" fill="#087668"/>
+  <circle cx="349" cy="179" r="21" fill="#E2ECFF"/>
+  <g transform="translate(349 179) scale(0.75)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <path d="M374 179H394" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="418" cy="179" r="21" fill="#E2ECFF"/>
+  <g transform="translate(418 179) scale(0.75)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <path d="M443 179H463" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="487" cy="179" r="21" fill="#E2ECFF"/>
+  <g transform="translate(487 179) scale(0.75)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <path d="M516 179H556" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="570" y="141" width="107" height="79" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="1.6"/>
+  <g transform="translate(589 160) scale(0.48)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <path d="M605 160L655 160" fill="none" stroke="#087668" stroke-width="4"/>
+  <g transform="translate(589 180) scale(0.48)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <path d="M605 180L646 180" fill="none" stroke="#087668" stroke-width="4"/>
+  <circle cx="589" cy="200" r="4" fill="#FFFFFF" stroke="#087668" stroke-width="1.7"/>
+  <path d="M605 200L637 200" fill="none" stroke="#087668" stroke-width="4"/>
+  <circle cx="356" cy="301" r="26" fill="#E2ECFF"/>
+  <g transform="translate(356 301) scale(1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 0H-7Q0 0 0 -8Q0 -12 6 -12H16 M-7 0Q0 0 0 8Q0 12 6 12H16 M11 -17L16 -12L11 -7 M11 7L16 12L11 17"/>
+  </g>
+  <circle cx="650" cy="301" r="26" fill="#DAF2EC"/>
+  <g transform="translate(650 301) scale(1)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-15 -12H-10C-2 -12 -4 0 6 0H16 M-15 12H-10C-2 12 -4 0 6 0 M10 -6L16 0L10 6"/>
+  </g>
+  <path d="M391 301Q421 267 454 267" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="465" y="255" width="75" height="24" rx="4" fill="#E2ECFF"/>
+  <path d="M479 263L526 263" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M479 271L508 271" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M550 267Q583 267 593 301" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M391 301Q421 301 454 301" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="465" y="289" width="75" height="24" rx="4" fill="#E2ECFF"/>
+  <path d="M479 297L526 297" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M479 305L508 305" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M550 301Q583 301 593 301" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M391 301Q421 335 454 335" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="465" y="323" width="75" height="24" rx="4" fill="#E2ECFF"/>
+  <path d="M479 331L526 331" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M479 339L508 339" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M550 335Q583 335 593 301" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M593 301H618" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  </g>
 </svg>

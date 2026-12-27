@@ -1,55 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="800" height="300" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Agent 开发 FAQ 问题分类</text>
-
-  <!-- 四个分类 -->
-  <rect x="20" y="55" width="185" height="115" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="112" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">🌱 基础问题</text>
-  <text x="32" y="100" font-size="11" fill="#444">• Agent vs ChatGPT</text>
-  <text x="32" y="118" font-size="11" fill="#444">• OpenAI vs 开源</text>
-  <text x="32" y="136" font-size="11" fill="#444">• GPU 需求</text>
-  <text x="32" y="154" font-size="11" fill="#444">• 学习路径规划</text>
-
-  <rect x="215" y="55" width="185" height="115" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="307" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">🔧 技术问题</text>
-  <text x="227" y="100" font-size="11" fill="#444">• API 超时处理</text>
-  <text x="227" y="118" font-size="11" fill="#444">• Token 限制优化</text>
-  <text x="227" y="136" font-size="11" fill="#444">• 多轮对话管理</text>
-  <text x="227" y="154" font-size="11" fill="#444">• 工具调用失败</text>
-
-  <rect x="410" y="55" width="185" height="115" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="502" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">🏗 架构问题</text>
-  <text x="422" y="100" font-size="11" fill="#444">• 框架选型</text>
-  <text x="422" y="118" font-size="11" fill="#444">• 单 vs 多 Agent</text>
-  <text x="422" y="136" font-size="11" fill="#444">• RAG vs 微调</text>
-  <text x="422" y="154" font-size="11" fill="#444">• 部署策略</text>
-
-  <rect x="605" y="55" width="175" height="115" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="692" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">🚀 进阶问题</text>
-  <text x="617" y="100" font-size="11" fill="#444">• 生产级可靠性</text>
-  <text x="617" y="118" font-size="11" fill="#444">• 成本优化</text>
-  <text x="617" y="136" font-size="11" fill="#444">• 安全合规</text>
-  <text x="617" y="154" font-size="11" fill="#444">• 评估体系</text>
-
-  <!-- 常见错误 Top 5 -->
-  <rect x="20" y="185" width="760" height="100" rx="8" fill="#8e44ad" opacity="0.08" stroke="#8e44ad" stroke-width="1.5"/>
-  <text x="400" y="210" text-anchor="middle" font-size="13" font-weight="bold" fill="#8e44ad">⚠️ 新手 Top 5 常见错误</text>
-  
-  <text x="100" y="238" text-anchor="middle" font-size="11" fill="#555">① 硬编码</text>
-  <text x="100" y="256" text-anchor="middle" font-size="11" fill="#555">API Key</text>
-
-  <text x="260" y="238" text-anchor="middle" font-size="11" fill="#555">② 忽略</text>
-  <text x="260" y="256" text-anchor="middle" font-size="11" fill="#555">错误处理</text>
-
-  <text x="400" y="238" text-anchor="middle" font-size="11" fill="#555">③ Prompt</text>
-  <text x="400" y="256" text-anchor="middle" font-size="11" fill="#555">过度复杂</text>
-
-  <text x="540" y="238" text-anchor="middle" font-size="11" fill="#555">④ 不限制</text>
-  <text x="540" y="256" text-anchor="middle" font-size="11" fill="#555">Agent 行为</text>
-
-  <text x="680" y="238" text-anchor="middle" font-size="11" fill="#555">⑤ 跳过</text>
-  <text x="680" y="256" text-anchor="middle" font-size="11" fill="#555">评估环节</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" width="720" height="404" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">按主题查找常见问题</title>
+  <desc id="desc">按题号查找基础、工具、记忆、部署、调试、训练等问题。</desc>
+  <rect x="0" y="0" width="720" height="404" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">按主题查找常见问题</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M344 90L344 375" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="30" y="107" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">Q1–3</text>
+  <text x="118" y="107" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">入门</text>
+  <text x="30" y="151" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">Q4–6</text>
+  <text x="118" y="151" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">工具调用</text>
+  <text x="30" y="195" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">Q7–8</text>
+  <text x="118" y="195" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">记忆与上下文</text>
+  <text x="30" y="239" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">Q9–10</text>
+  <text x="118" y="239" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">速度与成本</text>
+  <text x="30" y="283" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">Q11–12</text>
+  <text x="118" y="283" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">安全</text>
+  <text x="30" y="327" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">Q13–15</text>
+  <text x="118" y="327" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">部署</text>
+  <text x="30" y="371" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">Q16–18</text>
+  <text x="118" y="371" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">多智能体协作</text>
+  <text x="361" y="107" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">Q19–21</text>
+  <text x="449" y="107" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">框架选择</text>
+  <text x="361" y="151" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">Q22–23</text>
+  <text x="449" y="151" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">检索与知识管理</text>
+  <text x="361" y="195" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">Q24–25</text>
+  <text x="449" y="195" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">上下文与提示词</text>
+  <text x="361" y="239" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">Q26–28</text>
+  <text x="449" y="239" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">评估与调试</text>
+  <text x="361" y="283" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">Q29–30</text>
+  <text x="449" y="283" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">进阶实践</text>
+  <text x="361" y="327" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">Q31–34</text>
+  <text x="449" y="327" text-anchor="start" font-weight="550" font-size="17" fill="#112C46">模型训练</text>
 </svg>

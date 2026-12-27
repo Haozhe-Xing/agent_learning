@@ -1,62 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310" width="560" height="310">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" role="img" aria-labelledby="title desc">
+  <title id="title">One agent, a team and a network</title>
+  <desc id="desc">One agent uses tools. A coordinator delegates tasks to other agents. Peers in a network exchange requests directly.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="560" height="310" fill="#f8f9fa" rx="12"/>
-  <text x="280" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Three Modern Agent Paradigms</text>
-
-  <!-- Paradigm 1 -->
-  <rect x="20" y="48" width="160" height="130" rx="10" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="2"/>
-  <text x="100" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498db">🔧 Paradigm 1</text>
-  <text x="100" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">Single Agent + Tools</text>
-  <line x1="35" y1="94" x2="165" y2="94" stroke="#3498db" stroke-width="0.5" opacity="0.3"/>
-  <text x="100" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">User → [LLM + Tools] → Result</text>
-  <line x1="35" y1="126" x2="165" y2="126" stroke="#3498db" stroke-width="0.5" opacity="0.2"/>
-  <text x="100" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">ChatGPT with Plugins</text>
-  <text x="100" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">Claude with Tools</text>
-  <text x="100" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#3498db">(Most basic)</text>
-
-  <!-- Paradigm 2 -->
-  <rect x="200" y="48" width="160" height="130" rx="10" fill="#9b59b6" opacity="0.1" stroke="#9b59b6" stroke-width="2"/>
-  <text x="280" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#9b59b6">🤝 Paradigm 2</text>
-  <text x="280" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">Multi-Agent Collaboration</text>
-  <line x1="215" y1="94" x2="345" y2="94" stroke="#9b59b6" stroke-width="0.5" opacity="0.3"/>
-  <text x="280" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">Supervisor Agent</text>
-  <text x="280" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">├→ Research Agent</text>
-  <text x="280" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">├→ Coding Agent</text>
-  <text x="280" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">└→ Review Agent</text>
-  <text x="280" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#9b59b6">(For complex tasks)</text>
-
-  <!-- Paradigm 3 -->
-  <rect x="380" y="48" width="160" height="130" rx="10" fill="#27ae60" opacity="0.1" stroke="#27ae60" stroke-width="2"/>
-  <text x="460" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">🌐 Paradigm 3</text>
-  <text x="460" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">Agent Network</text>
-  <line x1="395" y1="94" x2="525" y2="94" stroke="#27ae60" stroke-width="0.5" opacity="0.3"/>
-  <text x="460" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">[Agent A] ↔ [Agent B]</text>
-  <text x="460" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">↕　　　　　　↕</text>
-  <text x="460" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">[Agent C] ↔ [Agent D]</text>
-  <text x="460" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">MCP / A2A / ANP</text>
-  <text x="460" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="0" fill="#27ae60"></text>
-
-  <!-- Arrow progression -->
-  <path d="M 182 113 L 198 113" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 362 113 L 378 113" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Representatives -->
-  <rect x="20" y="195" width="160" height="24" rx="6" fill="#3498db" opacity="0.08"/>
-  <text x="100" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#3498db">ChatGPT · Claude · Gemini</text>
-
-  <rect x="200" y="195" width="160" height="24" rx="6" fill="#9b59b6" opacity="0.08"/>
-  <text x="280" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#9b59b6">CrewAI · AutoGen · Swarm</text>
-
-  <rect x="380" y="195" width="160" height="24" rx="6" fill="#27ae60" opacity="0.08"/>
-  <text x="460" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">Agent Internet (in development)</text>
-
-  <!-- Evolution note -->
-  <rect x="60" y="238" width="440" height="60" rx="8" fill="#4dabf7" opacity="0.06" stroke="#4dabf7" stroke-width="1"/>
-  <text x="280" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2c3e50">Evolution Direction</text>
-  <text x="280" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Single autonomous → Team → Open network</text>
-  <text x="280" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">Increasing complexity, but each paradigm has its best use cases</text>
+  <rect width="720" height="302" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M246 35V244M474 35V244" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <text x="132" y="48" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">One agent</text>
+    <text x="132" y="215" text-anchor="middle" fill="#122942" font-size="16" font-weight="700">Chooses its own tools</text>
+    <text x="132" y="242" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Search or calculate</text>
+    <text x="360" y="48" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">A team</text>
+    <text x="360" y="215" text-anchor="middle" fill="#122942" font-size="16" font-weight="700">A coordinator delegates</text>
+    <text x="360" y="242" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Research, code, review</text>
+    <text x="588" y="48" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">A network</text>
+    <text x="588" y="215" text-anchor="middle" fill="#122942" font-size="16" font-weight="700">Peers exchange requests</text>
+    <text x="588" y="242" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Delegate across systems</text>
+    <path d="M132 98L83 148" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(83 166) scale(0.68)">
+    <circle cx="-4" cy="-4" r="15" fill="#DDF3EE" stroke="#087668" stroke-width="2.8"/>
+    <path d="M7 7L20 20M-12 -5Q-11 -11 -5 -12" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <path d="M132 98L181 148" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(181 166) scale(0.68)">
+    <rect x="-16" y="-22" width="32" height="44" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <rect x="-10" y="-16" width="20" height="10" rx="2" fill="#DDF3EE" stroke="#087668" stroke-width="2.2"/>
+    <circle cx="-9" cy="1" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="-9" cy="8" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="-9" cy="15" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="1" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="8" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="15" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="9" cy="1" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="9" cy="8" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="9" cy="15" r="1.7" fill="#087668" stroke="none" stroke-width="2"/>
+    </g>
+    <circle cx="132" cy="97" r="21.96" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(132 97) scale(0.5733999999999999)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <path d="M360 102V132M303 152V141Q303 132 312 132H408Q417 132 417 141V152" stroke="#2055B4" stroke-width="2.2" fill="none"/>
+    <path d="M360 132V152" stroke="#2055B4" stroke-width="2.2" fill="none"/>
+    <circle cx="360" cy="97" r="20.7" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(360 97) scale(0.5405)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <circle cx="303" cy="165" r="14.94" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(303 165) scale(0.39009999999999995)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <circle cx="360" cy="165" r="14.94" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(360 165) scale(0.39009999999999995)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <circle cx="417" cy="165" r="14.94" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(417 165) scale(0.39009999999999995)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <path d="M542 96H634V165H542ZM542 165L634 96" stroke="#2055B4" stroke-width="2.3" fill="none"/>
+    <circle cx="542" cy="96" r="16.560000000000002" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(542 96) scale(0.4324)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <circle cx="634" cy="96" r="16.560000000000002" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(634 96) scale(0.4324)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <circle cx="634" cy="165" r="16.560000000000002" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(634 165) scale(0.4324)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <circle cx="542" cy="165" r="16.560000000000002" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(542 165) scale(0.4324)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <circle cx="240" cy="277" r="12.419999999999998" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.3"/>
+    <g transform="translate(240 277) scale(0.3243)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <text x="261" y="283" text-anchor="start" fill="#122942" font-size="16" font-weight="400">Agent</text>
+    <g transform="translate(387 277) scale(0.57)">
+    <path d="M-20 19L-4 3Q-9 -6 -2 -13Q3 -18 10 -16L2 -8L10 0L18 -8Q20 -1 15 4Q9 10 1 8L-15 24Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    </g>
+    <text x="408" y="283" text-anchor="start" fill="#122942" font-size="16" font-weight="400">Tool</text>
+  </g>
 </svg>

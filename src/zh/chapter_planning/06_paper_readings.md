@@ -116,7 +116,7 @@ Plan-and-Solve 的思想直接对应了 Agent 中的 **Plan-and-Execute 模式**
 
 用 ChatGPT 作为"大脑"来分解复杂任务，然后调度 HuggingFace 上的专业模型来执行子任务：
 
-![HuggingGPT：规划器 + 工具调用流程](../svg/chapter_planning_05_research_pipeline.svg)
+![HuggingGPT 拆解任务、选择与调用专业模型，再汇总结果](../svg/chapter_planning_06_hugginggpt.svg)
 
 ### 对 Agent 开发的启示
 

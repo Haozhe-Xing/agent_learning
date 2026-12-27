@@ -1,26 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 240" width="700" height="240">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr9" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#9b59b6"/>
-    </marker>
-  </defs>
-  <rect width="700" height="240" fill="#f0f4f8" rx="14"/>
-  <text x="350" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">DeepSeek-R1 蒸馏链</text>
-
-  <!-- 各级模型 -->
-  <rect x="120" y="45" width="460" height="38" rx="8" fill="#2c3e50"/>
-  <text x="350" y="69" text-anchor="middle" font-size="13" font-weight="bold" fill="white">DeepSeek-R1（671B 参数）：推理能力接近 o1</text>
-  <text x="350" y="98" text-anchor="middle" font-size="16" fill="#9b59b6">↓ 蒸馏</text>
-
-  <rect x="160" y="108" width="380" height="34" rx="8" fill="#3498db"/>
-  <text x="350" y="130" text-anchor="middle" font-size="12" font-weight="bold" fill="white">DeepSeek-R1-Distill-Qwen-32B：超过 o1-mini</text>
-  <text x="350" y="155" text-anchor="middle" font-size="16" fill="#9b59b6">↓ 蒸馏</text>
-
-  <rect x="200" y="163" width="300" height="34" rx="8" fill="#27ae60"/>
-  <text x="350" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="white">DeepSeek-R1-Distill-Qwen-7B：仍有强推理能力</text>
-  <text x="350" y="208" text-anchor="middle" font-size="16" fill="#9b59b6">↓ 蒸馏</text>
-
-  <rect x="230" y="215" width="240" height="0" rx="0" fill="none"/>
-  <text x="350" y="232" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">💡 启示：特定技能可以被高效地压缩到小模型中</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 442" width="720" height="442" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">同一批推理样本，两个学生模型</title>
+  <desc id="desc">DeepSeek-R1 生成样本，分别微调 Qwen 基座。AIME 2024 单次作答通过率为 32B 版 72.6%，7B 版 55.5%。</desc>
+  <rect x="0" y="0" width="720" height="442" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">同一批推理样本，两个学生模型</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="105" text-anchor="start" font-weight="650" font-size="19" fill="#2055B4">DeepSeek-R1</text>
+  <text x="28" y="132" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">生成推理样本</text>
+  <path d="M204 116H240Q253 116 253 103V98H292M240 116Q253 116 253 129V137H292" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M285 103L292 98L285 93" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <path d="M285 142L292 137L285 132" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="308" y="104" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Qwen2.5-32B</text>
+  <path d="M489 98L527 98" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M520 103L527 98L520 93" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="544" y="104" text-anchor="start" font-weight="650" font-size="17" fill="#036E61">蒸馏版 32B</text>
+  <text x="308" y="143" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Qwen2.5-Math-7B</text>
+  <path d="M489 137L527 137" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M520 142L527 137L520 132" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="544" y="143" text-anchor="start" font-weight="650" font-size="17" fill="#036E61">蒸馏版 7B</text>
+  <path d="M28 170L692 170" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="204" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">AIME 2024  ·  pass@1</text>
+  <text x="239" y="204" text-anchor="middle" font-weight="500" font-size="14" fill="#49627A">0%</text>
+  <path d="M239 219L239 418" stroke="#DAE3EB" stroke-width="1.2" fill="none"/>
+  <text x="344" y="204" text-anchor="middle" font-weight="500" font-size="14" fill="#49627A">25%</text>
+  <path d="M344 219L344 418" stroke="#DAE3EB" stroke-width="1.2" fill="none"/>
+  <text x="449" y="204" text-anchor="middle" font-weight="500" font-size="14" fill="#49627A">50%</text>
+  <path d="M449 219L449 418" stroke="#DAE3EB" stroke-width="1.2" fill="none"/>
+  <text x="554" y="204" text-anchor="middle" font-weight="500" font-size="14" fill="#49627A">75%</text>
+  <path d="M554 219L554 337" stroke="#DAE3EB" stroke-width="1.2" fill="none"/>
+  <path d="M554 379L554 418" stroke="#DAE3EB" stroke-width="1.2" fill="none"/>
+  <text x="659" y="204" text-anchor="middle" font-weight="500" font-size="14" fill="#49627A">100%</text>
+  <path d="M659 219L659 418" stroke="#DAE3EB" stroke-width="1.2" fill="none"/>
+  <text x="28" y="244" text-anchor="start" font-weight="600" font-size="17" fill="#2055B4">DeepSeek-R1</text>
+  <rect x="239" y="229" width="335.16" height="18" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <text x="586.16" y="244" text-anchor="start" font-weight="600" font-size="16" fill="#112C46">79.8%</text>
+  <text x="28" y="284" text-anchor="start" font-weight="600" font-size="17" fill="#49627A">OpenAI o1</text>
+  <rect x="239" y="269" width="332.64" height="18" rx="2" fill="#91A8BA" stroke="none" stroke-width="1.4"/>
+  <text x="583.64" y="284" text-anchor="start" font-weight="600" font-size="16" fill="#112C46">79.2%</text>
+  <text x="28" y="324" text-anchor="start" font-weight="600" font-size="17" fill="#036E61">R1-Distill-Qwen-32B</text>
+  <rect x="239" y="309" width="304.92" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="555.92" y="324" text-anchor="start" font-weight="600" font-size="16" fill="#112C46">72.6%</text>
+  <text x="28" y="364" text-anchor="start" font-weight="600" font-size="17" fill="#49627A">OpenAI o1-mini</text>
+  <rect x="239" y="349" width="267.12" height="18" rx="2" fill="#91A8BA" stroke="none" stroke-width="1.4"/>
+  <text x="518.12" y="364" text-anchor="start" font-weight="600" font-size="16" fill="#112C46">63.6%</text>
+  <text x="28" y="404" text-anchor="start" font-weight="600" font-size="17" fill="#036E61">R1-Distill-Qwen-7B</text>
+  <rect x="239" y="389" width="233.1" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="484.1" y="404" text-anchor="start" font-weight="600" font-size="16" fill="#112C46">55.5%</text>
 </svg>

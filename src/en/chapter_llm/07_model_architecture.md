@@ -8,7 +8,7 @@ This knowledge is not "academic decoration" — when you need to choose a deploy
 
 ## The Standard "Skeleton" of Modern LLMs: Decoder-Only Transformer
 
-Since 2023, almost all mainstream LLMs have adopted the **Decoder-Only** architecture. This differs from the original Transformer's Encoder-Decoder structure — it retains only the decoder portion, using a **Causal Attention Mask** to ensure each Token can only "see" the content to its left.
+Many generative language models use a **decoder-only** Transformer. A causal attention mask lets each position attend to itself and earlier positions while hiding future tokens.
 
 ```python
 # Intuition behind the causal attention mask
@@ -174,6 +174,9 @@ Intuitively:
 - **V (Value)**: "The actual information content I carry"
 
 ```python
+import torch
+from torch import nn
+
 class SelfAttention:
     """The simplest self-attention implementation"""
     def __init__(self, d_model=512, d_k=64):
@@ -187,7 +190,7 @@ class SelfAttention:
         Q = self.W_Q(x)  # [batch, seq_len, d_k]
         K = self.W_K(x)  # [batch, seq_len, d_k]
         V = self.W_V(x)  # [batch, seq_len, d_k]
-        return scaled_dot_product(Q, K, V)
+        return torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)
 ```
 
 ### Full Derivation of Scaled Dot-Product Attention
@@ -196,10 +199,11 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\righ
 
 **Step by step:**
 
-![Scaled Dot-Product Attention: where Q/K/V come from and how they are computed](../svg/chapter_llm_07_attention_qkv.svg)
+Suppose the scaled scores are 0 and ln 3. Exponentiating gives 1 and 3. Dividing by their sum gives weights of 0.25 and 0.75. For scalar values 2 and 6, the output is **0.25 × 2 + 0.75 × 6 = 5**.
 
 ```python
 import math
+import torch
 
 def scaled_dot_product_attention(Q, K, V, mask=None):
     """
@@ -300,7 +304,7 @@ The way an LLM generates text is called **autoregressive** — it predicts only 
 
 ![Autoregressive generation: predicting the next Token step by step](../svg/chapter_llm_07_autoregressive.svg)
 
-Note the key point: **at every step, the model has to run a complete attention computation over the "entire input sequence."** That means:
+Start with a decoder that has no cache. How much work does it repeat when it processes the entire prefix at each step?
 
 - Step 1: compute attention over 4 Tokens ("The weather today is")
 - Step 2: compute attention over 5 Tokens ("The weather today is really")
@@ -324,7 +328,7 @@ The idea behind KV Cache is highly intuitive — **the K and V vectors of histor
 
 Why don't K and V change? Because under causal attention, a historical Token's K and V depend only on its own input vector and the fixed weight matrices $W_K$ and $W_V$ — they are unaffected by any Token generated later.
 
-![KV Cache: the Prefill and Decode phases](../svg/chapter_llm_07_kv_cache_flow.svg)
+Follow the three steps above. Recomputing K and V for prefixes of length 4, 5 and 6 costs **15** positions of projection work. With caching, prefill projects four positions and each decode step adds one, for **six** in total. The third step still reads all six positions.
 
 **The comparison is clear at a glance**:
 
@@ -432,53 +436,20 @@ Once you understand KV Cache, LLM inference naturally splits into two very diffe
 
 ### KV Cache Memory Math
 
-The memory footprint of a KV Cache can be computed precisely — which matters enormously for model deployment and cost estimation:
+Start with 80 layers, a head width of 128, 1,024 tokens and two bytes per value. Both MHA and GQA store K and V, so each token needs **2 × KV heads × head width** values per layer. For MLA, add the widths of the latent vector and the positional key.
+
+The 64-head MHA baseline is hypothetical. The [Llama 2 model card](https://huggingface.co/meta-llama/Llama-2-70b-hf#model-details) identifies the 70B variant as a GQA model. Holding depth and sequence length fixed isolates the effect of the cache layout.
 
 ```python
-# KV Cache memory formula:
-# 
-# memory(bytes) = 2 × n_layers × n_kv_heads × head_dim × seq_len × dtype_bytes
-#                 ↑      ↑            ↑           ↑         ↑          ↑
-#                K+V   n layers    KV heads    dim/head   seq length  bytes per value
-#
-# Why 2? Because K and V are each stored once.
-# Why n_layers? Because every layer has its own independent KV Cache!
+def cache_gib(values_per_token_per_layer, layers=80, tokens=1024, bytes_per_value=2):
+    return values_per_token_per_layer * layers * tokens * bytes_per_value / 2**30
 
-def kv_cache_memory_gb(n_layers, n_kv_heads, head_dim, 
-                        seq_len, dtype_bytes=2):
-    """Compute the GPU memory (GB) occupied by the KV Cache"""
-    total_bytes = 2 * n_layers * n_kv_heads * head_dim * seq_len * dtype_bytes
-    return total_bytes / (1024 ** 3)
-
-# ── KV Cache comparison for real models (per 1K Tokens, bfloat16 precision) ──
-
-# Llama 2-70B (MHA): 80 layers, 64 KV heads, 128 dims per head
-print(kv_cache_memory_gb(80, 64, 128, 1024))  # ≈ 2.5 GB / 1K Tokens ← enormous!
-# A conversation of 8K Tokens → the KV Cache alone needs 20 GB of GPU memory
-
-# Llama 3-70B (GQA): 80 layers, only 8 KV heads, 128 dims per head  
-print(kv_cache_memory_gb(80, 8, 128, 1024))   # ≈ 0.32 GB / 1K Tokens ← 8× better!
-# The same 8K Tokens → only 2.5 GB
-
-# DeepSeek-V2 (MLA): does not store full KV, only a 512-dim compressed latent vector
-# Effective KV Cache ≈ 0.04 GB / 1K Tokens ← roughly 70× better!
+print(cache_gib(2 * 64 * 128))  # MHA  2.5 GiB
+print(cache_gib(2 * 8 * 128))   # GQA  0.3125 GiB
+print(cache_gib(512 + 64))      # MLA  0.087890625 GiB = 90 MiB
 ```
 
-**Why does KV Cache memory matter so much?** Consider a realistic scenario:
-
-> **Example scenario**: serving 100 concurrent users with Llama 2-70B, each with a 4K-Token conversation
->
-> Total KV Cache memory = 2.5 GB/1K × 4 × 100 = **1000 GB** ← that requires 12+ A100s!
->
-> The model parameters themselves only need ~140 GB (bfloat16)
->
-> **Conclusion**: the memory cost of the KV Cache can far exceed that of the model parameters! This is exactly why techniques that shrink the KV Cache, such as GQA and MLA, matter so much.
-
-> 💡 **What this means for Agent development**:  
-> - KV Cache grows linearly with **number of Tokens × number of layers**; long conversations = high memory = high cost  
-> - This is why many Agent frameworks need **context truncation/compression** (see Chapter 8)  
-> - Providers charge more for **input Tokens** partly because the Prefill phase has to compute and cache the K/V of every Token at once  
-> - Choosing a GQA/MLA model can significantly reduce deployment costs in long-conversation scenarios
+This counts the cached values alone. Include model weights, temporary buffers and allocation overhead when sizing a deployment. Chapter 7 covers ways to shorten the context and reduce the token count.
 
 ---
 
@@ -493,6 +464,8 @@ The attention mechanism is the "heart" of the Transformer. From 2017 to 2025 it 
 The original Transformer used Multi-Head Attention, where each head has independent Query, Key, and Value projections:
 
 ```python
+from torch.nn import Linear
+
 class MultiHeadAttention:
     """MHA: each head has independent Q, K, V"""
     def __init__(self, d_model=4096, n_heads=32):
@@ -504,22 +477,21 @@ class MultiHeadAttention:
         self.wk = Linear(d_model, n_heads * self.head_dim)  # 32 K groups ← that's a lot!
         self.wv = Linear(d_model, n_heads * self.head_dim)  # 32 V groups ← also a lot!
     
-    # KV Cache size = n_layers × n_heads × seq_len × head_dim × 2
-    # For Llama-2-70B (80 layers, 64 heads, 128 dims): 
-    # KV Cache per 1K tokens ≈ 2.5 GB!
+    # Each token stores 2 × 32 × 128 values per layer across K and V.
 ```
 
 **The problem**: during inference you must cache the K and V of every layer and every head — as the sequence grows, memory explodes.
 
 ### GQA: Grouped-Query Attention
 
-Llama 2 (2023) introduced **Grouped-Query Attention** — letting multiple Query heads share one set of Key-Values.
-
-**Intuition**: in MHA every Q head has its own dedicated K/V, like 32 people each maintaining a complete copy of the same "memory." GQA's insight is that most of those 32 copies are redundant, so let 4 Q heads share 1 K/V — the queries differ (32 Q groups), but they all search the same "memory bank" (8 KV groups):
+**Grouped-query attention (GQA)** lets several query heads share keys and values. Here we split 32 query heads into eight groups. Each of the four heads in a group makes its own query against the same keys and values.
 
 ![Three generations of attention compared: MHA / GQA / MLA](../svg/chapter_llm_07_attention_three_gen.svg)
 
 ```python
+import torch
+from torch.nn import Linear
+
 class GroupedQueryAttention:
     """GQA: multiple Q heads share one KV group, greatly reducing the KV Cache"""
     def __init__(self, d_model=4096, n_q_heads=32, n_kv_heads=8):
@@ -543,107 +515,80 @@ class GroupedQueryAttention:
         K = K.repeat_interleave(self.n_groups, dim=1)  # each KV head is copied 4 times
         V = V.repeat_interleave(self.n_groups, dim=1)
         
-        # From here on, the attention computation is exactly the same as MHA
-        return scaled_dot_product_attention(Q, K, V)
-    
-    # KV Cache shrinks to 1/4 of MHA (32→8 heads)
-    # Llama 3 70B: KV Cache goes from 2.5GB/1K → ~0.6GB/1K
+        return torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)
 ```
 
-GQA loses **almost no model quality** (verified by extensive ablation studies), yet reduces the KV Cache by 4–8×. This is why almost every mainstream model released after 2023 adopted GQA.
-
-**Which models use GQA?**
-- Llama 2/3/4, Qwen 2/2.5/3, Gemma 2/3, Mistral/Mixtral, Phi-3/4
+This example has 32 queries in eight groups. Cache the eight KV groups before expansion to use one quarter of the space of a 32-head MHA layer with the same head width. Starting from 64 KV heads instead gives one eighth. Here `repeat_interleave` makes the grouping visible. An optimized kernel can read the shared keys and values directly.
 
 ### MLA: Multi-head Latent Attention (a DeepSeek Innovation)
 
-DeepSeek-V2 (2024) proposed a more radical approach — **Multi-head Latent Attention**. Instead of reducing the number of KV heads, it **compresses the entire KV into a low-dimensional latent space**.
-
-**Core idea**: GQA reduces the number of KV heads (from 32 down to 8) while keeping the dimension of each KV head unchanged. MLA takes a different route — regardless of how many heads there are, it first compresses all KV information into an extremely low-dimensional "latent vector" (512 dims) and caches that compressed vector; when attention needs to be computed, it decompresses it back into full KV on the fly:
+In multi-head latent attention (MLA), the heads share a compressed vector. The model can recover the content keys and values from this latent vector. It handles position separately, so the cache also stores one rotated positional key per token.
 
 ![GQA vs MLA: two approaches to compressing the KV Cache](../svg/chapter_llm_07_mla_vs_gqa.svg)
 
-Essentially this turns the KV storage problem into a **low-rank factorization** problem — using a low-dimensional vector to approximate high-dimensional KV information:
+**Why store the positional key too?** Suppose prefill reads three tokens and we now process a fourth. From the cached latents we can reconstruct four content keys. If we retain only the newest positional key, we have just one row of positions. The rows no longer line up.
+
+This small example adapts [DeepSeek-V2’s MLA](https://arxiv.org/pdf/2405.04434#page=8) to one head. The input shape is `[new tokens, 8]`. Each token contributes four latent values and a rotated two-component positional key. To keep the cache visible, we omit query compression and the final output projection and rotate a single pair of coordinates.
 
 ```python
-class MultiHeadLatentAttention:
-    """
-    MLA: DeepSeek's core innovation
-    Not "sharing heads," but "compressing KV into a low-dimensional space"
-    
-    DeepSeek-V3 parameters:
-    - d_model = 7168
-    - n_heads = 128, head_dim = 128
-    - Full KV dimension = 128 × 128 × 2 = 32768
-    - After MLA compression = 512 dims  → a 64:1 compression ratio!
-    """
-    def __init__(self, d_model=7168, n_heads=128, kv_lora_rank=512, qk_rope_dim=64):
-        self.n_heads = n_heads
-        self.head_dim = 128
-        self.kv_lora_rank = kv_lora_rank
-        
-        # ── KV compression path ──
-        # Down-projection: compress the input into a 512-dim latent vector (this is what gets cached!)
-        self.kv_down_proj = Linear(d_model, kv_lora_rank)          # 7168 → 512
-        # Up-projection: decompress from 512 dims back to full KV during inference
-        self.kv_up_proj = Linear(kv_lora_rank, n_heads * self.head_dim * 2)  # 512 → 32768
-        
-        # ── Handling Q (MLA also compresses Q, but Q never needs caching) ──
-        self.q_down_proj = Linear(d_model, 1536)                    # Q is compressed first
-        self.q_up_proj = Linear(1536, n_heads * self.head_dim)      # then decompressed
-        
-        # ── Decoupled RoPE: handle the positional part separately ──
-        # A key MLA trick: split Q/K into a "content part" and a "position part"
-        # Apply RoPE only to the position part; the content part is not rotated
-        # This way the cached latent vector carries no positional information and can be reused at any position
-        self.q_rope_proj = Linear(1536, n_heads * qk_rope_dim)      # position part of Q
-        self.k_rope_proj = Linear(d_model, qk_rope_dim)             # position part of K
-    
-    def forward(self, x, kv_cache=None):
-        # ── Step 1: compress KV and store it in the cache ──
-        compressed_kv = self.kv_down_proj(x)  # [batch, seq, 512] ← this is all we cache!
-        
-        if kv_cache is not None:
-            kv_cache.append(compressed_kv)    # only 512 dims stored per Token
-            all_compressed_kv = kv_cache.get_all()  # retrieve all historical compressed KV
-        else:
-            all_compressed_kv = compressed_kv
-        
-        # ── Step 2: decompress KV on the fly (only at compute time; full KV is never stored) ──
-        full_kv = self.kv_up_proj(all_compressed_kv)  # 512 → 32768
-        k_content, v = full_kv.chunk(2, dim=-1)        # split into K and V
-        
-        # ── Step 3: handle Q ──
-        q_compressed = self.q_down_proj(x)
-        q_content = self.q_up_proj(q_compressed)
-        
-        # ── Step 4: decoupled RoPE (positional encoding is applied only to dedicated dimensions) ──
-        q_rope = apply_rope(self.q_rope_proj(q_compressed))  # position part of Q
-        k_rope = apply_rope(self.k_rope_proj(x))              # position part of K
-        
-        # Concatenate the content part + the position part
-        q = torch.cat([q_content, q_rope], dim=-1)
-        k = torch.cat([k_content, k_rope], dim=-1)
-        
-        # ── Step 5: standard attention computation ──
-        return scaled_dot_product_attention(q, k, v)
+import math
+import torch
+from torch import nn
+
+torch.manual_seed(7)
+compress = nn.Linear(8, 4, bias=False)
+expand = nn.Linear(4, 8, bias=False)
+query = nn.Linear(8, 6, bias=False)
+pos_key = nn.Linear(8, 2, bias=False)
+
+def rotate(pair, positions):
+    a, b = pair.unbind(-1)
+    theta = positions.to(pair.dtype)
+    c, s = theta.cos(), theta.sin()
+    return torch.stack((a*c - b*s, a*s + b*c), dim=-1)
+
+@torch.no_grad()
+def mla_step(x, cache=None):
+    offset = 0 if cache is None else len(cache[0])
+    positions = torch.arange(offset, offset + len(x), device=x.device)
+    latent = compress(x)
+    rotated = rotate(pos_key(x), positions)
+    if cache is not None:
+        latent = torch.cat((cache[0], latent), dim=0)
+        rotated = torch.cat((cache[1], rotated), dim=0)
+
+    content, values = expand(latent).chunk(2, dim=-1)
+    keys = torch.cat((content, rotated), dim=-1)
+    q_content, q_pos = query(x).split((4, 2), dim=-1)
+    q = torch.cat((q_content, rotate(q_pos, positions)), dim=-1)
+
+    scores = q @ keys.T / math.sqrt(q.size(-1))
+    future = torch.arange(len(keys), device=x.device) > positions[:, None]
+    weights = scores.masked_fill(future, -torch.inf).softmax(dim=-1)
+    return weights @ values, (latent, rotated)
+
+x = torch.randn(5, 8)
+full, _ = mla_step(x)
+prefix, cache = mla_step(x[:3])
+fourth, cache = mla_step(x[3:4], cache)
+fifth, cache = mla_step(x[4:], cache)
+assert cache[0].shape == (5, 4) and cache[1].shape == (5, 2)
+torch.testing.assert_close(torch.cat((prefix, fourth, fifth)), full)
 ```
 
-**Why does MLA need "decoupled RoPE"?** This is a subtle but crucial design choice. If RoPE were applied directly to the compressed latent vector, the same Token would produce a different latent vector at different positions (because RoPE depends on position), and the cache would become useless. MLA's solution is to split K into two parts: a position-free "content K" (safe to cache) and a position-bearing "position K" (computed on the fly); the two are concatenated before attention is applied.
-
-**How impressive are the results?**
-
-| Attention Type | KV Cache / Token | vs. MHA |
-|-----------|-----------------|---------|
-| MHA (Llama 2 level) | ~2.5 GB / 1K tokens | Baseline |
-| GQA (Llama 3 level) | ~0.6 GB / 1K tokens | 75% reduction |
-| **MLA (DeepSeek-V3)** | ~0.04 GB / 1K tokens | **98.6% reduction** |
-
-MLA is what allows DeepSeek-V3 (671B parameters) to handle extremely long contexts on relatively limited hardware — something GQA simply cannot do.
+Watch `offset` advance from 0 to 3 to 4. The fourth token keeps its place in the sequence. The `future` mask also hides later positions within a chunk. The last line checks that processing all five tokens at once agrees with processing them in three calls.
 
 ### Three Generations of Attention Mechanisms Compared
 
-![Three generations of attention compared: MHA / GQA / MLA](../svg/chapter_llm_07_attention_three_gen.svg)
+Keep the same 80-layer example. Suppose 100 independent requests each contain 4,096 tokens, with no shared prefixes. Multiply the cache for one 1,024-token sequence by 4 × 100.
+
+| Layout | Values per token per layer | One request, 1,024 tokens | 100 requests, 4,096 tokens each |
+|---|---:|---:|---:|
+| MHA, 64 KV heads | 2 × 64 × 128 = 16,384 | 2.5 GiB | 1,000 GiB |
+| GQA, 8 KV heads | 2 × 8 × 128 = 2,048 | 0.3125 GiB | 125 GiB |
+| MLA, latent and positional key | 512 + 64 = 576 | 90 MiB | About 35.16 GiB |
+
+Check the units in the last row. 90 MiB × 400 ÷ 1,024 ≈ 35.16 GiB. A smaller cache eases memory pressure during long conversations. Speed also depends on compute and hardware.
 
 ## Evolution of Normalization: LayerNorm → RMSNorm + Pre-Norm
 
@@ -927,15 +872,11 @@ The core of SwiGLU is its **gating mechanism** — it lets the network decide fo
 
 > - **ReLU**: `max(0, x)` → simple truncation, all negatives become zero
 > - **GeLU**: `x · Φ(x)` → probabilistic gating, a smooth version of ReLU
-> - **SwiGLU**: `Swish(Wx) ⊙ (Vx)` → a learned gate (0~1) × the content signal
+> - **SwiGLU** projects the input into a gate branch and a content branch, then multiplies `SiLU(g) × v` element by element.
 
-**Intuition behind SwiGLU**: project the FFN input $x$ twice to get two signal paths:
-- **Gate path (gate)**: passes through a Swish activation and outputs an "on/off signal" between 0 and 1
-- **Content path (up)**: a linear transformation carrying the actual information content
+**Where does 1.76 in the figure come from?** Take a gate input g = 2 and a content value v = 3. We get sigmoid(2) ≈ 0.881, so SiLU(2) ≈ 2 × 0.881 = 1.762. The product is about **5.29**, larger than the original 3.
 
-Multiply the two element-wise: the gate signal decides which dimensions of the content signal get "let through" and which get "suppressed." This is far more flexible than ReLU's "hard truncation" — the gate signal is **input-dependent and learnable**, not a fixed threshold.
-
-> **ReLU FFN** = a fixed filter screen (all negatives filtered out); **SwiGLU FFN** = a smart valve (dynamically adjusting how much passes through each dimension based on the input)
+The sigmoid factor lies between 0 and 1. [SiLU](https://docs.pytorch.org/docs/main/generated/torch.nn.modules.activation.SiLU.html) multiplies that factor by g, so its output can exceed 1 or go negative. The gate can dampen a signal, amplify it or change its sign.
 
 **Why three projection matrices (w_gate, w_up, w_down) instead of two?** The classic FFN is `w2(relu(w1(x)))`, with only 2 matrices. SwiGLU adds a gate projection, but to keep the total parameter count unchanged the hidden dimension is usually reduced from $4d$ to $\frac{8}{3}d \approx 2.67d$:
 
@@ -1092,52 +1033,39 @@ The key question for FlashAttention is: softmax needs to see **all** the scores 
 
 The answer is **online softmax** — a softmax algorithm that can be updated incrementally:
 
-![Ordinary softmax vs. online softmax (the heart of FlashAttention)](../svg/chapter_llm_07_flash_attention.svg)
+Consider one row split into two blocks. The first score is 0 with value 2. The second score is ln 2 with value 8.
 
-With online softmax, FlashAttention can split Q, K, and V into small tiles and process them one at a time, loading only one small tile into the GPU's SRAM (fast cache) at a time:
+1. After the first block, the maximum is 0, the denominator is 1 and the weighted sum is 2.
+2. The second block raises the maximum to ln 2. Multiply both previous totals by exp(0 − ln 2) = 0.5.
+3. The denominator becomes 0.5 + 1 and the weighted sum becomes 1 + 8. Their ratio is **6**, the same as computing (2 + 2 × 8) ÷ 3 in one pass.
+
+This single-head PyTorch example uses unmasked attention. It keeps one score tile at a time, along with a running maximum, denominator and weighted sum for each row. It demonstrates the math and omits the GPU kernel optimizations.
 
 ```python
-# FlashAttention: tiled computation, O(N) memory
-def flash_attention(Q, K, V, block_size=256):
-    """
-    Core idea: never instantiate the full N×N matrix
-    Instead: tiled computation + online softmax updates
-    
-    GPU memory hierarchy:
-    HBM (high-bandwidth memory, slow but large): holds the full Q/K/V
-    SRAM (on-chip cache, fast but small):        loads only one small tile at a time
-    """
-    N = Q.shape[0]
-    output = zeros_like(Q)          # final output
-    m = full(N, -inf)               # online softmax: current maximum
-    d = zeros(N)                    # online softmax: current sum of exponentials
-    
-    for i in range(0, N, block_size):           # iterate over the tiles of Q
-        q_block = Q[i:i+block_size]             # load from HBM into SRAM
-        
-        for j in range(0, N, block_size):       # iterate over the tiles of K/V
-            k_block = K[j:j+block_size]         # load from HBM into SRAM
-            v_block = V[j:j+block_size]
-            
-            # Compute the attention scores for this tile only (done in SRAM, never written back to HBM)
-            block_score = q_block @ k_block.T / sqrt(d)
-            
-            # Online softmax update (incrementally update m and d, no full matrix required)
-            m_new = maximum(m[i:i+block_size], block_score.max(dim=-1))
-            d[i:i+block_size] = d[i:i+block_size] * exp(m[i:i+block_size] - m_new) \
-                                 + exp(block_score - m_new).sum(dim=-1)
-            
-            # Incrementally update the output (correct the old output + add this tile's contribution)
-            output[i:i+block_size] = output[i:i+block_size] * exp(m[i:i+block_size] - m_new).unsqueeze(-1) \
-                                     + exp(block_score - m_new.unsqueeze(-1)) @ v_block
-            m[i:i+block_size] = m_new
-        
-        # Final normalization
-        output[i:i+block_size] /= d[i:i+block_size].unsqueeze(-1)
-    
-    return output
-    # Memory drops from O(N²) to O(N)  ← no need to store the N×N attention matrix
-    # Speed improves 2~4×  ← fewer HBM reads and writes (IO-aware)
+import math
+import torch
+
+def tiled_attention(q, k, v, block_size=2):
+    outputs = []
+    for query in q.split(block_size):
+        maximum = query.new_full((len(query), 1), -torch.inf)
+        total = torch.zeros_like(maximum)
+        weighted = v.new_zeros((len(query), v.size(-1)))
+        for keys, values in zip(k.split(block_size), v.split(block_size)):
+            scores = query @ keys.T / math.sqrt(q.size(-1))
+            new_max = torch.maximum(maximum, scores.amax(dim=1, keepdim=True))
+            scale = (maximum - new_max).exp()
+            weights = (scores - new_max).exp()
+            weighted = scale * weighted + weights @ values
+            total = scale * total + weights.sum(dim=1, keepdim=True)
+            maximum = new_max
+        outputs.append(weighted / total)
+    return torch.cat(outputs)
+
+q = torch.tensor([[1.]])
+k = torch.tensor([[0.], [math.log(2)]])
+v = torch.tensor([[2.], [8.]])
+torch.testing.assert_close(tiled_attention(q, k, v, 1), torch.tensor([[6.]]))
 ```
 
 **Why is it faster?** Not just because it uses less memory, but more importantly because it **reduces the number of HBM reads and writes**. A GPU computes far faster than its memory bandwidth allows data to move; standard attention has to write the N×N matrix to HBM and read it back, and that IO is the bottleneck. FlashAttention performs the whole attention computation inside SRAM, dramatically cutting HBM accesses.

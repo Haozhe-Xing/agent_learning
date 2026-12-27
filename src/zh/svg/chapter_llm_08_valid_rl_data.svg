@@ -1,34 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <rect width="480" height="260" rx="12" fill="#f8fafc"/>
-  <text x="240" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">有效 vs 无效 RL 训练数据</text>
-
-  <!-- 无效数据 -->
-  <rect x="20" y="48" width="205" height="180" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
-  <text x="122" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#be123c">❌ 无效数据</text>
-  <text x="122" y="88" text-anchor="middle" font-size="11" fill="#f43f5e">奖励恒为 0 或恒为 1</text>
-
-  <rect x="36" y="100" width="173" height="50" rx="6" fill="#fecdd3" stroke="#fb7185" stroke-width="1"/>
-  <text x="122" y="120" text-anchor="middle" font-size="11" fill="#9f1239">所有回答得分相同</text>
-  <text x="122" y="138" text-anchor="middle" font-size="11" fill="#9f1239">（全 0 或全 1）</text>
-
-  <rect x="36" y="162" width="173" height="52" rx="6" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="122" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#7f1d1d">模型无法区分好坏</text>
-  <text x="122" y="198" text-anchor="middle" font-size="11" fill="#b91c1c">学不到任何东西</text>
-
-  <!-- 有效数据 -->
-  <rect x="255" y="48" width="205" height="180" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="357" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">✅ 有效数据</text>
-  <text x="357" y="88" text-anchor="middle" font-size="11" fill="#22c55e">同一问题有高分也有低分</text>
-
-  <rect x="271" y="100" width="173" height="50" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="357" y="120" text-anchor="middle" font-size="11" fill="#166534">G 个回答中</text>
-  <text x="357" y="138" text-anchor="middle" font-size="11" fill="#166534">得分有高有低</text>
-
-  <rect x="271" y="162" width="173" height="52" rx="6" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="357" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">模型对比学习</text>
-  <text x="357" y="198" text-anchor="middle" font-size="11" fill="#14532d">"这样做 +1，那样做 0"</text>
-
-  <!-- 通过率说明 -->
-  <rect x="20" y="238" width="440" height="16" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
-  <text x="240" y="250" text-anchor="middle" font-size="10" fill="#3730a3">💡 有效区间：同一问题通过率在 20%~80% 之间，模型才能获得有效学习信号</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="388" viewBox="0 0 720 388" role="img" aria-labelledby="title desc">
+  <title id="title">八个回答，哪些能形成对比？</title>
+  <desc id="desc">答对七次仍有组内差异。全对或全错时，本组的二元奖励相同。</desc>
+  <rect width="720" height="388" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">八个回答，哪些能形成对比？</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">每个圆代表一次采样。答对得 1 分，答错得 0 分。</text>
+    <rect x="23" y="95" width="674" height="45" rx="10" fill="#fff" stroke="none"/>
+    <text x="40" y="123" text-anchor="start" fill="#172e4c" font-size="18" font-weight="700">100%</text>
+    <circle cx="145" cy="117" r="15" fill="#006e5c" stroke="none"/>
+    <text x="145" y="123" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="184" cy="117" r="15" fill="#006e5c" stroke="none"/>
+    <text x="184" y="123" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="223" cy="117" r="15" fill="#006e5c" stroke="none"/>
+    <text x="223" y="123" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="262" cy="117" r="15" fill="#006e5c" stroke="none"/>
+    <text x="262" y="123" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="301" cy="117" r="15" fill="#006e5c" stroke="none"/>
+    <text x="301" y="123" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="340" cy="117" r="15" fill="#006e5c" stroke="none"/>
+    <text x="340" y="123" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="379" cy="117" r="15" fill="#006e5c" stroke="none"/>
+    <text x="379" y="123" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="418" cy="117" r="15" fill="#006e5c" stroke="none"/>
+    <text x="418" y="123" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <text x="468" y="123" text-anchor="start" fill="#425b78" font-size="17" font-weight="700">奖励相同</text>
+    <rect x="23" y="151" width="674" height="45" rx="10" fill="#e5efff" stroke="none"/>
+    <text x="40" y="179" text-anchor="start" fill="#172e4c" font-size="18" font-weight="700">87.5%</text>
+    <circle cx="145" cy="173" r="15" fill="#006e5c" stroke="none"/>
+    <text x="145" y="179" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="184" cy="173" r="15" fill="#006e5c" stroke="none"/>
+    <text x="184" y="179" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="223" cy="173" r="15" fill="#006e5c" stroke="none"/>
+    <text x="223" y="179" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="262" cy="173" r="15" fill="#006e5c" stroke="none"/>
+    <text x="262" y="179" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="301" cy="173" r="15" fill="#006e5c" stroke="none"/>
+    <text x="301" y="179" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="340" cy="173" r="15" fill="#006e5c" stroke="none"/>
+    <text x="340" y="179" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="379" cy="173" r="15" fill="#006e5c" stroke="none"/>
+    <text x="379" y="179" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="418" cy="173" r="15" fill="#995412" stroke="none"/>
+    <text x="418" y="179" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <text x="468" y="179" text-anchor="start" fill="#2259a2" font-size="17" font-weight="700">奖励有差异</text>
+    <rect x="23" y="207" width="674" height="45" rx="10" fill="#fff" stroke="none"/>
+    <text x="40" y="235" text-anchor="start" fill="#172e4c" font-size="18" font-weight="700">50%</text>
+    <circle cx="145" cy="229" r="15" fill="#006e5c" stroke="none"/>
+    <text x="145" y="235" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="184" cy="229" r="15" fill="#006e5c" stroke="none"/>
+    <text x="184" y="235" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="223" cy="229" r="15" fill="#006e5c" stroke="none"/>
+    <text x="223" y="235" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="262" cy="229" r="15" fill="#006e5c" stroke="none"/>
+    <text x="262" y="235" text-anchor="middle" fill="white" font-size="16" font-weight="700">1</text>
+    <circle cx="301" cy="229" r="15" fill="#995412" stroke="none"/>
+    <text x="301" y="235" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="340" cy="229" r="15" fill="#995412" stroke="none"/>
+    <text x="340" y="235" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="379" cy="229" r="15" fill="#995412" stroke="none"/>
+    <text x="379" y="235" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="418" cy="229" r="15" fill="#995412" stroke="none"/>
+    <text x="418" y="235" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <text x="468" y="235" text-anchor="start" fill="#2259a2" font-size="17" font-weight="700">奖励有差异</text>
+    <rect x="23" y="263" width="674" height="45" rx="10" fill="#fff" stroke="none"/>
+    <text x="40" y="291" text-anchor="start" fill="#172e4c" font-size="18" font-weight="700">0%</text>
+    <circle cx="145" cy="285" r="15" fill="#995412" stroke="none"/>
+    <text x="145" y="291" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="184" cy="285" r="15" fill="#995412" stroke="none"/>
+    <text x="184" y="291" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="223" cy="285" r="15" fill="#995412" stroke="none"/>
+    <text x="223" y="291" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="262" cy="285" r="15" fill="#995412" stroke="none"/>
+    <text x="262" y="291" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="301" cy="285" r="15" fill="#995412" stroke="none"/>
+    <text x="301" y="291" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="340" cy="285" r="15" fill="#995412" stroke="none"/>
+    <text x="340" y="291" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="379" cy="285" r="15" fill="#995412" stroke="none"/>
+    <text x="379" y="291" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <circle cx="418" cy="285" r="15" fill="#995412" stroke="none"/>
+    <text x="418" y="291" text-anchor="middle" fill="white" font-size="16" font-weight="700">0</text>
+    <text x="468" y="291" text-anchor="start" fill="#425b78" font-size="17" font-weight="700">奖励相同</text>
+    <text x="360" y="343" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">看第二行，7 个答对，1 个答错，平均分是 0.875。</text>
+    <text x="360" y="370" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">减去平均分后，答对得 +0.125，答错得 −0.875。</text>
+  </g>
 </svg>

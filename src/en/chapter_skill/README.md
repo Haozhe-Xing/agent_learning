@@ -1,20 +1,14 @@
 # Chapter 9: Agent Skill System
 
-> 🎯 *"Tools let an Agent do one thing; skills let an Agent do a class of things well. A skill is an organic combination of tools, prompts, processes, and experience."*
-
----
-
 ## Chapter Overview
 
-In previous chapters, we learned how to make Agents call tools. But "knowing how to use a hammer" and "knowing how to do carpentry" are two different things — **tools are individual actions, while skills are complete capabilities for solving a class of problems**. This chapter introduces the complete system of Agent skill systems: what skills are, how to define and encapsulate skills, how Agents can autonomously learn new skills, and how to discover and share skills in multi-Agent systems.
+This chapter uses sales analysis to show how to write a reusable skill, select it by the requested output and combine it with other skills to produce a report.
 
-## Why a Dedicated Chapter?
+## From a tool call to a skill {#why-a-dedicated-chapter}
 
-You might ask: isn't tool calling enough?
+`read_csv` reads a table. Producing a monthly report also takes a check for missing values, monthly sales totals and a chart that shows the trend.
 
-![Tool vs Skill Concept Comparison](../svg/chapter_skill_readme_tool_vs_skill.svg)
-
-A skill typically contains: combined use of multiple tools, prompt knowledge in specialized domains, specific processing workflows, and best practices accumulated from experience.
+![Reading the file is one tool call in a workflow that validates the data, plots totals and writes a report.](../svg/chapter_skill_readme_tool_vs_skill.svg)
 
 ## Chapter Goals
 

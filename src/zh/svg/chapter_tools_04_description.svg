@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="368" viewBox="0 0 720 368" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">以网页搜索为例写清工具描述的六个要素</title>
+  <desc id="desc">描述搜索功能、适用和不适用场景、参数、返回值和使用限制。需要阅读网页全文时，选择浏览工具。</desc>
+  <rect x="0" y="0" width="720" height="368" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(47,40) scale(0.75)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="89" y="48" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">search_web(query)</text>
+  <text x="690" y="47" text-anchor="end" font-size="17" font-weight="550" fill="#456079">工具描述示例</text>
+  <path d="M27 75L693 75" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <circle cx="42" cy="108" r="13" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="42" y="114" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="77" y="114" text-anchor="start" font-size="17" font-weight="650" fill="#122942">一句话功能</text>
+  <text x="258" y="114" text-anchor="start" font-size="17" font-weight="500" fill="#122942">按关键词搜索公开网页。</text>
+  <circle cx="42" cy="153" r="13" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="42" y="159" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="77" y="159" text-anchor="start" font-size="17" font-weight="650" fill="#122942">适用场景</text>
+  <text x="258" y="159" text-anchor="start" font-size="17" font-weight="500" fill="#122942">查找相关网页的摘要和链接。</text>
+  <circle cx="42" cy="198" r="13" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="42" y="204" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="77" y="204" text-anchor="start" font-size="17" font-weight="650" fill="#122942">不适用场景</text>
+  <text x="258" y="204" text-anchor="start" font-size="17" font-weight="500" fill="#122942">需要阅读全文时，改用 browse_page。</text>
+  <circle cx="42" cy="243" r="13" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="42" y="249" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="77" y="249" text-anchor="start" font-size="17" font-weight="650" fill="#122942">参数说明</text>
+  <text x="258" y="249" text-anchor="start" font-size="17" font-weight="500" fill="#122942">query 填写关键词，如“北京天气”。</text>
+  <circle cx="42" cy="288" r="13" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="42" y="294" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="77" y="294" text-anchor="start" font-size="17" font-weight="650" fill="#122942">返回格式</text>
+  <text x="258" y="294" text-anchor="start" font-size="17" font-weight="500" fill="#122942">每条结果包含网页摘要和链接。</text>
+  <circle cx="42" cy="333" r="13" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="42" y="339" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="77" y="339" text-anchor="start" font-size="17" font-weight="650" fill="#122942">限制与注意事项</text>
+  <text x="258" y="339" text-anchor="start" font-size="17" font-weight="650" fill="#087668">只检索公开资料，不查企业内部知识库。</text>
+</svg>

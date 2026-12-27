@@ -1,47 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="287" viewBox="0 0 720 287" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">两种使用偏好对的方法</title>
+  <desc id="desc">典型 RLHF 先训练奖励模型，再用 PPO 更新策略。DPO 利用偏好对和参考策略直接优化策略。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="600" height="260" fill="#f8f9fa" rx="12"/>
-  <text x="300" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">DPO 核心直觉：从 RLHF 到 DPO 的化简</text>
-
-  <!-- RLHF 流程（上方） -->
-  <text x="300" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498db">传统 RLHF（两步）</text>
-
-  <rect x="30" y="60" width="150" height="35" rx="8" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="105" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">Step 1: 训练奖励模型</text>
-
-  <path d="M 182 78 L 210 78" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <rect x="215" y="60" width="165" height="35" rx="8" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="297" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9b59b6">Step 2: PPO + Reward</text>
-
-  <path d="M 382 78 L 410 78" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <rect x="415" y="60" width="155" height="35" rx="8" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="492" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">优化后的 π_θ</text>
-
-  <!-- 大箭头（化简） -->
-  <path d="M 300 105 L 300 140" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrowRed)"/>
-  <text x="345" y="128" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#e74c3c">数学化简 ✨</text>
-
-  <!-- DPO 流程（下方） -->
-  <text x="300" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">DPO（一步到位）</text>
-
-  <rect x="80" y="170" width="185" height="35" rx="8" fill="#e67e22" opacity="0.15" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="172" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">偏好数据 (y_w ≻ y_l)</text>
-
-  <path d="M 267 188 L 310 188" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <rect x="315" y="170" width="185" height="35" rx="8" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="407" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">直接优化 π_θ</text>
-
-  <!-- 关键洞察 -->
-  <rect x="80" y="220" width="440" height="30" rx="8" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1" stroke-dasharray="4,2"/>
-  <text x="300" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e74c3c">核心洞察：最优奖励函数可以用 π_θ 和 π_ref 的对数概率比来隐式表达</text>
+  <rect x="0" y="0" width="720" height="287" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="43" text-anchor="start" font-size="21" font-weight="700" fill="#122942">同一组偏好对</text>
+  <text x="689" y="42" text-anchor="end" font-size="17" font-weight="500" fill="#456079">优选回答 w  &gt;  另一回答 l</text>
+  <path d="M28 63L692 63" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="26" y="127" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">RLHF + PPO</text>
+  <rect x="200.5" y="95.5" width="205" height="49" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="303" y="126" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">拟合奖励模型</text>
+  <path d="M416 120L483 120" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="588" y="126" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">用奖励训练策略</text>
+  <text x="26" y="225" text-anchor="start" font-size="19" font-weight="700" fill="#087668">DPO</text>
+  <rect x="200.5" y="193.5" width="205" height="49" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="303" y="224" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">与参考策略比较</text>
+  <path d="M416 218L483 218" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="588" y="224" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">优化偏好损失</text>
 </svg>

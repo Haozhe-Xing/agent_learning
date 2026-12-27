@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="426" viewBox="0 0 720 426" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">How the coding agent uses five harness modules</title>
+  <desc id="desc">AGENTS.md records project rules. The agent manages context, restricts tools, verifies changes and detects repeated edits. The dashboard tracks run metrics.</desc>
+  <defs>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="426" rx="0" fill="#F8FAFC"/>
+  <rect x="28" y="26" width="200" height="82" rx="8" fill="#E2ECFF"/>
+  <text x="128" y="60" text-anchor="middle" font-size="20" font-weight="700" fill="#2055B4">AGENTS.md</text>
+  <text x="128" y="88" text-anchor="middle" font-size="17" font-weight="500" fill="#4B627A">Project rules</text>
+  <path d="M128 119V178" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="28" y="188" width="200" height="105" rx="9" fill="#122942"/>
+  <text x="128" y="222" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">agent.py</text>
+  <text x="128" y="251" text-anchor="middle" font-size="17" font-weight="500" fill="#FFFFFF">Plan and build</text>
+  <text x="128" y="276" text-anchor="middle" font-size="17" font-weight="500" fill="#FFFFFF">Verify and fix</text>
+  <path d="M279 53L319 53" fill="none" stroke="#CCD8E5" stroke-width="2"/>
+  <circle cx="319" cy="53" r="5" fill="#2055B4"/>
+  <text x="342" y="48" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Context manager</text>
+  <text x="342" y="74" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Keep constraints and recent checks</text>
+  <path d="M340 93L682 93" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M279 133L319 133" fill="none" stroke="#CCD8E5" stroke-width="2"/>
+  <circle cx="319" cy="133" r="5" fill="#2055B4"/>
+  <text x="342" y="128" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Tool registry</text>
+  <text x="342" y="154" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Enforce access rules before each call</text>
+  <path d="M340 173L682 173" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M279 213L319 213" fill="none" stroke="#CCD8E5" stroke-width="2"/>
+  <circle cx="319" cy="213" r="5" fill="#2055B4"/>
+  <text x="342" y="208" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Validation gate</text>
+  <text x="342" y="234" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Check test and lint results</text>
+  <path d="M340 253L682 253" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M279 293L319 293" fill="none" stroke="#CCD8E5" stroke-width="2"/>
+  <circle cx="319" cy="293" r="5" fill="#087668"/>
+  <text x="342" y="288" text-anchor="start" font-size="18" font-weight="700" fill="#087668">Loop detector</text>
+  <text x="342" y="314" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Flag repeated edits and suggest a change</text>
+  <path d="M340 333L682 333" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M279 373L319 373" fill="none" stroke="#CCD8E5" stroke-width="2"/>
+  <circle cx="319" cy="373" r="5" fill="#087668"/>
+  <text x="342" y="368" text-anchor="start" font-size="18" font-weight="700" fill="#087668">Observability dashboard</text>
+  <text x="342" y="394" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Track run metrics</text>
+  <path d="M279 53L279 373" fill="none" stroke="#CCD8E5" stroke-width="2"/>
+  <path d="M237 241H271" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="279" cy="241" r="5" fill="#2055B4"/>
+  </g>
+</svg>

@@ -1,24 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 382" width="660" height="382" role="img" aria-labelledby="title desc" lang="en">
-<title id="title">Do we need another search?</title><desc id="desc">The first search finds A and B. A narrower query finds C. Stop after three unanswered searches.</desc>
-<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
-<rect width="660" height="382" rx="16" fill="#f4f7fb"/>
-<g font-family="system-ui, Arial, sans-serif">
-<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">Do we need another search?</text>
-<rect x="24" y="66" width="277" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="162.5" y="97" text-anchor="middle" fill="#954b12" font-size="19" font-weight="700">First search · A and B</text>
-<text x="162.5" y="126" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">No exam hours for Main</text>
-<rect x="359" y="66" width="277" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="497.5" y="97" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">Second search · C</text>
-<text x="497.5" y="126" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Add the branch to the query</text>
-<path d="M301 107 H350" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<text x="29" y="192" text-anchor="start" fill="#264c9f" font-size="19" font-weight="700">Check all the evidence after each search</text>
-<rect x="24" y="209" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="42" y="237" text-anchor="start" fill="#00695e" font-size="17" font-weight="700">Supported</text>
-<text x="205" y="237" text-anchor="start" fill="#173453" font-size="17" font-weight="500">C confirms that Main closes at 21:00.</text>
-<rect x="24" y="263" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="42" y="291" text-anchor="start" fill="#954b12" font-size="17" font-weight="700">Conflict</text>
-<text x="205" y="291" text-anchor="start" fill="#173453" font-size="17" font-weight="500">Stop and look for a correction.</text>
-<rect x="24" y="317" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="42" y="345" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">Missing</text>
-<text x="205" y="345" text-anchor="start" fill="#173453" font-size="17" font-weight="500">Try again. Stop after three searches.</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="351" viewBox="0 0 720 351" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">When to change the query or stop</title>
+  <desc id="desc">A and B each fail one condition. Adding Main finds C. Cite a unique result, flag conflicting times, or report missing evidence after three attempts.</desc>
+  <defs>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="351" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Search 1</text>
+  <text x="397" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Search 2</text>
+  <text x="27" y="79" text-anchor="start" font-size="18" font-weight="600" fill="#122942">Exam Saturday</text>
+  <text x="397" y="79" text-anchor="start" font-size="18" font-weight="600" fill="#122942">Exam Saturday + Main</text>
+  <circle cx="44" cy="119" r="15" fill="#456079" stroke="none" stroke-width="2"/>
+  <text x="44" y="125" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">A</text>
+  <circle cx="87" cy="119" r="15" fill="#456079" stroke="none" stroke-width="2"/>
+  <text x="87" y="125" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">B</text>
+  <circle cx="414" cy="119" r="15" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="414" y="125" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">C</text>
+  <text x="114" y="125" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Partial matches</text>
+  <text x="443" y="125" text-anchor="start" font-size="17" font-weight="650" fill="#087668">Main closes at 21:00</text>
+  <path d="M282 86L376 86" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="329" y="71" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Add site</text>
+  <path d="M27 160L693 160" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <circle cx="36" cy="195" r="5" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="57" y="201" text-anchor="start" font-size="18" font-weight="650" fill="#087668">One time</text>
+  <text x="229" y="201" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Cite C to confirm the 21:00 close.</text>
+  <circle cx="36" cy="249" r="5" fill="#BF501E" stroke="none" stroke-width="2"/>
+  <text x="57" y="255" text-anchor="start" font-size="18" font-weight="650" fill="#BF501E">Conflict</text>
+  <text x="229" y="255" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Stop and ask the reader to check for corrections.</text>
+  <circle cx="36" cy="303" r="5" fill="#456079" stroke="none" stroke-width="2"/>
+  <text x="57" y="309" text-anchor="start" font-size="18" font-weight="650" fill="#456079">No match</text>
+  <text x="229" y="309" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Rephrase and retry, up to three searches in all.</text>
+</svg>

@@ -82,6 +82,8 @@ Natural language question → Understand intent → Generate SQL
   → If user asks follow-up → Back to "understand intent"
 ```
 
+![Order status selects a return path, code review merges specialist findings, and unsafe SQL goes back for revision.](../svg/chapter_langgraph_01_scenarios.svg)
+
 The common characteristic of these scenarios is: **the execution path is not predetermined, but dynamically decided based on intermediate results**. Graph structures are naturally suited to express this kind of "runtime decision-making."
 
 ---

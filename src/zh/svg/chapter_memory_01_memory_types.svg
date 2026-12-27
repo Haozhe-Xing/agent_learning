@@ -1,48 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
-  <rect width="800" height="440" fill="#f8f9fa" rx="12"/>
-  <text x="400" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#2c3e50">Agent 记忆系统三层架构</text>
-  
-  <!-- Working Memory -->
-  <rect x="280" y="55" width="240" height="100" rx="10" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="400" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e74c3c">工作记忆（Scratchpad）</text>
-  <text x="400" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• 当前任务的推理步骤</text>
-  <text x="400" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• 中间计算结果</text>
-  <text x="400" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">⚡ 临时存在，任务完成后清空</text>
-  
-  <!-- Short-term Memory -->
-  <rect x="160" y="180" width="480" height="110" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="400" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3498db">短期记忆（对话历史）</text>
-  <text x="220" y="226" font-family="Arial, sans-serif" font-size="11" fill="#555">• 当前会话的消息历史</text>
-  <text x="220" y="244" font-family="Arial, sans-serif" font-size="11" fill="#555">• 滑动窗口（最近 N 轮）</text>
-  <text x="220" y="262" font-family="Arial, sans-serif" font-size="11" fill="#555">• 摘要压缩（节省 Token）</text>
-  <text x="480" y="226" font-family="Arial, sans-serif" font-size="11" fill="#555">• 容量受 Context Window 限制</text>
-  <text x="480" y="244" font-family="Arial, sans-serif" font-size="11" fill="#555">• 会话结束后消失</text>
-  <text x="480" y="262" font-family="Arial, sans-serif" font-size="11" fill="#555">🔵 当前会话持续存在</text>
-  
-  <!-- Long-term Memory -->
-  <rect x="40" y="315" width="720" height="105" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="400" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#27ae60">长期记忆（向量数据库）</text>
-  <text x="80" y="362" font-family="Arial, sans-serif" font-size="11" fill="#555">• 用户偏好和个人信息</text>
-  <text x="80" y="380" font-family="Arial, sans-serif" font-size="11" fill="#555">• 历史对话摘要</text>
-  <text x="80" y="398" font-family="Arial, sans-serif" font-size="11" fill="#555">• 用户文档和知识库</text>
-  <text x="300" y="362" font-family="Arial, sans-serif" font-size="11" fill="#555">• 重要决策和结论</text>
-  <text x="300" y="380" font-family="Arial, sans-serif" font-size="11" fill="#555">• 语义检索（向量相似度）</text>
-  <text x="300" y="398" font-family="Arial, sans-serif" font-size="11" fill="#555">• 持久存储（跨会话）</text>
-  <text x="560" y="362" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">• ChromaDB / Pinecone</text>
-  <text x="560" y="380" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">• FAISS / Qdrant</text>
-  <text x="560" y="398" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">💾 永久保存</text>
-  
-  <!-- Arrows showing layer relationship -->
-  <path d="M 400 156 L 400 177" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#darr)"/>
-  <path d="M 400 291 L 400 312" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#darr)"/>
-  
-  <!-- Labels on arrows -->
-  <text x="415" y="170" font-family="Arial, sans-serif" font-size="10" fill="#999">重要信息向下沉淀</text>
-  <text x="415" y="305" font-family="Arial, sans-serif" font-size="10" fill="#999">语义检索向上提取</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">三种记忆各保留多久？</title>
+  <desc id="desc">工作记忆随任务结束而清空，短期记忆记录当前会话，长期记忆可跨会话检索。</desc>
   <defs>
-    <marker id="darr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L7,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow456079" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#456079"/></marker>
   </defs>
+  <rect x="0" y="0" width="720" height="340" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#122942">记忆的有效范围</text>
+  <text x="346" y="41" text-anchor="middle" font-size="18" font-weight="650" fill="#456079">会话一</text>
+  <text x="583" y="41" text-anchor="middle" font-size="18" font-weight="650" fill="#456079">会话二</text>
+  <path d="M242 59L242 223" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 6"/>
+  <path d="M447 59L447 223" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 6"/>
+  <path d="M480 59L480 223" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 6"/>
+  <path d="M685 59L685 223" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 6"/>
+  <g transform="translate(40,97) scale(0.77)">
+  <rect x="-18" y="-20" width="36" height="41" rx="3" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <rect x="-9" y="-24" width="18" height="8" rx="3" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -7L9 -7" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-10 2L9 2" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-10 11L1 11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <text x="69" y="94" text-anchor="start" font-size="17" font-weight="700" fill="#122942">工作记忆</text>
+  <text x="69" y="118" text-anchor="start" font-size="16" font-weight="500" fill="#456079">中间结果</text>
+  <g transform="translate(40,177) scale(0.77)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="69" y="174" text-anchor="start" font-size="17" font-weight="700" fill="#122942">短期记忆</text>
+  <text x="69" y="198" text-anchor="start" font-size="16" font-weight="500" fill="#456079">对话历史</text>
+  <g transform="translate(40,257) scale(0.77)">
+  <path d="M-20 -15V14C-20 24 20 24 20 14V-15" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 -15C-20 -25 20 -25 20 -15S-20 -5 -20 -15Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 5c0 10 40 10 40 0" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 -5c0 10 40 10 40 0" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="69" y="254" text-anchor="start" font-size="17" font-weight="700" fill="#122942">长期记忆</text>
+  <text x="69" y="278" text-anchor="start" font-size="16" font-weight="500" fill="#456079">偏好与重要事实</text>
+  <rect x="242.0" y="76.0" width="96" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="290" y="103" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">任务 A</text>
+  <rect x="350.0" y="76.0" width="96" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="398" y="103" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">任务 B</text>
+  <rect x="480.0" y="76.0" width="96" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="528" y="103" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">任务 C</text>
+  <rect x="242.0" y="156.0" width="205" height="42" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="344.5" y="183" text-anchor="middle" font-size="17" font-weight="650" fill="#FFFFFF">当前会话</text>
+  <rect x="480.0" y="156.0" width="205" height="42" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="582.5" y="183" text-anchor="middle" font-size="17" font-weight="650" fill="#FFFFFF">当前会话</text>
+  <rect x="242.0" y="236.0" width="443" height="42" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="463.5" y="263" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">跨会话保存与检索</text>
+  <path d="M242 308L687 308" fill="none" stroke="#456079" stroke-width="2" marker-end="url(#arrow456079)"/>
+  <text x="226" y="313" text-anchor="end" font-size="15" font-weight="600" fill="#456079">时间</text>
 </svg>

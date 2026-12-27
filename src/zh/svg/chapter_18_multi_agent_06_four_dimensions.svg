@@ -1,43 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400">
-  <rect width="560" height="400" fill="#f8f9fa" rx="12"/>
-  <text x="280" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">多 Agent 协作的四大维度</text>
-
-  <!-- Dimension 1: Communication -->
-  <rect x="20" y="48" width="250" height="150" rx="10" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="2"/>
-  <text x="145" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">📡 1. 通信机制</text>
-  <line x1="35" y1="78" x2="255" y2="78" stroke="#3498db" stroke-width="0.5" opacity="0.3"/>
-  <text x="40" y="98" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 自然语言通信（ChatDev）</text>
-  <text x="40" y="116" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 结构化消息传递（MetaGPT）</text>
-  <text x="40" y="134" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 共享状态空间（LangGraph）</text>
-  <text x="40" y="152" font-family="Arial, sans-serif" font-size="10" fill="#555">└── 标准化协议（A2A, MCP）</text>
-
-  <!-- Dimension 2: Coordination -->
-  <rect x="290" y="48" width="250" height="150" rx="10" fill="#27ae60" opacity="0.1" stroke="#27ae60" stroke-width="2"/>
-  <text x="415" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">🤝 2. 协调策略</text>
-  <line x1="305" y1="78" x2="525" y2="78" stroke="#27ae60" stroke-width="0.5" opacity="0.3"/>
-  <text x="310" y="98" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 集中式（Orchestrator 模式）</text>
-  <text x="310" y="116" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 去中心化（对等协商）</text>
-  <text x="310" y="134" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 层次化（Manager-Worker）</text>
-  <text x="310" y="152" font-family="Arial, sans-serif" font-size="10" fill="#555">└── 混合式（动态切换）</text>
-
-  <!-- Dimension 3: Roles -->
-  <rect x="20" y="215" width="250" height="130" rx="10" fill="#9b59b6" opacity="0.1" stroke="#9b59b6" stroke-width="2"/>
-  <text x="145" y="237" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">🎭 3. 角色设计</text>
-  <line x1="35" y1="245" x2="255" y2="245" stroke="#9b59b6" stroke-width="0.5" opacity="0.3"/>
-  <text x="40" y="265" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 静态角色（预定义专家）</text>
-  <text x="40" y="283" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 动态角色（根据任务自适应）</text>
-  <text x="40" y="301" font-family="Arial, sans-serif" font-size="10" fill="#555">└── 涌现角色（训练中自发形成）</text>
-
-  <!-- Dimension 4: Evaluation -->
-  <rect x="290" y="215" width="250" height="130" rx="10" fill="#f39c12" opacity="0.1" stroke="#f39c12" stroke-width="2"/>
-  <text x="415" y="237" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">📊 4. 评估方法</text>
-  <line x1="305" y1="245" x2="525" y2="245" stroke="#f39c12" stroke-width="0.5" opacity="0.3"/>
-  <text x="310" y="265" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 任务完成率</text>
-  <text x="310" y="283" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 协作效率（通信轮次）</text>
-  <text x="310" y="301" font-family="Arial, sans-serif" font-size="10" fill="#555">├── 可扩展性（Agent 数量增长）</text>
-  <text x="310" y="319" font-family="Arial, sans-serif" font-size="10" fill="#555">└── 鲁棒性（失败恢复能力）</text>
-
-  <!-- Bottom insight -->
-  <rect x="80" y="360" width="400" height="28" rx="8" fill="#4dabf7" opacity="0.15" stroke="#4dabf7" stroke-width="1"/>
-  <text x="280" y="379" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2c3e50">💡 关键发现：3-5 个 Agent 效果最好，超过 7 个后协调成本急剧上升</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="357" viewBox="0 0 720 357" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">从四个维度看协作</title>
+  <desc id="desc">同一个团队可以从消息格式、决策方式、角色变化和评估指标四个维度分析。</desc>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="357" rx="0" fill="#F8FAFC"/>
+  <circle cx="57" cy="48" r="25" fill="#E2ECFF"/>
+  <g transform="translate(57 48) scale(0.93)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="100" y="54" text-anchor="start" font-size="17" font-weight="700" fill="#2055B4">通信</text>
+  <text x="274" y="42" text-anchor="start" font-size="18" font-weight="700" fill="#122942">成员如何交换信息？</text>
+  <text x="274" y="69" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">自然语言、结构化消息或共享状态</text>
+  <path d="M34 91L685 91" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="57" cy="135" r="25" fill="#E2ECFF"/>
+  <g transform="translate(57 135) scale(0.93)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 0H-7Q0 0 0 -8Q0 -12 6 -12H16 M-7 0Q0 0 0 8Q0 12 6 12H16 M11 -17L16 -12L11 -7 M11 7L16 12L11 17"/>
+  </g>
+  <text x="100" y="141" text-anchor="start" font-size="17" font-weight="700" fill="#2055B4">协调</text>
+  <text x="274" y="129" text-anchor="start" font-size="18" font-weight="700" fill="#122942">谁来分配工作？</text>
+  <text x="274" y="156" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">集中调度、分层管理或对等协商</text>
+  <path d="M34 178L685 178" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="57" cy="222" r="25" fill="#DAF2EC"/>
+  <g transform="translate(57 222) scale(0.93)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-7 -9a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M-14 15V12C-14 -1 14 -1 14 12V15Z"/>
+  </g>
+  <text x="100" y="228" text-anchor="start" font-size="17" font-weight="700" fill="#087668">角色</text>
+  <text x="274" y="216" text-anchor="start" font-size="18" font-weight="700" fill="#122942">职责如何确定？</text>
+  <text x="274" y="243" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">预先设定、动态调整或在协作中形成</text>
+  <path d="M34 265L685 265" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="57" cy="309" r="25" fill="#DAF2EC"/>
+  <g transform="translate(57 309) scale(0.93)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-15 -14V14H16 M-8 7V0 M1 7V-9 M10 7V-4"/>
+  </g>
+  <text x="100" y="315" text-anchor="start" font-size="17" font-weight="700" fill="#087668">评估</text>
+  <text x="274" y="303" text-anchor="start" font-size="18" font-weight="700" fill="#122942">协作效果如何？</text>
+  <text x="274" y="330" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">任务完成率、通信轮次、扩展能力与故障恢复</text>
+  </g>
 </svg>

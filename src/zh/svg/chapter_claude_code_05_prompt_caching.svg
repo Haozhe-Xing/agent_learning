@@ -1,32 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 260" width="580" height="260">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="580" height="260" rx="14" fill="#f0f4f8"/>
-  <text x="290" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Prompt Caching 缓存机制</text>
-
-  <!-- System Prompt 静态区 -->
-  <rect x="30" y="48" width="520" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-  <text x="290" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">🟢 System Prompt（静态区）</text>
-  <text x="290" y="86" text-anchor="middle" font-size="11" fill="#15803d">跨会话复用，缓存命中率 90%+ · 节省大量 API 成本</text>
-
-  <!-- 用户消息 -->
-  <rect x="30" y="110" width="520" height="130" rx="8" fill="#f8f9fa" stroke="#6c757d" stroke-width="1.5"/>
-  <text x="290" y="130" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">用户消息（动态区）</text>
-
-  <!-- CLAUDE.md 内容 -->
-  <rect x="50" y="140" width="480" height="28" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
-  <text x="290" y="159" text-anchor="middle" font-size="11" fill="#856404">🟡 CLAUDE.md 内容 · 内容不变时可被缓存</text>
-
-  <!-- 当前任务描述 -->
-  <rect x="50" y="174" width="480" height="28" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="290" y="193" text-anchor="middle" font-size="11" fill="#dc2626">🔴 当前任务描述 · 每次变化，不缓存</text>
-
-  <!-- 对话历史 -->
-  <rect x="50" y="208" width="480" height="28" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="290" y="227" text-anchor="middle" font-size="11" fill="#dc2626">🔴 对话历史 · 逐渐增长，缓存失效</text>
-
-  <!-- 说明 -->
-  <rect x="30" y="245" width="520" height="10" rx="4" fill="#e8f4fd"/>
-  <text x="290" y="253" text-anchor="middle" font-size="10" fill="#2980b9">💡 保持 CLAUDE.md 内容稳定，避免频繁修改，可节省大量费用</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 341" width="720" height="341" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">追加一轮对话后，哪些内容可以复用</title>
+  <desc id="desc">相同的开头可能命中缓存。后续追加的消息是新输入。改动开头可能让后面的缓存不再适用。</desc>
+  <rect x="0" y="0" width="720" height="341" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">追加一轮对话后，哪些内容可以复用</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="27" y="136" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">第一轮</text>
+  <rect x="112" y="105" width="160" height="51" rx="6" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="192.0" y="137" text-anchor="middle" font-weight="600" font-size="17" fill="#2055B4">工具定义</text>
+  <rect x="278" y="105" width="143" height="51" rx="6" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="349.5" y="137" text-anchor="middle" font-weight="600" font-size="17" fill="#2055B4">CLAUDE.md</text>
+  <rect x="427" y="105" width="119" height="51" rx="6" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="486.5" y="137" text-anchor="middle" font-weight="600" font-size="17" fill="#2055B4">问题 A</text>
+  <text x="27" y="225" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">第二轮</text>
+  <rect x="112" y="194" width="160" height="51" rx="6" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="192.0" y="226" text-anchor="middle" font-weight="600" font-size="17" fill="#2055B4">工具定义</text>
+  <rect x="278" y="194" width="143" height="51" rx="6" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="349.5" y="226" text-anchor="middle" font-weight="600" font-size="17" fill="#2055B4">CLAUDE.md</text>
+  <rect x="427" y="194" width="119" height="51" rx="6" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="486.5" y="226" text-anchor="middle" font-weight="600" font-size="17" fill="#2055B4">问题 A</text>
+  <rect x="552" y="194" width="137" height="51" rx="6" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <text x="620.5" y="226" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">新消息</text>
+  <path d="M112 258V271H546V258" stroke="#2055B4" stroke-width="1.8" fill="none"/>
+  <text x="329" y="305" text-anchor="middle" font-weight="600" font-size="16" fill="#2055B4">内容未变且缓存有效时，可复用此前缀</text>
+  <path d="M552 258V271H689V258" stroke="#036E61" stroke-width="1.8" fill="none"/>
+  <text x="621" y="305" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">新增输入</text>
 </svg>

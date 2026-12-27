@@ -1,73 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" font-family="Arial, sans-serif">
-  <!-- Background -->
-  <rect width="520" height="400" rx="12" fill="#f8f9fa"/>
-
-  <!-- Title -->
-  <text x="260" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">🏛️ CoALA Cognitive Architecture</text>
-
-  <!-- Memory System module -->
-  <rect x="25" y="50" width="470" height="130" rx="10" fill="#3498db" fill-opacity="0.1" stroke="#3498db" stroke-width="2"/>
-  <text x="45" y="72" font-size="14" font-weight="bold" fill="#3498db">📦 Memory System</text>
-
-  <!-- Three memory types -->
-  <rect x="40" y="82" width="140" height="48" rx="8" fill="#3498db" fill-opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="110" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Working Memory</text>
-  <text x="110" y="120" text-anchor="middle" font-size="10" fill="#555">Current task state, reasoning steps</text>
-
-  <rect x="190" y="82" width="140" height="48" rx="8" fill="#9b59b6" fill-opacity="0.2" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="260" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Episodic Memory</text>
-  <text x="260" y="120" text-anchor="middle" font-size="10" fill="#555">Specific event memories</text>
-
-  <rect x="340" y="82" width="140" height="48" rx="8" fill="#27ae60" fill-opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="410" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Semantic Memory</text>
-  <text x="410" y="120" text-anchor="middle" font-size="10" fill="#555">General knowledge and concepts</text>
-
-  <text x="110" y="165" text-anchor="middle" font-size="9" fill="#888">Working Memory</text>
-  <text x="260" y="165" text-anchor="middle" font-size="9" fill="#888">Episodic Memory</text>
-  <text x="410" y="165" text-anchor="middle" font-size="9" fill="#888">Semantic Memory</text>
-
-  <!-- Decision Process module -->
-  <rect x="25" y="190" width="470" height="75" rx="10" fill="#f39c12" fill-opacity="0.1" stroke="#f39c12" stroke-width="2"/>
-  <text x="45" y="212" font-size="14" font-weight="bold" fill="#f39c12">⚙️ Decision Process</text>
-
-  <!-- Four decision steps -->
-  <rect x="40" y="222" width="100" height="32" rx="8" fill="#f39c12" fill-opacity="0.2" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="90" y="243" text-anchor="middle" font-size="11" fill="#2c3e50">🔍 Retrieve</text>
-
-  <rect x="150" y="222" width="100" height="32" rx="8" fill="#f39c12" fill-opacity="0.2" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="200" y="243" text-anchor="middle" font-size="11" fill="#2c3e50">🧠 Reason</text>
-
-  <rect x="260" y="222" width="100" height="32" rx="8" fill="#f39c12" fill-opacity="0.2" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="310" y="243" text-anchor="middle" font-size="11" fill="#2c3e50">📝 Learn</text>
-
-  <rect x="370" y="222" width="100" height="32" rx="8" fill="#f39c12" fill-opacity="0.2" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="420" y="243" text-anchor="middle" font-size="11" fill="#2c3e50">🎯 Act</text>
-
-  <!-- Arrows -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="324" viewBox="0 0 720 324" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Memory, decisions and actions in CoALA</title>
+  <desc id="desc">Retrieve events and knowledge into working memory, reason and act on the environment. Observations update the current state and can inform learning.</desc>
   <defs>
-    <marker id="arrow-gray" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#888"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <line x1="140" y1="238" x2="148" y2="238" stroke="#888" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
-  <line x1="250" y1="238" x2="258" y2="238" stroke="#888" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
-  <line x1="360" y1="238" x2="368" y2="238" stroke="#888" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
-
-  <!-- Action Space module -->
-  <rect x="25" y="280" width="470" height="75" rx="10" fill="#e74c3c" fill-opacity="0.1" stroke="#e74c3c" stroke-width="2"/>
-  <text x="45" y="302" font-size="14" font-weight="bold" fill="#e74c3c">🚀 Action Space</text>
-
-  <rect x="40" y="312" width="215" height="32" rx="8" fill="#e74c3c" fill-opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="147" y="333" text-anchor="middle" font-size="12" fill="#2c3e50">🔄 Internal Actions (reasoning, memory updates)</text>
-
-  <rect x="265" y="312" width="215" height="32" rx="8" fill="#e74c3c" fill-opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="372" y="333" text-anchor="middle" font-size="12" fill="#2c3e50">🌐 External Actions (tools, environment)</text>
-
-  <!-- Module connections -->
-  <line x1="260" y1="180" x2="260" y2="188" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
-  <line x1="260" y1="265" x2="260" y2="278" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
-
-  <!-- Footer -->
-  <text x="260" y="392" text-anchor="middle" font-size="10" fill="#888">Source: Sumers et al., 2023 — Cognitive Architectures for Language Agents</text>
-
+  <rect x="0" y="0" width="720" height="324" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Stored memories</text>
+  <text x="373" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#122942">Internal actions</text>
+  <text x="622" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#087668">External actions</text>
+  <path d="M27 58L693 58" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <g transform="translate(46,124) scale(0.85)">
+  <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M0 -12V0L9 7" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  </g>
+  <text x="81" y="123" text-anchor="start" font-size="19" font-weight="650" fill="#122942">Episodic</text>
+  <text x="81" y="148" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Past events</text>
+  <g transform="translate(46,232) scale(0.85)">
+  <path d="M-18 8L-10 -16L6 -2L19 -13M6 -2L14 17L-18 8L6 -2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="-18" cy="8" r="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="-10" cy="-16" r="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="6" cy="-2" r="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="19" cy="-13" r="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="14" cy="17" r="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="81" y="231" text-anchor="start" font-size="19" font-weight="650" fill="#122942">Semantic</text>
+  <text x="81" y="256" text-anchor="start" font-size="16" font-weight="500" fill="#456079">General facts</text>
+  <path d="M199 124L199 232" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M188 124L199 124" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M188 232L199 232" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M199 177L277 177" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="238" y="163" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Recall</text>
+  <rect x="284" y="111" width="179" height="132" rx="16" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="373" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Working memory</text>
+  <text x="373" y="173" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Current state</text>
+  <path d="M304 188L443 188" fill="none" stroke="#B5C9EB" stroke-width="1.5"/>
+  <text x="373" y="219" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">Reason and decide</text>
+  <g transform="translate(624,154) scale(1.4)">
+  <circle cx="0" cy="0" r="21" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M0 -21C-18 -18 -18 18 0 21C18 18 18 -18 0 -21M-20 -7H20M-20 7H20" fill="none" stroke="#087668" stroke-width="1.8"/>
+  </g>
+  <text x="624" y="217" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Tools and world</text>
+  <path d="M470 178L578 178" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="523" y="164" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">Act</text>
+  <path d="M624 231V278Q624 290 612 290H386Q373 290 373 277V251" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="497" y="279" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">Observe results</text>
+  <path d="M373 104V92Q373 80 361 80H211Q199 80 199 92V115" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)" stroke-dasharray="5 4"/>
+  <text x="251" y="102" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Learn</text>
 </svg>

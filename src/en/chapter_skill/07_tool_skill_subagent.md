@@ -149,32 +149,9 @@ def choose_abstraction(task_requirements: dict) -> str:
 
 ## Composition Pattern: Hierarchical Architecture
 
-In real Agent systems, the three layers of abstraction are typically **used in a nested fashion**:
+An orchestrator can assign research, coding and reporting to different subagents. Each one uses its own skills. The bottom row shows examples of the tools those skills call.
 
-```
-Orchestrator Agent
-├── Research Sub Agent
-│   ├── Web Search Skill
-│   │   ├── search_web()    [Tool]
-│   │   ├── fetch_page()    [Tool]
-│   │   └── extract_text()  [Tool]
-│   └── Summary Skill
-│       ├── chunk_text()    [Tool]
-│       └── summarize()     [Tool]
-│
-├── Coding Sub Agent
-│   ├── Code Analysis Skill
-│   │   ├── read_file()     [Tool]
-│   │   └── search_code()   [Tool]
-│   └── Code Edit Skill
-│       ├── write_file()    [Tool]
-│       └── run_tests()     [Tool]
-│
-└── Report Sub Agent
-    └── Report Writing Skill
-        ├── create_chart()  [Tool]
-        └── render_pdf()    [Tool]
-```
+![Research, coding and reporting subagents use skills that call search, file, test and report tools.](../svg/chapter_skill_07_hierarchy_tree.svg)
 
 ```python
 class ProductionAgent:

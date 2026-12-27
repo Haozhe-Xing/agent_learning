@@ -1,37 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="500" height="300" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="332" viewBox="0 0 720 332" role="img" aria-labelledby="title desc">
+  <title id="title">Autoregressive generation</title>
+  <desc id="desc">Each new token joins the prefix for the next prediction.</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="500" height="300" rx="12" fill="#f8fafc"/>
-  <text x="250" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Autoregressive Generation: Predict Next Token Step by Step</text>
-
-  <!-- Input -->
-  <rect x="30" y="50" width="440" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="250" y="73" text-anchor="middle" font-size="13" fill="#1d4ed8">User Input: "The weather is"</text>
-
-  <!-- Steps -->
-  <rect x="30" y="104" width="440" height="32" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-  <text x="30" y="125" font-size="11" fill="#166534" dx="12">Step 1: Model input ["The weather is"]</text>
-  <text x="380" y="125" font-size="12" font-weight="bold" fill="#15803d">→ predicts "nice"</text>
-
-  <rect x="30" y="142" width="440" height="32" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-  <text x="30" y="163" font-size="11" fill="#166534" dx="12">Step 2: Model input ["The weather is nice"]</text>
-  <text x="380" y="163" font-size="12" font-weight="bold" fill="#15803d">→ predicts "today"</text>
-
-  <rect x="30" y="180" width="440" height="32" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-  <text x="30" y="201" font-size="11" fill="#166534" dx="12">Step 3: Model input ["The weather is nice today"]</text>
-  <text x="380" y="201" font-size="12" font-weight="bold" fill="#15803d">→ predicts "!"</text>
-
-  <rect x="30" y="218" width="440" height="32" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-  <text x="30" y="239" font-size="11" fill="#166534" dx="12">Step 4: Model input ["The weather is nice today!"]</text>
-  <text x="380" y="239" font-size="12" font-weight="bold" fill="#15803d">→ predicts [END]</text>
-
-  <!-- Result -->
-  <rect x="130" y="264" width="240" height="28" rx="8" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="250" y="283" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Final output: "nice today!"</text>
-
-  <!-- Note -->
-  <text x="250" y="298" text-anchor="middle" font-size="10" fill="#64748b">Generate one token at a time, append to input, then predict the next</text>
+  <rect width="720" height="332" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="31" y="43" text-anchor="start" fill="#122942" font-size="22" font-weight="700">Each prediction extends the next input</text>
+    <text x="32" y="102" text-anchor="start" fill="#465F78" font-size="17" font-weight="700">Step 1</text>
+    <rect x="130" y="75" width="62" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="161.0" y="102" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">The</text>
+    <rect x="198" y="75" width="95" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="245.5" y="102" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">weather</text>
+    <rect x="299" y="75" width="75" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="336.5" y="102" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">today</text>
+    <rect x="380" y="75" width="45" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="402.5" y="102" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">is</text>
+    <path d="M434 96h32" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <rect x="473" y="75" width="76" height="42" rx="5" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="511.0" y="102" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600">really</text>
+    <text x="32" y="167" text-anchor="start" fill="#465F78" font-size="17" font-weight="700">Step 2</text>
+    <rect x="130" y="140" width="62" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="161.0" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">The</text>
+    <rect x="198" y="140" width="95" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="245.5" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">weather</text>
+    <rect x="299" y="140" width="75" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="336.5" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">today</text>
+    <rect x="380" y="140" width="45" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="402.5" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">is</text>
+    <rect x="431" y="140" width="76" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="469.0" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">really</text>
+    <path d="M516 161h32" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <rect x="555" y="140" width="64" height="42" rx="5" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="587.0" y="167" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600">nice</text>
+    <text x="32" y="232" text-anchor="start" fill="#465F78" font-size="17" font-weight="700">Step 3</text>
+    <rect x="130" y="205" width="62" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="161.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">The</text>
+    <rect x="198" y="205" width="95" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="245.5" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">weather</text>
+    <rect x="299" y="205" width="75" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="336.5" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">today</text>
+    <rect x="380" y="205" width="45" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="402.5" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">is</text>
+    <rect x="431" y="205" width="76" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="469.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">really</text>
+    <rect x="513" y="205" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="545.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">nice</text>
+    <path d="M586 226h32" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <rect x="625" y="205" width="42" height="42" rx="5" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="646.0" y="232" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600">!</text>
+    <path d="M30 276H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="305" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Blue shows the prefix. Green marks the new token. The split is illustrative.</text>
+  </g>
 </svg>

@@ -1,57 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="311" viewBox="0 0 720 311" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How Reflexion uses failure to guide another attempt</title>
+  <desc id="desc">Evaluate each attempt. Stop on success. On failure, explain the mistake, save a note and use it before retrying.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrowBF501E" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="520" height="340" fill="#f8f9fa" rx="12"/>
-  <text x="260" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Reflexion: Language Reinforcement Learning Loop</text>
-
-  <!-- Step 1: Execute -->
-  <rect x="185" y="50" width="150" height="48" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="260" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">⚡ 1. Execute Task</text>
-  <text x="260" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Agent attempts to complete the task</text>
-
-  <!-- Arrow down -->
-  <path d="M 260 100 L 260 120" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Step 2: Decision diamond -->
-  <polygon points="260,123 320,148 260,173 200,148" fill="#fff3bf" stroke="#f39c12" stroke-width="2"/>
-  <text x="260" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#e67e22">Success?</text>
-  <text x="260" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e67e22">Evaluate result</text>
-
-  <!-- Success arrow right -->
-  <path d="M 322 148 L 400 148" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <text x="361" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Yes ✅</text>
-  <rect x="403" y="132" width="80" height="32" rx="8" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="443" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">🏁 Done</text>
-
-  <!-- Fail arrow down -->
-  <path d="M 260 175 L 260 195" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrow-red)"/>
-  <text x="280" y="190" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">No ❌</text>
-
-  <!-- Step 3: Reflect -->
-  <rect x="155" y="198" width="210" height="55" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="260" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">🧠 2. Reflect on failure</text>
-  <text x="260" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">"I made an error in step 3 — should have checked…"</text>
-
-  <!-- Arrow down -->
-  <path d="M 260 255 L 260 275" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Step 4: Memory -->
-  <rect x="155" y="278" width="210" height="45" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="2"/>
-  <text x="260" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">📝 3. Store in long-term memory</text>
-  <text x="260" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Reflection notes saved to memory store</text>
-
-  <!-- Loop arrow back to Execute -->
-  <line x1="153" y1="300" x2="80" y2="300" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3"/>
-  <line x1="80" y1="300" x2="80" y2="74" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3"/>
-  <line x1="80" y1="74" x2="183" y2="74" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow-red)"/>
-  <text x="62" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c" transform="rotate(-90, 62, 190)">4. Retry (guided by memory)</text>
+  <rect x="0" y="0" width="720" height="311" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <circle cx="95" cy="65" r="33" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(95,65) scale(0.9)">
+  <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-6 -10L10 0L-6 10Z" fill="#2055B4" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="95" y="126" text-anchor="middle" font-size="19" font-weight="650" fill="#122942">Attempt</text>
+  <circle cx="363" cy="65" r="33" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(363,65) scale(0.9)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="363" y="126" text-anchor="middle" font-size="19" font-weight="650" fill="#122942">Evaluate</text>
+  <circle cx="622" cy="65" r="33" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(622,65) scale(0.9)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="622" y="126" text-anchor="middle" font-size="19" font-weight="650" fill="#122942">Finish</text>
+  <path d="M139 65L318 65" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M406 65L578 65" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="491" y="50" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Pass</text>
+  <path d="M396 96L425 125Q437 137 452 137H500Q516 137 516 153V186" fill="none" stroke="#BF501E" stroke-width="2" marker-end="url(#arrowBF501E)"/>
+  <text x="537" y="161" text-anchor="start" font-size="17" font-weight="650" fill="#BF501E">Fail</text>
+  <g transform="translate(516,220) scale(0.9)">
+  <path d="M-18 18L-15 7L9 -17Q13 -21 17 -17T17 -9L-7 15ZM-15 7L-7 15M7 -15L15 -7M0 19H20" fill="#FDEDE4" stroke="#BF501E" stroke-width="2.4"/>
+  </g>
+  <text x="516" y="272" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Explain the mistake</text>
+  <path d="M472 220L312 220" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="392" y="204" text-anchor="middle" font-size="16" font-weight="600" fill="#087668">Save note</text>
+  <g transform="translate(260,220) scale(0.94)">
+  <path d="M-20 -15V14C-20 24 20 24 20 14V-15" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 -15C-20 -25 20 -25 20 -15S-20 -5 -20 -15Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 5c0 10 40 10 40 0" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 -5c0 10 40 10 40 0" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="260" y="272" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Long-term memory</text>
+  <path d="M217 220H111Q95 220 95 204V143" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="115" y="187" text-anchor="start" font-size="16" font-weight="650" fill="#087668">Recall and retry</text>
 </svg>

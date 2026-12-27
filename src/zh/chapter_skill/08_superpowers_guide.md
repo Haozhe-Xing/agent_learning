@@ -12,9 +12,9 @@
 
 ### 核心设计理念：SKILL.md 按需加载
 
-Superpowers 的每一个 Skill 本质上是一个 `SKILL.md` 文件。这个设计解决了一个核心矛盾：
+Agent 可以先读技能摘要，选中后再加载对应的 `SKILL.md` 正文。例如，当前只需要运行测试，规划和审查的详细说明就可以留到后面再读。
 
-![Superpowers：SKILL.md 按需加载 vs 传统做法](../svg/chapter_skill_08_skill_loading.svg)
+![按需加载时，上下文中只放入技能摘要和当前需要的测试说明。](../svg/chapter_skill_08_skill_loading.svg)
 
 ### 安装
 
@@ -107,11 +107,13 @@ Superpowers 的核心价值之一是提供了一条**端到端的软件开发流
 
 ## 4. 五层能力架构
 
-从更高层次看，Superpowers 的 14 个 Skills 形成了一个**五层架构**：
+按开发时要做的决定，可以把这些技能分为五类。
 
-![Superpowers 五层能力架构](../svg/chapter_skill_08_architecture.svg)
+![元层、结构层、隔离层、执行层和质量层的主要职责与示例技能。](../svg/chapter_skill_08_architecture.svg)
 
-![Superpowers Skills 五层架构](../svg/chapter_skill_08_five_layer.svg)
+以销售表的 PNG 导出功能为例。用户只想导出当前可见的行。这条要求既要写进计划，也要在实现和测试时逐项核对。
+
+![在独立工作区实现 PNG 导出，用测试和审查确认隐藏行不会出现在图片中。](../svg/chapter_skill_08_five_layer.svg)
 
 ---
 
@@ -199,7 +201,7 @@ npm test  # 或其他测试命令
 
 **完整执行流程**：
 
-![Subagent-Driven Development 双阶段审查流程](../svg/chapter_skill_08_skill_flow.svg)
+![Subagent-Driven Development 双阶段审查流程](../svg/chapter_skill_08_review.svg)
 
 **与 executing-plans 的对比**：
 
@@ -425,7 +427,7 @@ git worktree add .worktrees/feature-name -b feature/name
 | **设计理念** | SKILL.md 按需加载，上下文聚焦，不放入主 System Prompt |
 | **元规则** | 1% 概率必须调用；用户指令 > Skills > 默认系统提示 |
 | **完整工作流** | Brainstorm → Plans → Worktree → Dev → Debug → Verify → Review → Finish |
-| **五层架构** | 元层 / 结构层 / 隔离层 / 执行层 / 质量层 / 收尾层 |
+| **五层架构** | 元层 / 结构层 / 隔离层 / 执行层 / 质量层，完成开发后进入收尾阶段 |
 | **最关键 Skill** | `subagent-driven-development`（双阶段审查是质量核心） |
 | **最容易被忽视的 Skill** | `receiving-code-review`（Performative Agreement 反模式非常普遍） |
 | **自我演化** | `self-improving-agent` 通过三层记忆架构持续进化整个 Skills 生态 |

@@ -1,45 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="520" height="360" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="371" viewBox="0 0 720 371" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">三种业务流程里的分支与循环</title>
+  <desc id="desc">退货按订单状态选择处理方式，审查按问题类型追加分析，SQL 检查不通过时重新生成。</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="520" height="360" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">LangGraph 典型业务场景：条件分支 + 循环</text>
-
-  <!-- 场景一 -->
-  <rect x="16" y="44" width="230" height="140" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="131" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">场景一：智能客服退货</text>
-  <text x="131" y="78" text-anchor="middle" font-size="10" fill="#3b82f6">用户："我要退货"</text>
-  <text x="131" y="94" text-anchor="middle" font-size="10" fill="#3b82f6">↓ 查询订单状态</text>
-  <rect x="28" y="100" width="206" height="52" rx="6" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="131" y="116" text-anchor="middle" font-size="10" fill="#1e40af">已发货 → 走退货流程</text>
-  <text x="131" y="130" text-anchor="middle" font-size="10" fill="#1e40af">未发货 → 直接取消</text>
-  <text x="131" y="144" text-anchor="middle" font-size="10" fill="#1e40af">超退货期 → 转人工客服</text>
-  <text x="131" y="168" text-anchor="middle" font-size="9" fill="#3b82f6">不满意 → 回到"理解意图"重新处理</text>
-
-  <!-- 场景二 -->
-  <rect x="274" y="44" width="230" height="140" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="389" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">场景二：代码审查 Agent</text>
-  <text x="389" y="78" text-anchor="middle" font-size="10" fill="#22c55e">提交代码 → 静态分析 → LLM 审查</text>
-  <rect x="286" y="84" width="206" height="68" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="389" y="100" text-anchor="middle" font-size="10" fill="#166534">发现安全问题 → 深度安全分析</text>
-  <text x="389" y="114" text-anchor="middle" font-size="10" fill="#166534">发现性能问题 → 性能分析</text>
-  <text x="389" y="128" text-anchor="middle" font-size="10" fill="#166534">都没问题 → 通过审查</text>
-  <text x="389" y="142" text-anchor="middle" font-size="10" fill="#166534">所有结果 → 汇总报告</text>
-  <text x="389" y="168" text-anchor="middle" font-size="9" fill="#22c55e">人类审核 → 批准/驳回</text>
-
-  <!-- 场景三 -->
-  <rect x="16" y="200" width="488" height="140" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="260" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="#a16207">场景三：数据分析 Agent</text>
-  <text x="260" y="234" text-anchor="middle" font-size="10" fill="#a16207">自然语言问题 → 理解意图 → 生成 SQL</text>
-  <rect x="28" y="240" width="464" height="52" rx="6" fill="#fef08a" stroke="#facc15" stroke-width="1"/>
-  <text x="260" y="256" text-anchor="middle" font-size="10" fill="#a16207">SQL 安全检查：不安全 → 重新生成 SQL（循环）</text>
-  <text x="260" y="270" text-anchor="middle" font-size="10" fill="#a16207">SQL 安全 → 执行查询 → 分析数据 → 生成图表 → 生成洞察 → 输出报告</text>
-  <text x="260" y="284" text-anchor="middle" font-size="10" fill="#a16207">用户追问 → 回到"理解意图"</text>
-  <rect x="80" y="300" width="360" height="28" rx="6" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
-  <text x="260" y="319" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">执行路径不是预先确定的，而是根据中间结果动态决定的</text>
-
-  <!-- 说明 -->
-  <rect x="16" y="350" width="488" height="4" rx="2" fill="#6366f1"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="371" rx="0" fill="#F8FAFC"/>
+  <text x="32" y="68" text-anchor="start" font-size="20" font-weight="700" fill="#122942">智能客服</text>
+  <rect x="152.5" y="39.0" width="151" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="228" y="67" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">查询订单状态</text>
+  <path d="M32 122L688 122" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="190" text-anchor="start" font-size="20" font-weight="700" fill="#122942">代码审查</text>
+  <rect x="152.5" y="161.0" width="151" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="228" y="189" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">检查代码</text>
+  <path d="M32 244L688 244" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="312" text-anchor="start" font-size="20" font-weight="700" fill="#122942">数据分析</text>
+  <rect x="152.5" y="283.0" width="151" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="228" y="311" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">生成 SQL</text>
+  <path d="M314 61Q360 27 396 27" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="455" y="33" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">已发货</text>
+  <path d="M510 27H557" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="623" y="33" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">退货</text>
+  <path d="M314 61Q360 61 396 61" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="455" y="67" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">未发货</text>
+  <path d="M510 61H557" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="623" y="67" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">取消订单</text>
+  <path d="M314 61Q360 95 396 95" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="455" y="101" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">已超期</text>
+  <path d="M510 95H557" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="623" y="101" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">转人工</text>
+  <path d="M314 183Q356 155 383 155" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="392.0" y="136.5" width="124" height="37" rx="7" fill="#E2ECFF"/>
+  <text x="454" y="161" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">安全分析</text>
+  <path d="M525 155Q547 155 559 169" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M314 183Q356 211 383 211" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="392.0" y="192.5" width="124" height="37" rx="7" fill="#E2ECFF"/>
+  <text x="454" y="217" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">性能分析</text>
+  <path d="M525 211Q547 211 559 197" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="565.0" y="161.0" width="124" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="627" y="189" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">汇总报告</text>
+  <path d="M312 305H373" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="381.0" y="283.0" width="124" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="443" y="311" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">安全检查</text>
+  <path d="M513 305H569" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="541" y="292" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">通过</text>
+  <rect x="576.0" y="283.0" width="110" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="631" y="311" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">执行查询</text>
+  <path d="M443 333Q443 349 427 349H245Q228 349 228 333" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="336" y="335" text-anchor="middle" font-size="16" font-weight="700" fill="#BF501E">不通过</text>
+  </g>
 </svg>

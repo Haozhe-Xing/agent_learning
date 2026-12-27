@@ -1,22 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 300" text-anchor="middle" font-family="Arial,sans-serif">
-<rect x="10" y="10" width="310" height="135" fill="#f6f9fc" rx="10" stroke="#21588a"/>
-<text x="165" y="40" font-size="20" fill="#21588a" font-weight="bold">A · npx</text>
-<text x="165" y="68" font-size="17" fill="#21588a" font-weight="normal">Short trial</text>
-<text x="165" y="96" font-size="17" fill="#21588a" font-weight="normal">On demand</text>
-<text x="165" y="124" font-size="17" fill="#21588a" font-weight="normal">Host account</text>
-<rect x="330" y="10" width="310" height="135" fill="#f6f9fc" rx="10" stroke="#276351"/>
-<text x="485" y="40" font-size="20" fill="#276351" font-weight="bold">B · Installer</text>
-<text x="485" y="68" font-size="17" fill="#276351" font-weight="normal">Daily use</text>
-<text x="485" y="96" font-size="17" fill="#276351" font-weight="normal">Daemon optional</text>
-<text x="485" y="124" font-size="17" fill="#276351" font-weight="normal">Host account</text>
-<rect x="10" y="155" width="310" height="135" fill="#f6f9fc" rx="10" stroke="#684b93"/>
-<text x="165" y="185" font-size="20" fill="#684b93" font-weight="bold">C · Source</text>
-<text x="165" y="213" font-size="17" fill="#684b93" font-weight="normal">Development</text>
-<text x="165" y="241" font-size="17" fill="#684b93" font-weight="normal">On demand</text>
-<text x="165" y="269" font-size="17" fill="#684b93" font-weight="normal">Host account</text>
-<rect x="330" y="155" width="310" height="135" fill="#f6f9fc" rx="10" stroke="#904017"/>
-<text x="485" y="185" font-size="20" fill="#904017" font-weight="bold">D · Docker</text>
-<text x="485" y="213" font-size="17" fill="#904017" font-weight="normal">Isolated service</text>
-<text x="485" y="241" font-size="17" fill="#904017" font-weight="normal">Daemon optional</text>
-<text x="485" y="269" font-size="17" fill="#904017" font-weight="normal">Container + mounts</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 358" width="720" height="358" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Four ways to run OpenClaw</title>
+  <desc id="desc">A trial, local install and development build normally run as the host account. For containers, review the mounts and permissions.</desc>
+  <rect x="0" y="0" width="720" height="358" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Four ways to run OpenClaw</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="31" y="102" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Method</text>
+  <text x="235" y="102" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Typical use</text>
+  <text x="480" y="102" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Check access</text>
+  <path d="M28 122L692 122" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="31" y="156" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">npx</text>
+  <text x="235" y="156" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Short trial</text>
+  <path d="M450 123L450 177" stroke="#2055B4" stroke-width="3" fill="none"/>
+  <text x="480" y="156" text-anchor="start" font-weight="500" font-size="17" fill="#2055B4">Host account</text>
+  <path d="M28 178L692 178" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="31" y="212" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Installer</text>
+  <text x="235" y="212" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Regular use</text>
+  <path d="M450 179L450 233" stroke="#2055B4" stroke-width="3" fill="none"/>
+  <text x="480" y="212" text-anchor="start" font-weight="500" font-size="17" fill="#2055B4">Host account</text>
+  <path d="M28 234L692 234" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="31" y="268" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Source build</text>
+  <text x="235" y="268" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Development</text>
+  <path d="M450 235L450 289" stroke="#2055B4" stroke-width="3" fill="none"/>
+  <text x="480" y="268" text-anchor="start" font-weight="500" font-size="17" fill="#2055B4">Host account</text>
+  <path d="M28 290L692 290" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="31" y="324" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Docker</text>
+  <text x="235" y="324" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Container service</text>
+  <path d="M450 292L450 344" stroke="#036E61" stroke-width="3" fill="none"/>
+  <text x="480" y="324" text-anchor="start" font-weight="500" font-size="17" fill="#036E61">Mounts and privileges</text>
 </svg>

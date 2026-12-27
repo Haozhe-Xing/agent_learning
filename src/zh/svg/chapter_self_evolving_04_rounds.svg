@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="444" viewBox="0 0 720 444" role="img" aria-labelledby="title desc">
+  <title id="title">第一轮的改动，第二轮用在哪儿？</title>
+  <desc id="desc">读提示时，初始规则保留首尾空格，更新后的规则能识别 unicode 并提出新的改进。</desc>
+  <rect width="720" height="444" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">第一轮的改动，第二轮用在哪儿？</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">第一轮，两组都学会去掉标签首尾的空格。</text>
+    <rect x="140" y="94" width="440" height="59" rx="12" fill="#fff" stroke="#c8d7e8"/>
+    <text x="360" y="130" text-anchor="middle" fill="#172e4c" font-size="19" font-weight="600">第二轮提示　"␣UNICODE␣"</text>
+    <path d="M360 153 V171 H190 V181 M360 171 H530 V181" stroke="#425b78" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M190 177L190 193m5.6 -7.0L190 193l-5.6 -7.0" stroke="#425b78" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="31" y="201" width="318" height="178" rx="13" fill="#fff" stroke="#d1deea"/>
+    <text x="190" y="234" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">用初始规则读提示</text>
+    <rect x="62" y="251" width="256" height="47" rx="8" fill="#e5efff" stroke="none"/>
+    <text x="190" y="282" text-anchor="middle" fill="#2259a2" font-size="22" font-weight="600">"␣unicode␣"</text>
+    <text x="190" y="329" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">保留空格，未能匹配</text>
+    <text x="190" y="358" text-anchor="middle" fill="#172e4c" font-size="18" font-weight="700">没有新提案</text>
+    <path d="M530 177L530 193m5.6 -7.0L530 193l-5.6 -7.0" stroke="#425b78" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="371" y="201" width="318" height="178" rx="13" fill="#fff" stroke="#d1deea"/>
+    <text x="530" y="234" text-anchor="middle" fill="#006e5c" font-size="19" font-weight="700">用新规则读提示</text>
+    <rect x="402" y="251" width="256" height="47" rx="8" fill="#dcf4ec" stroke="none"/>
+    <text x="530" y="282" text-anchor="middle" fill="#006e5c" font-size="22" font-weight="600">"unicode"</text>
+    <text x="530" y="329" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">去掉空格，匹配成功</text>
+    <text x="530" y="358" text-anchor="middle" fill="#172e4c" font-size="18" font-weight="700">提出使用 casefold()</text>
+    <text x="360" y="417" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">␣ 表示一个空格。新提案仍要通过独立评估，才会被采用。</text>
+  </g>
+</svg>

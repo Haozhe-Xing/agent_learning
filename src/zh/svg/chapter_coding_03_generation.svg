@@ -1,73 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="cg" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#3498db"/>
-    </marker>
-  </defs>
-  <rect width="800" height="380" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">结构化代码生成与质量控制流程</text>
-
-  <!-- 流程 -->
-  <rect x="30" y="60" width="140" height="50" rx="8" fill="#3498db" opacity="0.9"/>
-  <text x="100" y="82" text-anchor="middle" font-size="12" fill="white" font-weight="bold">需求描述</text>
-  <text x="100" y="98" text-anchor="middle" font-size="10" fill="#d4e6f1">自然语言</text>
-
-  <line x1="170" y1="85" x2="200" y2="85" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#cg)"/>
-
-  <rect x="202" y="55" width="170" height="60" rx="8" fill="white" stroke="#e67e22" stroke-width="2"/>
-  <text x="287" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">上下文构建</text>
-  <text x="287" y="98" text-anchor="middle" font-size="10" fill="#555">代码库检索 + 风格分析</text>
-
-  <line x1="372" y1="85" x2="402" y2="85" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#cg)"/>
-
-  <rect x="404" y="55" width="170" height="60" rx="8" fill="white" stroke="#8e44ad" stroke-width="2"/>
-  <text x="489" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">LLM 生成</text>
-  <text x="489" y="98" text-anchor="middle" font-size="10" fill="#555">Pydantic 结构化输出</text>
-
-  <line x1="574" y1="85" x2="604" y2="85" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#cg)"/>
-
-  <rect x="606" y="55" width="170" height="60" rx="8" fill="white" stroke="#27ae60" stroke-width="2"/>
-  <text x="691" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">质量验证</text>
-  <text x="691" y="98" text-anchor="middle" font-size="10" fill="#555">语法 + 测试 + 风格</text>
-
-  <!-- 代码生成四大挑战 -->
-  <text x="400" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">代码生成四大挑战与应对</text>
-
-  <rect x="30" y="163" width="175" height="90" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="117" y="186" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">语法正确性</text>
-  <text x="117" y="208" text-anchor="middle" font-size="10" fill="#555">一个括号不匹配就报错</text>
-  <text x="117" y="228" text-anchor="middle" font-size="10" fill="#27ae60">→ AST 语法验证</text>
-  <text x="117" y="243" text-anchor="middle" font-size="9" fill="#888">自动解析，0容忍</text>
-
-  <rect x="220" y="163" width="175" height="90" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="307" y="186" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">逻辑正确性</text>
-  <text x="307" y="208" text-anchor="middle" font-size="10" fill="#555">不能只是"看起来对"</text>
-  <text x="307" y="228" text-anchor="middle" font-size="10" fill="#27ae60">→ 自动生成测试</text>
-  <text x="307" y="243" text-anchor="middle" font-size="9" fill="#888">边界条件覆盖</text>
-
-  <rect x="410" y="163" width="175" height="90" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1.5"/>
-  <text x="497" y="186" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">风格一致性</text>
-  <text x="497" y="208" text-anchor="middle" font-size="10" fill="#555">与现有代码风格匹配</text>
-  <text x="497" y="228" text-anchor="middle" font-size="10" fill="#27ae60">→ 上下文示例注入</text>
-  <text x="497" y="243" text-anchor="middle" font-size="9" fill="#888">Few-shot 风格学习</text>
-
-  <rect x="600" y="163" width="175" height="90" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="1.5"/>
-  <text x="687" y="186" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">边界处理</text>
-  <text x="687" y="208" text-anchor="middle" font-size="10" fill="#555">空值、异常、并发</text>
-  <text x="687" y="228" text-anchor="middle" font-size="10" fill="#27ae60">→ Prompt 约束</text>
-  <text x="687" y="243" text-anchor="middle" font-size="9" fill="#888">"考虑边界情况"</text>
-
-  <!-- 结构化输出 -->
-  <rect x="30" y="275" width="740" height="85" rx="10" fill="white" stroke="#2980b9" stroke-width="1.5"/>
-  <text x="400" y="298" text-anchor="middle" font-size="13" font-weight="bold" fill="#2980b9">结构化代码生成（Pydantic Schema）</text>
-
-  <rect x="50" y="310" width="200" height="38" rx="6" fill="#e8f4fd" stroke="#3498db" stroke-width="1"/>
-  <text x="150" y="334" text-anchor="middle" font-size="10" fill="#555">code: str → 生成的代码</text>
-
-  <rect x="265" y="310" width="200" height="38" rx="6" fill="#e8f4fd" stroke="#3498db" stroke-width="1"/>
-  <text x="365" y="334" text-anchor="middle" font-size="10" fill="#555">explanation: str → 设计说明</text>
-
-  <rect x="480" y="310" width="270" height="38" rx="6" fill="#e8f4fd" stroke="#3498db" stroke-width="1"/>
-  <text x="615" y="334" text-anchor="middle" font-size="10" fill="#555">test_cases: list → 建议测试用例</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 322" width="720" height="322" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">把生成的代码变成可检查的改动</title>
+  <desc id="desc">提供要求和相关代码，要求结构化返回改动、说明和测试。逐项核对后再接受。</desc>
+  <rect x="0" y="0" width="720" height="322" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">把生成的代码变成可检查的改动</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <circle cx="132" cy="128" r="39" fill="#E4EDFE" stroke="#2055B4" stroke-width="1.4"/>
+  <path transform="translate(114 110) scale(1.50000)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="132" y="205" text-anchor="middle" font-weight="650" font-size="18" fill="#2055B4">准备输入</text>
+  <text x="132" y="235" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">需求与相关代码</text>
+  <path d="M196 128L295 128" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M288 133L295 128L288 123" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <circle cx="360" cy="128" r="39" fill="#FFFFFF" stroke="#112C46" stroke-width="1.4"/>
+  <path transform="translate(342 110) scale(1.50000)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="360" y="205" text-anchor="middle" font-weight="650" font-size="18" fill="#112C46">生成候选版本</text>
+  <text x="360" y="235" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">代码、说明和测试</text>
+  <path d="M424 128L523 128" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M516 133L523 128L516 123" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <circle cx="588" cy="128" r="39" fill="#DCF3ED" stroke="#036E61" stroke-width="1.4"/>
+  <path transform="translate(570 110) scale(1.50000)" d="M2 2H19V8M2 2V20H9M6 7H14M6 12H9M20 15A4.5 4.5 0 1 1 11 15A4.5 4.5 0 1 1 20 15M19 19L22 22" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="588" y="205" text-anchor="middle" font-weight="650" font-size="18" fill="#036E61">检查实现</text>
+  <text x="588" y="235" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">语法、逻辑和边界</text>
+  <path d="M28 261L692 261" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="298" text-anchor="middle" font-weight="550" font-size="17" fill="#112C46">输出格式正确，只能说明程序能读到这些字段。</text>
 </svg>

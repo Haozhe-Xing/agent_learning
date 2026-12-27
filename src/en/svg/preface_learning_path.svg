@@ -1,54 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
-    </marker>
-  </defs>
-  <!-- Background -->
-  <rect width="760" height="220" rx="12" fill="#f8f9fa"/>
-  <!-- Title -->
-  <text x="380" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Recommended Learning Paths</text>
-
-  <!-- Path 1: Beginners -->
-  <rect x="20" y="55" width="720" height="44" rx="8" fill="#e8f5e9"/>
-  <text x="36" y="72" font-size="13" fill="#27ae60">🟢 Complete Beginners</text>
-  <!-- Chapter nodes -->
-  <rect x="160" y="60" width="52" height="28" rx="6" fill="#27ae60"/>
-  <text x="186" y="79" text-anchor="middle" font-size="12" fill="white">Ch.1</text>
-  <line x1="212" y1="74" x2="228" y2="74" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="230" y="60" width="52" height="28" rx="6" fill="#27ae60"/>
-  <text x="256" y="79" text-anchor="middle" font-size="12" fill="white">Ch.2</text>
-  <line x1="282" y1="74" x2="298" y2="74" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="300" y="60" width="52" height="28" rx="6" fill="#27ae60"/>
-  <text x="326" y="79" text-anchor="middle" font-size="12" fill="white">Ch.3</text>
-  <line x1="352" y1="74" x2="368" y2="74" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="370" y="60" width="52" height="28" rx="6" fill="#27ae60"/>
-  <text x="396" y="79" text-anchor="middle" font-size="12" fill="white">Ch.4</text>
-  <line x1="422" y1="74" x2="438" y2="74" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="440" y="60" width="52" height="28" rx="6" fill="#27ae60"/>
-  <text x="466" y="79" text-anchor="middle" font-size="12" fill="white">Ch.5</text>
-
-  <!-- Path 2: LLM Experience -->
-  <rect x="20" y="112" width="720" height="44" rx="8" fill="#fff8e1"/>
-  <text x="36" y="129" font-size="13" fill="#f39c12">🟡 LLM Background</text>
-  <rect x="160" y="117" width="52" height="28" rx="6" fill="#f39c12"/>
-  <text x="186" y="136" text-anchor="middle" font-size="12" fill="white">Ch.3</text>
-  <line x1="212" y1="131" x2="228" y2="131" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="230" y="117" width="80" height="28" rx="6" fill="#f39c12"/>
-  <text x="270" y="136" text-anchor="middle" font-size="12" fill="white">Ch.4-7</text>
-  <line x1="310" y1="131" x2="326" y2="131" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="328" y="117" width="80" height="28" rx="6" fill="#f39c12"/>
-  <text x="368" y="136" text-anchor="middle" font-size="12" fill="white">Ch.8-9</text>
-
-  <!-- Path 3: Hands-on First -->
-  <rect x="20" y="169" width="720" height="44" rx="8" fill="#fce4ec"/>
-  <text x="36" y="186" font-size="13" fill="#e74c3c">🔴 Hands-on First</text>
-  <rect x="160" y="174" width="80" height="28" rx="6" fill="#e74c3c"/>
-  <text x="200" y="193" text-anchor="middle" font-size="12" fill="white">Ch.8-9</text>
-  <line x1="240" y1="188" x2="256" y2="188" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="258" y="174" width="52" height="28" rx="6" fill="#e74c3c"/>
-  <text x="284" y="193" text-anchor="middle" font-size="12" fill="white">Ch.11</text>
-  <line x1="310" y1="188" x2="326" y2="188" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="328" y="174" width="90" height="28" rx="6" fill="#e74c3c"/>
-  <text x="373" y="193" text-anchor="middle" font-size="12" fill="white">Ch.16-18</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" width="720" height="326" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Choose a starting point</title>
+  <desc id="desc">Start with the agent loop, build a tool if you know Python, or trace a complete coding assistant if you have built tools before.</desc>
+  <rect x="0" y="0" width="720" height="326" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Choose a starting point</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(37.5 95.5) scale(1.20833)" d="M20 11A9 9 0 1 1 13 4M15 12A4 4 0 1 1 11 8M11 13L21 3M16 3H21V8" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="88" y="116" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">New to agents</text>
+  <path d="M273 110L325 110" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M318 115L325 110L318 105" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="354" y="116" text-anchor="start" font-weight="650" font-size="18" fill="#036E61">Chapter 1</text>
+  <text x="498" y="116" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Trace one task</text>
+  <path d="M28 151L692 151" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(37.5 178.5) scale(1.20833)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="88" y="199" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Know some Python</text>
+  <path d="M273 193L325 193" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M318 198L325 193L318 188" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="354" y="199" text-anchor="start" font-weight="650" font-size="18" fill="#036E61">Chapter 3</text>
+  <text x="498" y="199" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Call a tool</text>
+  <path d="M28 234L692 234" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(37.5 261.5) scale(1.20833)" d="M2 2H9V9H2ZM15 15H22V22H15ZM9 5.5H18.5V12M15 9L18.5 12L22 9M5 13V18H11" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="88" y="282" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Built a tool before</text>
+  <path d="M273 276L325 276" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M318 281L325 276L318 271" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="354" y="282" text-anchor="start" font-weight="650" font-size="18" fill="#036E61">Chapter 23</text>
+  <text x="498" y="282" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Study a coding agent</text>
 </svg>

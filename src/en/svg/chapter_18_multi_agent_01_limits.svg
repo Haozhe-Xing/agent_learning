@@ -1,59 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="800" height="420" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Three Limitations of Single Agent vs. Multi-Agent Solutions</text>
-
-  <!-- Left: Single Agent limitations -->
-  <rect x="30" y="50" width="350" height="340" rx="10" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="2"/>
-  <text x="205" y="75" text-anchor="middle" font-size="14" font-weight="bold" fill="#e74c3c">🚫 Single Agent Limitations</text>
-
-  <!-- Limitation 1 -->
-  <rect x="50" y="90" width="310" height="75" rx="8" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="60" y="112" font-size="12" font-weight="bold" fill="#c0392b">Limitation 1: Context Window Constraint</text>
-  <text x="60" y="130" font-size="11" fill="#555">• Cannot process all data in a single call</text>
-  <text x="60" y="148" font-size="11" fill="#555">• Batch processing disrupts context continuity</text>
-
-  <!-- Limitation 2 -->
-  <rect x="50" y="175" width="310" height="75" rx="8" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="60" y="197" font-size="12" font-weight="bold" fill="#c0392b">Limitation 2: Domain Knowledge Boundary</text>
-  <text x="60" y="215" font-size="11" fill="#555">• Hard for one agent to master multiple domains</text>
-  <text x="60" y="233" font-size="11" fill="#555">• Only "average" performance across all areas</text>
-
-  <!-- Limitation 3 -->
-  <rect x="50" y="260" width="310" height="75" rx="8" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="60" y="282" font-size="12" font-weight="bold" fill="#c0392b">Limitation 3: Parallelism</text>
-  <text x="60" y="300" font-size="11" fill="#555">• Inherently sequential execution</text>
-  <text x="60" y="318" font-size="11" fill="#555">• 5 tasks serially: 46 seconds ⏱</text>
-
-  <!-- Right: Multi-Agent solutions -->
-  <rect x="420" y="50" width="350" height="340" rx="10" fill="#27ae60" opacity="0.08" stroke="#27ae60" stroke-width="2"/>
-  <text x="595" y="75" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">✅ Multi-Agent Solutions</text>
-
-  <!-- Solution 1 -->
-  <rect x="440" y="90" width="310" height="75" rx="8" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="450" y="112" font-size="12" font-weight="bold" fill="#1e8449">Solution 1: Divide and Conquer</text>
-  <text x="450" y="130" font-size="11" fill="#555">• Each agent handles a portion of the data</text>
-  <text x="450" y="148" font-size="11" fill="#555">• Coordinator agent aggregates results</text>
-
-  <!-- Solution 2 -->
-  <rect x="440" y="175" width="310" height="75" rx="8" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="450" y="197" font-size="12" font-weight="bold" fill="#1e8449">Solution 2: Specialization</text>
-  <text x="450" y="215" font-size="11" fill="#555">• Frontend Agent, Backend Agent, DBA Agent…</text>
-  <text x="450" y="233" font-size="11" fill="#555">• Each agent reaches "expert" level in its domain</text>
-
-  <!-- Solution 3 -->
-  <rect x="440" y="260" width="310" height="75" rx="8" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="450" y="282" font-size="12" font-weight="bold" fill="#1e8449">Solution 3: Parallel Execution</text>
-  <text x="450" y="300" font-size="11" fill="#555">• Multiple agents work simultaneously</text>
-  <text x="450" y="318" font-size="11" fill="#555">• 5 tasks in parallel: 12 seconds 🚀 (74% faster)</text>
-
-  <!-- Center arrows -->
-  <text x="400" y="140" text-anchor="middle" font-size="20" fill="#2c3e50">→</text>
-  <text x="400" y="225" text-anchor="middle" font-size="20" fill="#2c3e50">→</text>
-  <text x="400" y="310" text-anchor="middle" font-size="20" fill="#2c3e50">→</text>
-
-  <!-- Bottom summary -->
-  <text x="400" y="405" text-anchor="middle" font-size="11" fill="#95a5a6">Multi-agent breaks single-agent bottlenecks through divide-and-conquer, specialization, and parallelism</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">One agent and a team</title>
+  <desc id="desc">The five tasks take 46 seconds in series or 12 in parallel, ignoring coordination costs.</desc>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="400" rx="0" fill="#F8FAFC"/>
+  <text x="170" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">One agent</text>
+  <text x="438" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#087668">A team of agents</text>
+  <path d="M28 53L692 53" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="30" y="82" text-anchor="start" font-size="17" font-weight="700" fill="#122942">Context</text>
+  <text x="170" y="82" text-anchor="start" font-size="16" font-weight="500" fill="#122942">The code exceeds the window</text>
+  <text x="438" y="82" text-anchor="start" font-size="16" font-weight="500" fill="#122942">Split the code and merge findings</text>
+  <path d="M28 99L692 99" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="30" y="128" text-anchor="start" font-size="17" font-weight="700" fill="#122942">Expertise</text>
+  <text x="170" y="128" text-anchor="start" font-size="16" font-weight="500" fill="#122942">One generalist covers all roles</text>
+  <text x="438" y="128" text-anchor="start" font-size="16" font-weight="500" fill="#122942">Assign a specialist to each area</text>
+  <path d="M28 145L692 145" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="30" y="174" text-anchor="start" font-size="17" font-weight="700" fill="#122942">Execution</text>
+  <text x="170" y="174" text-anchor="start" font-size="16" font-weight="500" fill="#122942">Run five tasks in sequence</text>
+  <text x="438" y="174" text-anchor="start" font-size="16" font-weight="500" fill="#122942">Run independent tasks together</text>
+  <path d="M28 195L692 195" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="30" y="243" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">In series</text>
+  <rect x="163" y="219" width="88" height="36" rx="2" fill="#2055B4"/>
+  <text x="207.0" y="243" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">10</text>
+  <rect x="253" y="219" width="70" height="36" rx="2" fill="#416BBA"/>
+  <text x="288.0" y="243" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">8</text>
+  <rect x="325" y="219" width="106" height="36" rx="2" fill="#2055B4"/>
+  <text x="378.0" y="243" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">12</text>
+  <rect x="433" y="219" width="79" height="36" rx="2" fill="#416BBA"/>
+  <text x="472.5" y="243" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">9</text>
+  <rect x="514" y="219" width="61" height="36" rx="2" fill="#2055B4"/>
+  <text x="544.5" y="243" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">7</text>
+  <text x="596" y="245" text-anchor="start" font-size="24" font-weight="700" fill="#2055B4">46 s</text>
+  <text x="30" y="312" text-anchor="start" font-size="18" font-weight="700" fill="#087668">In parallel</text>
+  <rect x="163" y="275" width="88" height="10" rx="2" fill="#087668"/>
+  <rect x="163" y="289" width="70" height="10" rx="2" fill="#087668"/>
+  <rect x="163" y="303" width="106" height="10" rx="2" fill="#087668"/>
+  <rect x="163" y="317" width="79" height="10" rx="2" fill="#087668"/>
+  <rect x="163" y="331" width="61" height="10" rx="2" fill="#087668"/>
+  <path d="M271 267V347" fill="none" stroke="#087668" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="289" y="315" text-anchor="start" font-size="24" font-weight="700" fill="#087668">12 s</text>
+  <text x="30" y="378" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Example times are 10, 8, 12, 9 and 7 seconds. Coordination costs are excluded.</text>
+  </g>
 </svg>

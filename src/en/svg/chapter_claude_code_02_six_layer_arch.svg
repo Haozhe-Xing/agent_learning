@@ -1,44 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="680" height="420" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Claude Code Six-Layer Architecture</text>
-
-  <!--L1-->
-  <rect x="40" y="45" width="600" height="52" rx="8" fill="#2c3e50"/>
-  <text x="340" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 1: Entry Layer</text>
-  <text x="340" y="83" text-anchor="middle" font-size="11" fill="#bdc3c7">main.tsx Startup / setup.ts Init · Four Entry Points: CLI / Init / MCP Server / SDK</text>
-  <line x1="340" y1="97" x2="340" y2="112" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--L2-->
-  <rect x="40" y="115" width="600" height="52" rx="8" fill="#3498db"/>
-  <text x="340" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 2: Presentation UI Layer</text>
-  <text x="340" y="153" text-anchor="middle" font-size="11" fill="#d6eaf8">React + Ink Terminal UI · 5005-line Component · Streaming / Progress / Interactive Confirm</text>
-  <line x1="340" y1="167" x2="340" y2="182" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--L3-->
-  <rect x="40" y="185" width="600" height="52" rx="8" fill="#9b59b6"/>
-  <text x="340" y="205" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 3: Core Engine QueryEngine (~46,000 lines)</text>
-  <text x="340" y="223" text-anchor="middle" font-size="11" fill="#e8daef">LLM Dialog Mgmt / Prompt Cache / Streaming / Context Compression</text>
-  <line x1="340" y1="237" x2="340" y2="252" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--L4-->
-  <rect x="40" y="255" width="600" height="52" rx="8" fill="#e67e22"/>
-  <text x="340" y="275" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 4: Execution Layer</text>
-  <text x="340" y="293" text-anchor="middle" font-size="11" fill="#fdebd0">Tool System (52 Built-in Tools) · Command System (/init /compact etc.)</text>
-  <line x1="340" y1="307" x2="340" y2="322" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--L5-->
-  <rect x="40" y="325" width="600" height="52" rx="8" fill="#27ae60"/>
-  <text x="340" y="345" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 5: Collaboration Layer</text>
-  <text x="340" y="363" text-anchor="middle" font-size="11" fill="#d5f5e3">Multi-Agent System (Sub-agent / Teammate) · CCR Remote Bridge</text>
-  <line x1="340" y1="377" x2="340" y2="392" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--L6-->
-  <rect x="40" y="395" width="600" height="16" rx="8" fill="#e74c3c"/>
-  <text x="340" y="407" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Layer 6: Management — Permissions / Config / Session State / Telemetry / Cost / Sandbox</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 419" width="720" height="419" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Six responsibilities in the codebase</title>
+  <desc id="desc">Entry and presentation handle interaction. The query engine and execution layer handle tasks. Coordination and management support delegation and state.</desc>
+  <rect x="0" y="0" width="720" height="419" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Six responsibilities in the codebase</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <rect x="27" y="84" width="141" height="95" rx="8" fill="#E4EDFE" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="97" y="138" text-anchor="middle" font-weight="650" font-size="18" fill="#2055B4">Interaction</text>
+  <text x="190" y="115" text-anchor="start" font-weight="650" font-size="17" fill="#2055B4">Entry</text>
+  <text x="362" y="115" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Parse options and choose a mode</text>
+  <text x="190" y="160" text-anchor="start" font-weight="650" font-size="17" fill="#2055B4">Presentation</text>
+  <text x="362" y="160" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Render the terminal interface</text>
+  <path d="M190 186L691 186" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <rect x="27" y="193" width="141" height="95" rx="8" fill="#DCF3ED" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="97" y="247" text-anchor="middle" font-weight="650" font-size="18" fill="#036E61">Task</text>
+  <text x="190" y="224" text-anchor="start" font-weight="650" font-size="17" fill="#036E61">QueryEngine</text>
+  <text x="362" y="224" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Prepare context and call the model</text>
+  <text x="190" y="269" text-anchor="start" font-weight="650" font-size="17" fill="#036E61">Execution</text>
+  <text x="362" y="269" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Check permissions and run tools</text>
+  <path d="M190 295L691 295" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <rect x="27" y="302" width="141" height="95" rx="8" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="97" y="356" text-anchor="middle" font-weight="650" font-size="18" fill="#112C46">Support</text>
+  <text x="190" y="333" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">Coordination</text>
+  <text x="362" y="333" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Delegate work and collect results</text>
+  <text x="190" y="378" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">Management</text>
+  <text x="362" y="378" text-anchor="start" font-weight="500" font-size="17" fill="#112C46">Maintain settings, state and logs</text>
 </svg>

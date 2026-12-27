@@ -1,31 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <rect width="760" height="400" rx="18" fill="#f8fafc"/>
-  <text x="380" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">"评判者"其实有三层身份，研究热度天差地别</text>
-  <text x="380" y="58" text-anchor="middle" font-size="13" fill="#64748b">"优化评判者来提升整体"这个观点，对不同层成立程度不同</text>
-
-  <!-- 3a -->
-  <rect x="40" y="80" width="680" height="68" rx="10" fill="#e1f5ee" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="60" y="104" font-size="14" font-weight="bold" fill="#0f5132">3a. 训练期 Reward Model / Verifier</text>
-  <text x="60" y="125" font-size="11" fill="#0f766e">RLHF、过程奖励 PRM、RLVR、Generative Verifier —— 整个 o1 / R1 路线的核心</text>
-  <text x="690" y="118" font-size="22" text-anchor="end">🔥</text>
-  <text x="60" y="142" font-size="11" font-weight="bold" fill="#0f5132">极热：研究最充分 → 观点在这一层不成立</text>
-
-  <!-- 3b -->
-  <rect x="40" y="158" width="680" height="68" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="60" y="182" font-size="14" font-weight="bold" fill="#1d4ed8">3b. 推理 / 评估期 LLM-as-Judge</text>
-  <text x="60" y="203" font-size="11" fill="#2563eb">打分裁判、自我批评、CRITIC 工具验证 —— 有专门评估线</text>
-  <text x="690" y="196" font-size="20" text-anchor="end">🔆</text>
-  <text x="60" y="220" font-size="11" font-weight="bold" fill="#1d4ed8">较热：但多用冻结大模型当裁判，很少"训练"它 → 半成立</text>
-
-  <!-- 3c -->
-  <rect x="40" y="236" width="680" height="76" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <text x="60" y="260" font-size="14" font-weight="bold" fill="#92400e">3c. 自进化里的"总结者 / Curator"</text>
-  <text x="60" y="281" font-size="11" fill="#b45309">决定经验怎么提炼、哪条 Skill 入库、怎么增 / 删 / 改</text>
-  <text x="690" y="272" font-size="20" text-anchor="end">❄️</text>
-  <text x="60" y="299" font-size="11" font-weight="bold" fill="#92400e">几乎空白：11 篇代表工作里专门训练它的只有 SkillOS 一篇 → 完全成立 ✅</text>
-
-  <!-- 结论条 -->
-  <rect x="40" y="326" width="680" height="56" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="60" y="349" font-size="12" font-weight="bold" fill="#b91c1c">⚠️ 反向风险：评判者本身不可靠时，越优化它反而越放大偏差（reward hacking）</text>
-  <text x="60" y="370" font-size="11" fill="#dc2626">精确命题：在有可信外部验证（代码执行器 / 单测 / 人工 / 可验证答案）前提下，把"评判-总结"这一环变成可训练对象，是被严重低估的方向</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="315" viewBox="0 0 720 315" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">三种评判角色及其研究侧重点</title>
+  <desc id="desc">训练时提供奖励，评估时检查输出，经验整理时决定保留哪些技能。验证结果可帮助发现偏差。</desc>
+  <rect x="0" y="0" width="720" height="315" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(48,52) scale(0.86)">
+  <rect x="-16" y="-22" width="32" height="44" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.5"/>
+  <rect x="-10" y="-15" width="20" height="8" rx="2" fill="#E5EEFE" stroke="#2055B4" stroke-width="1.5"/>
+  <circle cx="-9" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="-9" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="-9" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="90" y="49" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">训练期</text>
+  <text x="90" y="74" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Reward model</text>
+  <text x="292" y="58" text-anchor="start" font-size="17" font-weight="600" fill="#122942">提供学习信号</text>
+  <text x="693" y="58" text-anchor="end" font-size="16" font-weight="500" fill="#456079">研究较充分</text>
+  <g transform="translate(48,132) scale(0.86)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="90" y="129" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">评估期</text>
+  <text x="90" y="154" text-anchor="start" font-size="16" font-weight="500" fill="#456079">LLM-as-Judge</text>
+  <text x="292" y="138" text-anchor="start" font-size="17" font-weight="600" fill="#122942">评阅输出</text>
+  <text x="693" y="138" text-anchor="end" font-size="16" font-weight="500" fill="#456079">常用冻结模型</text>
+  <path d="M27 92L693 92" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <g transform="translate(48,212) scale(0.86)">
+  <rect x="-18" y="-20" width="36" height="41" rx="3" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <rect x="-9" y="-24" width="18" height="8" rx="3" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -7L9 -7" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-10 2L9 2" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-10 11L1 11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <text x="90" y="209" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">经验整理</text>
+  <text x="90" y="234" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Curator</text>
+  <text x="292" y="218" text-anchor="start" font-size="17" font-weight="600" fill="#122942">选择保留的技能</text>
+  <text x="693" y="218" text-anchor="end" font-size="16" font-weight="500" fill="#456079">专门训练较少</text>
+  <path d="M27 172L693 172" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M28 252L692 252" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="360" y="285" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">用单元测试、人工复核或可验证的答案检查偏差。</text>
 </svg>

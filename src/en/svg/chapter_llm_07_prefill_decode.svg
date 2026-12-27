@@ -1,57 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" role="img" aria-labelledby="title desc">
+  <title id="title">Prefill and decode with a KV cache</title>
+  <desc id="desc">Prefill processes the prompt in parallel. Each decode step adds a new key and value and attends to the cached positions.</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="520" height="200" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Prefill vs Decode Phase Comparison</text>
-
-  <!-- Table header -->
-  <rect x="16" y="44" width="120" height="28" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
-  <text x="76" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">Dimension</text>
-  <rect x="140" y="44" width="170" height="28" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
-  <text x="225" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">Prefill</text>
-  <rect x="314" y="44" width="190" height="28" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="1"/>
-  <text x="409" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">Decode</text>
-
-  <!-- Row 1 -->
-  <rect x="16" y="76" width="120" height="24" rx="0" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="76" y="93" text-anchor="middle" font-size="10" fill="#475569">Input</text>
-  <rect x="140" y="76" width="170" height="24" rx="0" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="225" y="93" text-anchor="middle" font-size="10" fill="#1d4ed8">Full prompt (parallel)</text>
-  <rect x="314" y="76" width="190" height="24" rx="0" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="409" y="93" text-anchor="middle" font-size="10" fill="#15803d">1 new token at a time</text>
-
-  <!-- Row 2 -->
-  <rect x="16" y="100" width="120" height="24" rx="0" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="76" y="117" text-anchor="middle" font-size="10" fill="#475569">Computation</text>
-  <rect x="140" y="100" width="170" height="24" rx="0" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="225" y="117" text-anchor="middle" font-size="10" fill="#1d4ed8">O(N²), done at once</text>
-  <rect x="314" y="100" width="190" height="24" rx="0" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="409" y="117" text-anchor="middle" font-size="10" fill="#15803d">O(N), tiny per step</text>
-
-  <!-- Row 3 -->
-  <rect x="16" y="124" width="120" height="24" rx="0" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="76" y="141" text-anchor="middle" font-size="10" fill="#475569">Bottleneck</text>
-  <rect x="140" y="124" width="170" height="24" rx="0" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="225" y="141" text-anchor="middle" font-size="10" fill="#1d4ed8">Compute-bound</text>
-  <rect x="314" y="124" width="190" height="24" rx="0" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="409" y="141" text-anchor="middle" font-size="10" fill="#15803d">Memory-bound</text>
-
-  <!-- Row 4 -->
-  <rect x="16" y="148" width="120" height="24" rx="0" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="76" y="165" text-anchor="middle" font-size="10" fill="#475569">KV Cache</text>
-  <rect x="140" y="148" width="170" height="24" rx="0" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="225" y="165" text-anchor="middle" font-size="10" fill="#1d4ed8">Initialize (write)</text>
-  <rect x="314" y="148" width="190" height="24" rx="0" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="409" y="165" text-anchor="middle" font-size="10" fill="#15803d">Append + Read (R/W)</text>
-
-  <!-- Row 5 -->
-  <rect x="16" y="172" width="120" height="24" rx="0" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="76" y="189" text-anchor="middle" font-size="10" fill="#475569">Throughput</text>
-  <rect x="140" y="172" width="170" height="24" rx="0" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="225" y="189" text-anchor="middle" font-size="10" fill="#1d4ed8">High (GPU fully utilized)</text>
-  <rect x="314" y="172" width="190" height="24" rx="0" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="409" y="189" text-anchor="middle" font-size="10" fill="#15803d">Low (bandwidth-limited)</text>
+  <rect width="720" height="322" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 27V243" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="180" y="45" text-anchor="middle" fill="#122942" font-size="21" font-weight="700">Prefill</text>
+    <circle cx="89" cy="86" r="15" fill="#E7EFFC" stroke="none" stroke-width="2"/>
+    <text x="89" y="92" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="700">1</text>
+    <path d="M89 109v23" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <rect x="66" y="140" width="47" height="36" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="89" y="164" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">KV1</text>
+    <circle cx="149" cy="86" r="15" fill="#E7EFFC" stroke="none" stroke-width="2"/>
+    <text x="149" y="92" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="700">2</text>
+    <path d="M149 109v23" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <rect x="126" y="140" width="47" height="36" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="149" y="164" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">KV2</text>
+    <circle cx="209" cy="86" r="15" fill="#E7EFFC" stroke="none" stroke-width="2"/>
+    <text x="209" y="92" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="700">3</text>
+    <path d="M209 109v23" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <rect x="186" y="140" width="47" height="36" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="209" y="164" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">KV3</text>
+    <circle cx="269" cy="86" r="15" fill="#E7EFFC" stroke="none" stroke-width="2"/>
+    <text x="269" y="92" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="700">4</text>
+    <path d="M269 109v23" stroke="#2055B4" stroke-width="2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <rect x="246" y="140" width="47" height="36" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="269" y="164" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">KV4</text>
+    <text x="180" y="211" text-anchor="middle" fill="#122942" font-size="17" font-weight="600">Process four tokens in parallel</text>
+    <text x="180" y="235" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Cache four key–value pairs</text>
+    <text x="540" y="45" text-anchor="middle" fill="#122942" font-size="21" font-weight="700">Decode</text>
+    <rect x="390" y="140" width="47" height="36" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="413" y="164" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">KV1</text>
+    <rect x="450" y="140" width="47" height="36" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="473" y="164" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">KV2</text>
+    <rect x="510" y="140" width="47" height="36" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="533" y="164" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">KV3</text>
+    <rect x="570" y="140" width="47" height="36" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="593" y="164" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">KV4</text>
+    <circle cx="653" cy="86" r="15" fill="#DDF3EE" stroke="none" stroke-width="2"/>
+    <text x="653" y="92" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">5</text>
+    <path d="M653 109v23" stroke="#087668" stroke-width="2" fill="none" marker-end="url(#arrow087668)"/>
+    <rect x="630" y="140" width="47" height="36" rx="5" fill="#DDF3EE" stroke="none" stroke-width="1.6"/>
+    <text x="653" y="164" text-anchor="middle" fill="#087668" font-size="16" font-weight="600">KV5</text>
+    <text x="540" y="211" text-anchor="middle" fill="#122942" font-size="17" font-weight="600">Process only the new token</text>
+    <text x="540" y="235" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Reuse four pairs and append a fifth</text>
+    <path d="M413 134V120Q413 86 637 86" stroke="#95B0D6" stroke-width="1.9" fill="none"/>
+    <path d="M473 134V120Q473 86 637 86" stroke="#95B0D6" stroke-width="1.9" fill="none"/>
+    <path d="M533 134V120Q533 86 637 86" stroke="#95B0D6" stroke-width="1.9" fill="none"/>
+    <path d="M593 134V120Q593 86 637 86" stroke="#95B0D6" stroke-width="1.9" fill="none"/>
+    <path d="M30 270H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="299" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">During decoding, a longer context means more cached data to read.</text>
+  </g>
 </svg>

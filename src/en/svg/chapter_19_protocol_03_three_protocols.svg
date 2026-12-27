@@ -1,78 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400">
-  <defs>
-    <filter id="shadow4">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
-  </defs>
-
-  <rect width="900" height="400" fill="#f0f4f8" rx="16"/>
-
-  <text x="450" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a365d" font-family="system-ui">MCP vs A2A vs ANP — Three-Protocol Comparison</text>
-
-  <!-- MCP -->
-  <rect x="30" y="55" width="270" height="300" rx="14" fill="#ebf8ff" stroke="#4299e1" stroke-width="1.5" filter="url(#shadow4)"/>
-  <rect x="30" y="55" width="270" height="45" rx="14" fill="#4299e1"/>
-  <text x="165" y="83" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="system-ui">🔌 MCP</text>
-
-  <text x="50" y="125" font-size="12" font-weight="bold" fill="#2b6cb0" font-family="system-ui">Role</text>
-  <text x="50" y="142" font-size="11" fill="#4a5568" font-family="system-ui">Agent ↔ Tool connectivity standard</text>
-
-  <text x="50" y="168" font-size="12" font-weight="bold" fill="#2b6cb0" font-family="system-ui">Analogy</text>
-  <text x="50" y="185" font-size="11" fill="#4a5568" font-family="system-ui">USB interface standard</text>
-
-  <text x="50" y="211" font-size="12" font-weight="bold" fill="#2b6cb0" font-family="system-ui">Core mechanism</text>
-  <text x="50" y="228" font-size="11" fill="#4a5568" font-family="system-ui">JSON-RPC · Tool discovery</text>
-  <text x="50" y="245" font-size="11" fill="#4a5568" font-family="system-ui">Request-response pattern</text>
-
-  <text x="50" y="271" font-size="12" font-weight="bold" fill="#2b6cb0" font-family="system-ui">Maturity</text>
-  <text x="50" y="288" font-size="13" fill="#2b6cb0" font-family="system-ui">⭐⭐⭐⭐ Production-ready</text>
-
-  <rect x="50" y="305" width="230" height="30" rx="8" fill="#bee3f8"/>
-  <text x="165" y="325" text-anchor="middle" font-size="11" fill="#2b6cb0" font-family="system-ui">Led by Anthropic · Largest ecosystem</text>
-
-  <!-- A2A -->
-  <rect x="315" y="55" width="270" height="300" rx="14" fill="#f0fff4" stroke="#48bb78" stroke-width="1.5" filter="url(#shadow4)"/>
-  <rect x="315" y="55" width="270" height="45" rx="14" fill="#48bb78"/>
-  <text x="450" y="83" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="system-ui">🤝 A2A</text>
-
-  <text x="335" y="125" font-size="12" font-weight="bold" fill="#276749" font-family="system-ui">Role</text>
-  <text x="335" y="142" font-size="11" fill="#4a5568" font-family="system-ui">Agent ↔ Agent collaboration standard</text>
-
-  <text x="335" y="168" font-size="12" font-weight="bold" fill="#276749" font-family="system-ui">Analogy</text>
-  <text x="335" y="185" font-size="11" fill="#4a5568" font-family="system-ui">Instant messaging protocol</text>
-
-  <text x="335" y="211" font-size="12" font-weight="bold" fill="#276749" font-family="system-ui">Core mechanism</text>
-  <text x="335" y="228" font-size="11" fill="#4a5568" font-family="system-ui">Agent Card · Task delegation</text>
-  <text x="335" y="245" font-size="11" fill="#4a5568" font-family="system-ui">Streaming feedback · State sync</text>
-
-  <text x="335" y="271" font-size="12" font-weight="bold" fill="#276749" font-family="system-ui">Maturity</text>
-  <text x="335" y="288" font-size="13" fill="#276749" font-family="system-ui">⭐⭐⭐ Maturing</text>
-
-  <rect x="335" y="305" width="230" height="30" rx="8" fill="#c6f6d5"/>
-  <text x="450" y="325" text-anchor="middle" font-size="11" fill="#276749" font-family="system-ui">Led by Google · Multi-agent collaboration</text>
-
-  <!-- ANP -->
-  <rect x="600" y="55" width="270" height="300" rx="14" fill="#faf5ff" stroke="#9f7aea" stroke-width="1.5" filter="url(#shadow4)"/>
-  <rect x="600" y="55" width="270" height="45" rx="14" fill="#9f7aea"/>
-  <text x="735" y="83" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="system-ui">🌐 ANP</text>
-
-  <text x="620" y="125" font-size="12" font-weight="bold" fill="#6b46c1" font-family="system-ui">Role</text>
-  <text x="620" y="142" font-size="11" fill="#4a5568" font-family="system-ui">Large-scale agent network infrastructure</text>
-
-  <text x="620" y="168" font-size="12" font-weight="bold" fill="#6b46c1" font-family="system-ui">Analogy</text>
-  <text x="620" y="185" font-size="11" fill="#4a5568" font-family="system-ui">Internet DNS + HTTPS</text>
-
-  <text x="620" y="211" font-size="12" font-weight="bold" fill="#6b46c1" font-family="system-ui">Core mechanism</text>
-  <text x="620" y="228" font-size="11" fill="#4a5568" font-family="system-ui">DID identity · Decentralized discovery</text>
-  <text x="620" y="245" font-size="11" fill="#4a5568" font-family="system-ui">Encrypted communication · Smart routing</text>
-
-  <text x="620" y="271" font-size="12" font-weight="bold" fill="#6b46c1" font-family="system-ui">Maturity</text>
-  <text x="620" y="288" font-size="13" fill="#6b46c1" font-family="system-ui">⭐⭐ Early stage</text>
-
-  <rect x="620" y="305" width="230" height="30" rx="8" fill="#e9d8fd"/>
-  <text x="735" y="325" text-anchor="middle" font-size="11" fill="#6b46c1" font-family="system-ui">Community-driven · Future-oriented</text>
-
-  <!-- Bottom relationship summary -->
-  <rect x="100" y="365" width="700" height="25" rx="8" fill="#1a365d"/>
-  <text x="450" y="382" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" font-family="system-ui">Complementary: ANP (network discovery) → A2A (task collaboration) → MCP (tool invocation) — three-layer stack, each with a distinct role</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 362" width="720" height="362" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">What each protocol helps you discover</title>
+  <desc id="desc">MCP lists tools on a server. An A2A Agent Card advertises skills and interfaces. An ANP directory points to service descriptions.</desc>
+  <rect x="0" y="0" width="720" height="362" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">What each protocol helps you discover</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="29" y="104" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Protocol</text>
+  <text x="172" y="104" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Starting point</text>
+  <text x="464" y="104" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">What you find</text>
+  <path d="M28 116L692 116" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="30" y="163" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="650" font-size="22" fill="#036E61">MCP</text>
+  <text x="172" y="162" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">tools/list</text>
+  <path d="M391 155L436 155" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M429 160L436 155L429 150" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="464" y="150" text-anchor="start" font-weight="600" font-size="17" fill="#036E61">Tools and parameters</text>
+  <text x="464" y="175" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#49627A">add(a, b)</text>
+  <path d="M28 195L692 195" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="30" y="242" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="650" font-size="22" fill="#2055B4">A2A</text>
+  <text x="172" y="241" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Agent Card</text>
+  <path d="M391 234L436 234" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M429 239L436 234L429 229" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <text x="464" y="229" text-anchor="start" font-weight="600" font-size="17" fill="#2055B4">Skills and interfaces</text>
+  <text x="464" y="254" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#49627A">supportedInterfaces</text>
+  <path d="M28 274L692 274" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="30" y="321" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="650" font-size="22" fill="#112C46">ANP</text>
+  <text x="172" y="320" text-anchor="start" font-weight="600" font-size="18" fill="#112C46">Domain discovery page</text>
+  <path d="M391 313L436 313" stroke="#112C46" stroke-width="2" fill="none"/>
+  <path d="M429 318L436 313L429 308" stroke="#112C46" stroke-width="2.35" fill="none"/>
+  <text x="464" y="308" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">Service descriptions</text>
+  <text x="464" y="333" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#49627A">/forecast/ad.json</text>
 </svg>

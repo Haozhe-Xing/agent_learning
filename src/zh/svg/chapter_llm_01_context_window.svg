@@ -1,40 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180" width="700" height="180">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#4dabf7"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-  </defs>
-  <rect width="700" height="180" fill="#f8f9fa" rx="12"/>
-  <text x="350" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">上下文窗口：模型的"工作记忆"</text>
-
-  <!-- Context window box -->
-  <rect x="30" y="45" width="480" height="80" rx="10" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
-  <text x="270" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2980b9">上下文窗口（128K Token）</text>
-
-  <rect x="45" y="72" width="120" height="40" rx="6" fill="#3498db" opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="105" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2980b9">历史对话</text>
-
-  <rect x="180" y="72" width="120" height="40" rx="6" fill="#3498db" opacity="0.3" stroke="#3498db" stroke-width="1.5"/>
-  <text x="240" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2980b9">当前问题</text>
-
-  <rect x="315" y="72" width="180" height="40" rx="6" fill="#3498db" opacity="0.4" stroke="#3498db" stroke-width="1.5"/>
-  <text x="405" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2980b9">文档内容</text>
-
-  <!-- Arrow to LLM -->
-  <path d="M 513 85 L 548 85" stroke="#4dabf7" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- LLM -->
-  <rect x="551" y="60" width="120" height="50" rx="10" fill="#4dabf7" opacity="0.9"/>
-  <text x="611" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">🧠 LLM</text>
-
-  <!-- Out of window content -->
-  <rect x="30" y="140" width="200" height="30" rx="8" fill="#ffe3e3" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="130" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#e74c3c">超出窗口的内容</text>
-
-  <!-- Dashed arrow to LLM -->
-  <path d="M 233 155 L 611 115" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
-  <text x="430" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">❌ 完全遗忘</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286" role="img" aria-labelledby="title desc">
+  <title id="title">上下文窗口里放了什么？</title>
+  <desc id="desc">在这个截断示例里，较早的消息没送入本次请求。近期对话、参考材料、当前问题和留给回答的空间共享有限的窗口。</desc>
+  <rect width="720" height="286" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="30" y="39" text-anchor="start" fill="#122942" font-size="22" font-weight="700">长对话中的一次请求</text>
+    <path d="M197 98V86H684V98" stroke="#2055B4" stroke-width="2" fill="none"/>
+    <text x="440" y="74" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">本次可用的上下文窗口</text>
+    <path d="M29 115H169V174H29Z" stroke="#465F78" stroke-width="1.6" fill="#F0F3F6" stroke-dasharray="5 5"/>
+    <text x="99" y="151" text-anchor="middle" fill="#465F78" font-size="17" font-weight="600">更早的消息</text>
+    <rect x="197" y="114" width="113" height="61" rx="2" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="253.5" y="151" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">近期对话</text>
+    <rect x="313" y="114" width="128" height="61" rx="2" fill="#D7E6FC" stroke="none" stroke-width="1.6"/>
+    <text x="377.0" y="151" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">参考材料</text>
+    <rect x="444" y="114" width="110" height="61" rx="2" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="499.0" y="151" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">当前问题</text>
+    <rect x="557" y="114" width="127" height="61" rx="2" fill="#DDF3EE" stroke="none" stroke-width="1.6"/>
+    <text x="620.5" y="151" text-anchor="middle" fill="#087668" font-size="18" font-weight="700">回答空间</text>
+    <path d="M99 184V208H121" stroke="#BF501E" stroke-width="2.2" fill="none"/>
+    <circle cx="121" cy="208" r="3.5" fill="#BF501E" stroke="none" stroke-width="2"/>
+    <text x="137" y="214" text-anchor="start" fill="#BF501E" font-size="17" font-weight="600">本例中，这部分历史消息已从请求里截去。</text>
+    <text x="30" y="259" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">如果早期要求仍然重要，先把它们整理成摘要再放回上下文。</text>
+  </g>
 </svg>

@@ -1,40 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="700" height="340" fill="#f0f4f8" rx="14"/>
-  <text x="350" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Voyager 架构</text>
-
-  <!-- 外框 -->
-  <rect x="30" y="42" width="640" height="285" rx="12" fill="#9b59b6" opacity="0.04" stroke="#9b59b6" stroke-width="1.5"/>
-
-  <!-- 1. 自动课程 -->
-  <rect x="50" y="55" width="280" height="75" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1.5"/>
-  <text x="190" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">1. 自动课程（Automatic Curriculum）</text>
-  <text x="190" y="98" text-anchor="middle" font-size="11" fill="#555">GPT-4 根据当前状态提出下一个目标</text>
-  <text x="190" y="118" text-anchor="middle" font-size="11" fill="#888" font-style="italic">"你已经有了木头，下一步试试制作工作台"</text>
-
-  <!-- 2. 技能库 -->
-  <rect x="370" y="55" width="280" height="75" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="510" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">2. 技能库（Skill Library）</text>
-  <text x="510" y="98" text-anchor="middle" font-size="11" fill="#555">成功的行为保存为可执行代码</text>
-  <text x="510" y="118" text-anchor="middle" font-size="11" fill="#888">用向量数据库索引，按任务检索</text>
-
-  <!-- 3. 迭代提示 -->
-  <rect x="50" y="145" width="600" height="55" rx="10" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="350" y="168" text-anchor="middle" font-size="14" font-weight="bold" fill="#e67e22">3. 迭代提示机制（Iterative Prompting）</text>
-  <text x="350" y="190" text-anchor="middle" font-size="11" fill="#555">代码生成 → 执行 → 观察结果 → 修正（最多 4 次重试）</text>
-
-  <!-- 技能条目 -->
-  <rect x="50" y="215" width="600" height="100" rx="10" fill="#2c3e50" opacity="0.06" stroke="#2c3e50" stroke-width="1.5"/>
-  <text x="350" y="238" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">技能库内容</text>
-  <rect x="70" y="248" width="130" height="26" rx="5" fill="#3498db" opacity="0.2"/>
-  <text x="135" y="266" text-anchor="middle" font-size="11" fill="#2c3e50">mineWoodLog()</text>
-  <rect x="210" y="248" width="130" height="26" rx="5" fill="#27ae60" opacity="0.2"/>
-  <text x="275" y="266" text-anchor="middle" font-size="11" fill="#2c3e50">craftWorkbench()</text>
-  <rect x="350" y="248" width="130" height="26" rx="5" fill="#e67e22" opacity="0.2"/>
-  <text x="415" y="266" text-anchor="middle" font-size="11" fill="#2c3e50">buildHouse()</text>
-  <rect x="490" y="248" width="130" height="26" rx="5" fill="#9b59b6" opacity="0.2"/>
-  <text x="555" y="266" text-anchor="middle" font-size="11" fill="#2c3e50">mineIronOre()</text>
-  <text x="350" y="302" text-anchor="middle" font-size="10" fill="#888">存储方式：代码 + 描述 + 向量嵌入 | 检索方式：任务描述 → 语义相似度匹配</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 355" width="720" height="355" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Voyager 的三个组件</title>
+  <desc id="desc">自动课程提出目标。迭代提示根据环境反馈改进代码。技能库提供已有代码，并保存成功的方案。</desc>
+  <rect x="0" y="0" width="720" height="355" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Voyager 的三个组件</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <circle cx="129" cy="189" r="45" fill="#E4EDFE" stroke="#2055B4" stroke-width="1.6"/>
+  <path transform="translate(108.5 168.5) scale(1.70833)" d="M20 11A9 9 0 1 1 13 4M15 12A4 4 0 1 1 11 8M11 13L21 3M16 3H21V8" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="129" y="279" text-anchor="middle" font-weight="650" font-size="19" fill="#2055B4">自动课程</text>
+  <text x="129" y="311" text-anchor="middle" font-weight="600" font-size="16" fill="#49627A">根据现状选定目标</text>
+  <circle cx="360" cy="189" r="45" fill="#FFFFFF" stroke="#112C46" stroke-width="1.6"/>
+  <path transform="translate(339.5 168.5) scale(1.70833)" d="M20 9A9 9 0 0 0 4 7M15 9H21V3M4 15A9 9 0 0 0 20 17M9 15H3V21" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="360" y="279" text-anchor="middle" font-weight="650" font-size="19" fill="#112C46">迭代提示</text>
+  <text x="360" y="311" text-anchor="middle" font-weight="600" font-size="16" fill="#49627A">运行代码，按反馈修正</text>
+  <circle cx="591" cy="189" r="45" fill="#DCF3ED" stroke="#036E61" stroke-width="1.6"/>
+  <path transform="translate(570.5 168.5) scale(1.70833)" d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="591" y="279" text-anchor="middle" font-weight="650" font-size="19" fill="#036E61">技能库</text>
+  <text x="591" y="311" text-anchor="middle" font-weight="600" font-size="16" fill="#49627A">保存可复用的代码</text>
+  <path d="M184 189L304 189" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M297 194L304 189L297 184" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <text x="244" y="172" text-anchor="middle" font-weight="600" font-size="16" fill="#2055B4">新任务</text>
+  <path d="M540 166L410 166" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M417 161L410 166L417 171" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="475" y="148" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">检索旧技能</text>
+  <path d="M410 213L540 213" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M533 218L540 213L533 208" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="475" y="238" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">写入新技能</text>
+  <path d="M360 134V110Q360 95 345 95H144Q129 95 129 110V134" stroke="#49627A" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+  <path d="M124 127L129 134L134 127" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="244" y="122" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">更新状态</text>
 </svg>

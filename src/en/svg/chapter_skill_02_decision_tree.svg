@@ -1,57 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-  </defs>
-  <rect width="680" height="280" fill="#f0f4f8" rx="14"/>
-  <text x="340" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">How to Choose a Skill Packaging Approach?</text>
-
-  <!-- Root node -->
-  <rect x="200" y="42" width="280" height="32" rx="8" fill="#2c3e50"/>
-  <text x="340" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="white">🤔 What is your skill requirement?</text>
-
-  <!-- Branch lines -->
-  <line x1="340" y1="74" x2="340" y2="90" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="100" y1="90" x2="580" y2="90" stroke="#bdc3c7" stroke-width="1.5"/>
-
-  <!-- Branch 1 -->
-  <line x1="100" y1="90" x2="100" y2="110" stroke="#3498db" stroke-width="1.5" marker-end="url(#arr4)"/>
-  <rect x="20" y="112" width="160" height="48" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1.5"/>
-  <text x="100" y="132" text-anchor="middle" font-size="11" fill="#2c3e50">Mainly domain knowledge</text>
-  <text x="100" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">and behavioral guidelines?</text>
-  <line x1="100" y1="160" x2="100" y2="178" stroke="#3498db" stroke-width="1.5" marker-end="url(#arr4)"/>
-  <rect x="20" y="180" width="160" height="32" rx="8" fill="#3498db"/>
-  <text x="100" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="white">📝 Prompt-based</text>
-  <text x="100" y="228" text-anchor="middle" font-size="10" fill="#3498db">Simplest</text>
-
-  <!-- Branch 2 -->
-  <line x1="290" y1="90" x2="290" y2="110" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr4)"/>
-  <rect x="210" y="112" width="160" height="48" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="290" y="132" text-anchor="middle" font-size="11" fill="#2c3e50">Needs precise computation</text>
-  <text x="290" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">or API calls?</text>
-  <line x1="290" y1="160" x2="290" y2="178" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr4)"/>
-  <rect x="210" y="180" width="160" height="32" rx="8" fill="#27ae60"/>
-  <text x="290" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="white">💻 Code-based</text>
-  <text x="290" y="228" text-anchor="middle" font-size="10" fill="#27ae60">Most reliable</text>
-
-  <!-- Branch 3 -->
-  <line x1="480" y1="90" x2="480" y2="110" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arr4)"/>
-  <rect x="395" y="112" width="170" height="48" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="480" y="132" text-anchor="middle" font-size="11" fill="#2c3e50">Multi-step, conditional</text>
-  <text x="480" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">branches or human review?</text>
-  <line x1="480" y1="160" x2="480" y2="178" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arr4)"/>
-  <rect x="395" y="180" width="170" height="32" rx="8" fill="#e67e22"/>
-  <text x="480" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="white">🔄 Workflow-based</text>
-  <text x="480" y="228" text-anchor="middle" font-size="10" fill="#e67e22">Most powerful</text>
-
-  <!-- Branch 4: Hybrid -->
-  <rect x="590" y="112" width="70" height="48" rx="8" fill="#9b59b6" opacity="0.12" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="625" y="137" text-anchor="middle" font-size="11" fill="#2c3e50">All of</text>
-  <text x="625" y="152" text-anchor="middle" font-size="11" fill="#2c3e50">the above?</text>
-  <line x1="625" y1="160" x2="625" y2="178" stroke="#9b59b6" stroke-width="1.5" marker-end="url(#arr4)"/>
-  <rect x="585" y="180" width="80" height="32" rx="8" fill="#9b59b6"/>
-  <text x="625" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="white">🔀 Hybrid</text>
-  <text x="625" y="228" text-anchor="middle" font-size="10" fill="#9b59b6">Most flexible</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" width="720" height="376" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Choosing a skill format</title>
+  <desc id="desc">Prompts describe rules, code handles exact calculations, and workflows connect conditional steps. A skill can combine all three.</desc>
+  <rect x="0" y="0" width="720" height="376" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Choosing a skill format</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="29" y="117" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">Set review criteria</text>
+  <path d="M252 111L281 111" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M274 116L281 111L274 106" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path transform="translate(303.5 96.5) scale(1.20833)" d="M2 4Q7 2 12 5Q17 2 22 4V20Q17 18 12 21Q7 18 2 20ZM12 5V21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="347" y="117" text-anchor="start" font-weight="650" font-size="18" fill="#2055B4">Prompt</text>
+  <text x="455" y="117" text-anchor="start" font-weight="500" font-size="15" fill="#49627A">Specify when to use a line chart.</text>
+  <path d="M28 150L692 150" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="29" y="195" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">Compute an exact value</text>
+  <path d="M252 189L281 189" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M274 194L281 189L274 184" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path transform="translate(303.5 174.5) scale(1.20833)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="347" y="195" text-anchor="start" font-weight="650" font-size="18" fill="#036E61">Code</text>
+  <text x="455" y="195" text-anchor="start" font-weight="500" font-size="15" fill="#49627A">Sum transactions by month.</text>
+  <path d="M28 228L692 228" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="29" y="273" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">Branch on a condition</text>
+  <path d="M252 267L281 267" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M274 272L281 267L274 262" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path transform="translate(303.5 252.5) scale(1.20833)" d="M2 2H9V9H2ZM15 15H22V22H15ZM9 5.5H18.5V12M15 9L18.5 12L22 9M5 13V18H11" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="347" y="273" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Workflow</text>
+  <text x="455" y="273" text-anchor="start" font-weight="500" font-size="15" fill="#49627A">Clean the data if quality is low.</text>
+  <rect x="28" y="319" width="664" height="39" rx="6" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="360" y="345" text-anchor="middle" font-weight="600" font-size="16" fill="#2055B4">One workflow can combine prompts and code.</text>
 </svg>

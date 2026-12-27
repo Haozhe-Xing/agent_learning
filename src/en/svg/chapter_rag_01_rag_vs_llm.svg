@@ -1,19 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 306" width="660" height="306" role="img" aria-labelledby="title desc" lang="en">
-<title id="title">Which evidence supports the answer?</title><desc id="desc">Only C confirms the closing time for Main on exam Saturday.</desc>
-<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
-<rect width="660" height="306" rx="16" fill="#f4f7fb"/>
-<g font-family="system-ui, Arial, sans-serif">
-<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">Which evidence supports the answer?</text>
-<rect x="23" y="62" width="614" height="65" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="39" y="101" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">Question only</text>
-<text x="214" y="101" text-anchor="start" fill="#173453" font-size="16" font-weight="500">No notice supplied</text>
-<text x="617" y="101" text-anchor="end" fill="#954b12" font-size="17" font-weight="700">Unverified</text>
-<rect x="23" y="141" width="614" height="65" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="39" y="180" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">With A and B</text>
-<text x="214" y="180" text-anchor="start" fill="#173453" font-size="16" font-weight="500">No match for both fields</text>
-<text x="617" y="180" text-anchor="end" fill="#954b12" font-size="17" font-weight="700">Keep looking</text>
-<rect x="23" y="220" width="614" height="65" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="39" y="259" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">With C added</text>
-<text x="214" y="259" text-anchor="start" fill="#173453" font-size="16" font-weight="500">Main · Exam Saturday</text>
-<text x="617" y="259" text-anchor="end" fill="#00695e" font-size="17" font-weight="700">Closes 21:00 [C]</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Which notice supports the exam-week answer for Main?</title>
+  <desc id="desc">The question alone gives no evidence. A matches only the branch, B only the period. C matches both and confirms a 21:00 close.</desc>
+  <rect x="0" y="0" width="720" height="320" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#122942">When does Main close on exam Saturday?</text>
+  <text x="91" y="88" text-anchor="middle" font-size="17" font-weight="650" fill="#456079">Notice</text>
+  <text x="251" y="88" text-anchor="middle" font-size="17" font-weight="650" fill="#456079">Branch</text>
+  <text x="440" y="88" text-anchor="middle" font-size="17" font-weight="650" fill="#456079">Saturday schedule</text>
+  <text x="620" y="88" text-anchor="middle" font-size="17" font-weight="650" fill="#456079">Can we tell?</text>
+  <path d="M28 103L692 103" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="91" y="137" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">None</text>
+  <text x="251" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">—</text>
+  <text x="440" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">—</text>
+  <text x="620" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">Unverified</text>
+  <text x="91" y="184" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">A</text>
+  <text x="251" y="184" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Main</text>
+  <text x="440" y="184" text-anchor="middle" font-size="17" font-weight="650" fill="#BF501E">Regular</text>
+  <text x="620" y="184" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">Wrong period</text>
+  <text x="91" y="231" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">B</text>
+  <text x="251" y="231" text-anchor="middle" font-size="17" font-weight="650" fill="#BF501E">East</text>
+  <text x="440" y="231" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Exam week</text>
+  <text x="620" y="231" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">Wrong branch</text>
+  <rect x="27" y="249" width="666" height="47" rx="6" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="91" y="278" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">C</text>
+  <text x="251" y="278" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Main</text>
+  <text x="440" y="278" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Exam week</text>
+  <text x="620" y="278" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">21:00  [C]</text>
+</svg>

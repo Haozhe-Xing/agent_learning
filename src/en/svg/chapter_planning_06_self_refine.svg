@@ -1,44 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" width="500" height="280">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="295" viewBox="0 0 720 295" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Self-Refine revises a draft within one task</title>
+  <desc id="desc">One model drafts and critiques the answer. If the draft meets the criteria, return it. Otherwise revise it using the feedback and check again.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrowBF501E" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="500" height="280" fill="#f8f9fa" rx="12"/>
-  <text x="250" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Self-Refine: Iterative Self-Improvement</text>
-
-  <!-- Generator -->
-  <rect x="165" y="50" width="170" height="48" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="250" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">📝 Role 1: Generator</text>
-  <text x="250" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Produce initial output</text>
-
-  <!-- Arrow down -->
-  <path d="M 250 100 L 250 122" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Critic -->
-  <rect x="165" y="125" width="170" height="48" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="2"/>
-  <text x="250" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">🔍 Role 2: Critic</text>
-  <text x="250" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Evaluate quality, point out issues</text>
-
-  <!-- Decision -->
-  <path d="M 250 175 L 250 192" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  <polygon points="250,195 310,218 250,241 190,218" fill="#fff3bf" stroke="#f39c12" stroke-width="2"/>
-  <text x="250" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">Satisfied?</text>
-  <text x="250" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e67e22">Critic judges</text>
-
-  <!-- Yes arrow right -->
-  <path d="M 312 218 L 390 218" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="351" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Yes ✅</text>
-  <rect x="393" y="203" width="80" height="30" rx="8" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="433" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">🏁 Output</text>
-
-  <!-- No arrow loop back -->
-  <line x1="188" y1="218" x2="110" y2="218" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3"/>
-  <line x1="110" y1="218" x2="110" y2="74" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3"/>
-  <line x1="110" y1="74" x2="163" y2="74" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow)"/>
-  <text x="148" y="210" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">No</text>
-  <text x="93" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c" transform="rotate(-90, 93, 150)">Revise and regenerate</text>
-
-  <!-- Note -->
-  <text x="250" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">💡 The same LLM plays both generator and critic roles — no external feedback needed</text>
+  <rect x="0" y="0" width="720" height="295" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <rect x="25" y="21" width="482" height="253" rx="11" fill="#FFFFFF" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="45" y="55" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">One language model</text>
+  <g transform="translate(118,115) scale(1)">
+  <path d="M-18 18L-15 7L9 -17Q13 -21 17 -17T17 -9L-7 15ZM-15 7L-7 15M7 -15L15 -7M0 19H20" fill="#E5EEFE" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <g transform="translate(404,115) scale(1)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="118" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Draft</text>
+  <text x="404" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Critique</text>
+  <path d="M156 115L362 115" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="261" y="98" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Submit draft</text>
+  <path d="M404 180V218Q404 235 387 235H135Q118 235 118 218V180" fill="none" stroke="#BF501E" stroke-width="2" marker-end="url(#arrowBF501E)"/>
+  <text x="261" y="218" text-anchor="middle" font-size="17" font-weight="650" fill="#BF501E">Revise using feedback</text>
+  <path d="M442 115L593 115" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="518" y="96" text-anchor="start" font-size="16" font-weight="650" fill="#087668">Pass</text>
+  <g transform="translate(638,115) scale(1)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="638" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Return</text>
 </svg>

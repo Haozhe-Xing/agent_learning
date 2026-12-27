@@ -1,127 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="412" viewBox="0 0 720 412" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Streaming and concurrency limits</title>
+  <desc id="desc">SSE delivers partial replies. With a limit of three, two of five requests wait for a slot.</desc>
   <defs>
-    <marker id="arr-dp04" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <filter id="sh-dp04">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-
-  <rect width="800" height="400" fill="#f8f9fa" rx="12"/>
-  <text x="400" y="30" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Streaming SSE Response + Concurrency Control Architecture</text>
-
-  <!--=====Left：SSE [CN] =====-->
-  <rect x="25" y="50" width="370" height="335" rx="10" fill="#3498db" opacity="0.04" stroke="#3498db" stroke-width="1.5"/>
-  <text x="210" y="72" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">📡 SSE Streaming Response Timeline</text>
-
-  <!-- [CN] -->
-  <rect x="50" y="90" width="80" height="30" rx="6" fill="#2c3e50" filter="url(#sh-dp04)"/>
-  <text x="90" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">👤 Client</text>
-
-  <!-- [CN] -->
-  <rect x="200" y="90" width="80" height="30" rx="6" fill="#3498db" filter="url(#sh-dp04)"/>
-  <text x="240" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">🖥️ Server</text>
-
-  <!-- LLM -->
-  <rect x="340" y="90" width="40" height="30" rx="6" fill="#9b59b6" filter="url(#sh-dp04)"/>
-  <text x="360" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">LLM</text>
-
-  <!-- [CN] Line-->
-  <line x1="90" y1="120" x2="90" y2="370" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="240" y1="120" x2="240" y2="370" stroke="#3498db" stroke-width="1.5"/>
-  <line x1="360" y1="120" x2="360" y2="370" stroke="#9b59b6" stroke-width="1.5"/>
-
-  <!-- [CN] 1：POST [CN] -->
-  <line x1="90" y1="140" x2="236" y2="140" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr-dp04)"/>
-  <text x="163" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#2c3e50">POST /chat/stream</text>
-
-  <!-- [CN] 2： [CN] LLM-->
-  <line x1="240" y1="158" x2="356" y2="158" stroke="#3498db" stroke-width="1.5" marker-end="url(#arr-dp04)"/>
-  <text x="298" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#3498db">astream()</text>
-
-  <!-- [CN] 3： [CN] Token-->
-  <line x1="356" y1="180" x2="244" y2="180" stroke="#9b59b6" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr-dp04)"/>
-  <text x="300" y="176" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#9b59b6">chunk: "Hello"</text>
-
-  <line x1="244" y1="185" x2="94" y2="185" stroke="#3498db" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr-dp04)"/>
-  <text x="168" y="193" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#3498db">data: {"token":"Hello"}</text>
-
-  <line x1="356" y1="210" x2="244" y2="210" stroke="#9b59b6" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr-dp04)"/>
-  <text x="300" y="206" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#9b59b6">chunk: " World"</text>
-
-  <line x1="244" y1="215" x2="94" y2="215" stroke="#3498db" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr-dp04)"/>
-  <text x="168" y="223" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#3498db">data: {"token":" World"}</text>
-
-  <line x1="356" y1="240" x2="244" y2="240" stroke="#9b59b6" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr-dp04)"/>
-  <text x="300" y="236" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#9b59b6">chunk: "！"</text>
-
-  <line x1="244" y1="245" x2="94" y2="245" stroke="#3498db" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr-dp04)"/>
-  <text x="168" y="253" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#3498db">data: {"token":"！"}</text>
-
-  <!-- [CN] 4： [CN] -->
-  <line x1="356" y1="275" x2="244" y2="275" stroke="#9b59b6" stroke-width="1.5" marker-end="url(#arr-dp04)"/>
-  <text x="300" y="271" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#9b59b6">stream end</text>
-
-  <line x1="244" y1="290" x2="94" y2="290" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr-dp04)"/>
-  <text x="168" y="286" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#27ae60">data: {"done":true}</text>
-
-  <!-- [CN] Description-->
-  <rect x="45" y="310" width="330" height="60" rx="6" fill="white" stroke="#3498db" stroke-width="1"/>
-  <text x="210" y="328" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#2980b9">💡 SSE (Server-Sent Events) Advantages</text>
-  <text x="210" y="344" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555">• Token-by-token push, first-token latency &lt;500ms</text>
-  <text x="210" y="360" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555">• HTTP long connection, no WebSocket complexity</text>
-
-  <!--=====Right： [CN] =====-->
-  <rect x="410" y="50" width="370" height="335" rx="10" fill="#e67e22" opacity="0.04" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="595" y="72" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">⚡ Semaphore Concurrency Control</text>
-
-  <!-- [CN] -->
-  <text x="595" y="96" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#555">Multiple concurrent requests enter</text>
-
-  <rect x="430" y="106" width="55" height="28" rx="5" fill="#e74c3c" filter="url(#sh-dp04)"/>
-  <text x="457" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Req 1</text>
-
-  <rect x="495" y="106" width="55" height="28" rx="5" fill="#e67e22" filter="url(#sh-dp04)"/>
-  <text x="522" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Req 2</text>
-
-  <rect x="560" y="106" width="55" height="28" rx="5" fill="#f39c12" filter="url(#sh-dp04)"/>
-  <text x="587" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Req 3</text>
-
-  <rect x="625" y="106" width="55" height="28" rx="5" fill="#3498db" filter="url(#sh-dp04)"/>
-  <text x="652" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Req 4</text>
-
-  <rect x="690" y="106" width="55" height="28" rx="5" fill="#9b59b6" filter="url(#sh-dp04)"/>
-  <text x="717" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Req 5</text>
-
-  <!-- [CN] -->
-  <rect x="430" y="150" width="335" height="40" rx="8" fill="#e67e22" opacity="0.15" stroke="#e67e22" stroke-width="2"/>
-  <text x="597" y="170" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="bold" fill="#e67e22">🚦 Semaphore(3) — max 3 concurrent</text>
-  <text x="597" y="184" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#e67e22">async with semaphore:</text>
-
-  <!-- [CN] （3 [CN] ）-->
-  <rect x="440" y="206" width="90" height="55" rx="6" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="485" y="224" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="bold" fill="#27ae60">🟢 In progress</text>
-  <text x="485" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#555">Req 1</text>
-  <text x="485" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#555">→ LLM inference</text>
-
-  <rect x="545" y="206" width="90" height="55" rx="6" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="590" y="224" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="bold" fill="#27ae60">🟢 In progress</text>
-  <text x="590" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#555">Req 2</text>
-  <text x="590" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#555">→ LLM inference</text>
-
-  <rect x="650" y="206" width="90" height="55" rx="6" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="695" y="224" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="bold" fill="#27ae60">🟢 In progress</text>
-  <text x="695" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#555">Req 3</text>
-  <text x="695" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#555">→ LLM inference</text>
-
-  <!-- [CN] -->
-  <rect x="440" y="275" width="300" height="40" rx="6" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1"/>
-  <text x="590" y="295" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e74c3c">🔴 Wait queue: Req 4, Req 5 waiting for semaphore release</text>
-  <text x="590" y="308" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#e74c3c">await semaphore.acquire()</text>
-
-  <!-- [CN] -->
-  <rect x="430" y="328" width="335" height="48" rx="6" fill="white" stroke="#e67e22" stroke-width="1"/>
-  <text x="597" y="346" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e67e22">💡 Why concurrency control?</text>
-  <text x="597" y="362" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555">LLM API has rate limits; unlimited concurrency leads to 429 errors and high latency</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="412" rx="0" fill="#F8FAFC"/>
+  <text x="31" y="40" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">SSE response sequence</text>
+  <text x="91" y="81" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Client</text>
+  <path d="M91 93V255" fill="none" stroke="#CCD8E5" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="381" y="81" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Server</text>
+  <path d="M381 93V255" fill="none" stroke="#CCD8E5" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="634" y="81" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Model</text>
+  <path d="M634 93V255" fill="none" stroke="#CCD8E5" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M98 120H373" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="235.5" y="110" text-anchor="middle" font-size="16" font-weight="500" fill="#2055B4">POST /chat/stream</text>
+  <path d="M389 120H626" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="507.5" y="110" text-anchor="middle" font-size="16" font-weight="500" fill="#2055B4">astream()</text>
+  <path d="M626 164H389" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="507.5" y="154" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">Chunk</text>
+  <path d="M373 195H98" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="235.5" y="185" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">Token event</text>
+  <path d="M373 245H98" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="235.5" y="235" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">Done event</text>
+  <path d="M31 271L689 271" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="31" y="311" text-anchor="start" font-size="18" font-weight="700" fill="#122942">Concurrency example</text>
+  <text x="31" y="350" text-anchor="start" font-size="17" font-weight="500" fill="#2055B4" font-family="Menlo, Consolas, monospace">Semaphore(3)</text>
+  <circle cx="323" cy="326" r="22" fill="#087668" stroke="#087668" stroke-width="2"/>
+  <text x="323" y="332" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <circle cx="405" cy="326" r="22" fill="#087668" stroke="#087668" stroke-width="2"/>
+  <text x="405" y="332" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <circle cx="487" cy="326" r="22" fill="#087668" stroke="#087668" stroke-width="2"/>
+  <text x="487" y="332" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <circle cx="569" cy="326" r="22" fill="#FFFFFF" stroke="#4B627A" stroke-width="2"/>
+  <text x="569" y="332" text-anchor="middle" font-size="17" font-weight="700" fill="#4B627A">4</text>
+  <circle cx="651" cy="326" r="22" fill="#FFFFFF" stroke="#4B627A" stroke-width="2"/>
+  <text x="651" y="332" text-anchor="middle" font-size="17" font-weight="700" fill="#4B627A">5</text>
+  <text x="405" y="385" text-anchor="middle" font-size="17" font-weight="500" fill="#087668">3 running</text>
+  <text x="610" y="385" text-anchor="middle" font-size="17" font-weight="500" fill="#4B627A">2 waiting</text>
+  </g>
 </svg>

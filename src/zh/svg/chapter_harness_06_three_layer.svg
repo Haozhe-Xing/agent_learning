@@ -1,36 +1,38 @@
-<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
-  <rect width="680" height="300" fill="#F8FAFC" rx="12"/>
-
-  <!-- 标题 -->
-  <text x="340" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1A2340">结构化输出三层防御架构</text>
-
-  <!-- 层1：最外层 -->
-  <rect x="30" y="45" width="620" height="220" rx="10" fill="#EBF5FB" stroke="#2471A3" stroke-width="2"/>
-  <rect x="30" y="45" width="620" height="38" rx="10" fill="#2471A3"/>
-  <rect x="30" y="71" width="620" height="12" fill="#2471A3"/>
-  <text x="340" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="white">第一层：硬约束</text>
-  <text x="340" y="96" text-anchor="middle" font-size="12" fill="#1A5276">API Structured Outputs（云端）或 约束解码 Outlines / vLLM（本地）</text>
-  <text x="340" y="113" text-anchor="middle" font-size="12" fill="#5D6D7E">→ 保证 JSON 格式 100% 合法，类型与 Schema 完全匹配，从物理层杜绝格式错误</text>
-
-  <!-- 层2：中层 -->
-  <rect x="60" y="125" width="560" height="90" rx="8" fill="#E9F7EF" stroke="#27AE60" stroke-width="2"/>
-  <rect x="60" y="125" width="560" height="34" rx="8" fill="#27AE60"/>
-  <rect x="60" y="147" width="560" height="12" fill="#27AE60"/>
-  <text x="340" y="147" text-anchor="middle" font-size="14" font-weight="bold" fill="white">第二层：业务验证</text>
-  <text x="340" y="172" text-anchor="middle" font-size="12" fill="#1E8449">Pydantic Validator（自定义校验逻辑）</text>
-  <text x="340" y="190" text-anchor="middle" font-size="12" fill="#5D6D7E">→ 保证值域合理、字段间逻辑一致、无幻觉字段（extra="forbid"）</text>
-
-  <!-- 层3：最内层 -->
-  <rect x="90" y="225" width="500" height="28" rx="6" fill="#FEF9E7" stroke="#F39C12" stroke-width="2"/>
-  <text x="340" y="237" text-anchor="middle" font-size="12" font-weight="bold" fill="#7D6608">第三层：智能重试</text>
-  <text x="340" y="250" text-anchor="middle" font-size="12" fill="#5D6D7E">当第二层失败时，携带具体错误信息让模型修正，最多 2~3 次</text>
-
-  <!-- 右侧标注 -->
-  <text x="638" y="140" text-anchor="middle" font-size="11" fill="#2471A3">最外</text>
-  <text x="638" y="154" text-anchor="middle" font-size="11" fill="#2471A3">层</text>
-  <text x="638" y="185" text-anchor="middle" font-size="11" fill="#27AE60">中层</text>
-  <text x="638" y="245" text-anchor="middle" font-size="11" fill="#F39C12">内层</text>
-
-  <!-- 底部说明 -->
-  <text x="340" y="285" text-anchor="middle" font-size="12" fill="#5D6D7E">三层叠加：旧版小模型用 jsonrepair → Pydantic；云端 API 用 Structured Outputs → Pydantic；本地模型用约束解码 → Pydantic</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="328" viewBox="0 0 720 328" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">年龄字段的三层检查</title>
+  <desc id="desc">生成时约束 age 为整数，校验时检查年龄是否大于 0 且小于 150。若不合规，携带失败原因和原文重新提取。</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="328" rx="0" fill="#F8FAFC"/>
+  <circle cx="58" cy="57" r="25" fill="#E2ECFF"/>
+  <g transform="translate(58 57) scale(0.92)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="102" y="53" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">约束生成</text>
+  <text x="102" y="79" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">按结构输出整数</text>
+  <circle cx="58" cy="158" r="25" fill="#DAF2EC"/>
+  <g transform="translate(58 158) scale(0.92)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M0 -17L14 -11V-1Q14 11 0 18Q-14 11 -14 -1V-11Z M-7 0L-2 5L7 -5"/>
+  </g>
+  <text x="102" y="154" text-anchor="start" font-size="19" font-weight="700" fill="#087668">业务校验</text>
+  <text x="102" y="180" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">检查年龄范围</text>
+  <path d="M96 107L658 107" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="58" cy="259" r="25" fill="#FCE9DE"/>
+  <g transform="translate(58 259) scale(0.92)" stroke="#BF501E" fill="none" stroke-width="2.3">
+  <path d="M14 -4A14 14 0 0 0 -13 -5 M7 -4H15V-12 M-14 4A14 14 0 0 0 13 5 M-7 4H-15V12"/>
+  </g>
+  <text x="102" y="255" text-anchor="start" font-size="19" font-weight="700" fill="#BF501E">反馈重试</text>
+  <text x="102" y="281" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">根据原文重新提取</text>
+  <path d="M96 208L658 208" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="366" y="63" text-anchor="middle" font-size="19" font-weight="500" fill="#2055B4" font-family="Menlo, Consolas, monospace">{&quot;age&quot;: 180}</text>
+  <text x="497" y="63" text-anchor="start" font-size="17" font-weight="500" fill="#122942">符合整数类型</text>
+  <text x="366" y="164" text-anchor="middle" font-size="19" font-weight="500" fill="#087668" font-family="Menlo, Consolas, monospace">0 &lt; age &lt; 150</text>
+  <text x="497" y="164" text-anchor="start" font-size="17" font-weight="600" fill="#BF501E">180 超出范围</text>
+  <text x="366" y="265" text-anchor="middle" font-size="19" font-weight="500" fill="#087668" font-family="Menlo, Consolas, monospace">{&quot;age&quot;: 30}</text>
+  <text x="497" y="265" text-anchor="start" font-size="17" font-weight="500" fill="#122942">与示例原文一致</text>
+  <path d="M676 258H689V158H671" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="358" y="307" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">若重试次数用完仍未通过，返回错误。</text>
+  </g>
 </svg>

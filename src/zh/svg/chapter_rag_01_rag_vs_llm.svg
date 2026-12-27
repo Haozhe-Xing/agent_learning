@@ -1,19 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 306" width="660" height="306" role="img" aria-labelledby="title desc" lang="zh">
-<title id="title">哪份证据能支持答案？</title><desc id="desc">主馆考试周的周六，只有通知 C 能证明闭馆时间。</desc>
-<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
-<rect width="660" height="306" rx="16" fill="#f4f7fb"/>
-<g font-family="system-ui, Arial, sans-serif">
-<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">哪份证据能支持答案？</text>
-<rect x="23" y="62" width="614" height="65" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="39" y="101" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">只提问</text>
-<text x="214" y="101" text-anchor="start" fill="#173453" font-size="16" font-weight="500">没有提供通知</text>
-<text x="617" y="101" text-anchor="end" fill="#954b12" font-size="17" font-weight="700">无法核实</text>
-<rect x="23" y="141" width="614" height="65" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="39" y="180" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">带上 A 和 B</text>
-<text x="214" y="180" text-anchor="start" fill="#173453" font-size="16" font-weight="500">没有同时匹配馆名和时段</text>
-<text x="617" y="180" text-anchor="end" fill="#954b12" font-size="17" font-weight="700">继续查找</text>
-<rect x="23" y="220" width="614" height="65" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="39" y="259" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">再加上 C</text>
-<text x="214" y="259" text-anchor="start" fill="#173453" font-size="16" font-weight="500">主馆 · 考试周周六</text>
-<text x="617" y="259" text-anchor="end" fill="#00695e" font-size="17" font-weight="700">21:00 闭馆 [C]</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">哪份通知能支持主馆考试周的答案？</title>
+  <desc id="desc">单独提问无法核实。A 只符合馆名，B 只符合时段。C 同时满足两个条件，主馆考试周周六 21:00 闭馆。</desc>
+  <rect x="0" y="0" width="720" height="320" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#122942">主馆考试周周六几点闭馆？</text>
+  <text x="91" y="88" text-anchor="middle" font-size="17" font-weight="650" fill="#456079">通知</text>
+  <text x="251" y="88" text-anchor="middle" font-size="17" font-weight="650" fill="#456079">馆名</text>
+  <text x="440" y="88" text-anchor="middle" font-size="17" font-weight="650" fill="#456079">周六时段</text>
+  <text x="620" y="88" text-anchor="middle" font-size="17" font-weight="650" fill="#456079">能否确认？</text>
+  <path d="M28 103L692 103" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="91" y="137" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">未提供</text>
+  <text x="251" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">—</text>
+  <text x="440" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">—</text>
+  <text x="620" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">无法核实</text>
+  <text x="91" y="184" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">A</text>
+  <text x="251" y="184" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">主馆</text>
+  <text x="440" y="184" text-anchor="middle" font-size="17" font-weight="650" fill="#BF501E">常规</text>
+  <text x="620" y="184" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">时段不符</text>
+  <text x="91" y="231" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">B</text>
+  <text x="251" y="231" text-anchor="middle" font-size="17" font-weight="650" fill="#BF501E">东分馆</text>
+  <text x="440" y="231" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">考试周</text>
+  <text x="620" y="231" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">馆名不符</text>
+  <rect x="27" y="249" width="666" height="47" rx="6" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="91" y="278" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">C</text>
+  <text x="251" y="278" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">主馆</text>
+  <text x="440" y="278" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">考试周</text>
+  <text x="620" y="278" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">21:00  [C]</text>
+</svg>

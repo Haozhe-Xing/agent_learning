@@ -1,215 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 920" font-family="PingFang SC, Microsoft YaHei, sans-serif">
-<rect width="1260" height="920" fill="#f8fafc"/>
-<text x="630" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b">AI Agent 全书学习路径全景图</text>
-<text x="630" y="60" text-anchor="middle" font-size="13" fill="#64748b">26 章 · 6 部分 · 3 条推荐路线　|　节点左边框色条标记其所属路线</text>
-<rect x="0" y="80" width="1260" height="105" fill="#eef2ff" opacity="0.45"/>
-<rect x="0" y="80" width="6" height="105" fill="#4f46e5" opacity="0.55"/>
-<text x="22" y="102" font-size="12" font-weight="600" fill="#475569">第一部分 · 入门篇</text>
-<rect x="0" y="205" width="1260" height="105" fill="#fef3c7" opacity="0.45"/>
-<rect x="0" y="205" width="6" height="105" fill="#4f46e5" opacity="0.55"/>
-<text x="22" y="227" font-size="12" font-weight="600" fill="#475569">第二部分 · 核心能力篇</text>
-<rect x="0" y="330" width="1260" height="105" fill="#dcfce7" opacity="0.45"/>
-<rect x="0" y="330" width="6" height="105" fill="#4f46e5" opacity="0.55"/>
-<text x="22" y="352" font-size="12" font-weight="600" fill="#475569">第三部分 · 框架实战篇</text>
-<rect x="0" y="455" width="1260" height="105" fill="#ede9fe" opacity="0.45"/>
-<rect x="0" y="455" width="6" height="105" fill="#4f46e5" opacity="0.55"/>
-<text x="22" y="477" font-size="12" font-weight="600" fill="#475569">第四部分 · 多 Agent 篇</text>
-<rect x="0" y="580" width="1260" height="105" fill="#ffe4e6" opacity="0.45"/>
-<rect x="0" y="580" width="6" height="105" fill="#4f46e5" opacity="0.55"/>
-<text x="22" y="602" font-size="12" font-weight="600" fill="#475569">第五部分 · 生产化篇</text>
-<rect x="0" y="705" width="1260" height="105" fill="#e0f2fe" opacity="0.45"/>
-<rect x="0" y="705" width="6" height="105" fill="#4f46e5" opacity="0.55"/>
-<text x="22" y="727" font-size="12" font-weight="600" fill="#475569">第六部分 · 综合项目篇</text>
-<defs>
-<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
-<marker id="arrc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cbd5e1"/></marker>
-</defs>
-<line x1="623" y1="130" x2="635" y2="130" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<path d="M700,151 C700,206 70,206 70,231" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrc)"/>
-<line x1="133" y1="255" x2="145" y2="255" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="273" y1="255" x2="285" y2="255" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="413" y1="255" x2="425" y2="255" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="553" y1="255" x2="565" y2="255" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="693" y1="255" x2="705" y2="255" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="833" y1="255" x2="845" y2="255" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="973" y1="255" x2="985" y2="255" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="1113" y1="255" x2="1125" y2="255" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<path d="M1190,276 C1190,331 210,331 210,356" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrc)"/>
-<line x1="273" y1="380" x2="285" y2="380" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="413" y1="380" x2="425" y2="380" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="553" y1="380" x2="565" y2="380" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="693" y1="380" x2="705" y2="380" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="833" y1="380" x2="845" y2="380" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="973" y1="380" x2="985" y2="380" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<path d="M1050,401 C1050,456 560,456 560,481" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrc)"/>
-<line x1="623" y1="505" x2="635" y2="505" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<path d="M700,526 C700,581 490,581 490,606" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrc)"/>
-<line x1="553" y1="630" x2="565" y2="630" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="693" y1="630" x2="705" y2="630" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<path d="M770,651 C770,706 490,706 490,731" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrc)"/>
-<line x1="553" y1="755" x2="565" y2="755" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<line x1="693" y1="755" x2="705" y2="755" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr)"/>
-<g transform="translate(497 109)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="14" fill="#f59e0b"/>
-  <rect x="1" y="14" width="4" height="14" fill="#3b82f6"/>
-  <rect x="1" y="28" width="4" height="14" fill="#8b5cf6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">1</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">Agent 基础</text>
-</g>
-<g transform="translate(637 109)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="21" fill="#3b82f6"/>
-  <rect x="1" y="21" width="4" height="21" fill="#8b5cf6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">2</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">大模型基础</text>
-</g>
-<g transform="translate(7 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="21" fill="#f59e0b"/>
-  <rect x="1" y="21" width="4" height="21" fill="#3b82f6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">3</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">工具调用</text>
-</g>
-<g transform="translate(147 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="21" fill="#3b82f6"/>
-  <rect x="1" y="21" width="4" height="21" fill="#8b5cf6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">4</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">记忆系统</text>
-</g>
-<g transform="translate(287 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="21" fill="#3b82f6"/>
-  <rect x="1" y="21" width="4" height="21" fill="#8b5cf6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">5</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">规划推理</text>
-</g>
-<g transform="translate(427 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">6</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">检索增强生成</text>
-</g>
-<g transform="translate(567 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#3b82f6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">7</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">上下文工程</text>
-</g>
-<g transform="translate(707 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#f59e0b"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">8</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">Harness 工程</text>
-</g>
-<g transform="translate(847 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">9</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">技能系统</text>
-</g>
-<g transform="translate(987 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#8b5cf6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">10</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">Agentic RL</text>
-</g>
-<g transform="translate(1127 234)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#8b5cf6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">11</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">自我进化</text>
-</g>
-<g transform="translate(147 359)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="21" fill="#f59e0b"/>
-  <rect x="1" y="21" width="4" height="21" fill="#3b82f6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">12</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">LangChain</text>
-</g>
-<g transform="translate(287 359)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#3b82f6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">13</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">LangGraph</text>
-</g>
-<g transform="translate(427 359)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">14</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">OpenClaw</text>
-</g>
-<g transform="translate(567 359)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">15</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">Hermes Agent</text>
-</g>
-<g transform="translate(707 359)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#3b82f6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">16</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">Claude Code</text>
-</g>
-<g transform="translate(847 359)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">16A</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">OpenCode V2</text>
-</g>
-<g transform="translate(987 359)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">17</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">DeepSeek Harness</text>
-</g>
-<g transform="translate(497 484)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#8b5cf6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">18</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">多 Agent 协作</text>
-</g>
-<g transform="translate(637 484)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">19</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">通信协议</text>
-</g>
-<g transform="translate(427 609)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#8b5cf6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">20</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">评估优化</text>
-</g>
-<g transform="translate(567 609)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">21</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">安全可靠</text>
-</g>
-<g transform="translate(707 609)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="42" fill="#3b82f6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">22</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">部署生产</text>
-</g>
-<g transform="translate(427 734)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="1" y="0" width="4" height="21" fill="#f59e0b"/>
-  <rect x="1" y="21" width="4" height="21" fill="#3b82f6"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">23</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">编程助手</text>
-</g>
-<g transform="translate(567 734)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">24</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">数据分析</text>
-</g>
-<g transform="translate(707 734)">
-  <rect width="126" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="63" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">25</text>
-  <text x="63" y="33" text-anchor="middle" font-size="11.5" fill="#1e293b">多模态 Agent</text>
-</g>
-<rect x="40" y="826" width="1180" height="78" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
-<text x="60" y="846" font-size="13" font-weight="700" fill="#1e293b">三条推荐路线（节点左边框同色标记）</text>
-<rect x="60" y="858" width="14" height="12" rx="2" fill="#f59e0b"/>
-<text x="82" y="868" font-size="12" fill="#334155"><tspan font-weight="600">快速上手 · 5 章 · 产品与管理者</tspan>　·　1 → 3 → 8 → 12 → 23</text>
-<rect x="60" y="876" width="14" height="12" rx="2" fill="#3b82f6"/>
-<text x="82" y="886" font-size="12" fill="#334155"><tspan font-weight="600">工程师路线 · 11 章 · 系统学开发</tspan>　·　1 → 2 → 3 → 4 → 5 → 7 → 12 → 13 → 16 → 22 → 23</text>
-<rect x="60" y="894" width="14" height="12" rx="2" fill="#8b5cf6"/>
-<text x="82" y="904" font-size="12" fill="#334155"><tspan font-weight="600">研究者路线 · 8 章 · 理论与前沿</tspan>　·　1 → 2 → 4 → 5 → 10 → 11 → 18 → 20</text>
-<text x="1200" y="904" text-anchor="end" font-size="10.5" fill="#94a3b8" font-style="italic">虚线箭头 = 跨部分主干衔接；实线 = 部分内顺序</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 767" width="720" height="767" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">全书六个部分与三条学习路线</title>
+  <desc id="desc">按章号顺序阅读。每章左侧三条短线，依次代表快速上手、工程师和研究者路线。灰色表示此路线可以跳过这一章。</desc>
+  <rect x="0" y="0" width="720" height="767" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">全书六个部分与三条学习路线</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">26 章</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <rect x="41" y="90" width="5" height="18" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="49" y="90" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="57" y="90" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="77" y="106" text-anchor="start" font-weight="650" font-size="17" fill="#2055B4">快速上手</text>
+  <rect x="269" y="90" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="277" y="90" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="285" y="90" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="305" y="106" text-anchor="start" font-weight="650" font-size="17" fill="#036E61">工程师</text>
+  <rect x="497" y="90" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="505" y="90" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="513" y="90" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="533" y="106" text-anchor="start" font-weight="650" font-size="17" fill="#B64B19">研究者</text>
+  <path d="M28 135L692 135" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="169" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">入门</text>
+  <rect x="159" y="154" width="5" height="18" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="154" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="154" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="169" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">1</text>
+  <text x="232" y="169" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">Agent 基础</text>
+  <rect x="426" y="154" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="154" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="154" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="169" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">2</text>
+  <text x="499" y="169" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">大语言模型</text>
+  <path d="M28 191L692 191" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="225" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">核心能力</text>
+  <rect x="159" y="210" width="5" height="18" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="210" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="210" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="225" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">3</text>
+  <text x="232" y="225" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">工具调用</text>
+  <rect x="426" y="210" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="210" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="210" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="225" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">4</text>
+  <text x="499" y="225" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">记忆系统</text>
+  <rect x="159" y="242" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="242" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="242" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="257" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">5</text>
+  <text x="232" y="257" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">规划与推理</text>
+  <rect x="426" y="242" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="242" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="242" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="257" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">6</text>
+  <text x="499" y="257" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">检索增强</text>
+  <rect x="159" y="274" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="274" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="274" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="289" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">7</text>
+  <text x="232" y="289" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">上下文工程</text>
+  <rect x="426" y="274" width="5" height="18" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="274" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="274" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="289" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">8</text>
+  <text x="499" y="289" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">Harness 工程</text>
+  <rect x="159" y="306" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="306" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="306" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="321" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">9</text>
+  <text x="232" y="321" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">技能系统</text>
+  <rect x="426" y="306" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="306" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="306" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="321" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">10</text>
+  <text x="499" y="321" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">Agentic RL</text>
+  <rect x="159" y="338" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="338" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="338" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="353" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">11</text>
+  <text x="232" y="353" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">自我进化</text>
+  <path d="M28 375L692 375" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="409" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">框架实战</text>
+  <rect x="159" y="394" width="5" height="18" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="394" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="394" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="409" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">12</text>
+  <text x="232" y="409" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">LangChain</text>
+  <rect x="426" y="394" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="394" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="394" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="409" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">13</text>
+  <text x="499" y="409" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">LangGraph</text>
+  <rect x="159" y="426" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="426" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="426" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="441" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">14</text>
+  <text x="232" y="441" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">OpenClaw</text>
+  <rect x="426" y="426" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="426" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="426" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="441" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">15</text>
+  <text x="499" y="441" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">Hermes Agent</text>
+  <rect x="159" y="458" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="458" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="458" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="473" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">16</text>
+  <text x="232" y="473" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">Claude Code</text>
+  <rect x="426" y="458" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="458" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="458" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="473" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">16A</text>
+  <text x="499" y="473" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">OpenCode V2</text>
+  <rect x="159" y="490" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="490" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="490" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="505" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">17</text>
+  <text x="232" y="505" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">DeepSeek Harness</text>
+  <path d="M28 527L692 527" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="561" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">多智能体</text>
+  <rect x="159" y="546" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="546" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="546" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="561" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">18</text>
+  <text x="232" y="561" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">多 Agent 协作</text>
+  <rect x="426" y="546" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="546" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="546" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="561" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">19</text>
+  <text x="499" y="561" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">通信协议</text>
+  <path d="M28 583L692 583" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="617" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">生产化</text>
+  <rect x="159" y="602" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="602" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="602" width="5" height="18" rx="2" fill="#B64B19" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="617" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">20</text>
+  <text x="232" y="617" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">评估与优化</text>
+  <rect x="426" y="602" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="602" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="602" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="617" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">21</text>
+  <text x="499" y="617" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">安全可靠</text>
+  <rect x="159" y="634" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="634" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="634" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="649" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">22</text>
+  <text x="232" y="649" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">生产部署</text>
+  <path d="M28 671L692 671" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="705" text-anchor="start" font-weight="650" font-size="17" fill="#112C46">综合项目</text>
+  <rect x="159" y="690" width="5" height="18" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="690" width="5" height="18" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="690" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="705" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">23</text>
+  <text x="232" y="705" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">编程助手</text>
+  <rect x="426" y="690" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="434" y="690" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="442" y="690" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="458" y="705" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">24</text>
+  <text x="499" y="705" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">数据分析</text>
+  <rect x="159" y="722" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="167" y="722" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="175" y="722" width="5" height="18" rx="2" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="191" y="737" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="16" fill="#49627A">25</text>
+  <text x="232" y="737" text-anchor="start" font-weight="500" font-size="16" fill="#112C46">多模态 Agent</text>
 </svg>

@@ -1,73 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 300" width="750" height="300">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="750" height="300" fill="#f8f9fa" rx="12"/>
-  <text x="375" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">三大策略优化算法架构对比</text>
-
-  <!-- PPO 列 -->
-  <rect x="15" y="40" width="230" height="250" rx="10" fill="#3498db" opacity="0.05" stroke="#3498db" stroke-width="1.5"/>
-  <text x="130" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3498db">PPO</text>
-
-  <rect x="35" y="75" width="85" height="35" rx="6" fill="#3498db" opacity="0.15"/>
-  <text x="77" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#3498db">Policy π_θ</text>
-  <rect x="135" y="75" width="85" height="35" rx="6" fill="#9b59b6" opacity="0.15"/>
-  <text x="177" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#9b59b6">Critic V_φ</text>
-  <rect x="35" y="118" width="85" height="28" rx="6" fill="#27ae60" opacity="0.15"/>
-  <text x="77" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">Ref π_ref</text>
-  <rect x="135" y="118" width="85" height="28" rx="6" fill="#f39c12" opacity="0.15"/>
-  <text x="177" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e67e22">Reward R</text>
-
-  <text x="130" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">在线采样 → 奖励评估</text>
-  <text x="130" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">→ GAE 优势估计</text>
-  <text x="130" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">→ Clip 策略更新</text>
-
-  <text x="130" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e74c3c">显存 ≈ 3× 模型</text>
-  <text x="130" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e74c3c">需训练 Critic</text>
-  <rect x="45" y="245" width="170" height="20" rx="4" fill="#3498db" opacity="0.1"/>
-  <text x="130" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#3498db">通用性强 | 调参复杂</text>
-
-  <!-- DPO 列 -->
-  <rect x="260" y="40" width="230" height="250" rx="10" fill="#e67e22" opacity="0.05" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="375" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e67e22">DPO</text>
-
-  <rect x="280" y="75" width="85" height="35" rx="6" fill="#3498db" opacity="0.15"/>
-  <text x="322" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#3498db">Policy π_θ</text>
-  <rect x="380" y="75" width="85" height="35" rx="6" fill="#27ae60" opacity="0.15"/>
-  <text x="422" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">Ref π_ref</text>
-
-  <rect x="300" y="118" width="150" height="28" rx="6" fill="#f39c12" opacity="0.15"/>
-  <text x="375" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e67e22">偏好对 (y_w, y_l)</text>
-
-  <text x="375" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">离线偏好数据</text>
-  <text x="375" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">→ 计算隐式奖励差</text>
-  <text x="375" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">→ Bradley-Terry 损失</text>
-
-  <text x="375" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">显存 ≈ 2× 模型</text>
-  <text x="375" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">无需 Critic/Reward</text>
-  <rect x="290" y="245" width="170" height="20" rx="4" fill="#e67e22" opacity="0.1"/>
-  <text x="375" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#e67e22">最简单 | 需偏好数据</text>
-
-  <!-- GRPO 列 -->
-  <rect x="505" y="40" width="230" height="250" rx="10" fill="#9b59b6" opacity="0.05" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="620" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9b59b6">GRPO</text>
-
-  <rect x="525" y="75" width="85" height="35" rx="6" fill="#3498db" opacity="0.15"/>
-  <text x="567" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#3498db">Policy π_θ</text>
-  <rect x="625" y="75" width="85" height="35" rx="6" fill="#27ae60" opacity="0.15"/>
-  <text x="667" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">Ref π_ref</text>
-
-  <rect x="545" y="118" width="150" height="28" rx="6" fill="#f39c12" opacity="0.15"/>
-  <text x="620" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e67e22">组采样 G 个回答</text>
-
-  <text x="620" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">在线采样 → 奖励评估</text>
-  <text x="620" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">→ 组内标准化优势</text>
-  <text x="620" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#555">→ Clip 策略更新</text>
-
-  <text x="620" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">显存 ≈ 1.5× 模型</text>
-  <text x="620" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">无需 Critic</text>
-  <rect x="535" y="245" width="170" height="20" rx="4" fill="#9b59b6" opacity="0.1"/>
-  <text x="620" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#9b59b6">高效 | 适合大模型</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="299" viewBox="0 0 720 299" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">三种策略优化方法的训练信号</title>
+  <desc id="desc">PPO 用 Critic 估计优势，DPO 从离线偏好对学习，GRPO 用同题多答的组内相对奖励。</desc>
+  <rect x="0" y="0" width="720" height="299" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="42" text-anchor="start" font-size="18" font-weight="650" fill="#456079">方法</text>
+  <text x="161" y="42" text-anchor="start" font-size="18" font-weight="650" fill="#456079">训练输入</text>
+  <text x="430" y="42" text-anchor="start" font-size="18" font-weight="650" fill="#456079">更新依据</text>
+  <path d="M27 62L693 62" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="28" y="102" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">PPO</text>
+  <text x="161" y="102" text-anchor="start" font-size="17" font-weight="500" fill="#122942">在线动作与奖励</text>
+  <text x="690" y="102" text-anchor="end" font-size="17" font-weight="650" fill="#087668">Critic + GAE</text>
+  <path d="M28 128.0L692 128.0" fill="none" stroke="#C5D4E1" stroke-width="1"/>
+  <text x="28" y="166" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">DPO</text>
+  <text x="161" y="166" text-anchor="start" font-size="17" font-weight="500" fill="#122942">离线偏好对</text>
+  <text x="690" y="166" text-anchor="end" font-size="17" font-weight="650" fill="#087668">相对参考策略的偏好差</text>
+  <path d="M28 192.0L692 192.0" fill="none" stroke="#C5D4E1" stroke-width="1"/>
+  <text x="28" y="230" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">GRPO</text>
+  <text x="161" y="230" text-anchor="start" font-size="17" font-weight="500" fill="#122942">同题多个回答</text>
+  <text x="690" y="230" text-anchor="end" font-size="17" font-weight="650" fill="#087668">组内标准化奖励</text>
+  <path d="M28 244L692 244" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="360" y="277" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">本节示例中仅 PPO 训练 Critic。</text>
 </svg>

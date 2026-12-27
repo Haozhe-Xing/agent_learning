@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">按最终答案投票</title>
+  <desc id="desc">三箱书，每箱四本，桌上还有两本。两种算法得到十四，一种漏算了桌上的书。</desc>
+  <defs>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="330" rx="0" fill="#F8FAFC"/>
+  <rect x="46" y="29" width="61" height="53" rx="4" fill="#E2ECFF" stroke="#2055B4" stroke-width="1.6"/>
+  <rect x="54" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="66" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="78" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="90" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="122" y="29" width="61" height="53" rx="4" fill="#E2ECFF" stroke="#2055B4" stroke-width="1.6"/>
+  <rect x="130" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="142" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="154" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="166" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="198" y="29" width="61" height="53" rx="4" fill="#E2ECFF" stroke="#2055B4" stroke-width="1.6"/>
+  <rect x="206" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="218" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="230" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="242" y="41" width="8" height="32" rx="1.5" fill="#2055B4"/>
+  <rect x="287" y="41" width="9" height="32" rx="1" fill="#087668"/>
+  <rect x="300" y="41" width="9" height="32" rx="1" fill="#087668"/>
+  <text x="343" y="63" text-anchor="start" font-size="18" font-weight="600" fill="#122942">每箱 4 本，另有 2 本。共几本？</text>
+  <circle cx="55" cy="134" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="55" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#2055B4">1</text>
+  <text x="100" y="141" text-anchor="start" font-size="19" font-weight="600" fill="#2055B4">3 × 4 + 2 = 14</text>
+  <path d="M317 134Q385 134 435 144" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="55" cy="183" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="55" y="189" text-anchor="middle" font-size="15" font-weight="700" fill="#2055B4">2</text>
+  <text x="100" y="190" text-anchor="start" font-size="19" font-weight="600" fill="#2055B4">4 + 4 + 4 + 2 = 14</text>
+  <path d="M317 183Q385 183 435 161" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="55" cy="232" r="15" fill="#FFFFFF" stroke="#BF501E" stroke-width="2"/>
+  <text x="55" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#BF501E">3</text>
+  <text x="100" y="239" text-anchor="start" font-size="19" font-weight="600" fill="#BF501E">3 × 4 = 12</text>
+  <path d="M317 232Q385 232 435 231" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="555" y="160" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">14 本得 2 票</text>
+  <text x="555" y="237" text-anchor="middle" font-size="19" font-weight="700" fill="#BF501E">12 本得 1 票</text>
+  <text x="360" y="302" text-anchor="middle" font-size="17" font-weight="500" fill="#4B627A">多数票选出 14 本。多数意见仍可能出错。</text>
+  </g>
+</svg>

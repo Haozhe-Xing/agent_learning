@@ -1,45 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr12" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-  </defs>
-  <rect width="700" height="280" fill="#f0f4f8" rx="14"/>
-  <text x="350" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Relationship Between MCP and Skills</text>
-
-  <!-- MCP Server = tool provider -->
-  <rect x="30" y="42" width="300" height="35" rx="8" fill="#3498db"/>
-  <text x="180" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="white">MCP Server = Tool/Resource Provider</text>
-
-  <!-- GitHub MCP -->
-  <rect x="30" y="90" width="300" height="70" rx="10" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="1.5"/>
-  <text x="180" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">github-mcp-server</text>
-  <text x="50" y="132" font-size="10" fill="#555">🔧 Tools: create_issue, list_repos, create_pr</text>
-  <text x="50" y="150" font-size="10" fill="#27ae60">→ As skill: "GitHub Project Management Skill"</text>
-
-  <!-- Database MCP -->
-  <rect x="30" y="172" width="300" height="70" rx="10" fill="#e67e22" opacity="0.1" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="180" y="194" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">database-mcp-server</text>
-  <text x="50" y="214" font-size="10" fill="#555">🔧 Tools: query, insert, update, describe_table</text>
-  <text x="50" y="232" font-size="10" fill="#27ae60">→ As skill: "Database Operations Skill"</text>
-
-  <!-- MCP + A2A collaboration -->
-  <rect x="370" y="42" width="310" height="200" rx="10" fill="#9b59b6" opacity="0.06" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="525" y="68" text-anchor="middle" font-size="14" font-weight="bold" fill="#9b59b6">MCP + A2A Collaboration</text>
-
-  <rect x="390" y="82" width="270" height="32" rx="6" fill="#3498db" opacity="0.15"/>
-  <text x="525" y="103" text-anchor="middle" font-size="11" fill="#2c3e50">MCP: Agent ↔ Tools/Data (vertical scaling)</text>
-
-  <rect x="390" y="122" width="270" height="32" rx="6" fill="#e67e22" opacity="0.15"/>
-  <text x="525" y="143" text-anchor="middle" font-size="11" fill="#2c3e50">A2A: Agent ↔ Agent (horizontal collaboration)</text>
-
-  <text x="525" y="175" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">Combined use:</text>
-  <text x="400" y="195" font-size="10" fill="#555">Agent A gets "DB query skill" via MCP</text>
-  <text x="400" y="212" font-size="10" fill="#555">Agent B gets "chart generation skill" via MCP</text>
-  <text x="400" y="229" font-size="10" fill="#27ae60">A and B collaborate via A2A for "analysis+viz"</text>
-
-  <!-- Discovery flow -->
-  <rect x="30" y="252" width="650" height="22" rx="6" fill="#ecf0f1"/>
-  <text x="355" y="268" text-anchor="middle" font-size="11" fill="#555">📌 MCP skill discovery: Agent connects to MCP Server → gets tool list → automatically acquires "skills"</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">From delegation to a tool call</title>
+  <desc id="desc">The coordinator delegates a chart via A2A. The data agent discovers and calls an MCP tool and returns the chart.</desc>
+  <rect x="0" y="0" width="720" height="405" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">From delegation to a tool call</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(80 83) scale(1.16667)" d="M9 2H15V8H9ZM2 16H8V22H2ZM16 16H22V22H16ZM12 8V12M5 16V12H19V16" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="94" y="139" text-anchor="middle" font-weight="600" font-size="18" fill="#2055B4">Coordinator</text>
+  <path d="M94 156L94 375" stroke="#91A8BA" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/>
+  <path transform="translate(341 83) scale(1.16667)" d="M2 21H22M5 17V13H8V17ZM11 17V4H14V17ZM17 17V9H20V17Z" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="355" y="139" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Data agent</text>
+  <path d="M355 156L355 375" stroke="#91A8BA" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/>
+  <path transform="translate(612 83) scale(1.16667)" d="M2 3H22V10H2ZM2 14H22V21H2ZM6 6.5H8M6 17.5H8" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="626" y="139" text-anchor="middle" font-weight="600" font-size="18" fill="#036E61">Chart server</text>
+  <path d="M626 156L626 375" stroke="#91A8BA" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/>
+  <text x="224.5" y="174" text-anchor="middle" font-weight="600" font-size="16" fill="#2055B4">A2A · Request a chart</text>
+  <path d="M94 184L352 184" stroke="#2055B4" stroke-width="2.2" fill="none"/>
+  <path d="M345 189L352 184L345 179" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <circle cx="94" cy="184" r="3.6" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="490.5" y="218" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">MCP · tools/list</text>
+  <path d="M355 228L623 228" stroke="#036E61" stroke-width="2.2" fill="none"/>
+  <path d="M616 233L623 228L616 223" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <circle cx="355" cy="228" r="3.6" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="490.5" y="251" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">Tools and parameters</text>
+  <path d="M626 261L358 261" stroke="#036E61" stroke-width="2.2" fill="none" stroke-dasharray="6 5"/>
+  <path d="M365 256L358 261L365 266" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <circle cx="626" cy="261" r="3.6" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="490.5" y="293" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">MCP · tools/call</text>
+  <path d="M355 303L623 303" stroke="#036E61" stroke-width="2.2" fill="none"/>
+  <path d="M616 308L623 303L616 298" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <circle cx="355" cy="303" r="3.6" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="490.5" y="326" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">Chart result</text>
+  <path d="M626 336L358 336" stroke="#036E61" stroke-width="2.2" fill="none" stroke-dasharray="6 5"/>
+  <path d="M365 331L358 336L365 341" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <circle cx="626" cy="336" r="3.6" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="224.5" y="365" text-anchor="middle" font-weight="600" font-size="16" fill="#2055B4">A2A · Return PNG</text>
+  <path d="M355 375L97 375" stroke="#2055B4" stroke-width="2.2" fill="none" stroke-dasharray="6 5"/>
+  <path d="M104 370L97 375L104 380" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <circle cx="355" cy="375" r="3.6" fill="#2055B4" stroke="none" stroke-width="1.5"/>
 </svg>

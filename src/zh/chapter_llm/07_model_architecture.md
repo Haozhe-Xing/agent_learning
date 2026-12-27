@@ -8,7 +8,7 @@
 
 ## 现代 LLM 的标准"骨架"：Decoder-Only Transformer
 
-2023 年以来，几乎所有主流 LLM 都采用了 **Decoder-Only** 架构。这与最初 Transformer 的 Encoder-Decoder 结构不同——它只保留了解码器部分，通过**因果注意力掩码（Causal Mask）** 保证每个 Token 只能"看到"它左边的内容。
+许多生成式语言模型采用 **Decoder-Only** 架构。因果注意力掩码允许每个位置读取自己和左侧的位置，屏蔽右侧的未来词元。
 
 ```python
 # 因果注意力掩码的直觉
@@ -173,6 +173,9 @@ $$ Q = xW_Q, \quad K = xW_K, \quad V = xW_V$$
 - **V（Value）**："我实际携带的信息内容"
 
 ```python
+import torch
+from torch import nn
+
 class SelfAttention:
     """最简单的自注意力实现"""
     def __init__(self, d_model=512, d_k=64):
@@ -186,7 +189,7 @@ class SelfAttention:
         Q = self.W_Q(x)  # [batch, seq_len, d_k]
         K = self.W_K(x)  # [batch, seq_len, d_k]
         V = self.W_V(x)  # [batch, seq_len, d_k]
-        return scaled_dot_product(Q, K, V)
+        return torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)
 ```
 
 ### Scaled Dot-Product Attention 完整推导
@@ -195,10 +198,11 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\righ
 
 **逐步拆解：**
 
-![Scaled Dot-Product Attention：Q/K/V 来源与计算流程](../svg/chapter_llm_07_attention_qkv.svg)
+假设缩放后的分数是 0 和 ln 3。取指数得到 1 和 3，除以总和 4 后，权重是 0.25 和 0.75。如果两个位置的值分别是 2 和 6，输出就是 **0.25 × 2 + 0.75 × 6 = 5**。
 
 ```python
 import math
+import torch
 
 def scaled_dot_product_attention(Q, K, V, mask=None):
     """
@@ -299,7 +303,7 @@ LLM 生成文本的方式叫**自回归（Autoregressive）**——每次只预�
 
 ![自回归生成：逐步预测下一个 Token](../svg/chapter_llm_07_autoregressive.svg)
 
-注意关键点：**每一步，模型都要对"整个输入序列"做一次完整的注意力计算**。这意味着：
+先假设没有缓存。每次都重新处理完整的前缀，看看重复了多少工作。
 
 - 第1步：对 4 个 Token 计算注意力（"今天天气"）
 - 第2步：对 5 个 Token 计算注意力（"今天天气真"）
@@ -323,7 +327,7 @@ KV Cache 的思路非常直觉——**历史 Token 的 K 和 V 向量不会变�
 
 为什么 K 和 V 不会变？因为在因果注意力下，历史 Token 的 K 和 V 只取决于它自身的输入向量和固定的权重矩阵 $W_K$、$W_V$，与后续新生成的 Token 无关。
 
-![KV Cache：Prefill vs Decode 两阶段](../svg/chapter_llm_07_kv_cache_flow.svg)
+沿用前面的 4、5、6 个词元算三步。没有缓存时，共投影 4 + 5 + 6 = **15** 个位置的 K 和 V。有缓存时，预填充算 4 个位置，后两步各追加 1 个，共 **6** 个位置。第三步仍然要读取全部 6 个位置。
 
 **对比一目了然**：
 
@@ -431,53 +435,20 @@ class KVCacheAttention:
 
 ### KV Cache 的显存计算
 
-KV Cache 的显存开销可以精确计算——这对模型部署和成本估算非常重要：
+先估算缓存本身。假设有 80 层，每个头 128 维，序列长 1,024 个词元，每个数值占 2 字节。MHA 和 GQA 都要存 K 和 V，所以每层每个词元要存 **2 × KV 头数 × 每头维度** 个数值。MLA 则把压缩向量和位置键的维度相加。
+
+这里的 64 头 MHA 是假设的对照组。[Llama 2 的模型卡](https://huggingface.co/meta-llama/Llama-2-70b-hf#model-details)注明 70B 版本采用 GQA。下面固定层数和序列长度，单独比较三种缓存布局。
 
 ```python
-# KV Cache 显存公式：
-# 
-# 显存(字节) = 2 × n_layers × n_kv_heads × head_dim × seq_len × dtype_bytes
-#              ↑      ↑            ↑           ↑         ↑          ↑
-#             K+V   模型层数    KV头数      每头维度   序列长度   数据类型字节数
-#
-# 为什么是 2？因为 K 和 V 各存一份。
-# 为什么有 n_layers？因为每一层都有独立的 KV Cache！
+def cache_gib(values_per_token_per_layer, layers=80, tokens=1024, bytes_per_value=2):
+    return values_per_token_per_layer * layers * tokens * bytes_per_value / 2**30
 
-def kv_cache_memory_gb(n_layers, n_kv_heads, head_dim, 
-                        seq_len, dtype_bytes=2):
-    """计算 KV Cache 占用的显存（GB）"""
-    total_bytes = 2 * n_layers * n_kv_heads * head_dim * seq_len * dtype_bytes
-    return total_bytes / (1024 ** 3)
-
-# ── 实际模型的 KV Cache 对比（每 1K Token，bfloat16 精度）──
-
-# Llama 2-70B (MHA): 80层, 64个KV头, 每头128维
-print(kv_cache_memory_gb(80, 64, 128, 1024))  # ≈ 2.5 GB / 1K Token ← 巨大！
-# 如果对话长度 8K Token → KV Cache 就要 20 GB 显存
-
-# Llama 3-70B (GQA): 80层, 只有8个KV头, 每头128维  
-print(kv_cache_memory_gb(80, 8, 128, 1024))   # ≈ 0.32 GB / 1K Token ← 8倍优化！
-# 同样 8K Token → 只需 2.5 GB
-
-# DeepSeek-V2 (MLA): 不存完整 KV，只缓存 512 维的压缩潜在向量
-# 等效 KV Cache ≈ 0.04 GB / 1K Token ← 约 70 倍优化！
+print(cache_gib(2 * 64 * 128))  # MHA  2.5 GiB
+print(cache_gib(2 * 8 * 128))   # GQA  0.3125 GiB
+print(cache_gib(512 + 64))      # MLA  0.087890625 GiB = 90 MiB
 ```
 
-**为什么 KV Cache 显存这么重要？** 以一个实际场景为例：
-
-> **场景示例**：用 Llama 2-70B 服务 100 个并发用户，每人对话 4K Token
->
-> KV Cache 总显存 = 2.5 GB/1K × 4 × 100 = **1000 GB** ← 需要 12+ 张 A100！
->
-> 模型参数本身只需要 ~140 GB（bfloat16）
->
-> **结论**：KV Cache 的显存开销可以远超模型参数本身！这就是为什么 GQA、MLA 等减少 KV Cache 的技术如此重要。
-
-> 💡 **对 Agent 开发的启示**：  
-> - KV Cache 按 **Token 数量 × 层数** 线性增长，长对话 = 高显存 = 高成本  
-> - 这就是为什么许多 Agent 框架需要做**上下文截断/压缩**（见第8章）  
-> - 服务商按 **Input Token** 收费更贵，部分原因是 Prefill 阶段要一次性计算并缓存所有 Token 的 K/V  
-> - 选择 GQA/MLA 模型可以显著降低长对话场景的部署成本
+只统计缓存中的数值。估算实际部署显存时，还要计入模型权重、计算时的临时空间和内存分配开销。第 7 章介绍如何通过精简上下文减少要保存的词元数。
 
 ---
 
@@ -492,6 +463,8 @@ print(kv_cache_memory_gb(80, 8, 128, 1024))   # ≈ 0.32 GB / 1K Token ← 8倍�
 最初 Transformer 使用的多头注意力（Multi-Head Attention），每个头都有独立的 Query、Key、Value 投影：
 
 ```python
+from torch.nn import Linear
+
 class MultiHeadAttention:
     """MHA: 每个头都有独立的 Q、K、V"""
     def __init__(self, d_model=4096, n_heads=32):
@@ -503,22 +476,21 @@ class MultiHeadAttention:
         self.wk = Linear(d_model, n_heads * self.head_dim)  # 32 组 K ← 这很多！
         self.wv = Linear(d_model, n_heads * self.head_dim)  # 32 组 V ← 这也很多！
     
-    # KV Cache 大小 = n_layers × n_heads × seq_len × head_dim × 2
-    # 对于 Llama-2-70B (80层, 64头, 128维): 
-    # 每 1K token 的 KV Cache ≈ 2.5 GB！
+    # 每层每词元，K 和 V 共存 2 × 32 × 128 个数值
 ```
 
 **问题**：推理时要缓存所有层、所有头的 K 和 V——当序列长度增长时，显存爆炸。
 
 ### GQA：分组查询注意力
 
-Llama 2（2023）引入了 **Grouped-Query Attention**——让多个 Query 头共享一组 Key-Value。
-
-**直觉理解**：MHA 中每个 Q 头都有自己专属的 K/V，就像 32 个人各自维护一份完整的"记忆"。GQA 的思路是：这 32 份记忆大部分是重复的，不如让 4 个 Q 头共享 1 份 K/V——查询方式各不相同（32 组 Q），但查的是同一份"记忆库"（8 组 KV）：
+**分组查询注意力（GQA）** 让同一组里的查询头共享键和值。下面把 32 个查询头分成 8 组。每组的 4 个头各自提出查询，使用相同的一组 K 和 V。
 
 ![MHA / GQA / MLA 三代注意力对比](../svg/chapter_llm_07_attention_three_gen.svg)
 
 ```python
+import torch
+from torch.nn import Linear
+
 class GroupedQueryAttention:
     """GQA: 多个 Q 头共享一组 KV，大幅减少 KV Cache"""
     def __init__(self, d_model=4096, n_q_heads=32, n_kv_heads=8):
@@ -542,107 +514,80 @@ class GroupedQueryAttention:
         K = K.repeat_interleave(self.n_groups, dim=1)  # 每个 KV 头复制 4 份
         V = V.repeat_interleave(self.n_groups, dim=1)
         
-        # 之后和 MHA 完全一样的注意力计算
-        return scaled_dot_product_attention(Q, K, V)
-    
-    # KV Cache 缩小为 MHA 的 1/4（32→8 头）
-    # Llama 3 70B: KV Cache 从 2.5GB/1K → ~0.6GB/1K
+        return torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)
 ```
 
-GQA 几乎**不损失模型质量**（大量消融实验验证），却将 KV Cache 减少了 4~8 倍。这就是为什么 2023 年之后几乎所有主流模型都采用了 GQA。
-
-**哪些模型用了 GQA？**
-- Llama 2/3/4、Qwen 2/2.5/3、Gemma 2/3、Mistral/Mixtral、Phi-3/4
+这里的 32 个查询头分成 8 组，缓存只保留展开前的 8 组 K 和 V，因此占用是相同头宽下 32 头 MHA 的四分之一。若从 64 个 KV 头减到 8 个，比例就是八分之一。示例用 `repeat_interleave` 展示配对关系，实际内核可以直接读取共享的 K 和 V。
 
 ### MLA：多头潜在注意力（DeepSeek 创新）
 
-DeepSeek-V2（2024）提出了更激进的方案——**Multi-head Latent Attention**。它不是减少 KV 头的数量，而是**把整个 KV 压缩到一个低维潜在空间**。
-
-**核心思想**：GQA 是减少 KV 头的数量（从 32 减到 8），但每个 KV 头的维度不变。MLA 换了一个思路——不管有多少头，先把所有 KV 信息压缩到一个极低维的"潜在向量"（512 维），缓存这个压缩向量；需要计算注意力时，再实时解压回完整的 KV：
+在多头潜在注意力（MLA）里，各个头共用一个压缩向量。需要计算注意力时，可以从中还原内容键和值。位置单独处理，缓存里还要为每个词元保留一份经过旋转的位置键。
 
 ![GQA vs MLA：KV Cache 压缩思路对比](../svg/chapter_llm_07_mla_vs_gqa.svg)
 
-这本质上是把 KV 的存储问题转化为一个**低秩分解**问题——用一个低维向量来近似表示高维的 KV 信息：
+**为什么位置键也要存？** 假设预填充读了三个词元，现在要处理第四个。如果只保存压缩向量，就能还原四行内容键，却只有新算出的第四行位置键。两者没有办法逐行拼接。
+
+下面把 [DeepSeek-V2 的 MLA](https://arxiv.org/pdf/2405.04434#page=8) 缩小为一个注意力头。输入形状为 `[新词元数, 8]`。每个词元存 4 个压缩值和 2 个旋转后的位置键分量。为便于跟踪缓存，示例省略了查询压缩和最终输出投影，只对一对坐标做旋转。
 
 ```python
-class MultiHeadLatentAttention:
-    """
-    MLA: DeepSeek 的核心创新
-    不是"共享头"，而是"压缩 KV 到低维空间"
-    
-    DeepSeek-V3 参数：
-    - d_model = 7168
-    - n_heads = 128，head_dim = 128
-    - 完整 KV 维度 = 128 × 128 × 2 = 32768
-    - MLA 压缩后 = 512 维  → 压缩比 64:1！
-    """
-    def __init__(self, d_model=7168, n_heads=128, kv_lora_rank=512, qk_rope_dim=64):
-        self.n_heads = n_heads
-        self.head_dim = 128
-        self.kv_lora_rank = kv_lora_rank
-        
-        # ── KV 压缩路径 ──
-        # 下投影：把输入压缩到 512 维潜在向量（这个向量就是缓存的内容！）
-        self.kv_down_proj = Linear(d_model, kv_lora_rank)          # 7168 → 512
-        # 上投影：推理时从 512 维解压回完整 KV
-        self.kv_up_proj = Linear(kv_lora_rank, n_heads * self.head_dim * 2)  # 512 → 32768
-        
-        # ── Q 的处理（MLA 也对 Q 做了压缩，但 Q 不需要缓存）──
-        self.q_down_proj = Linear(d_model, 1536)                    # Q 也先压缩
-        self.q_up_proj = Linear(1536, n_heads * self.head_dim)      # 再解压
-        
-        # ── RoPE 解耦：单独处理位置编码部分 ──
-        # MLA 的一个关键技巧：把 Q/K 拆成"内容部分"和"位置部分"
-        # 只对位置部分应用 RoPE，内容部分不旋转
-        # 这样缓存的潜在向量就不含位置信息，可以在不同位置复用
-        self.q_rope_proj = Linear(1536, n_heads * qk_rope_dim)      # Q 的位置部分
-        self.k_rope_proj = Linear(d_model, qk_rope_dim)             # K 的位置部分
-    
-    def forward(self, x, kv_cache=None):
-        # ── 步骤1：压缩 KV，存入缓存 ──
-        compressed_kv = self.kv_down_proj(x)  # [batch, seq, 512] ← 只缓存这个！
-        
-        if kv_cache is not None:
-            kv_cache.append(compressed_kv)    # 每个 Token 只存 512 维
-            all_compressed_kv = kv_cache.get_all()  # 取出所有历史压缩 KV
-        else:
-            all_compressed_kv = compressed_kv
-        
-        # ── 步骤2：实时解压 KV（计算时才解压，不提前存完整 KV）──
-        full_kv = self.kv_up_proj(all_compressed_kv)  # 512 → 32768
-        k_content, v = full_kv.chunk(2, dim=-1)        # 拆成 K 和 V
-        
-        # ── 步骤3：处理 Q ──
-        q_compressed = self.q_down_proj(x)
-        q_content = self.q_up_proj(q_compressed)
-        
-        # ── 步骤4：RoPE 解耦（位置编码只加在专门的维度上）──
-        q_rope = apply_rope(self.q_rope_proj(q_compressed))  # Q 的位置部分
-        k_rope = apply_rope(self.k_rope_proj(x))              # K 的位置部分
-        
-        # 拼接内容部分 + 位置部分
-        q = torch.cat([q_content, q_rope], dim=-1)
-        k = torch.cat([k_content, k_rope], dim=-1)
-        
-        # ── 步骤5：标准注意力计算 ──
-        return scaled_dot_product_attention(q, k, v)
+import math
+import torch
+from torch import nn
+
+torch.manual_seed(7)
+compress = nn.Linear(8, 4, bias=False)
+expand = nn.Linear(4, 8, bias=False)
+query = nn.Linear(8, 6, bias=False)
+pos_key = nn.Linear(8, 2, bias=False)
+
+def rotate(pair, positions):
+    a, b = pair.unbind(-1)
+    theta = positions.to(pair.dtype)
+    c, s = theta.cos(), theta.sin()
+    return torch.stack((a*c - b*s, a*s + b*c), dim=-1)
+
+@torch.no_grad()
+def mla_step(x, cache=None):
+    offset = 0 if cache is None else len(cache[0])
+    positions = torch.arange(offset, offset + len(x), device=x.device)
+    latent = compress(x)
+    rotated = rotate(pos_key(x), positions)
+    if cache is not None:
+        latent = torch.cat((cache[0], latent), dim=0)
+        rotated = torch.cat((cache[1], rotated), dim=0)
+
+    content, values = expand(latent).chunk(2, dim=-1)
+    keys = torch.cat((content, rotated), dim=-1)
+    q_content, q_pos = query(x).split((4, 2), dim=-1)
+    q = torch.cat((q_content, rotate(q_pos, positions)), dim=-1)
+
+    scores = q @ keys.T / math.sqrt(q.size(-1))
+    future = torch.arange(len(keys), device=x.device) > positions[:, None]
+    weights = scores.masked_fill(future, -torch.inf).softmax(dim=-1)
+    return weights @ values, (latent, rotated)
+
+x = torch.randn(5, 8)
+full, _ = mla_step(x)
+prefix, cache = mla_step(x[:3])
+fourth, cache = mla_step(x[3:4], cache)
+fifth, cache = mla_step(x[4:], cache)
+assert cache[0].shape == (5, 4) and cache[1].shape == (5, 2)
+torch.testing.assert_close(torch.cat((prefix, fourth, fifth)), full)
 ```
 
-**为什么 MLA 需要"RoPE 解耦"？** 这是一个微妙但关键的设计。如果直接对压缩后的潜在向量应用 RoPE，那么同一个 Token 在不同位置的潜在向量就会不同（因为 RoPE 依赖位置），缓存就失去了意义。MLA 的解决方案是把 K 拆成两部分：不含位置信息的"内容 K"（可以安全缓存）和含位置信息的"位置 K"（实时计算），两者拼接后再做注意力。
-
-**效果有多惊人？**
-
-| 注意力类型 | KV Cache / Token | 对比 MHA |
-|-----------|-----------------|---------|
-| MHA（Llama 2 级别） | ~2.5 GB / 1K tokens | 基准 |
-| GQA（Llama 3 级别） | ~0.6 GB / 1K tokens | 减少 75% |
-| **MLA（DeepSeek-V3）** | ~0.04 GB / 1K tokens | **减少 98.6%** |
-
-MLA 让 DeepSeek-V3（671B 参数）可以在相对有限的硬件上处理极长上下文——这是 GQA 无法做到的。
+注意 `offset` 从 0 变成 3，再变成 4。这样第四个词元的位置不会从零重新开始。`future` 还要屏蔽同一批里靠后的词元。最后一行检查一次读完五个词元和分三次读取的结果是否一致。
 
 ### 三代注意力机制对比
 
-![MHA / GQA / MLA 三代注意力对比](../svg/chapter_llm_07_attention_three_gen.svg)
+沿用上面的 80 层算例。每个请求有 4,096 个词元，100 个请求之间不共享前缀。把单个请求在 1,024 个词元时的占用乘以 4 × 100。
+
+| 结构 | 每层每词元缓存的数值个数 | 单请求，1,024 词元 | 100 个请求，各 4,096 词元 |
+|---|---:|---:|---:|
+| MHA，64 个 KV 头 | 2 × 64 × 128 = 16,384 | 2.5 GiB | 1,000 GiB |
+| GQA，8 个 KV 头 | 2 × 8 × 128 = 2,048 | 0.3125 GiB | 125 GiB |
+| MLA，压缩向量和位置键 | 512 + 64 = 576 | 90 MiB | 约 35.16 GiB |
+
+可以用最后一行验算单位。90 MiB × 400 ÷ 1,024 ≈ 35.16 GiB。缓存小能缓解长对话的显存压力，实际速度还取决于计算量和硬件。
 
 ## 归一化的演进：LayerNorm → RMSNorm + Pre-Norm
 
@@ -926,15 +871,11 @@ SwiGLU 的核心是**门控机制**——它让网络自己决定"哪些信息�
 
 > - **ReLU**：`max(0, x)` → 简单截断，负数全部归零
 > - **GeLU**：`x · Φ(x)` → 概率性门控，平滑版 ReLU
-> - **SwiGLU**：`Swish(Wx) ⊙ (Vx)` → 学习到的门控（0~1）× 内容信号
+> - **SwiGLU** 先把输入分别投影到门控分支和内容分支，再逐元素计算 `SiLU(g) × v`。
 
-**SwiGLU 的直觉**：把 FFN 的输入 $x$ 投影两次，得到两路信号：
-- **门控路（gate）**：经过 Swish 激活，输出 0~1 之间的“开关信号”
-- **内容路（up）**：线性变换，携带实际的信息内容
+**把图里的 1.76 算出来。** 设某个位置的门控输入 g = 2，内容 v = 3。sigmoid(2) 约为 0.881，乘上 2 才是 SiLU(2) ≈ 1.762。这个位置的乘积约为 **5.29**，比原来的 3 更大。
 
-两路相乘（逐元素）：门控信号决定内容信号的哪些维度“放行”、哪些“压制”。这比 ReLU 的“硬截断”更灵活——门控信号是**输入相关的、可学习的**，而不是固定的阈值。
-
-> **ReLU FFN** = 固定的过滤网（负数全过滤）；**SwiGLU FFN** = 智能阀门（根据输入内容动态调节每个维度的通过量）
+介于 0 和 1 之间的是 sigmoid(g)。[SiLU](https://docs.pytorch.org/docs/main/generated/torch.nn.modules.activation.SiLU.html) 又乘了一次 g，结果可以大于 1，也可以为负。因此门控既能减弱信号，也能放大信号或改变符号。
 
 **为什么需要 3 个投影矩阵（w_gate、w_up、w_down）而不是 2 个？** 经典 FFN 是 `w2(relu(w1(x)))`，只有 2 个矩阵。SwiGLU 多了一个 gate 投影，但为了保持总参数量不变，通常把隐藏维度从 $4d$ 缩减到 $\frac{8}{3}d \approx 2.67d$：
 
@@ -1091,52 +1032,39 @@ FlashAttention 的关键问题是：softmax 需要看到**所有**分数才能�
 
 答案是**在线 softmax（Online Softmax）**——一种可以增量更新的 softmax 算法：
 
-![普通 Softmax vs 在线 Softmax（FlashAttention 核心）](../svg/chapter_llm_07_flash_attention.svg)
+看一行只有两个分数的例子。第一块的分数是 0，对应的值是 2。第二块的分数是 ln 2，对应的值是 8。
 
-有了在线 softmax，FlashAttention 就可以把 Q、K、V 分成小块，逐块处理，每次只把一小块加载到 GPU 的 SRAM（快速缓存）中：
+1. 第一块处理完，最大分数为 0，分母为 1，加权和为 2。
+2. 第二块把最大分数抬到 ln 2。旧的分母和加权和都要乘以 exp(0 − ln 2) = 0.5。
+3. 合并后，分母为 0.5 + 1，加权和为 1 + 8。相除得到 **6**，与一次算完的 (2 + 2 × 8) ÷ 3 相同。
+
+下面用 PyTorch 演示如何分块计算单头、无掩码的注意力。每次只保留一个分数块，以及每行的最大值、分母和加权和。这里只验证计算结果，没有实现 GPU 内核的访存优化。
 
 ```python
-# FlashAttention：分块计算，O(N) 内存
-def flash_attention(Q, K, V, block_size=256):
-    """
-    核心思想：不实例化完整的 N×N 矩阵
-    而是分块计算 + 在线 softmax 更新
-    
-    GPU 内存层次：
-    HBM（高带宽内存，慢但大）: 存放完整的 Q/K/V
-    SRAM（片上缓存，快但小）:  每次只加载一个小块
-    """
-    N = Q.shape[0]
-    output = zeros_like(Q)          # 最终输出
-    m = full(N, -inf)               # 在线 softmax：当前最大值
-    d = zeros(N)                    # 在线 softmax：当前指数和
-    
-    for i in range(0, N, block_size):           # 遍历 Q 的块
-        q_block = Q[i:i+block_size]             # 从 HBM 加载到 SRAM
-        
-        for j in range(0, N, block_size):       # 遍历 K/V 的块
-            k_block = K[j:j+block_size]         # 从 HBM 加载到 SRAM
-            v_block = V[j:j+block_size]
-            
-            # 只计算这个小块的注意力分数（在 SRAM 中完成，不写回 HBM）
-            block_score = q_block @ k_block.T / sqrt(d)
-            
-            # 在线 softmax 更新（增量更新 m 和 d，不需要完整矩阵）
-            m_new = maximum(m[i:i+block_size], block_score.max(dim=-1))
-            d[i:i+block_size] = d[i:i+block_size] * exp(m[i:i+block_size] - m_new) \
-                                 + exp(block_score - m_new).sum(dim=-1)
-            
-            # 增量更新输出（修正旧的输出 + 加入新块的贡献）
-            output[i:i+block_size] = output[i:i+block_size] * exp(m[i:i+block_size] - m_new).unsqueeze(-1) \
-                                     + exp(block_score - m_new.unsqueeze(-1)) @ v_block
-            m[i:i+block_size] = m_new
-        
-        # 最终归一化
-        output[i:i+block_size] /= d[i:i+block_size].unsqueeze(-1)
-    
-    return output
-    # 内存从 O(N²) 降到 O(N)  ← 不需要存 N×N 的注意力矩阵
-    # 速度提升 2~4 倍  ← 减少了 HBM 读写次数（IO-aware）
+import math
+import torch
+
+def tiled_attention(q, k, v, block_size=2):
+    outputs = []
+    for query in q.split(block_size):
+        maximum = query.new_full((len(query), 1), -torch.inf)
+        total = torch.zeros_like(maximum)
+        weighted = v.new_zeros((len(query), v.size(-1)))
+        for keys, values in zip(k.split(block_size), v.split(block_size)):
+            scores = query @ keys.T / math.sqrt(q.size(-1))
+            new_max = torch.maximum(maximum, scores.amax(dim=1, keepdim=True))
+            scale = (maximum - new_max).exp()
+            weights = (scores - new_max).exp()
+            weighted = scale * weighted + weights @ values
+            total = scale * total + weights.sum(dim=1, keepdim=True)
+            maximum = new_max
+        outputs.append(weighted / total)
+    return torch.cat(outputs)
+
+q = torch.tensor([[1.]])
+k = torch.tensor([[0.], [math.log(2)]])
+v = torch.tensor([[2.], [8.]])
+torch.testing.assert_close(tiled_attention(q, k, v, 1), torch.tensor([[6.]]))
 ```
 
 **为什么更快？** 不只是因为内存少了，更重要的是**减少了 HBM 读写次数**。GPU 的计算速度远快于内存带宽，标准注意力需要把 N×N 矩阵写入 HBM 再读回来，这个 IO 操作是瓶颈。FlashAttention 把整个注意力计算都在 SRAM 中完成，大幅减少了 HBM 访问。

@@ -1,46 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" role="img" aria-labelledby="title desc">
+  <title id="title">Making feedback actionable</title>
+  <desc id="desc">Identify a missing field, an evidence error or a specific revision instead of a vague complaint.</desc>
   <defs>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L0,8 L9,4 z" fill="#4f46e5"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="880" height="440" rx="18" fill="#f8fafc"/>
-  <text x="440" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Feedback Quality Comparison: Good vs Bad Feedback</text>
-  <text x="440" y="58" text-anchor="middle" font-size="13" fill="#64748b">Good feedback is like a teacher grading homework—specific, causal, actionable, localized</text>
-
-  <!-- Bad Feedback -->
-  <rect x="30" y="85" width="400" height="310" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="230" y="115" text-anchor="middle" font-size="17" font-weight="bold" fill="#b91c1c">Bad Feedback ❌</text>
-
-  <rect x="55" y="135" width="350" height="40" rx="8" fill="#fecaca" stroke="#ef4444" stroke-width="1"/>
-  <text x="230" y="159" text-anchor="middle" font-size="13" fill="#b91c1c">"Format is wrong."</text>
-  <text x="230" y="192" text-anchor="middle" font-size="11" fill="#64748b">→ Which field is missing? How to fix?</text>
-
-  <rect x="55" y="215" width="350" height="40" rx="8" fill="#fecaca" stroke="#ef4444" stroke-width="1"/>
-  <text x="230" y="239" text-anchor="middle" font-size="13" fill="#b91c1c">"Answer is wrong."</text>
-  <text x="230" y="272" text-anchor="middle" font-size="11" fill="#64748b">→ Which step went wrong?</text>
-
-  <rect x="55" y="295" width="350" height="40" rx="8" fill="#fecaca" stroke="#ef4444" stroke-width="1"/>
-  <text x="230" y="319" text-anchor="middle" font-size="13" fill="#b91c1c">"Be more accurate."</text>
-  <text x="230" y="352" text-anchor="middle" font-size="11" fill="#64748b">→ What constraints or rules to add?</text>
-
-  <!-- Good Feedback -->
-  <rect x="450" y="85" width="400" height="310" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="650" y="115" text-anchor="middle" font-size="17" font-weight="bold" fill="#15803d">Good Feedback ✅</text>
-
-  <rect x="475" y="135" width="350" height="40" rx="8" fill="#bbf7d0" stroke="#22c55e" stroke-width="1"/>
-  <text x="650" y="159" text-anchor="middle" font-size="13" fill="#15803d">"JSON is missing the deadline field."</text>
-  <text x="650" y="192" text-anchor="middle" font-size="11" fill="#64748b">→ Specific: Knows which field is missing</text>
-
-  <rect x="475" y="215" width="350" height="40" rx="8" fill="#bbf7d0" stroke="#22c55e" stroke-width="1"/>
-  <text x="650" y="239" text-anchor="middle" font-size="13" fill="#15803d">"Model ignored the document containing the answer."</text>
-  <text x="650" y="272" text-anchor="middle" font-size="11" fill="#64748b">→ Causal: Knows why it's wrong</text>
-
-  <rect x="475" y="295" width="350" height="40" rx="8" fill="#bbf7d0" stroke="#22c55e" stroke-width="1"/>
-  <text x="650" y="319" text-anchor="middle" font-size="13" fill="#15803d">"Must list supporting evidence before answering."</text>
-  <text x="650" y="352" text-anchor="middle" font-size="11" fill="#64748b">→ Actionable: Knows which rule to add</text>
-
-  <!-- Four traits label -->
-  <rect x="200" y="405" width="480" height="26" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="440" y="423" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Four Traits of Good Feedback: Specific · Causal · Actionable · Localized</text>
+  <rect width="720" height="356" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(53 41) scale(0.72)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#BF501E" stroke-width="2.7"/>
+    <path d="M-7 -7L7 7M-7 7L7 -7" stroke="#BF501E" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="90" y="47" text-anchor="start" fill="#BF501E" font-size="19" font-weight="700">Vague feedback</text>
+    <g transform="translate(317 41) scale(0.72)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-10 0L-3 7L11 -7" stroke="#087668" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="354" y="47" text-anchor="start" fill="#087668" font-size="19" font-weight="700">Feedback the rewriter can use</text>
+    <path d="M31 73H689" stroke="#C6D5E3" stroke-width="1.6" fill="none"/>
+    <text x="38" y="118" text-anchor="start" fill="#465F78" font-size="18" font-weight="400">Wrong format.</text>
+    <path d="M199 113h66" stroke="#2055B4" stroke-width="2.1" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="299" y="108" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Name the missing field</text>
+    <text x="299" y="133" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">The JSON is missing the deadline field.</text>
+    <text x="38" y="187" text-anchor="start" fill="#465F78" font-size="18" font-weight="400">Wrong answer.</text>
+    <path d="M199 182h66" stroke="#2055B4" stroke-width="2.1" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="299" y="177" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Locate the error</text>
+    <text x="299" y="202" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">The cited passage covers the wrong year.</text>
+    <text x="38" y="256" text-anchor="start" fill="#465F78" font-size="18" font-weight="400">Be more precise.</text>
+    <path d="M199 251h66" stroke="#2055B4" stroke-width="2.1" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="299" y="246" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Suggest a change</text>
+    <text x="299" y="271" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">Verify the year before answering.</text>
+    <text x="38" y="325" text-anchor="start" fill="#465F78" font-size="18" font-weight="400">Task failed.</text>
+    <path d="M199 320h66" stroke="#2055B4" stroke-width="2.1" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="299" y="315" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Identify the module</text>
+    <text x="299" y="340" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">The selector chose the wrong tool.</text>
+  </g>
 </svg>

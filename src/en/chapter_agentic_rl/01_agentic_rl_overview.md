@@ -75,7 +75,7 @@ Term-by-term explanation:
 
 ### Formal Description of the Agent Interaction Loop
 
-![Agent Interaction Loop MDP](../svg/chapter_agentic_rl_01_overview.svg)
+![Agent Interaction Loop MDP](../svg/chapter_agentic_rl_01_mdp_loop.svg)
 
 ### Six Core Capability Dimensions
 
@@ -95,6 +95,8 @@ After Agentic-RL training, models can achieve systematic improvements in the fol
 ## Two-Phase Training Paradigm
 
 Contemporary mainstream Agentic-RL training follows the **SFT → RL** two-phase paradigm [3], with each phase playing an irreplaceable role.
+
+![Prompting compared with two-stage SFT and GRPO training](../svg/chapter_agentic_rl_01_overview.svg)
 
 ### Phase 1: SFT (Supervised Fine-Tuning) — Policy Initialization
 

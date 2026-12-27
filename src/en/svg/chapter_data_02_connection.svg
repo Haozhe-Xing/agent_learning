@@ -1,60 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="332" viewBox="0 0 720 332" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Turning a monthly sales question into a query</title>
+  <desc id="desc">Map product and sales fields, set a half-open date range, then group and sort. Check permissions and parameters before execution.</desc>
   <defs>
-    <style>text { font-family: Arial, sans-serif; }</style>
-    <marker id="dc" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#3498db"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="380" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Text-to-SQL Data Connection Flow</text>
-
-  <!-- [CN] Stage-->
-  <rect x="30" y="60" width="235" height="130" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="147" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">① Schema Linking</text>
-  <text x="147" y="108" text-anchor="middle" font-size="10" fill="#555">"Top selling product last month"</text>
-  <text x="147" y="128" text-anchor="middle" font-size="10" fill="#555">↓ Mapping</text>
-  <text x="147" y="148" text-anchor="middle" font-size="10" fill="#3498db">Revenue → orders.amount</text>
-  <text x="147" y="166" text-anchor="middle" font-size="10" fill="#3498db">Product → products.name</text>
-
-  <line x1="265" y1="125" x2="278" y2="125" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#dc)"/>
-
-  <rect x="280" y="60" width="235" height="130" rx="10" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="397" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">② SQL Skeleton Generation</text>
-  <text x="397" y="108" text-anchor="middle" font-size="10" fill="#555">Determine query type</text>
-  <text x="397" y="128" text-anchor="middle" font-size="10" fill="#e67e22">SELECT + JOIN + GROUP BY</text>
-  <text x="397" y="148" text-anchor="middle" font-size="10" fill="#e67e22">+ ORDER BY + LIMIT</text>
-  <text x="397" y="166" text-anchor="middle" font-size="10" fill="#555">Determine overall structure</text>
-
-  <line x1="515" y1="125" x2="528" y2="125" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#dc)"/>
-
-  <rect x="530" y="60" width="240" height="130" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="650" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">③ Condition Fill and Execution</text>
-  <text x="650" y="108" text-anchor="middle" font-size="10" fill="#555">Fill in column names, condition values</text>
-  <text x="650" y="128" text-anchor="middle" font-size="10" fill="#27ae60">WHERE date >= '2024-02-01'</text>
-  <text x="650" y="148" text-anchor="middle" font-size="10" fill="#555">Parameterized queries to prevent injection</text>
-  <text x="650" y="166" text-anchor="middle" font-size="10" fill="#27ae60">✅ Secure execution</text>
-
-  <!--Security [CN] -->
-  <text x="400" y="218" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Core Security Challenges and Responses</text>
-
-  <rect x="30" y="235" width="235" height="120" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="147" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">SQL Injection Risk</text>
-  <text x="147" y="280" text-anchor="middle" font-size="10" fill="#555">LLM-generated SQL may contain malicious code</text>
-  <text x="147" y="300" text-anchor="middle" font-size="10" fill="#27ae60">✅ Parameterized queries</text>
-  <text x="147" y="318" text-anchor="middle" font-size="10" fill="#27ae60">✅ SQL whitelist filtering</text>
-  <text x="147" y="336" text-anchor="middle" font-size="10" fill="#27ae60">✅ Read-only database connection</text>
-
-  <rect x="280" y="235" width="245" height="120" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="402" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Data Leakage Risk</text>
-  <text x="402" y="280" text-anchor="middle" font-size="10" fill="#555">LLM may "hallucinate" SQL to access sensitive tables</text>
-  <text x="402" y="300" text-anchor="middle" font-size="10" fill="#27ae60">✅ Table-level/column-level permission control</text>
-  <text x="402" y="318" text-anchor="middle" font-size="10" fill="#27ae60">✅ Query result desensitization</text>
-  <text x="402" y="336" text-anchor="middle" font-size="10" fill="#27ae60">✅ Operation audit logs</text>
-
-  <rect x="540" y="235" width="230" height="120" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1.5"/>
-  <text x="655" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">Accuracy Challenges</text>
-  <text x="655" y="280" text-anchor="middle" font-size="10" fill="#555">Complex queries may lead LLM to generate incorrect SQL</text>
-  <text x="655" y="300" text-anchor="middle" font-size="10" fill="#27ae60">✅ Multi-round error correction loop</text>
-  <text x="655" y="318" text-anchor="middle" font-size="10" fill="#27ae60">✅ Schema description injection</text>
-  <text x="655" y="336" text-anchor="middle" font-size="10" fill="#27ae60">✅ Few-shot SQL examples</text>
+  <rect x="0" y="0" width="720" height="332" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Which product led sales last month?</text>
+  <text x="41" y="100" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">Product</text>
+  <path d="M130 94L188 94" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="208" y="100" text-anchor="start" font-size="17" font-weight="600" fill="#122942">products.name</text>
+  <text x="381" y="100" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">Sales</text>
+  <path d="M470 94L528 94" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="548" y="100" text-anchor="start" font-size="17" font-weight="600" fill="#122942">orders.amount</text>
+  <path d="M26 134L694 134" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <circle cx="136" cy="188" r="7" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M144 188L576 188" fill="none" stroke="#087668" stroke-width="3"/>
+  <circle cx="584" cy="188" r="7" fill="#FFFFFF" stroke="#087668" stroke-width="2.5"/>
+  <text x="136" y="171" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Start of last month</text>
+  <text x="584" y="171" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Start of this month</text>
+  <text x="360" y="230" text-anchor="middle" font-size="19" font-weight="600" fill="#122942">:prev_start ≤ date &lt; :current_start</text>
+  <text x="360" y="270" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">Group by product, sort sales descending and take the first row.</text>
+  <text x="360" y="305" text-anchor="middle" font-size="17" font-weight="600" fill="#2055B4">Bind date parameters and check table and column access.</text>
 </svg>

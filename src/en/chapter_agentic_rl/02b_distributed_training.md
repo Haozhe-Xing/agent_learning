@@ -14,7 +14,7 @@ Using training a 7B parameter model as an example, in mixed precision training (
 
 ![7B Model Mixed Precision Training Memory Estimation](../svg/chapter_agentic_rl_dist_memory_wall.svg)
 
-As shown in the diagram, optimizer states (Adam's m + v momentum) are the largest overhead, exceeding the total memory of an A100 on their own. Adding parameters, gradients, and activations, mixed precision training of a 7B model requires **106–138 GB**, far exceeding the 80 GB limit of a single A100.
+The two FP32 Adam moments take 56 GB, the largest single component. This estimate uses BF16 weights (14 GB) and FP32 gradients (28 GB) without a separate FP32 master copy. These states occupy 98 GB. Adding 8–40 GB of activations brings the total to **106–138 GB**, above the 80 GB capacity of one A100.
 
 ### Compute Wall: One GPU Can't Wait
 
@@ -268,7 +268,7 @@ Pipeline parallelism splits the model **by layers**, with different GPUs respons
 
 ![Pipeline Parallelism PP: Sequential Execution vs 1F1B Schedule Gantt Chart](../svg/chapter_agentic_rl_dist_pp.svg)
 
-As shown in the diagram, without PP most GPUs are idle waiting; the 1F1B schedule lets each GPU alternately execute forward and backward in the steady state, significantly improving utilization. The bubble rate formula is:
+With sequential execution only one GPU works at a time. In 1F1B, stages overlap and alternate forward and backward passes in steady state. Assume balanced stages, one slot per pass and negligible communication time. Each GPU is idle for 6 of the 14 slots, so the bubble rate is 6/14 ≈ 42.9%. In general,
 
 $$\text{bubble} = \frac{P-1}{M+P-1}$$
 
@@ -297,13 +297,13 @@ class GPipe:
 
 **1F1B scheduling** (proposed by Megatron-LM, superior):
 
-The core improvement of 1F1B is **lower peak memory** — it only needs to cache `stages` micro-batches' activations (while GPipe needs to cache all M), so it saves more memory at the same bubble rate. See the scheduling comparison in the Gantt chart above.
+1F1B releases activations as soon as a micro-batch finishes its backward pass. Stage i, numbered from 0, holds activations for at most **min(M, P − i)** micro-batches. The four stages in the chart peak at 4, 3, 2 and 1, while GPipe retains 4 on each. Savings grow when M is much larger than P.
 
 ```python
 class OneFOneB:
     """
     1F1B scheduling core idea:
-    In steady state, each time step is 1 forward + 1 backward
+    In steady state, alternate forward and backward passes, one operation per slot.
     Avoids GPipe's need to cache all micro-batch activations
     """
     def schedule(self, num_stages, num_micro_batches):
@@ -314,14 +314,17 @@ class OneFOneB:
         """
         schedule = {stage: [] for stage in range(num_stages)}
         
-        # Warmup phase: first PP_stages micro-batches do forward only
+        # List active operations per stage, omitting the idle slots in the chart.
         for stage in range(num_stages):
-            for mb in range(num_stages - stage):
-                schedule[stage].append(f"F{mb}")
-        
-        # Steady state: each GPU alternates 1F1B
-        # ...（see Megatron-LM source code for actual implementation）
-        
+            warmup = min(num_stages - stage - 1, num_micro_batches)
+            ops = schedule[stage]
+            for mb in range(1, warmup + 1):
+                ops.append(f"F{mb}")
+            for mb in range(1, num_micro_batches - warmup + 1):
+                ops.extend([f"F{mb + warmup}", f"B{mb}"])
+            for mb in range(num_micro_batches - warmup + 1, num_micro_batches + 1):
+                ops.append(f"B{mb}")
+
         return schedule
 ```
 
@@ -422,12 +425,13 @@ class RingAttention:
 
 ### Problem Source
 
-In standard DDP, each GPU stores **complete**:
-- Model parameters: FP16, 2 bytes/param
-- Gradients: FP32, 4 bytes/param
-- Optimizer states: Adam needs m + v, FP32, 8 bytes/param
+This section uses a different mixed-precision configuration to compare sharding strategies. Gradients take 2 bytes and the optimizer keeps a separate FP32 master copy. In standard DDP each GPU stores all model states.
 
-Total approximately **16 bytes/param**. For a 70B model = **1,120 GB**; even with 1,000 A100s, each GPU still needs >1GB, but the real problem is **each GPU stores completely identical optimizer states** — this is enormous redundancy!
+- Model weights (P) use FP16 at 2 bytes per parameter.
+- Gradients (G) use FP16 at 2 bytes per parameter.
+- Optimizer states (OS) include an FP32 master weight and two FP32 Adam moments, totaling 4 + 4 + 4 = 12 bytes per parameter.
+
+The total is **16 bytes per parameter**. A 70B model has **1,120 GB** of states. Even with 1,000 GPUs, standard DDP replicates all 1,120 GB on every GPU. The estimates below cover resident model states only. Activations, temporary buffers and communication require additional memory.
 
 ### ZeRO Three Stages
 
@@ -435,18 +439,20 @@ Total approximately **16 bytes/param**. For a 70B model = **1,120 GB**; even wit
 
 ![ZeRO 0/1/2/3 Three-Stage Sharding Comparison (4 GPUs, 16 bytes/param example)](../svg/chapter_agentic_rl_dist_zero.svg)
 
-As shown in the diagram, ZeRO progressively shards in three stages, gradually eliminating redundancy in optimizer states, gradients, and model parameters:
+Let N be the GPU count in the data-parallel group. The table uses N = 4 and reports per-GPU savings in model states relative to standard DDP.
 
-| Stage | Sharded Content | Memory per GPU (N=4) | Savings |
-|-------|----------------|---------------------|---------|
-| ZeRO-0 (DDP) | No sharding | 80 B/param | — |
-| ZeRO-1 | Optimizer states | ~38 B/param | 52% |
-| ZeRO-2 | + Gradients | ~21 B/param | 74% |
-| ZeRO-3 | + Model parameters | 80/N B/param | N× |
+| Stage | Sharded states | Bytes/param | Bytes/param at N = 4 | 7B per GPU | Savings |
+|-------|----------------|-------------|----------------------|------------|---------|
+| ZeRO-0 (DDP) | None | 2 + 2 + 12 | 16 | 112 GB | — |
+| ZeRO-1 | Optimizer states | 4 + 12/N | 7 | 49 GB | 56.25% |
+| ZeRO-2 | Also gradients | 2 + 14/N | 5.5 | 38.5 GB | 65.625% |
+| ZeRO-3 | Also weights | 16/N | 4 | 28 GB | 75% |
 
-$$\text{ZeRO-3 memory per GPU} = \frac{16 \text{ bytes/param}}{N_{\text{GPUs}}}$$
+For K parameters, the resident model states on each GPU under ZeRO-3 occupy
 
-Training a 70B model with 1,000 A100s: ~1.12GB per GPU — easily fits!
+$$M_{\mathrm{ZeRO\text{-}3}} = \frac{16 K}{N}\ \mathrm{bytes}$$
+
+For a 70B model sharded evenly across 1,000 GPUs, each GPU stores 1,120 / 1,000 = **1.12 GB** of model states. Peak memory also depends on activations and the space needed to gather each layer’s weights.
 
 ```python
 # Training with DeepSpeed ZeRO
@@ -721,7 +727,7 @@ model.gradient_checkpointing_enable()  # One line, saves ~50% memory
 | **EP** | MoE experts | Expert parameter distribution | AllToAll dynamic routing |
 
 > 💡 **Core takeaway for Agent developers**:  
-> If you're fine-tuning models with LLaMA-Factory or Axolotl, **FSDP (ZeRO-3) + Gradient Checkpointing** is the optimal choice for small teams — supports training 70B models with up to 8 GPUs.  
+> For fine-tuning with LLaMA-Factory or Axolotl, consider **FSDP (ZeRO-3) and gradient checkpointing**. With the full training configuration above, a 70B model on 8 GPUs still needs 140 GB of model states per GPU, exceeding 80 GB. Smaller teams can consider parameter-efficient fine-tuning or offloading.
 > If you're designing pre-training from scratch, you need to carefully plan the combination of 3D parallelism (TP × PP × DP).
 
 ---

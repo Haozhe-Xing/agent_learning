@@ -1,63 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 452" width="800" height="452">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="395" viewBox="0 0 720 395" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Queuing long tasks and avoiding duplicate delivery</title>
+  <desc id="desc">The gateway enqueues a job and returns its ID. Workers use the same business key to check delivery before retrying.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="800" height="452" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Asynchronous jobs and delivery</text>
-
-
-  <rect x="300" y="48" width="200" height="54" rx="8" fill="#3498db"/>
-  <text x="400" y="70" text-anchor="middle" font-size="12" fill="white" font-weight="bold">API gateway (FastAPI)</text>
-  <text x="400" y="90" text-anchor="middle" font-size="10" fill="#d6eaf8">Accept → queue → return job ID</text>
-
-
-  <rect x="300" y="128" width="200" height="54" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="2"/>
-  <text x="400" y="150" text-anchor="middle" font-size="12" fill="#3498db" font-weight="bold">Queue (Redis or RabbitMQ)</text>
-  <text x="400" y="170" text-anchor="middle" font-size="10" fill="#555">Buffer jobs and schedule retries</text>
-  <line x1="400" y1="102" x2="400" y2="126" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-
-
-  <rect x="60" y="218" width="680" height="100" rx="10" fill="#27ae60" opacity="0.06" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="80" y="240" font-size="11" fill="#27ae60" font-weight="bold">Worker pool</text>
-
-  <rect x="80" y="252" width="150" height="52" rx="7" fill="#27ae60"/>
-  <text x="155" y="274" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Worker 1</text>
-  <text x="155" y="292" text-anchor="middle" font-size="9" fill="#d5f5e3">Prepare a message</text>
-
-  <rect x="245" y="252" width="150" height="52" rx="7" fill="#27ae60"/>
-  <text x="320" y="274" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Worker 2</text>
-  <text x="320" y="292" text-anchor="middle" font-size="9" fill="#d5f5e3">Prepare a message</text>
-
-  <rect x="410" y="252" width="150" height="52" rx="7" fill="#27ae60"/>
-  <text x="485" y="274" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Worker 3</text>
-  <text x="485" y="292" text-anchor="middle" font-size="9" fill="#d5f5e3">Prepare a message</text>
-
-  <rect x="575" y="252" width="150" height="52" rx="7" fill="#27ae60"/>
-  <text x="650" y="274" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Worker N</text>
-  <text x="650" y="292" text-anchor="middle" font-size="9" fill="#d5f5e3">Scale out</text>
-
-  <line x1="400" y1="182" x2="400" y2="216" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="400" y1="216" x2="155" y2="250" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr)"/>
-  <line x1="400" y1="216" x2="320" y2="250" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr)"/>
-  <line x1="400" y1="216" x2="485" y2="250" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr)"/>
-  <line x1="400" y1="216" x2="650" y2="250" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr)"/>
-
-
-  <rect x="130" y="404" width="240" height="32" rx="7" fill="#8e44ad" opacity="0.9"/>
-  <text x="250" y="425" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Results (DB or Redis)</text>
-
-  <rect x="430" y="404" width="240" height="32" rx="7" fill="#e67e22" opacity="0.9"/>
-  <text x="550" y="425" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Cost, latency and errors</text>
-
-  <line x1="320" y1="304" x2="250" y2="331" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr)"/>
-  <line x1="650" y1="304" x2="550" y2="331" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr)"/>
-
-  <rect x="60" y="334" width="680" height="52" rx="8" fill="#fff2dc" stroke="#bc7526"/>
-  <text x="400" y="354" text-anchor="middle" font-size="13" font-weight="bold" fill="#744315">The delivery service tracks a stable business key</text>
-  <text x="400" y="375" text-anchor="middle" font-size="12" fill="#744315">New → send and log the result   ·   Done → reuse the result   ·   Unknown → verify first</text>
-  <path d="M250 386v15" fill="none" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr)"/>
-  <path d="M550 386v15" fill="none" stroke="#2c3e50" stroke-width="1.2" marker-end="url(#arr)"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="395" rx="0" fill="#F8FAFC"/>
+  <rect x="51.0" y="33.5" width="178" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="140" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">API gateway</text>
+  <rect x="271.0" y="33.5" width="178" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="360" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Job queue</text>
+  <path d="M235.0 56H265.0" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="491.0" y="33.5" width="178" height="45" rx="7" fill="#DAF2EC"/>
+  <text x="580" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Worker pool</text>
+  <path d="M455.0 56H485.0" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="140" y="113" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Return job ID</text>
+  <text x="360" y="113" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Persist jobs</text>
+  <text x="580" y="113" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Store the result</text>
+  <path d="M580 131V150H360V171" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="177.5" y="177.0" width="365" height="44" rx="7" fill="#087668"/>
+  <text x="360" y="205" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">Check delivery by business key</text>
+  <path d="M360 229Q136 229 136 269" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="136" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">New</text>
+  <text x="136" y="333" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Send and log</text>
+  <path d="M360 229Q360 229 360 269" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="360" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Completed</text>
+  <text x="360" y="333" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Reuse the result</text>
+  <path d="M360 229Q584 229 584 269" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="584" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">Uncertain</text>
+  <text x="584" y="333" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Verify before retrying</text>
+  <text x="360" y="378" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Track latency, cost and errors for each job.</text>
+  </g>
 </svg>

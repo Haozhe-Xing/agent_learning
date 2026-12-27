@@ -351,7 +351,7 @@ def distill_skill(
 
 DeepSeek-R1's (2025) distillation experiments proved the enormous potential of skill distillation:
 
-![DeepSeek-R1 Distillation Chain](../svg/chapter_skill_03_deepseek_distill.svg)
+![DeepSeek-R1 generates reasoning examples for two separate students, 32B and 7B.](../svg/chapter_skill_03_deepseek_distill.svg)
 
 ---
 

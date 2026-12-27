@@ -3,9 +3,9 @@
 > 🎯 **Learning Objectives**: Deeply understand how self-supervised learning solves the challenge of "when should AI use tools," and master the self-training approach of Function Calling.
 
 > 📖 *"The best way to predict the future is to invent it."*  
-> *"Teaching LLMs to use tools" is one of the most active directions in Agent research. This section provides an in-depth analysis of three foundational papers.*
+> *"Teaching LLMs to use tools" is one of the most active directions in Agent research. This section examines Toolformer and Gorilla. The diagram also lists related work for further reading.*
 
-![Three Foundational Papers on Tool Learning](../svg/chapter_tools_06_papers.svg)
+![Toolformer and Gorilla, with ToolkenGPT, TALM and ART for further reading](../svg/chapter_tools_06_papers.svg)
 
 ---
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="274" viewBox="0 0 720 274" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">A memory identity with two versions</title>
+  <desc id="desc">Two HAS_VERSION edges connect the same identity to a current and a closed version. Transaction end time is null on the current version.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow456079" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#456079"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="274" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <circle cx="115" cy="137" r="76" fill="#E5EEFE" stroke="#2055B4" stroke-width="1.7"/>
+  <text x="115" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#2055B4">:Memory</text>
+  <text x="115" y="162" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">Identity</text>
+  <rect x="416.0" y="24.5" width="272" height="91" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="434" y="62" text-anchor="start" font-size="18" font-weight="700" fill="#087668">Current</text>
+  <text x="530" y="62" text-anchor="start" font-size="17" font-weight="600" fill="#122942">tx_to = null</text>
+  <text x="434" y="87" text-anchor="start" font-size="17" font-weight="550" fill="#122942">:MemoryVersion</text>
+  <text x="434" y="108" text-anchor="start" font-size="16" font-weight="550" fill="#087668">:CurrentVersion</text>
+  <path d="M197 137C228 137 207 70 248 70H405" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="257" y="58" text-anchor="start" font-size="16" font-weight="650" fill="#087668">HAS_VERSION</text>
+  <rect x="416.0" y="158.5" width="272" height="91" rx="7" fill="#ECF1F7" stroke="none" stroke-width="1.5"/>
+  <text x="434" y="196" text-anchor="start" font-size="18" font-weight="700" fill="#456079">Closed</text>
+  <text x="530" y="196" text-anchor="start" font-size="17" font-weight="600" fill="#122942">tx_to = t₁</text>
+  <text x="434" y="228" text-anchor="start" font-size="17" font-weight="550" fill="#122942">:MemoryVersion</text>
+  <path d="M197 137C228 137 207 204 248 204H405" fill="none" stroke="#456079" stroke-width="2" marker-end="url(#arrow456079)"/>
+  <text x="257" y="192" text-anchor="start" font-size="16" font-weight="650" fill="#456079">HAS_VERSION</text>
+</svg>

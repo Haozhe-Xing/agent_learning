@@ -1,89 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350">
-  <rect width="760" height="350" fill="#f0f4f8" rx="14"/>
-  <text x="380" y="36" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Data Analysis Agent: 6-Step Pipeline</text>
-
-  <!-- Arrow marker -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="393" viewBox="0 0 720 393" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Six stages of data analysis</title>
+  <desc id="desc">Interpret intent, generate SQL, check it before execution, analyze the data, make a chart and report the findings.</desc>
   <defs>
-    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow-4B627A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#4B627A"/></marker>
   </defs>
-
-  <!-- Step 1 -->
-  <rect x="30" y="70" width="105" height="75" rx="12" fill="#3498db" opacity="0.15"/>
-  <rect x="30" y="70" width="105" height="28" rx="12" fill="#3498db"/>
-  <rect x="30" y="86" width="105" height="12" fill="#3498db"/>
-  <text x="82" y="89" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="bold" fill="white">① Intent Understanding</text>
-  <text x="82" y="115" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#2c3e50">LLM parsing</text>
-  <text x="82" y="130" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#7f8c8d">Analysis type + target table</text>
-
-  <line x1="135" y1="108" x2="150" y2="108" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arw)"/>
-
-  <!-- Step 2 -->
-  <rect x="155" y="70" width="105" height="75" rx="12" fill="#27ae60" opacity="0.15"/>
-  <rect x="155" y="70" width="105" height="28" rx="12" fill="#27ae60"/>
-  <rect x="155" y="86" width="105" height="12" fill="#27ae60"/>
-  <text x="207" y="89" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="bold" fill="white">② SQL Generation</text>
-  <text x="207" y="115" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#2c3e50">LLM generates</text>
-  <text x="207" y="130" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#7f8c8d">Safe SELECT only</text>
-
-  <line x1="260" y1="108" x2="275" y2="108" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arw)"/>
-
-  <!-- Step 3 -->
-  <rect x="280" y="70" width="105" height="75" rx="12" fill="#e74c3c" opacity="0.15"/>
-  <rect x="280" y="70" width="105" height="28" rx="12" fill="#e74c3c"/>
-  <rect x="280" y="86" width="105" height="12" fill="#e74c3c"/>
-  <text x="332" y="89" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="bold" fill="white">③ Security Check</text>
-  <text x="332" y="115" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#2c3e50">Whitelist validation</text>
-  <text x="332" y="130" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#7f8c8d">Parameterized execution</text>
-
-  <line x1="385" y1="108" x2="400" y2="108" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arw)"/>
-
-  <!-- Step 4 -->
-  <rect x="405" y="70" width="105" height="75" rx="12" fill="#e67e22" opacity="0.15"/>
-  <rect x="405" y="70" width="105" height="28" rx="12" fill="#e67e22"/>
-  <rect x="405" y="86" width="105" height="12" fill="#e67e22"/>
-  <text x="457" y="89" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="bold" fill="white">④ Data Analysis</text>
-  <text x="457" y="115" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#2c3e50">pandas statistics</text>
-  <text x="457" y="130" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#7f8c8d">Insight extraction</text>
-
-  <line x1="510" y1="108" x2="525" y2="108" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arw)"/>
-
-  <!-- Step 5 -->
-  <rect x="530" y="70" width="105" height="75" rx="12" fill="#9b59b6" opacity="0.15"/>
-  <rect x="530" y="70" width="105" height="28" rx="12" fill="#9b59b6"/>
-  <rect x="530" y="86" width="105" height="12" fill="#9b59b6"/>
-  <text x="582" y="89" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="bold" fill="white">⑤ Visualization</text>
-  <text x="582" y="115" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#2c3e50">matplotlib</text>
-  <text x="582" y="130" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#7f8c8d">Auto chart type selection</text>
-
-  <line x1="635" y1="108" x2="650" y2="108" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arw)"/>
-
-  <!-- Step 6 -->
-  <rect x="655" y="70" width="75" height="75" rx="12" fill="#2c3e50" opacity="0.15"/>
-  <rect x="655" y="70" width="75" height="28" rx="12" fill="#2c3e50"/>
-  <rect x="655" y="86" width="75" height="12" fill="#2c3e50"/>
-  <text x="692" y="89" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="bold" fill="white">⑥ Report</text>
-  <text x="692" y="115" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#2c3e50">Markdown</text>
-  <text x="692" y="130" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#7f8c8d">HTML/PDF</text>
-
-  <!-- Divider -->
-  <line x1="30" y1="175" x2="730" y2="175" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="6,3"/>
-
-  <!-- Bottom: LLM-driven vs Code-driven -->
-  <text x="380" y="200" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">Driver Comparison</text>
-
-  <!-- LLM-driven -->
-  <rect x="60" y="215" width="280" height="50" rx="10" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="1"/>
-  <text x="200" y="235" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="#3498db">🧠 LLM-Driven (Steps ①②④⑥)</text>
-  <text x="200" y="255" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#7f8c8d">Semantic understanding, SQL gen, insight extraction, summary</text>
-
-  <!-- Code-driven -->
-  <rect x="420" y="215" width="280" height="50" rx="10" fill="#27ae60" opacity="0.1" stroke="#27ae60" stroke-width="1"/>
-  <text x="560" y="235" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">⚙️ Deterministic Code (Steps ③⑤)</text>
-  <text x="560" y="255" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#7f8c8d">Security check, DB execution, chart generation</text>
-
-  <!-- Bottom summary -->
-  <rect x="120" y="290" width="520" height="35" rx="10" fill="white" stroke="#bdc3c7" stroke-width="1"/>
-  <text x="380" y="312" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7f8c8d">💡 Hybrid architecture: LLM for understanding &amp; creativity, code for safety &amp; reliability</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="393" rx="0" fill="#F8FAFC"/>
+  <circle cx="134" cy="56" r="21" fill="#2055B4" stroke="#2055B4" stroke-width="2"/>
+  <text x="134" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="134" y="113" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Interpret</text>
+  <text x="134" y="140" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Tables and time range</text>
+  <path d="M166 56H328" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)"/>
+  <circle cx="360" cy="56" r="21" fill="#2055B4" stroke="#2055B4" stroke-width="2"/>
+  <text x="360" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="360" y="113" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Write SQL</text>
+  <text x="360" y="140" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Draft a read query</text>
+  <path d="M392 56H554" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)"/>
+  <circle cx="586" cy="56" r="21" fill="#087668" stroke="#087668" stroke-width="2"/>
+  <text x="586" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="586" y="113" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Check and run</text>
+  <text x="586" y="140" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Only after validation</text>
+  <circle cx="586" cy="226" r="21" fill="#2055B4" stroke="#2055B4" stroke-width="2"/>
+  <text x="586" y="232" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="586" y="283" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Analyze</text>
+  <text x="586" y="310" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Statistics and findings</text>
+  <path d="M554 226H392" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)"/>
+  <circle cx="360" cy="226" r="21" fill="#087668" stroke="#087668" stroke-width="2"/>
+  <text x="360" y="232" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="360" y="283" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Visualize</text>
+  <text x="360" y="310" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Choose a chart</text>
+  <path d="M328 226H166" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)"/>
+  <circle cx="134" cy="226" r="21" fill="#2055B4" stroke="#2055B4" stroke-width="2"/>
+  <text x="134" y="232" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="134" y="283" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Report</text>
+  <text x="134" y="310" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Combine the findings</text>
+  <path d="M586 154V192" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)"/>
+  <circle cx="106" cy="362" r="7" fill="#2055B4"/>
+  <text x="125" y="368" text-anchor="start" font-size="17" font-weight="500" fill="#2055B4">Model-assisted</text>
+  <circle cx="380" cy="362" r="7" fill="#087668"/>
+  <text x="399" y="368" text-anchor="start" font-size="17" font-weight="500" fill="#087668">Controlled by code</text>
+  </g>
 </svg>

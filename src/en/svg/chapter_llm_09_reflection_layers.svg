@@ -1,63 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="title desc">
+  <title id="title">Three levels of reflection in GEPA</title>
+  <desc id="desc">Trace an incorrect acquirer to an overlooked date and revise the instruction to check entity, relation and year.</desc>
   <defs>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L0,8 L9,4 z" fill="#4f46e5"/>
-    </marker>
+    <marker id="arrow95B0D6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#95B0D6"/></marker>
   </defs>
-  <rect width="800" height="420" rx="18" fill="#f8fafc"/>
-  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Three Levels of Reflection Quality</text>
-  <text x="400" y="58" text-anchor="middle" font-size="13" fill="#64748b">Weak reflection only says "wrong"; strong reflection locates cause and provides fix</text>
-
-  <!-- Weak Reflection -->
-  <rect x="40" y="85" width="220" height="155" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="150" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#b91c1c">Weak Reflection ❌</text>
-
-  <rect x="60" y="128" width="180" height="40" rx="8" fill="#fecaca" stroke="#ef4444" stroke-width="1"/>
-  <text x="150" y="152" text-anchor="middle" font-size="12" fill="#b91c1c">Symptom: Answer is wrong</text>
-
-  <rect x="60" y="180" width="180" height="40" rx="8" fill="#fecaca" stroke="#ef4444" stroke-width="1" opacity="0.5"/>
-  <text x="150" y="204" text-anchor="middle" font-size="12" fill="#94a3b8">Cause: (missing)</text>
-
-  <text x="150" y="245" text-anchor="middle" font-size="11" fill="#b91c1c">"Answer is wrong, should be more accurate"</text>
-  <text x="150" y="262" text-anchor="middle" font-size="11" fill="#b91c1c">→ No help for Prompt editing</text>
-
-  <!-- Medium Reflection -->
-  <rect x="290" y="85" width="220" height="155" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="400" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">Medium Reflection ⚠️</text>
-
-  <rect x="310" y="128" width="180" height="40" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1"/>
-  <text x="400" y="152" text-anchor="middle" font-size="12" fill="#92400e">Symptom: Got entity wrong</text>
-
-  <rect x="310" y="180" width="180" height="40" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1"/>
-  <text x="400" y="204" text-anchor="middle" font-size="12" fill="#92400e">Cause: Used the first document only</text>
-
-  <text x="400" y="245" text-anchor="middle" font-size="11" fill="#92400e">"Model prioritized the first document"</text>
-  <text x="400" y="262" text-anchor="middle" font-size="11" fill="#92400e">→ Knows what's wrong, not how to fix it</text>
-
-  <!-- Strong Reflection -->
-  <rect x="540" y="85" width="220" height="155" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="650" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#15803d">Strong Reflection ✅</text>
-
-  <rect x="560" y="128" width="180" height="40" rx="8" fill="#bbf7d0" stroke="#22c55e" stroke-width="1"/>
-  <text x="650" y="152" text-anchor="middle" font-size="12" fill="#15803d">Symptom: Entity was wrong</text>
-
-  <rect x="560" y="180" width="180" height="40" rx="8" fill="#bbf7d0" stroke="#22c55e" stroke-width="1"/>
-  <text x="650" y="204" text-anchor="middle" font-size="12" fill="#15803d">Cause: Didn't verify year match</text>
-
-  <text x="650" y="245" text-anchor="middle" font-size="11" fill="#15803d">"Modify reader prompt:</text>
-  <text x="650" y="262" text-anchor="middle" font-size="11" fill="#15803d">Match year first, then extract entity"</text>
-
-  <!-- Fix layer standalone -->
-  <rect x="560" y="275" width="180" height="40" rx="8" fill="#86efac" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="650" y="299" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Fix: Gives concrete edits ✅</text>
-
-  <!-- Progression arrows -->
-  <line x1="265" y1="160" x2="285" y2="160" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="515" y1="160" x2="535" y2="160" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="650" y1="240" x2="650" y2="270" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr)"/>
-
-  <!-- Bottom summary -->
-  <rect x="80" y="330" width="640" height="70" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="400" y="358" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">GEPA relies on "Fix-level" reflection</text>
-  <text x="400" y="380" text-anchor="middle" font-size="12" fill="#64748b">Must not only locate "what went wrong", but also provide executable suggestions for "how the Prompt should be edited"</text>
+  <rect width="720" height="306" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="40" cy="49" r="16" fill="#BF501E" stroke="none" stroke-width="2"/>
+    <text x="40" y="55" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">1</text>
+    <path d="M40 73v23q0 12 12 12h12q12 0 12 12v4" stroke="#95B0D6" stroke-width="2.4" fill="none" marker-end="url(#arrow95B0D6)"/>
+    <text x="70" y="55" text-anchor="start" fill="#BF501E" font-size="19" font-weight="700">Symptom</text>
+    <text x="258" y="47" text-anchor="start" fill="#122942" font-size="18" font-weight="600">The answer names Company Z.</text>
+    <text x="258" y="74" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">The source names Company Y as the buyer.</text>
+    <circle cx="76" cy="148" r="16" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="76" y="154" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">2</text>
+    <path d="M76 172v23q0 12 12 12h12q12 0 12 12v4" stroke="#95B0D6" stroke-width="2.4" fill="none" marker-end="url(#arrow95B0D6)"/>
+    <text x="106" y="154" text-anchor="start" fill="#2055B4" font-size="19" font-weight="700">Cause</text>
+    <text x="258" y="146" text-anchor="start" fill="#122942" font-size="18" font-weight="600">The reader trusted the first passage.</text>
+    <text x="258" y="173" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">It missed the sentence that mentions 2021.</text>
+    <circle cx="112" cy="247" r="16" fill="#087668" stroke="none" stroke-width="2"/>
+    <text x="112" y="253" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">3</text>
+    <text x="142" y="253" text-anchor="start" fill="#087668" font-size="19" font-weight="700">Revision</text>
+    <text x="258" y="245" text-anchor="start" fill="#122942" font-size="18" font-weight="600">Ask the reader to verify the evidence.</text>
+    <text x="258" y="272" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">Match the company, the acquisition and the year.</text>
+  </g>
 </svg>

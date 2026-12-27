@@ -1,55 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" role="img" aria-labelledby="title desc">
+  <title id="title">Keep local secrets separate from shared templates</title>
+  <desc id="desc">Share an .env.example with placeholders. Exclude the local .env file from Git. The application reads environment variables. Production can use a secret manager.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="800" height="320" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">API Key Security Management Best Practices</text>
-
-  <!-- Three protection layers -->
-  <!-- Layer 1: Development environment -->
-  <rect x="20" y="55" width="245" height="150" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="142" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">🔒 Development Env</text>
-  <text x="35" y="100" font-size="11" fill="#444">• .env file + python-dotenv</text>
-  <text x="35" y="120" font-size="11" fill="#444">• Add .env to .gitignore</text>
-  <text x="35" y="140" font-size="11" fill="#444">• Environment vars via os.environ</text>
-  <text x="35" y="160" font-size="11" fill="#444">• Never hardcode secrets</text>
-  <rect x="35" y="172" width="215" height="22" rx="4" fill="#27ae60" opacity="0.2"/>
-  <text x="142" y="187" text-anchor="middle" font-size="10" fill="#27ae60" font-weight="bold">Minimum baseline · Must follow</text>
-
-  <!-- Layer 2: Team collaboration -->
-  <rect x="278" y="55" width="245" height="150" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="400" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">👥 Team Collaboration</text>
-  <text x="293" y="100" font-size="11" fill="#444">• .env.example template file</text>
-  <text x="293" y="120" font-size="11" fill="#444">• Password manager (1Password)</text>
-  <text x="293" y="140" font-size="11" fill="#444">• Git pre-commit scanning</text>
-  <text x="293" y="160" font-size="11" fill="#444">• Separate API Key per person</text>
-  <rect x="293" y="172" width="215" height="22" rx="4" fill="#3498db" opacity="0.2"/>
-  <text x="400" y="187" text-anchor="middle" font-size="10" fill="#3498db" font-weight="bold">Team standard · Strongly recommended</text>
-
-  <!-- Layer 3: Production deployment -->
-  <rect x="536" y="55" width="244" height="150" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="658" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#e74c3c">🏭 Production Deployment</text>
-  <text x="549" y="100" font-size="11" fill="#444">• AWS Secrets Manager</text>
-  <text x="549" y="120" font-size="11" fill="#444">• Azure Key Vault</text>
-  <text x="549" y="140" font-size="11" fill="#444">• HashiCorp Vault</text>
-  <text x="549" y="160" font-size="11" fill="#444">• Key rotation strategy</text>
-  <rect x="549" y="172" width="215" height="22" rx="4" fill="#e74c3c" opacity="0.2"/>
-  <text x="658" y="187" text-anchor="middle" font-size="10" fill="#e74c3c" font-weight="bold">Production-grade · Required for real projects</text>
-
-  <!-- Leak response -->
-  <rect x="20" y="220" width="760" height="85" rx="8" fill="#e67e22" opacity="0.10" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="400" y="242" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">⚠️ Key Leak Emergency Response</text>
-
-  <rect x="40" y="255" width="160" height="35" rx="6" fill="#e67e22" opacity="0.2"/>
-  <text x="120" y="277" text-anchor="middle" font-size="11" fill="#444">① Revoke old Key immediately</text>
-
-  <rect x="220" y="255" width="160" height="35" rx="6" fill="#e67e22" opacity="0.2"/>
-  <text x="300" y="277" text-anchor="middle" font-size="11" fill="#444">② Generate new Key</text>
-
-  <rect x="400" y="255" width="160" height="35" rx="6" fill="#e67e22" opacity="0.2"/>
-  <text x="480" y="277" text-anchor="middle" font-size="11" fill="#444">③ Update all services</text>
-
-  <rect x="580" y="255" width="180" height="35" rx="6" fill="#e67e22" opacity="0.2"/>
-  <text x="670" y="277" text-anchor="middle" font-size="11" fill="#444">④ Audit abnormal usage</text>
-
+  <rect width="720" height="316" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M305 25V248" stroke="#C6D5E3" stroke-width="1.6" fill="none" stroke-dasharray="5 6"/>
+    <g transform="translate(48 43) scale(0.72)">
+    <path d="M-16 17V1Q-16 -5 -10 -5H13M-16 -16V1M5 -13L14 -5L5 3" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-17" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <circle cx="-16" cy="17" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    </g>
+    <text x="81" y="50" text-anchor="start" fill="#122942" font-size="20" font-weight="700">Git repository</text>
+    <g transform="translate(349 43) scale(0.72)">
+    <rect x="-17" y="-3" width="34" height="25" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M-11 -3V-10A11 11 0 0 1 11 -10V-3M0 7V13" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="383" y="50" text-anchor="start" fill="#122942" font-size="20" font-weight="700">Local environment</text>
+    <text x="36" y="106" text-anchor="start" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">.env.example</text>
+    <text x="36" y="133" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">Names and placeholders</text>
+    <path d="M222 100H330" stroke="#2055B4" stroke-width="2.4" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="276" y="88" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="600">Copy</text>
+    <text x="349" y="106" text-anchor="start" fill="#087668" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">.env</text>
+    <text x="349" y="133" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">Fill in the secret on your machine.</text>
+    <text x="36" y="198" text-anchor="start" fill="#2055B4" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">.gitignore</text>
+    <text x="36" y="225" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">Exclude .env from Git.</text>
+    <path d="M367 146V172" stroke="#087668" stroke-width="2.3" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="349" y="198" text-anchor="start" fill="#087668" font-size="19" font-weight="700" font-family="Menlo, Consolas, monospace">load_dotenv()</text>
+    <text x="349" y="225" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">Read the key from the environment.</text>
+    <path d="M31 259H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <g transform="translate(48 287) scale(0.61)">
+    <rect x="-17" y="-3" width="34" height="25" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M-11 -3V-10A11 11 0 0 1 11 -10V-3M0 7V13" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="82" y="294" text-anchor="start" fill="#122942" font-size="16" font-weight="400">Use a secret manager in production. Revoke and replace leaked keys.</text>
+  </g>
 </svg>

@@ -30,12 +30,7 @@ Every one of these will cause `json.loads()` to throw an exception, triggering d
 
 ## The Evolution Path of Five Approaches
 
-```
-Soft constraints (not recommended)    Post-processing fix    Hard constraints (recommended)
-──────────────────────────────────────────────────────────────────────────────────────────
-Prompt says "please output JSON"  →  jsonrepair  →  API structured output  →  Constrained decoding
-                                     (fallback)      (server-side enforced)    (token-level enforced)
-```
+![Describe the JSON format in the prompt, constrain generation where supported and validate the field values. Raw text may need syntax repair first.](../svg/chapter_harness_06_constraint_pipeline.svg)
 
 The diagram below shows the technical paths and applicable scenarios for the five approaches:
 
@@ -277,23 +272,7 @@ class StrictUser(BaseModel):
 
 ### Position in the Collaboration with Other Approaches
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│     Complete JSON parsing defense (recommended stacking)     │
-│                                                             │
-│  Raw model output text                                      │
-│       ↓                                                     │
-│  ① jsonrepair.repair_json()   ← fix format errors, truncation│
-│       ↓                                                     │
-│  ② json.loads()               ← convert to Python object    │
-│       ↓                                                     │
-│  ③ Pydantic.model_validate()  ← type validation + business  │
-│       ↓ (on failure)                                        │
-│  ④ Retry with error context   ← max 2~3 times               │
-│       ↓                                                     │
-│  Structured object (type-safe)                              │
-└─────────────────────────────────────────────────────────────┘
-```
+![Repair the text, parse JSON and validate the fields. On failure, retry with the error if attempts remain or raise an exception.](../svg/chapter_harness_06_json_defense.svg)
 
 ---
 
@@ -762,18 +741,7 @@ print(profile.model_dump())
 
 The four approaches above each have their focus — Approach 2 guarantees format, Approach 3 controls tokens, Approach 4 validates semantics. In real production systems, they're not "pick one to use" — they're **layered on top of each other** to form a defense in depth:
 
-```
-┌────────────────────────────────────────────────────┐
-│  Layer 1: Hard Constraints (API Structured Outputs / Constrained Decoding) │
-│  → Guarantees JSON format 100% legal, types match Schema                   │
-├────────────────────────────────────────────────────┤
-│  Layer 2: Business Validation (Pydantic Validator)                          │
-│  → Guarantees value ranges reasonable, inter-field logic consistent, no hallucinated fields │
-├────────────────────────────────────────────────────┤
-│  Layer 3: Smart Retry (with error context)                                  │
-│  → When business validation fails, let model correct output based on specific error info │
-└────────────────────────────────────────────────────┘
-```
+![An age of −5 is an integer but fails the range check. A retry with the error and the original text returns Alice’s age of 30.](../svg/chapter_harness_06_three_layer.svg)
 
 The `StructuredOutputHarness` class below encapsulates these three layers as a generic component supporting multiple backend (OpenAI / Claude / vLLM) switching. Its design follows three core principles of Harness Engineering Pillar 2 (Architectural Constraints):
 

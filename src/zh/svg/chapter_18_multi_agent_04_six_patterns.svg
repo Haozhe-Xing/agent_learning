@@ -1,113 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="532" viewBox="0 0 720 532" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">六种协作拓扑</title>
+  <desc id="desc">顺序执行、并行合并、集中调度、角色交接、条件路由和辩论裁决。</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-4B627A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#4B627A"/></marker>
+    <marker id="arrow-CCD8E5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#CCD8E5"/></marker>
   </defs>
-  <rect width="800" height="470" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">六大多 Agent 协作模式全景</text>
-
-  <!-- ===== 模式1：Sequential 流水线 ===== -->
-  <rect x="16" y="48" width="248" height="188" rx="10" fill="#3498db" opacity="0.07" stroke="#3498db" stroke-width="1.5"/>
-  <text x="140" y="70" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3498db">① Sequential 流水线</text>
-  <rect x="30" y="95" width="52" height="34" rx="6" fill="#3498db"/>
-  <text x="56" y="117" text-anchor="middle" font-size="10" fill="white" font-weight="bold">A</text>
-  <rect x="104" y="95" width="52" height="34" rx="6" fill="#3498db"/>
-  <text x="130" y="117" text-anchor="middle" font-size="10" fill="white" font-weight="bold">B</text>
-  <rect x="178" y="95" width="52" height="34" rx="6" fill="#3498db"/>
-  <text x="204" y="117" text-anchor="middle" font-size="10" fill="white" font-weight="bold">C</text>
-  <line x1="82" y1="112" x2="102" y2="112" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="156" y1="112" x2="176" y2="112" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <text x="140" y="158" text-anchor="middle" font-size="9.5" fill="#555">固定顺序，前输出=后输入</text>
-  <text x="140" y="176" text-anchor="middle" font-size="9" fill="#7f8c8d">线性 DAG · 无动态路由</text>
-  <text x="140" y="210" text-anchor="middle" font-size="9.5" fill="#2c3e50">最易调试 · 可流式/缓存</text>
-
-  <!-- ===== 模式2：Parallel 并行 ===== -->
-  <rect x="276" y="48" width="248" height="188" rx="10" fill="#27ae60" opacity="0.07" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="400" y="70" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#27ae60">② Parallel 并行</text>
-  <rect x="290" y="90" width="52" height="30" rx="6" fill="#27ae60"/>
-  <text x="316" y="110" text-anchor="middle" font-size="10" fill="white" font-weight="bold">入口</text>
-  <rect x="290" y="135" width="52" height="30" rx="6" fill="#27ae60"/>
-  <text x="316" y="155" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">任务1</text>
-  <rect x="372" y="135" width="52" height="30" rx="6" fill="#27ae60"/>
-  <text x="398" y="155" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">任务2</text>
-  <rect x="454" y="135" width="52" height="30" rx="6" fill="#27ae60"/>
-  <text x="480" y="155" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">任务3</text>
-  <rect x="372" y="180" width="52" height="30" rx="6" fill="#27ae60"/>
-  <text x="398" y="200" text-anchor="middle" font-size="10" fill="white" font-weight="bold">汇合</text>
-  <line x1="316" y1="120" x2="316" y2="133" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="342" y1="120" x2="398" y2="133" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="316" y1="120" x2="480" y2="133" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="316" y1="165" x2="398" y2="178" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="398" y1="165" x2="398" y2="178" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="480" y1="165" x2="398" y2="178" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <text x="400" y="228" text-anchor="middle" font-size="9.5" fill="#2c3e50">独立子任务并发 · 汇聚合并</text>
-
-  <!-- ===== 模式3：Supervisor 层级 ===== -->
-  <rect x="536" y="48" width="248" height="188" rx="10" fill="#e67e22" opacity="0.07" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="660" y="70" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#e67e22">③ Supervisor 层级</text>
-  <rect x="620" y="88" width="80" height="34" rx="6" fill="#e67e22"/>
-  <text x="660" y="110" text-anchor="middle" font-size="10" fill="white" font-weight="bold">Supervisor</text>
-  <rect x="550" y="150" width="52" height="30" rx="6" fill="#e67e22"/>
-  <text x="576" y="170" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">A</text>
-  <rect x="634" y="150" width="52" height="30" rx="6" fill="#e67e22"/>
-  <text x="660" y="170" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">B</text>
-  <rect x="718" y="150" width="52" height="30" rx="6" fill="#e67e22"/>
-  <text x="744" y="170" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">C</text>
-  <line x1="640" y1="122" x2="580" y2="148" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="660" y1="122" x2="660" y2="148" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="680" y1="122" x2="740" y2="148" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <text x="660" y="205" text-anchor="middle" font-size="9.5" fill="#555">中央协调者分解·分派·汇总</text>
-  <text x="660" y="228" text-anchor="middle" font-size="9.5" fill="#2c3e50">星形 · 单点控制（可分层）</text>
-
-  <!-- ===== 模式4：Handoff 交接 ===== -->
-  <rect x="16" y="248" width="248" height="200" rx="10" fill="#8e44ad" opacity="0.07" stroke="#8e44ad" stroke-width="1.5"/>
-  <text x="140" y="270" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#8e44ad">④ Handoff 交接（Swarm）</text>
-  <rect x="30" y="295" width="52" height="34" rx="6" fill="#8e44ad"/>
-  <text x="56" y="317" text-anchor="middle" font-size="10" fill="white" font-weight="bold">分诊</text>
-  <rect x="104" y="295" width="52" height="34" rx="6" fill="#8e44ad"/>
-  <text x="130" y="317" text-anchor="middle" font-size="10" fill="white" font-weight="bold">账单</text>
-  <rect x="178" y="295" width="52" height="34" rx="6" fill="#8e44ad"/>
-  <text x="204" y="317" text-anchor="middle" font-size="10" fill="white" font-weight="bold">技术</text>
-  <line x1="82" y1="312" x2="102" y2="312" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="4,3"/>
-  <line x1="156" y1="312" x2="176" y2="312" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="4,3"/>
-  <path d="M 82 329 Q 140 358 178 329" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arr)"/>
-  <text x="140" y="378" text-anchor="middle" font-size="9.5" fill="#555">控制权=移动令牌 · 中途自我交接</text>
-  <text x="140" y="396" text-anchor="middle" font-size="9" fill="#c0392b">⚠️ 防无限交接环</text>
-  <text x="140" y="424" text-anchor="middle" font-size="9.5" fill="#2c3e50">去中心化图 · 省路由调用</text>
-
-  <!-- ===== 模式5：Routing 路由 ===== -->
-  <rect x="276" y="248" width="248" height="200" rx="10" fill="#16a085" opacity="0.07" stroke="#16a085" stroke-width="1.5"/>
-  <text x="400" y="270" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#16a085">⑤ Routing 路由</text>
-  <rect x="290" y="300" width="52" height="34" rx="6" fill="#16a085"/>
-  <text x="316" y="322" text-anchor="middle" font-size="10" fill="white" font-weight="bold">输入</text>
-  <rect x="290" y="350" width="52" height="34" rx="6" fill="#16a085"/>
-  <text x="316" y="372" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">分类器</text>
-  <rect x="372" y="300" width="52" height="34" rx="6" fill="#16a085"/>
-  <text x="398" y="322" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">专家A</text>
-  <rect x="372" y="350" width="52" height="34" rx="6" fill="#16a085"/>
-  <text x="398" y="372" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">专家B</text>
-  <rect x="372" y="400" width="52" height="34" rx="6" fill="#16a085"/>
-  <text x="398" y="422" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">专家C</text>
-  <line x1="342" y1="367" x2="370" y2="322" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="342" y1="367" x2="370" y2="367" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="342" y1="367" x2="370" y2="412" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="316" y1="334" x2="316" y2="348" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <text x="400" y="447" text-anchor="middle" font-size="9.5" fill="#2c3e50">一对一选择 · 各走各的 prompt</text>
-
-  <!-- ===== 模式6：Debate/投票 ===== -->
-  <rect x="536" y="248" width="248" height="200" rx="10" fill="#c0392b" opacity="0.07" stroke="#c0392b" stroke-width="1.5"/>
-  <text x="660" y="270" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c0392b">⑥ Debate/投票 协商</text>
-  <rect x="550" y="300" width="52" height="34" rx="6" fill="#c0392b"/>
-  <text x="576" y="322" text-anchor="middle" font-size="10" fill="white" font-weight="bold">Agent1</text>
-  <rect x="718" y="300" width="52" height="34" rx="6" fill="#c0392b"/>
-  <text x="744" y="322" text-anchor="middle" font-size="10" fill="white" font-weight="bold">Agent2</text>
-  <rect x="634" y="380" width="52" height="34" rx="6" fill="#c0392b"/>
-  <text x="660" y="402" text-anchor="middle" font-size="9.5" fill="white" font-weight="bold">裁判</text>
-  <line x1="602" y1="317" x2="716" y2="317" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="716" y1="334" x2="602" y2="334" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="4,3"/>
-  <line x1="576" y1="334" x2="646" y2="378" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="744" y1="334" x2="674" y2="378" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr)"/>
-  <text x="660" y="437" text-anchor="middle" font-size="9.5" fill="#555">对等攻防 · 多数表决 / 裁判收口</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="532" rx="0" fill="#F8FAFC"/>
+  <path d="M360 28L360 504" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M28 177L692 177" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <path d="M28 354L692 354" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="183" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">流水线</text>
+  <text x="183" y="161" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">上一步的输出传给下一步</text>
+  <text x="537" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">并行</text>
+  <text x="537" y="161" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">分头执行，合并结果</text>
+  <text x="183" y="211" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">集中调度</text>
+  <text x="183" y="338" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">由协调者分派和汇总</text>
+  <text x="537" y="211" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">交接</text>
+  <text x="537" y="338" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">当前负责人决定交给谁</text>
+  <text x="183" y="388" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">路由</text>
+  <text x="183" y="515" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">按类别选择一位专家</text>
+  <text x="537" y="388" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">辩论</text>
+  <text x="537" y="515" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">双方陈述理由，裁判做出决定</text>
+  <circle cx="79" cy="91" r="21" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="79" y="97" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">A</text>
+  <path d="M107 91H156" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="183" cy="91" r="21" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="183" y="97" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">B</text>
+  <path d="M211 91H260" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="287" cy="91" r="21" fill="#087668" stroke="#087668" stroke-width="2"/>
+  <text x="287" y="97" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">C</text>
+  <circle cx="427" cy="91" r="9" fill="#2055B4"/>
+  <circle cx="647" cy="91" r="9" fill="#087668"/>
+  <path d="M438 91Q462 57 513 57" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="537" cy="57" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="537" y="63" text-anchor="middle" font-size="15" font-weight="700" fill="#2055B4">A</text>
+  <path d="M561 57Q612 57 616 91" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M438 91Q462 91 513 91" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="537" cy="91" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="537" y="97" text-anchor="middle" font-size="15" font-weight="700" fill="#2055B4">B</text>
+  <path d="M561 91Q612 91 616 91" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M438 91Q462 125 513 125" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="537" cy="125" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="537" y="131" text-anchor="middle" font-size="15" font-weight="700" fill="#2055B4">C</text>
+  <path d="M561 125Q612 125 616 91" fill="none" stroke="#087668" stroke-width="2.2"/>
+  <path d="M616 91H635" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M151.0 262L83 278" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="83" cy="296" r="14" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="83" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2055B4">A</text>
+  <path d="M183.0 262L183 278" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="183" cy="296" r="14" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="183" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2055B4">B</text>
+  <path d="M215.0 262L283 278" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="283" cy="296" r="14" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="283" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#2055B4">C</text>
+  <rect x="122.0" y="224.5" width="122" height="33" rx="7" fill="#2055B4"/>
+  <text x="183" y="247" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">协调者</text>
+  <circle cx="426" cy="269" r="20" fill="#FFFFFF" stroke="#4B627A" stroke-width="2"/>
+  <text x="426" y="275" text-anchor="middle" font-size="17" font-weight="700" fill="#4B627A">A</text>
+  <circle cx="536" cy="269" r="20" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="536" y="275" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">B</text>
+  <circle cx="646" cy="269" r="20" fill="#087668" stroke="#087668" stroke-width="2"/>
+  <text x="646" y="275" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">C</text>
+  <path d="M454 269H507" fill="none" stroke="#4B627A" stroke-width="2.2" marker-end="url(#arrow-4B627A)" stroke-dasharray="5 5"/>
+  <path d="M564 269H618" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="592" cy="269" r="5" fill="#087668"/>
+  <circle cx="76" cy="445" r="8" fill="#2055B4"/>
+  <path d="M90 445H138" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M168 422L191 445L168 468L145 445Z" fill="#E2ECFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M197 445Q219 412 260 412" fill="none" stroke="#CCD8E5" stroke-width="2.2" marker-end="url(#arrow-CCD8E5)" stroke-dasharray="4 5"/>
+  <circle cx="282" cy="412" r="15" fill="#FFFFFF" stroke="#4B627A" stroke-width="2"/>
+  <text x="282" y="418" text-anchor="middle" font-size="15" font-weight="700" fill="#4B627A">A</text>
+  <path d="M197 445Q219 445 260 445" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="282" cy="445" r="15" fill="#087668" stroke="#087668" stroke-width="2"/>
+  <text x="282" y="451" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">B</text>
+  <path d="M197 445Q219 478 260 478" fill="none" stroke="#CCD8E5" stroke-width="2.2" marker-end="url(#arrow-CCD8E5)" stroke-dasharray="4 5"/>
+  <circle cx="282" cy="478" r="15" fill="#FFFFFF" stroke="#4B627A" stroke-width="2"/>
+  <text x="282" y="484" text-anchor="middle" font-size="15" font-weight="700" fill="#4B627A">C</text>
+  <circle cx="431" cy="445" r="20" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="431" y="451" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">A</text>
+  <circle cx="535" cy="445" r="20" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <text x="535" y="451" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">B</text>
+  <path d="M459 436H507" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M507 454H459" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M562 445H593" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="600.0" y="425.5" width="80" height="39" rx="7" fill="#087668"/>
+  <text x="640" y="451" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">裁判</text>
+  </g>
 </svg>

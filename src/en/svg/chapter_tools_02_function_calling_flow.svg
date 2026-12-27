@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="285" viewBox="0 0 720 285" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Using call IDs to match two weather results</title>
+  <desc id="desc">The same function runs for Beijing and Shanghai. Shanghai finishes first. The app matches 18 °C to call_sh and 15 °C to call_bj, so the model can compare the temperatures.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="285" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Requests</text>
+  <text x="189" y="40" text-anchor="start" font-size="19" font-weight="650" fill="#2055B4">get_weather(city)</text>
+  <text x="486" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Completion order</text>
+  <text x="29" y="102" text-anchor="start" font-size="18" font-weight="650" fill="#122942">Beijing</text>
+  <rect x="135.0" y="71.5" width="116" height="47" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="193" y="101" text-anchor="middle" font-size="19" font-weight="650" fill="#2055B4">call_bj</text>
+  <path d="M260 95C337 95 377 184 480 184" fill="none" stroke="#2055B4" stroke-width="2.6" marker-end="url(#arrow2055B4)"/>
+  <rect x="488.5" y="160.5" width="125" height="47" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="551" y="190" text-anchor="middle" font-size="19" font-weight="650" fill="#2055B4">call_bj</text>
+  <text x="691" y="191" text-anchor="end" font-size="20" font-weight="650" fill="#122942">15 °C</text>
+  <text x="29" y="191" text-anchor="start" font-size="18" font-weight="650" fill="#122942">Shanghai</text>
+  <rect x="135.0" y="160.5" width="116" height="47" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="193" y="190" text-anchor="middle" font-size="19" font-weight="650" fill="#087668">call_sh</text>
+  <path d="M260 184C337 184 377 95 480 95" fill="none" stroke="#F8FAFC" stroke-width="10"/>
+  <path d="M260 184C337 184 377 95 480 95" fill="none" stroke="#087668" stroke-width="2.6" marker-end="url(#arrow087668)"/>
+  <rect x="488.5" y="71.5" width="125" height="47" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="551" y="101" text-anchor="middle" font-size="19" font-weight="650" fill="#087668">call_sh</text>
+  <text x="691" y="102" text-anchor="end" font-size="20" font-weight="650" fill="#122942">18 °C</text>
+  <path d="M28 225L692 225" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="360" y="261" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">The first result belongs to call_sh. Shanghai is 3 °C warmer.</text>
+</svg>

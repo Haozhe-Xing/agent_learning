@@ -1,102 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="342" viewBox="0 0 720 342" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Plan, build, verify and fix</title>
+  <desc id="desc">A passing verification completes the task. On failure, fix and verify again. This example allocates a smaller reasoning budget to the build step.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrC" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
-      <path d="M0,0 L0,7 L9,3.5 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrCR" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
-      <path d="M0,0 L0,7 L9,3.5 z" fill="#e74c3c"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
   </defs>
-
-  <rect width="720" height="340" fill="#f8f9fa" rx="14"/>
-  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Plan → Build → Verify → Fix Self-Verification Loop</text>
-  <text x="360" y="48" text-anchor="middle" font-size="11" fill="#7f8c8d">The single biggest improvement in LangChain Terminal Bench 2.0 (+7.1%)</text>
-
-  <!-- Phase 1: PLAN -->
-  <rect x="30" y="68" width="155" height="190" rx="12" fill="#e8f4fd" stroke="#3498db" stroke-width="2"/>
-  <rect x="30" y="68" width="155" height="34" rx="12" fill="#3498db"/>
-  <rect x="30" y="90" width="155" height="12" fill="#3498db"/>
-  <text x="108" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">① PLAN</text>
-  <text x="108" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#3498db">Planning Phase</text>
-  <text x="108" y="126" text-anchor="middle" font-size="9" fill="#888">Reasoning budget: HIGH 🔥</text>
-  <line x1="45" y1="134" x2="170" y2="134" stroke="#3498db" stroke-width="0.8" opacity="0.3"/>
-  <text x="45" y="150" font-size="9" fill="#555">• Analyze task requirements</text>
-  <text x="45" y="165" font-size="9" fill="#555">• List files to change</text>
-  <text x="45" y="180" font-size="9" fill="#555">• Formulate modification plan</text>
-  <text x="45" y="195" font-size="9" fill="#555">• Define completion criteria</text>
-  <rect x="45" y="210" width="125" height="38" rx="8" fill="#3498db" opacity="0.1"/>
-  <text x="108" y="224" text-anchor="middle" font-size="8" fill="#3498db">Think thoroughly,</text>
-  <text x="108" y="237" text-anchor="middle" font-size="8" fill="#3498db">consider edge cases</text>
-
-  <!-- Arrow 1→2 -->
-  <path d="M 186 163 L 210 163" stroke="#27ae60" stroke-width="2.5" marker-end="url(#arrC)"/>
-
-  <!-- Phase 2: BUILD -->
-  <rect x="213" y="68" width="155" height="190" rx="12" fill="#f0fdf4" stroke="#27ae60" stroke-width="2"/>
-  <rect x="213" y="68" width="155" height="34" rx="12" fill="#27ae60"/>
-  <rect x="213" y="90" width="155" height="12" fill="#27ae60"/>
-  <text x="291" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">② BUILD</text>
-  <text x="291" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">Build Phase</text>
-  <text x="291" y="126" text-anchor="middle" font-size="9" fill="#888">Reasoning budget: LOW ⚡</text>
-  <line x1="228" y1="134" x2="353" y2="134" stroke="#27ae60" stroke-width="0.8" opacity="0.3"/>
-  <text x="228" y="150" font-size="9" fill="#555">• Implement step by step</text>
-  <text x="228" y="165" font-size="9" fill="#555">• Modify code files</text>
-  <text x="228" y="180" font-size="9" fill="#555">• Log each change</text>
-  <text x="228" y="195" font-size="9" fill="#555">• Loop detection monitoring on</text>
-  <rect x="228" y="210" width="125" height="38" rx="8" fill="#27ae60" opacity="0.1"/>
-  <text x="291" y="224" text-anchor="middle" font-size="8" fill="#27ae60">Execute efficiently,</text>
-  <text x="291" y="237" text-anchor="middle" font-size="8" fill="#27ae60">no deep reasoning needed</text>
-
-  <!-- Arrow 2→3 -->
-  <path d="M 369 163 L 393 163" stroke="#27ae60" stroke-width="2.5" marker-end="url(#arrC)"/>
-
-  <!-- Phase 3: VERIFY -->
-  <rect x="396" y="68" width="155" height="190" rx="12" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
-  <rect x="396" y="68" width="155" height="34" rx="12" fill="#f39c12"/>
-  <rect x="396" y="90" width="155" height="12" fill="#f39c12"/>
-  <text x="474" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">③ VERIFY ⚠️</text>
-  <text x="474" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#e67e22">Verify Phase (Cannot skip!)</text>
-  <text x="474" y="126" text-anchor="middle" font-size="9" fill="#888">Reasoning budget: HIGH 🔥</text>
-  <line x1="411" y1="134" x2="536" y2="134" stroke="#f39c12" stroke-width="0.8" opacity="0.3"/>
-  <text x="411" y="150" font-size="9" fill="#555">• Run all unit tests</text>
-  <text x="411" y="165" font-size="9" fill="#555">• Lint checks pass</text>
-  <text x="411" y="180" font-size="9" fill="#555">• Anti-cheat: tests not deleted</text>
-  <text x="411" y="195" font-size="9" fill="#555">• Cross-check original requirements</text>
-  <rect x="411" y="210" width="125" height="38" rx="8" fill="#f39c12" opacity="0.1"/>
-  <text x="474" y="224" text-anchor="middle" font-size="8" fill="#e67e22">Only when all pass</text>
-  <text x="474" y="237" text-anchor="middle" font-size="8" fill="#e67e22">can completion be declared</text>
-
-  <!-- Arrow 3→4 (pass) -->
-  <path d="M 552 163 L 576 163" stroke="#27ae60" stroke-width="2.5" marker-end="url(#arrC)"/>
-  <text x="564" y="155" text-anchor="middle" font-size="8" fill="#27ae60">pass</text>
-
-  <!-- Phase 4: FIX -->
-  <rect x="579" y="68" width="115" height="190" rx="12" fill="#fef5f5" stroke="#e74c3c" stroke-width="2"/>
-  <rect x="579" y="68" width="115" height="34" rx="12" fill="#e74c3c"/>
-  <rect x="579" y="90" width="115" height="12" fill="#e74c3c"/>
-  <text x="637" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">④ FIX</text>
-  <text x="637" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">Fix Phase</text>
-  <text x="637" y="126" text-anchor="middle" font-size="9" fill="#888">Reasoning budget: HIGH 🔥</text>
-  <line x1="594" y1="134" x2="679" y2="134" stroke="#e74c3c" stroke-width="0.8" opacity="0.3"/>
-  <text x="594" y="150" font-size="9" fill="#555">• Analyze failure cause</text>
-  <text x="594" y="165" font-size="9" fill="#555">• Fix code issues</text>
-  <text x="594" y="180" font-size="9" fill="#555">• No test deletion cheating</text>
-  <rect x="594" y="196" width="85" height="52" rx="8" fill="#e74c3c" opacity="0.1"/>
-  <text x="637" y="210" text-anchor="middle" font-size="8" fill="#e74c3c">After fixing, return</text>
-  <text x="637" y="223" text-anchor="middle" font-size="8" fill="#e74c3c">to VERIFY</text>
-
-  <!-- Arrow: FIX → VERIFY (loop back) -->
-  <path d="M 637 259 Q 637 290 474 290 Q 350 290 350 260" stroke="#e74c3c" stroke-width="1.8" fill="none" stroke-dasharray="5,3" marker-end="url(#arrCR)"/>
-  <text x="490" y="305" text-anchor="middle" font-size="9" fill="#e74c3c">Verify failed, return to fix</text>
-
-  <!-- Success arrow to right -->
-  <path d="M 474 260 Q 474 310 570 310" stroke="#27ae60" stroke-width="1.8" fill="none" marker-end="url(#arrC)"/>
-  <text x="580" y="325" text-anchor="middle" font-size="9" fill="#27ae60">✅ Task Complete</text>
-
-  <!-- Key insight box -->
-  <rect x="30" y="278" width="300" height="50" rx="10" fill="#d5f5e3" stroke="#27ae60" stroke-width="1"/>
-  <text x="180" y="296" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">💡 Key Insight</text>
-  <text x="180" y="312" text-anchor="middle" font-size="9" fill="#2c3e50">The forced verification step alone improved</text>
-  <text x="180" y="324" text-anchor="middle" font-size="9" fill="#2c3e50">LangChain Terminal Bench 2.0 by +7.1 percentage points</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="342" rx="0" fill="#F8FAFC"/>
+  <circle cx="89" cy="73" r="33" fill="#E2ECFF"/>
+  <g transform="translate(89 73) scale(1.17)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-12 -13H-5 M5 -13H12V17H-12V-13 M-5 -16H5V-10H-5Z M-7 -2H-6 M-1 -2H6 M-7 5H-6 M-1 5H6 M-7 12H-6 M-1 12H3"/>
+  </g>
+  <text x="89" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Plan</text>
+  <text x="89" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Define success</text>
+  <path d="M129 73H221" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="263" cy="73" r="33" fill="#E2ECFF"/>
+  <g transform="translate(263 73) scale(1.17)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="263" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Build</text>
+  <text x="263" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Edit the code</text>
+  <path d="M303 73H395" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="437" cy="73" r="33" fill="#E2ECFF"/>
+  <g transform="translate(437 73) scale(1.17)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-17 -13H17V13H-17Z M-10 -5L-4 0L-10 5 M1 5H9"/>
+  </g>
+  <text x="437" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Verify</text>
+  <text x="437" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Run the checks</text>
+  <path d="M477 73H588" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="630" cy="73" r="33" fill="#DAF2EC"/>
+  <g transform="translate(630 73) scale(1.17)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <text x="630" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#087668">Done</text>
+  <text x="630" y="163" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Deliver the result</text>
+  <text x="536" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">Pass</text>
+  <path d="M466 180V232Q466 245 453 245H300" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="382" y="228" text-anchor="middle" font-size="16" font-weight="600" fill="#BF501E">Fail</text>
+  <rect x="134.5" y="223.0" width="157" height="44" rx="7" fill="#FCE9DE"/>
+  <text x="213" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">Fix</text>
+  <path d="M213 214V207Q213 191 229 191H391Q408 191 408 176" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="312" y="215" text-anchor="middle" font-size="15" font-weight="600" fill="#2055B4">Recheck</text>
+  <rect x="24" y="282" width="672" height="43" rx="6" fill="#E2ECFF"/>
+  <text x="360" y="309.5" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Use less reasoning for edits and more for planning, checks and fixes.</text>
+  </g>
 </svg>

@@ -1,21 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="680" height="300" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">薄内核 · 野业务：把可换性做到极致</text>
-
-  <!-- 内核 -->
-  <rect x="40" y="52" width="600" height="110" rx="10" fill="#2c3e50"/>
-  <text x="60" y="78" font-size="14" font-weight="bold" fill="white">内核（薄）</text>
-  <text x="60" y="100" font-size="11" fill="#bdc3c7">消息路由 · 配置加载 · 错误恢复 · 启动/关闭</text>
-  <text x="60" y="122" font-size="11" fill="#95a5a6">只做插件调度，不承载任何业务能力</text>
-  <text x="60" y="146" font-size="10" fill="#f1c40f">判定准则：换 LLM / DB / UI / 沙箱，改 0 行代码（只改配置）</text>
-
-  <!-- 业务 -->
-  <rect x="40" y="172" width="600" height="100" rx="10" fill="#3498db"/>
-  <text x="60" y="198" font-size="14" font-weight="bold" fill="white">业务（野）—— 全部是插件</text>
-  <text x="60" y="220" font-size="11" fill="#d6eaf8">LLM 适配 · 工具实现 · 记忆后端 · Skill 加载</text>
-  <text x="60" y="240" font-size="11" fill="#d6eaf8">子 Agent · 沙箱 · UI —— 每个都可独立替换</text>
-  <text x="60" y="260" font-size="10" fill="#aed6f1">能力可换、接口稳定、依赖显式、观测插件化</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="273" viewBox="0 0 720 273" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">内核与插件的职责边界</title>
+  <desc id="desc">内核负责生命周期和消息路由。通过稳定的接口接入或替换不同实现。</desc>
+  <rect x="0" y="0" width="720" height="273" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="43" text-anchor="start" font-size="21" font-weight="700" fill="#122942">内核职责</text>
+  <text x="433" y="43" text-anchor="start" font-size="21" font-weight="700" fill="#087668">可替换插件</text>
+  <path d="M28 61L284 61" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M433 61L689 61" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="28" y="99" text-anchor="start" font-size="18" font-weight="550" fill="#122942">启动与关闭</text>
+  <text x="433" y="99" text-anchor="start" font-size="18" font-weight="600" fill="#087668">模型与工具</text>
+  <text x="28" y="144" text-anchor="start" font-size="18" font-weight="550" fill="#122942">消息路由</text>
+  <text x="433" y="144" text-anchor="start" font-size="18" font-weight="600" fill="#087668">记忆与技能</text>
+  <text x="28" y="189" text-anchor="start" font-size="18" font-weight="550" fill="#122942">配置加载</text>
+  <text x="433" y="189" text-anchor="start" font-size="18" font-weight="600" fill="#087668">界面与沙箱</text>
+  <text x="28" y="234" text-anchor="start" font-size="18" font-weight="550" fill="#122942">错误恢复</text>
+  <text x="433" y="234" text-anchor="start" font-size="18" font-weight="600" fill="#087668">子任务</text>
+  <path d="M348 64L348 238" fill="none" stroke="#C5D4E1" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="348" cy="151" r="39" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(348,151) scale(1.1)">
+  <path d="M-5 -1L6 -12A9 9 0 1 1 18 0L7 11M5 1L-6 12A9 9 0 1 1 -18 0L-7 -11M-5 5L5 -5" fill="none" stroke="#2055B4" stroke-width="3"/>
+  </g>
 </svg>

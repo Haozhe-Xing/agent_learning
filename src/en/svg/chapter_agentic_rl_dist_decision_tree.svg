@@ -1,86 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="338" viewBox="0 0 720 338" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Checks for choosing parallelism</title>
+  <desc id="desc">Check layer size, model depth and sequence length. Allocate remaining devices to data parallelism and consider expert sharding for MoE.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="aDT" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="aDTg" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="aDTr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
   </defs>
-
-  <rect width="700" height="400" fill="#f8f9fa" rx="14"/>
-  <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Parallelism Strategy Selection Decision Tree</text>
-
-  <!-- Root question -->
-  <rect x="230" y="42" width="240" height="36" rx="10" fill="#2c3e50" opacity="0.85"/>
-  <text x="350" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Start: I want to train an LLM</text>
-
-  <!-- Q1 -->
-  <path d="M 350 79 L 350 100" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#aDT)"/>
-  <rect x="170" y="102" width="360" height="34" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="350" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="#3498db">Q1: Does a single layer (MLP/Attention) fit on one GPU?</text>
-  <text x="350" y="129" text-anchor="middle" font-size="9" fill="#555">(e.g., 7B model single layer ~1GB, H100 80GB fits ~80 layers)</text>
-
-  <!-- Q1: No → TP -->
-  <path d="M 170 119 L 75 152" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#aDTr)"/>
-  <text x="110" y="138" text-anchor="middle" font-size="9" fill="#e74c3c">Doesn't fit</text>
-  <rect x="20" y="154" width="110" height="30" rx="8" fill="#e67e22" opacity="0.8"/>
-  <text x="75" y="167" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Add TP</text>
-  <text x="75" y="179" text-anchor="middle" font-size="8" fill="#fff">(Intra-node NVLink)</text>
-
-  <!-- Q1: Yes → Q2 -->
-  <path d="M 530 119 L 630 152" stroke="#27ae60" stroke-width="1.5" marker-end="url(#aDTg)"/>
-  <text x="592" y="138" text-anchor="middle" font-size="9" fill="#27ae60">Fits</text>
-  <text x="630" y="162" text-anchor="middle" font-size="9" fill="#555">(TP=1 is fine)</text>
-
-  <!-- Q2 -->
-  <path d="M 350 137 L 350 168" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#aDT)"/>
-  <rect x="175" y="170" width="350" height="34" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="350" y="184" text-anchor="middle" font-size="10" font-weight="bold" fill="#3498db">Q2: Many layers, need to span multiple nodes?</text>
-  <text x="350" y="197" text-anchor="middle" font-size="9" fill="#555">(total layers × per-layer VRAM &gt; single node 8×GPU total)</text>
-
-  <!-- Q2: Yes → PP -->
-  <path d="M 175 187 L 75 222" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#aDTr)"/>
-  <text x="110" y="208" text-anchor="middle" font-size="9" fill="#e74c3c">Yes</text>
-  <rect x="20" y="224" width="110" height="30" rx="8" fill="#27ae60" opacity="0.8"/>
-  <text x="75" y="237" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Add PP</text>
-  <text x="75" y="249" text-anchor="middle" font-size="8" fill="#fff">(Cross-node IB)</text>
-
-  <!-- Q2: No → skip PP -->
-  <path d="M 525 187 L 625 222" stroke="#27ae60" stroke-width="1.5" marker-end="url(#aDTg)"/>
-  <text x="592" y="208" text-anchor="middle" font-size="9" fill="#27ae60">No</text>
-  <text x="625" y="232" text-anchor="middle" font-size="9" fill="#555">(PP=1)</text>
-
-  <!-- Q3 -->
-  <path d="M 350 205 L 350 238" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#aDT)"/>
-  <rect x="185" y="240" width="330" height="34" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="350" y="254" text-anchor="middle" font-size="10" font-weight="bold" fill="#3498db">Q3: Sequence length exceeds 32K tokens?</text>
-  <text x="350" y="267" text-anchor="middle" font-size="9" fill="#555">(Attention matrix S² VRAM grows quadratically with sequence)</text>
-
-  <!-- Q3: Yes → SP -->
-  <path d="M 185 257 L 75 292" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#aDTr)"/>
-  <text x="110" y="278" text-anchor="middle" font-size="9" fill="#e74c3c">Yes</text>
-  <rect x="20" y="294" width="110" height="30" rx="8" fill="#1abc9c" opacity="0.8"/>
-  <text x="75" y="307" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Add SP/CP</text>
-  <text x="75" y="319" text-anchor="middle" font-size="8" fill="#fff">(Use with TP)</text>
-
-  <!-- Q3: No -->
-  <path d="M 515 257 L 615 292" stroke="#27ae60" stroke-width="1.5" marker-end="url(#aDTg)"/>
-  <text x="577" y="278" text-anchor="middle" font-size="9" fill="#27ae60">No, skip SP</text>
-
-  <!-- Q4: Remaining GPUs → DP -->
-  <path d="M 350 275 L 350 308" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#aDT)"/>
-  <rect x="195" y="310" width="310" height="34" rx="8" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="350" y="324" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">Q4: Use remaining GPUs for DP (+ ZeRO)</text>
-  <text x="350" y="337" text-anchor="middle" font-size="9" fill="#555">DP = total GPUs / (TP × PP)  |  Use ZeRO-1/2/3 for VRAM control</text>
-
-  <!-- Q5: MoE -->
-  <path d="M 350 345 L 350 362" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#aDT)"/>
-  <rect x="195" y="364" width="310" height="26" rx="8" fill="#fdf2fb" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="350" y="376" text-anchor="middle" font-size="10" font-weight="bold" fill="#9b59b6">Q5: MoE model? → Add EP independently (doesn't affect other dims)</text>
-  <text x="350" y="388" text-anchor="middle" font-size="9" fill="#555">EP = num_experts / (experts_per_GPU)  |  Experts distributed evenly</text>
+  <rect x="0" y="0" width="720" height="338" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Check in order</text>
+  <text x="432" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#087668">When applicable</text>
+  <text x="28" y="95" text-anchor="start" font-size="17" font-weight="550" fill="#122942">One layer too large for a GPU?</text>
+  <path d="M372 89L416 89" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="431" y="95" text-anchor="start" font-size="17" font-weight="650" fill="#087668">TP  Split weights</text>
+  <text x="28" y="148" text-anchor="start" font-size="17" font-weight="550" fill="#122942">Layers span nodes?</text>
+  <path d="M372 142L416 142" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="431" y="148" text-anchor="start" font-size="17" font-weight="650" fill="#087668">PP  Assign layers</text>
+  <path d="M27 116L691 116" fill="none" stroke="#C5D4E1" stroke-width="1"/>
+  <text x="28" y="201" text-anchor="start" font-size="17" font-weight="550" fill="#122942">Long sequence uses too much memory?</text>
+  <path d="M372 195L416 195" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="431" y="201" text-anchor="start" font-size="17" font-weight="650" fill="#087668">SP / CP  Split sequences</text>
+  <path d="M27 169L691 169" fill="none" stroke="#C5D4E1" stroke-width="1"/>
+  <text x="28" y="254" text-anchor="start" font-size="17" font-weight="550" fill="#122942">Additional GPUs available?</text>
+  <path d="M372 248L416 248" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="431" y="254" text-anchor="start" font-size="17" font-weight="650" fill="#087668">DP  Replicate and batch</text>
+  <path d="M27 222L691 222" fill="none" stroke="#C5D4E1" stroke-width="1"/>
+  <text x="28" y="307" text-anchor="start" font-size="17" font-weight="550" fill="#122942">Too many MoE experts?</text>
+  <path d="M372 301L416 301" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="431" y="307" text-anchor="start" font-size="17" font-weight="650" fill="#087668">EP  Distribute experts</text>
+  <path d="M27 275L691 275" fill="none" stroke="#C5D4E1" stroke-width="1"/>
 </svg>

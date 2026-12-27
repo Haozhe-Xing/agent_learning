@@ -1,42 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
-  <rect width="480" height="240" fill="#f8f9fa" rx="12"/>
-  <text x="240" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Four Core Components of LLM Agent Frameworks</text>
-
-  <!-- Root -->
-  <rect x="170" y="48" width="140" height="35" rx="10" fill="#9b59b6" opacity="0.2" stroke="#9b59b6" stroke-width="2"/>
-  <text x="240" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">🤖 Agent</text>
-
-  <!-- Lines to children -->
-  <line x1="140" y1="85" x2="75" y2="110" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="200" y1="85" x2="195" y2="110" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="280" y1="85" x2="310" y2="110" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="340" y1="85" x2="420" y2="110" stroke="#7f8c8d" stroke-width="1.5"/>
-
-  <!-- Profile -->
-  <rect x="20" y="110" width="110" height="55" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="1.5"/>
-  <text x="75" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498db">🎭 Profile</text>
-  <text x="75" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">Role description · Expertise</text>
-  <text x="75" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">Behavioral constraints</text>
-
-  <!-- Memory -->
-  <rect x="145" y="110" width="100" height="55" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="195" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">🧠 Memory</text>
-  <text x="195" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">Short-term · Long-term</text>
-  <text x="195" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">Hybrid memory</text>
-
-  <!-- Planning -->
-  <rect x="260" y="110" width="100" height="55" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="310" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">📋 Planning</text>
-  <text x="310" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">Task decomposition · Reflection</text>
-  <text x="310" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">External planner</text>
-
-  <!-- Action -->
-  <rect x="375" y="110" width="90" height="55" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="420" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">⚡ Action</text>
-  <text x="420" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">Tool use</text>
-  <text x="420" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">API · Environment interaction</text>
-
-  <!-- Source -->
-  <text x="240" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Source: Wang et al., 2023 "A Survey on LLM based Autonomous Agents"</text>
-  <text x="240" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9b59b6">📖 Highly recommended as companion reading for this book</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="337" viewBox="0 0 720 337" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Four components of an agent</title>
+  <desc id="desc">A profile defines the role, memory keeps experience, planning breaks down goals and action interacts with the environment.</desc>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="337" rx="0" fill="#F8FAFC"/>
+  <path d="M283 66Q360 66 360 121" fill="none" stroke="#CCD8E5" stroke-width="3"/>
+  <g transform="translate(92 57) scale(0.96)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-7 -9a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M-14 15V12C-14 -1 14 -1 14 12V15Z"/>
+  </g>
+  <text x="168" y="63" text-anchor="middle" font-size="20" font-weight="700" fill="#2055B4">Profile</text>
+  <text x="150" y="99" text-anchor="middle" font-size="18" font-weight="500" fill="#122942">What is my role?</text>
+  <text x="150" y="125" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Expertise and constraints</text>
+  <path d="M437 66Q360 66 360 121" fill="none" stroke="#CCD8E5" stroke-width="3"/>
+  <g transform="translate(512 57) scale(0.96)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-15 -10C-15 -18 15 -18 15 -10S-15 -2 -15 -10V10C-15 18 15 18 15 10V-10 M-15 0C-15 8 15 8 15 0"/>
+  </g>
+  <text x="588" y="63" text-anchor="middle" font-size="20" font-weight="700" fill="#2055B4">Memory</text>
+  <text x="570" y="99" text-anchor="middle" font-size="18" font-weight="500" fill="#122942">What should I retain?</text>
+  <text x="570" y="125" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Recent turns and past experience</text>
+  <path d="M283 248Q360 248 360 201" fill="none" stroke="#CCD8E5" stroke-width="3"/>
+  <g transform="translate(92 239) scale(0.96)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 -13H-5 M5 -13H12V17H-12V-13 M-5 -16H5V-10H-5Z M-7 -2H-6 M-1 -2H6 M-7 5H-6 M-1 5H6 M-7 12H-6 M-1 12H3"/>
+  </g>
+  <text x="168" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="#087668">Planning</text>
+  <text x="150" y="281" text-anchor="middle" font-size="18" font-weight="500" fill="#122942">What comes next?</text>
+  <text x="150" y="307" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Subtasks and reflection</text>
+  <path d="M437 248Q360 248 360 201" fill="none" stroke="#CCD8E5" stroke-width="3"/>
+  <g transform="translate(512 239) scale(0.96)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M6 -4L14 -12C17 -1 12 4 4 4L-8 16L-15 9L-3 -3C-4 -12 3 -17 11 -15L3 -7Z"/>
+  </g>
+  <text x="588" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="#087668">Action</text>
+  <text x="570" y="281" text-anchor="middle" font-size="18" font-weight="500" fill="#122942">How do I act?</text>
+  <text x="570" y="307" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Tool and API calls</text>
+  <circle cx="360" cy="161" r="55" fill="#122942"/>
+  <text x="360" y="169" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFFFF">Agent</text>
+  </g>
 </svg>

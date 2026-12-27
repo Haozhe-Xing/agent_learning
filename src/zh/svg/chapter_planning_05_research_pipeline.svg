@@ -1,37 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" width="280" height="360" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="325" viewBox="0 0 720 325" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">深度研究中的证据核查</title>
+  <desc id="desc">澄清问题并规划研究，搜索、阅读并记录证据来源。交叉核验后如仍有缺口，在预算内继续查找，再综合结论并检查引用。</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrowBF501E" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="280" height="360" rx="12" fill="#f8fafc"/>
-  <text x="140" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Deep Research Agent 流水线</text>
-
-  <!-- 步骤 -->
-  <rect x="30" y="44" width="220" height="34" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="140" y="66" text-anchor="middle" font-size="12" fill="#1d4ed8">研究问题澄清</text>
-  <line x1="140" y1="78" x2="140" y2="94" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="30" y="96" width="220" height="34" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="140" y="118" text-anchor="middle" font-size="12" fill="#3730a3">研究计划生成</text>
-  <line x1="140" y1="130" x2="140" y2="146" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="30" y="148" width="220" height="34" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="140" y="170" text-anchor="middle" font-size="12" fill="#15803d">多轮搜索 / 浏览 / 文档读取</text>
-  <line x1="140" y1="182" x2="140" y2="198" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="30" y="200" width="220" height="34" rx="8" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="140" y="222" text-anchor="middle" font-size="12" fill="#a16207">证据抽取与来源记录</text>
-  <line x1="140" y1="234" x2="140" y2="250" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="30" y="252" width="220" height="34" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="140" y="274" text-anchor="middle" font-size="12" fill="#9d174d">交叉验证与冲突分析</text>
-  <line x1="140" y1="286" x2="140" y2="302" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="30" y="304" width="220" height="34" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="140" y="326" text-anchor="middle" font-size="12" fill="#3730a3">结论合成</text>
-  <line x1="140" y1="338" x2="140" y2="354" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="30" y="356" width="220" height="34" rx="8" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="140" y="378" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">质量审查与引用检查</text>
+  <rect x="0" y="0" width="720" height="325" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <circle cx="85" cy="82" r="19" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="85" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="85" y="47" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">澄清问题</text>
+  <circle cx="263" cy="82" r="19" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="263" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="263" y="47" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">制定计划</text>
+  <circle cx="441" cy="82" r="19" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="441" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="441" y="47" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">搜索和阅读</text>
+  <circle cx="619" cy="82" r="19" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="619" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="619" y="47" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">摘录并记来源</text>
+  <circle cx="619" cy="246" r="19" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="619" y="252" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="619" y="297" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">交叉核验</text>
+  <circle cx="352" cy="246" r="19" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="352" y="252" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="352" y="297" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">综合结论</text>
+  <circle cx="85" cy="246" r="19" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="85" y="252" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">7</text>
+  <text x="85" y="297" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">核查引用</text>
+  <path d="M113 82L235 82" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M291 82L413 82" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M469 82L591 82" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M619 110L619 218" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M591 246L380 246" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M324 246L113 246" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M592 232L561 202Q550 191 535 191H456Q441 191 441 176V111" fill="none" stroke="#BF501E" stroke-width="2" marker-end="url(#arrowBF501E)" stroke-dasharray="6 4"/>
+  <text x="416" y="155" text-anchor="end" font-size="18" font-weight="650" fill="#BF501E">证据仍有缺口？</text>
+  <text x="416" y="183" text-anchor="end" font-size="17" font-weight="500" fill="#456079">在预算内补查</text>
+  <text x="486" y="275" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">核验完成</text>
 </svg>

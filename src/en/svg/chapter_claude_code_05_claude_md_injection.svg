@@ -1,35 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-  </defs>
-  <rect width="560" height="280" rx="14" fill="#f0f4f8"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">CLAUDE.md Injection Mechanism</text>
-
-  <!-- System Prompt -->
-  <rect x="40" y="48" width="480" height="52" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
-  <text x="280" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">System Prompt (Static, unchanged across sessions)</text>
-  <text x="280" y="88" text-anchor="middle" font-size="11" fill="#3b82f6">✅ Cached by Prompt Cache, saves 90% API cost</text>
-
-  <line x1="280" y1="100" x2="280" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- User Message -->
-  <rect x="40" y="123" width="480" height="130" rx="8" fill="#f0f4f8" stroke="#6c757d" stroke-width="1.5"/>
-  <text x="280" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">User Message (Dynamic, constructed each time)</text>
-
-  <!-- claude_memory tag -->
-  <rect x="60" y="152" width="440" height="60" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="280" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">&lt;claude_memory&gt; Tag</text>
-  <text x="280" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#16a34a">✅ CLAUDE.md content ← Injected here!</text>
-  <text x="280" y="205" text-anchor="middle" font-size="10" fill="#15803d">Wrapped in XML tag and injected into user message, preserving System Prompt cache</text>
-
-  <!-- User actual input -->
-  <rect x="60" y="218" width="440" height="28" rx="6" fill="#e2e3e5" stroke="#6c757d" stroke-width="1"/>
-  <text x="280" y="237" text-anchor="middle" font-size="11" fill="#495057">User's actual input content</text>
-
-  <!-- Note -->
-  <rect x="40" y="260" width="480" height="14" rx="4" fill="#fff3cd"/>
-  <text x="280" y="271" text-anchor="middle" font-size="10" fill="#856404">💡 CLAUDE.md is placed in user message instead of System Prompt to protect Prompt Cache stability</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 327" width="720" height="327" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How project rules guide a request</title>
+  <desc id="desc">A project file specifies a rule. The request supplies the target. The assistant uses both to plan the change.</desc>
+  <rect x="0" y="0" width="720" height="327" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">How project rules guide a request</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">CLAUDE.md</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(169 88) scale(1.25000)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="184" y="150" text-anchor="middle" font-weight="650" font-size="18" fill="#2055B4">Project rule</text>
+  <text x="184" y="179" text-anchor="middle" font-weight="500" font-size="17" fill="#112C46">Routes must use a service.</text>
+  <path transform="translate(521 88) scale(1.25000)" d="M4 15L16 3L21 8L9 20L3 21ZM13 6L18 11M13 21H22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="536" y="150" text-anchor="middle" font-weight="650" font-size="18" fill="#2055B4">Current task</text>
+  <text x="536" y="179" text-anchor="middle" font-weight="500" font-size="17" fill="#112C46">Add an order lookup endpoint.</text>
+  <path d="M184 197V214H536V197M360 214V237" stroke="#036E61" stroke-width="2.1" fill="none"/>
+  <path d="M355 230L360 237L365 230" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <rect x="28" y="248" width="664" height="54" rx="7" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <text x="360" y="282" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">Plan  /  The route calls the order service, which fetches the order.</text>
 </svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="415" viewBox="0 0 720 415" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Parsing and validating JSON with a retry limit</title>
+  <desc id="desc">Try syntax repair, parse JSON and validate the fields. If parsing or validation fails and attempts remain, include the last output and error in the next request. Otherwise raise an error.</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="415" rx="0" fill="#F8FAFC"/>
+  <rect x="26" y="23" width="228" height="66" rx="6" fill="#E2ECFF"/>
+  <text x="140" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Repair raw text</text>
+  <text x="140" y="76" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">repair_json()</text>
+  <path d="M140 93V114" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="26" y="119" width="228" height="66" rx="6" fill="#E2ECFF"/>
+  <text x="140" y="148" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Parse JSON</text>
+  <text x="140" y="172" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">json.loads()</text>
+  <path d="M140 189V210" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="26" y="215" width="228" height="66" rx="6" fill="#E2ECFF"/>
+  <text x="140" y="244" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Validate fields</text>
+  <text x="140" y="268" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A" font-family="Menlo, Consolas, monospace">model_validate()</text>
+  <path d="M140 285V306" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="26" y="311" width="228" height="52" rx="6" fill="#DAF2EC"/>
+  <text x="140" y="343" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Return validated object</text>
+  <path d="M262 152H375Q393 152 393 170V200" fill="none" stroke="#BF501E" stroke-width="2.2"/>
+  <text x="331" y="137" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">Parse error</text>
+  <path d="M262 248H375Q393 248 393 230V200" fill="none" stroke="#BF501E" stroke-width="2.2"/>
+  <text x="331" y="233" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">Invalid fields</text>
+  <path d="M393 200H439" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <rect x="450.0" y="178.0" width="238" height="44" rx="7" fill="#FCE9DE"/>
+  <text x="569" y="206" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">Attempts left?</text>
+  <path d="M569 169V98" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="584" y="140" text-anchor="start" font-size="16" font-weight="500" fill="#BF501E">Yes</text>
+  <rect x="442" y="23" width="254" height="65" rx="6" fill="#FCE9DE"/>
+  <text x="569" y="49" text-anchor="middle" font-size="17" font-weight="700" fill="#BF501E">Ask the model to retry</text>
+  <text x="569" y="73" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Include prior output and error</text>
+  <path d="M432 56H262" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M569 230V302" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="585" y="272" text-anchor="start" font-size="16" font-weight="500" fill="#BF501E">No</text>
+  <rect x="442" y="313" width="254" height="65" rx="6" fill="#FCE9DE"/>
+  <text x="569" y="340" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">Raise an error</text>
+  <text x="569" y="364" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Keep the last failure details</text>
+  </g>
+</svg>

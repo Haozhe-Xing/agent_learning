@@ -1,46 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" width="540" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Using screen feedback to decide what comes next</title>
+  <desc id="desc">Capture, interpret, act and check the screen. Repeat if needed, stop at the step limit and pause for uncertain permissions.</desc>
   <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="540" height="380" rx="14" fill="#f0f4f8"/>
-  <text x="270" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Computer Use Loop</text>
-  <text x="270" y="46" text-anchor="middle" font-size="10" fill="#7f8c8d">perceive (screenshot) → think (vision model) → act (mouse/keyboard) → loop until done</text>
-
-  <rect x="120" y="60" width="300" height="36" rx="6" fill="#2c3e50"/>
-  <text x="270" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="white">User: open browser and search today's weather</text>
-  <line x1="270" y1="96" x2="270" y2="114" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="60" y="120" width="160" height="48" rx="8" fill="#3498db"/>
-  <text x="140" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="white">① Screenshot</text>
-  <text x="140" y="158" text-anchor="middle" font-size="10" fill="#d6eaf8">Screenshot</text>
-  <line x1="140" y1="168" x2="140" y2="186" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="320" y="120" width="160" height="48" rx="8" fill="#e67e22"/>
-  <text x="400" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="white">② Vision model</text>
-  <text x="400" y="158" text-anchor="middle" font-size="10" fill="#fdebd0">screen → element coords / text</text>
-  <line x1="400" y1="168" x2="400" y2="186" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <path d="M 320 144 L 270 144 L 270 105" fill="none" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
-  <text x="295" y="100" text-anchor="middle" font-size="9" fill="#7f8c8d" font-style="italic">loop</text>
-
-  <rect x="60" y="192" width="160" height="48" rx="8" fill="#9b59b6"/>
-  <text x="140" y="214" text-anchor="middle" font-size="13" font-weight="bold" fill="white">③ Plan next step</text>
-  <text x="140" y="230" text-anchor="middle" font-size="10" fill="#e8daef">click / type / scroll</text>
-  <line x1="220" y1="216" x2="320" y2="216" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="320" y="192" width="160" height="48" rx="8" fill="#27ae60"/>
-  <text x="400" y="214" text-anchor="middle" font-size="13" font-weight="bold" fill="white">④ Execute action</text>
-  <text x="400" y="230" text-anchor="middle" font-size="10" fill="#d5f5e3">mouse / keyboard / scroll</text>
-  <line x1="400" y1="240" x2="400" y2="260" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="120" y="262" width="300" height="44" rx="8" fill="#8e44ad"/>
-  <text x="270" y="284" text-anchor="middle" font-size="13" font-weight="bold" fill="white">⑤ Task done?</text>
-  <text x="270" y="298" text-anchor="middle" font-size="10" fill="#e8daef">yes → end | no → back to ① screenshot</text>
-  <path d="M 120 284 L 90 284 L 90 144 L 60 144" fill="none" stroke="#8e44ad" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
-
-  <text x="270" y="338" text-anchor="middle" font-size="12" fill="#8a4313">Step limit reached → stop and retain the trace</text>
-  <text x="270" y="354" text-anchor="middle" font-size="12" fill="#8a4313">Unverified result or unclear permission → pause for review</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="330" rx="0" fill="#F8FAFC"/>
+  <circle cx="110" cy="55" r="29" fill="#E2ECFF"/>
+  <g transform="translate(110 55) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -13H16V13H-16Z M-16 -5H16 M-10 -9h.2 M-5 -9h.2 M-10 1H-3V7H-10Z M2 1H10 M2 7H7"/>
+  </g>
+  <text x="110" y="119" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Capture</text>
+  <text x="110" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Current screen</text>
+  <circle cx="277" cy="55" r="29" fill="#E2ECFF"/>
+  <g transform="translate(277 55) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M6 5L16 15 M-15 -4a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/>
+  </g>
+  <text x="277" y="119" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Interpret</text>
+  <text x="277" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Text and locations</text>
+  <path d="M150 55H237" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="443" cy="55" r="29" fill="#E2ECFF"/>
+  <g transform="translate(443 55) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-12 -13H-5 M5 -13H12V17H-12V-13 M-5 -16H5V-10H-5Z M-7 -2H-6 M-1 -2H6 M-7 5H-6 M-1 5H6 M-7 12H-6 M-1 12H3"/>
+  </g>
+  <text x="443" y="119" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Plan</text>
+  <text x="443" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Next action</text>
+  <path d="M316 55H403" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="610" cy="55" r="29" fill="#DAF2EC"/>
+  <g transform="translate(610 55) scale(1.05)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M6 -4L14 -12C17 -1 12 4 4 4L-8 16L-15 9L-3 -3C-4 -12 3 -17 11 -15L3 -7Z"/>
+  </g>
+  <text x="610" y="119" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Act</text>
+  <text x="610" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Click or type</text>
+  <path d="M484 55H570" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M610 162V219H109V162" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="360" y="206" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Still working? Capture the new screen.</text>
+  <path d="M611 219H656" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <g transform="translate(677 219) scale(0.68)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <text x="634" y="249" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">Done</text>
+  <rect x="24" y="267" width="672" height="44" rx="6" fill="#FCE9DE"/>
+  <text x="360" y="295.0" text-anchor="middle" font-size="17" font-weight="700" fill="#BF501E">Stop at the limit. Seek review if permission or the result is unclear.</text>
+  </g>
 </svg>

@@ -1,24 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 382" width="660" height="382" role="img" aria-labelledby="title desc" lang="zh">
-<title id="title">还要再查一次吗？</title><desc id="desc">首次只找到 A 和 B，第二次以主馆为条件检索得到 C。三次无证据则停。</desc>
-<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
-<rect width="660" height="382" rx="16" fill="#f4f7fb"/>
-<g font-family="system-ui, Arial, sans-serif">
-<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">还要再查一次吗？</text>
-<rect x="24" y="66" width="277" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="162.5" y="97" text-anchor="middle" fill="#954b12" font-size="19" font-weight="700">第一次 · A 和 B</text>
-<text x="162.5" y="126" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">缺少主馆考试周时间</text>
-<rect x="359" y="66" width="277" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="497.5" y="97" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">第二次 · C</text>
-<text x="497.5" y="126" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">加入馆名，找到适用通知</text>
-<path d="M301 107 H350" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<text x="29" y="192" text-anchor="start" fill="#264c9f" font-size="19" font-weight="700">每次检索后都核对证据</text>
-<rect x="24" y="209" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="42" y="237" text-anchor="start" fill="#00695e" font-size="17" font-weight="700">相符</text>
-<text x="205" y="237" text-anchor="start" fill="#173453" font-size="17" font-weight="500">引用 C，主馆 21:00 闭馆。</text>
-<rect x="24" y="263" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="42" y="291" text-anchor="start" fill="#954b12" font-size="17" font-weight="700">冲突</text>
-<text x="205" y="291" text-anchor="start" fill="#173453" font-size="17" font-weight="500">停下，查找更正公告。</text>
-<rect x="24" y="317" width="612" height="44" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="42" y="345" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">缺少</text>
-<text x="205" y="345" text-anchor="start" fill="#173453" font-size="17" font-weight="500">换词再查。三次仍未找到就停下。</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="351" viewBox="0 0 720 351" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">何时改写查询，何时停止？</title>
+  <desc id="desc">第一轮找到了 A、B，馆名和时段不能同时满足。第二轮加入主馆查到 C。对应时间只有一个则引用，冲突则另查更正，三轮仍缺证据就停止。</desc>
+  <defs>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="351" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">第一轮</text>
+  <text x="397" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#087668">第二轮</text>
+  <text x="27" y="79" text-anchor="start" font-size="18" font-weight="600" fill="#122942">考试周周六</text>
+  <text x="397" y="79" text-anchor="start" font-size="18" font-weight="600" fill="#122942">考试周周六 + 主馆</text>
+  <circle cx="44" cy="119" r="15" fill="#456079" stroke="none" stroke-width="2"/>
+  <text x="44" y="125" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">A</text>
+  <circle cx="87" cy="119" r="15" fill="#456079" stroke="none" stroke-width="2"/>
+  <text x="87" y="125" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">B</text>
+  <circle cx="414" cy="119" r="15" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="414" y="125" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">C</text>
+  <text x="114" y="125" text-anchor="start" font-size="17" font-weight="500" fill="#456079">都缺一项</text>
+  <text x="443" y="125" text-anchor="start" font-size="17" font-weight="650" fill="#087668">主馆 21:00 闭馆</text>
+  <path d="M282 86L376 86" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="329" y="71" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">加馆名</text>
+  <path d="M27 160L693 160" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <circle cx="36" cy="195" r="5" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="57" y="201" text-anchor="start" font-size="18" font-weight="650" fill="#087668">唯一匹配</text>
+  <text x="229" y="201" text-anchor="start" font-size="17" font-weight="500" fill="#122942">引用 C，确认 21:00 闭馆。</text>
+  <circle cx="36" cy="249" r="5" fill="#BF501E" stroke="none" stroke-width="2"/>
+  <text x="57" y="255" text-anchor="start" font-size="18" font-weight="650" fill="#BF501E">时间冲突</text>
+  <text x="229" y="255" text-anchor="start" font-size="17" font-weight="500" fill="#122942">停止作答，提示核对更正公告。</text>
+  <circle cx="36" cy="303" r="5" fill="#456079" stroke="none" stroke-width="2"/>
+  <text x="57" y="309" text-anchor="start" font-size="18" font-weight="650" fill="#456079">证据不足</text>
+  <text x="229" y="309" text-anchor="start" font-size="17" font-weight="500" fill="#122942">换词再查，三轮后仍无证据则停止。</text>
+</svg>

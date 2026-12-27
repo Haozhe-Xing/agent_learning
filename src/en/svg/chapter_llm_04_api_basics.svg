@@ -1,75 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="329" viewBox="0 0 720 329" role="img" aria-labelledby="title desc">
+  <title id="title">Matching a weather result in two APIs</title>
+  <desc id="desc">The application runs a weather tool and returns the result with its original call identifier. Responses uses call_id. Chat Completions uses tool_call_id.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="fa" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#3498db"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="800" height="400" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Model API Call Flow and Best Practices</text>
-
-  <!--API [CN] Flow-->
-  <rect x="30" y="60" width="120" height="45" rx="8" fill="#3498db" opacity="0.9"/>
-  <text x="90" y="88" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Application code</text>
-
-  <line x1="150" y1="82" x2="190" y2="82" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#fa)"/>
-
-  <rect x="192" y="55" width="140" height="55" rx="8" fill="white" stroke="#3498db" stroke-width="2"/>
-  <text x="262" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="#3498db">Config management</text>
-  <text x="262" y="97" text-anchor="middle" font-size="10" fill="#555">.env → API Key</text>
-
-  <line x1="332" y1="82" x2="372" y2="82" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#fa)"/>
-
-  <rect x="374" y="55" width="140" height="55" rx="8" fill="white" stroke="#e67e22" stroke-width="2"/>
-  <text x="444" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">HTTP request</text>
-  <text x="444" y="97" text-anchor="middle" font-size="10" fill="#555">POST /chat/completions</text>
-
-  <line x1="514" y1="82" x2="554" y2="82" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#fa)"/>
-
-  <rect x="556" y="55" width="120" height="55" rx="8" fill="white" stroke="#27ae60" stroke-width="2"/>
-  <text x="616" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">Model inference</text>
-  <text x="616" y="97" text-anchor="middle" font-size="10" fill="#555">GPT-4o / Open source</text>
-
-  <line x1="676" y1="82" x2="716" y2="82" stroke="#3498db" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#fa)"/>
-
-  <rect x="718" y="60" width="60" height="45" rx="8" fill="#27ae60" opacity="0.9"/>
-  <text x="748" y="88" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Response</text>
-
-  <!-- Two Output Modes -->
-  <text x="400" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Two Output Modes</text>
-
-  <rect x="50" y="158" width="330" height="100" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="215" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">Synchronous mode</text>
-  <text x="215" y="205" text-anchor="middle" font-size="10" fill="#555">Wait for complete response then return at once</text>
-  <text x="215" y="225" text-anchor="middle" font-size="10" fill="#555">response = client.chat.completions.create(...)</text>
-  <text x="215" y="245" text-anchor="middle" font-size="9" fill="#888">Best for backend processing, batch tasks</text>
-
-  <rect x="420" y="158" width="330" height="100" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="585" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">Streaming mode (stream=True)</text>
-  <text x="585" y="205" text-anchor="middle" font-size="10" fill="#555">Real-time per-Token return, better UX</text>
-  <text x="585" y="225" text-anchor="middle" font-size="10" fill="#555">for chunk in response: yield chunk</text>
-  <text x="585" y="245" text-anchor="middle" font-size="9" fill="#888">Best for chat interfaces, real-time interactions</text>
-
-  <!-- [CN] -->
-  <text x="400" y="290" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Production Environment Essentials</text>
-
-  <rect x="30" y="305" width="175" height="75" rx="8" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="117" y="328" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">Error handling</text>
-  <text x="117" y="348" text-anchor="middle" font-size="10" fill="#555">Rate Limit → Exponential backoff</text>
-  <text x="117" y="365" text-anchor="middle" font-size="10" fill="#555">Timeout → Retry 3 times</text>
-
-  <rect x="220" y="305" width="175" height="75" rx="8" fill="white" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="307" y="328" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Cost control</text>
-  <text x="307" y="348" text-anchor="middle" font-size="10" fill="#555">Track Token usage</text>
-  <text x="307" y="365" text-anchor="middle" font-size="10" fill="#555">Set budget limit</text>
-
-  <rect x="410" y="305" width="175" height="75" rx="8" fill="white" stroke="#3498db" stroke-width="1.5"/>
-  <text x="497" y="328" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">Compatibility</text>
-  <text x="497" y="348" text-anchor="middle" font-size="10" fill="#555">OpenAI-compatible API format</text>
-  <text x="497" y="365" text-anchor="middle" font-size="10" fill="#555">Switch models with same code</text>
-
-  <rect x="600" y="305" width="175" height="75" rx="8" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="687" y="328" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">Security</text>
-  <text x="687" y="348" text-anchor="middle" font-size="10" fill="#555">.env manages secrets</text>
-  <text x="687" y="365" text-anchor="middle" font-size="10" fill="#555">Don't hardcode API Key</text>
+  <rect width="720" height="329" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(81 57) scale(1.05)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <g transform="translate(637 57) scale(1.05)">
+    <rect x="-16" y="-16" width="32" height="32" rx="5" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-9 -22v6M-9 16v6M-22 -9h6M16 -9h6" stroke="#087668" stroke-width="2.7" fill="none"/>
+    <path d="M0 -22v6M0 16v6M-22 0h6M16 0h6" stroke="#087668" stroke-width="2.7" fill="none"/>
+    <path d="M9 -22v6M9 16v6M-22 9h6M16 9h6" stroke="#087668" stroke-width="2.7" fill="none"/>
+    <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#DDF3EE" stroke="#087668" stroke-width="2.6"/>
+    </g>
+    <text x="81" y="109" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Application</text>
+    <text x="637" y="109" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Model API</text>
+    <text x="360" y="36" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="600">Send the question and available tools</text>
+    <path d="M143 53H578" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="360" y="91" text-anchor="middle" fill="#087668" font-size="17" font-weight="600">Request a weather lookup for Shanghai</text>
+    <path d="M578 107H143" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M81 127V152Q81 171 100 171H130" stroke="#2055B4" stroke-width="2.3" fill="none"/>
+    <text x="360" y="155" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="600">Run the tool and return the result with its ID</text>
+    <path d="M130 171H578" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M31 208H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="183" y="248" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Responses API</text>
+    <text x="183" y="288" text-anchor="middle" fill="#087668" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">call_id = &quot;call_sh&quot;</text>
+    <text x="537" y="248" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Chat Completions</text>
+    <text x="537" y="288" text-anchor="middle" fill="#087668" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">tool_call_id = &quot;call_sh&quot;</text>
+    <path d="M360 230V301" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+  </g>
 </svg>

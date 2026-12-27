@@ -1,48 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 520" width="540" height="520">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="347" viewBox="0 0 720 347" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">提高回答事实性的四个步骤</title>
+  <desc id="desc">按需检索并生成初稿，列出来源和置信度，再独立核查关键事实。</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="540" height="520" rx="14" fill="#f0f4f8"/>
-  <text x="270" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">多层事实性防线（4 层递进）</text>
-  <text x="270" y="46" text-anchor="middle" font-size="10" fill="#7f8c8d">用户提问 → 检索 → 推理 → 结构化 → 验证链 → 最终回答（带置信度）</text>
-
-  <!-- 用户提问 -->
-  <rect x="150" y="60" width="240" height="40" rx="6" fill="#2c3e50"/>
-  <text x="270" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="white">用户提问</text>
-  <line x1="270" y1="100" x2="270" y2="120" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 第一层：检索 -->
-  <rect x="60" y="124" width="420" height="68" rx="8" fill="#3498db"/>
-  <text x="270" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="white">第一层 · 实时检索增强（策略 10）</text>
-  <text x="270" y="166" text-anchor="middle" font-size="11" fill="#d6eaf8">判断是否需要实时信息 → 搜索 / RAG 检索</text>
-  <text x="270" y="182" text-anchor="middle" font-size="10" fill="#aed6f1" font-style="italic">最关键：给模型"事实来源"，让幻觉没有空间</text>
-  <line x1="270" y1="192" x2="270" y2="212" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 第二层：推理 -->
-  <rect x="60" y="216" width="420" height="68" rx="8" fill="#e67e22"/>
-  <text x="270" y="238" text-anchor="middle" font-size="13" font-weight="bold" fill="white">第二层 · 推理模型生成（策略 5）</text>
-  <text x="270" y="258" text-anchor="middle" font-size="11" fill="#fdebd0">用推理模型 + 检索结果生成回答</text>
-  <text x="270" y="274" text-anchor="middle" font-size="10" fill="#fadbd8" font-style="italic">推理模型比通用模型更不易幻觉（思考+自检）</text>
-  <line x1="270" y1="284" x2="270" y2="304" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 第三层：结构化 -->
-  <rect x="60" y="308" width="420" height="68" rx="8" fill="#9b59b6"/>
-  <text x="270" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="white">第三层 · 结构化输出（策略 8）</text>
-  <text x="270" y="350" text-anchor="middle" font-size="11" fill="#e8daef">强制模型输出结构化字段（含置信度、来源）</text>
-  <text x="270" y="366" text-anchor="middle" font-size="10" fill="#d2b4de" font-style="italic">结构化让下游校验更便宜（不需再做语义判断）</text>
-  <line x1="270" y1="376" x2="270" y2="396" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 第四层：验证链 -->
-  <rect x="60" y="400" width="420" height="68" rx="8" fill="#27ae60"/>
-  <text x="270" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="white">第四层 · 验证链修正（CoVe / 策略 7）</text>
-  <text x="270" y="442" text-anchor="middle" font-size="11" fill="#d5f5e3">自动生成验证问题 → 让模型自己答 → 比对修正</text>
-  <text x="270" y="458" text-anchor="middle" font-size="10" fill="#a9dfbf" font-style="italic">"让它自己挑自己错"——对简单事实最有效</text>
-  <line x1="270" y1="468" x2="270" y2="486" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 最终回答 -->
-  <rect x="150" y="488" width="240" height="26" rx="13" fill="#16a085"/>
-  <text x="270" y="506" text-anchor="middle" font-size="12" font-weight="bold" fill="white">最终回答（带置信度标注）</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="347" rx="0" fill="#F8FAFC"/>
+  <circle cx="62" cy="56" r="21" fill="#E2ECFF"/>
+  <g transform="translate(62 56) scale(0.79)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M6 5L16 15 M-15 -4a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/>
+  </g>
+  <text x="105" y="62" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">检索</text>
+  <text x="285" y="62" text-anchor="start" font-size="17" font-weight="500" fill="#122942">按需查找最新或相关材料</text>
+  <path d="M62 81V109" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M109 95.0L685 95.0" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="62" cy="134" r="21" fill="#E2ECFF"/>
+  <g transform="translate(62 134) scale(0.79)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M0 -8L-12 8H12L0 -8 M-5 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M-17 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="#FFFFFF"/>
+  </g>
+  <text x="105" y="140" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">推理</text>
+  <text x="285" y="140" text-anchor="start" font-size="17" font-weight="500" fill="#122942">结合材料形成回答初稿</text>
+  <path d="M62 159V187" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M109 173.0L685 173.0" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="62" cy="212" r="21" fill="#E2ECFF"/>
+  <g transform="translate(62 212) scale(0.79)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-12 -13H-5 M5 -13H12V17H-12V-13 M-5 -16H5V-10H-5Z M-7 -2H-6 M-1 -2H6 M-7 5H-6 M-1 5H6 M-7 12H-6 M-1 12H3"/>
+  </g>
+  <text x="105" y="218" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">结构化输出</text>
+  <text x="285" y="218" text-anchor="start" font-size="17" font-weight="500" fill="#122942">列出关键结论、来源和置信度</text>
+  <path d="M62 237V265" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M109 251.0L685 251.0" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="62" cy="290" r="21" fill="#DAF2EC"/>
+  <g transform="translate(62 290) scale(0.79)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <text x="105" y="296" text-anchor="start" font-size="18" font-weight="700" fill="#087668">独立验证</text>
+  <text x="285" y="296" text-anchor="start" font-size="17" font-weight="500" fill="#122942">逐项提问并纠正不一致之处</text>
+  </g>
 </svg>

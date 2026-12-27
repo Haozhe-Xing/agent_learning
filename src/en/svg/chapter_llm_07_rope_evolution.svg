@@ -1,58 +1,29 @@
-<svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
-  <defs>
-    <marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#4A90D9"/>
-    </marker>
-  </defs>
-
-  <rect width="760" height="460" fill="#F8FAFC" rx="12"/>
-
-  <!-- Title -->
-  <text x="380" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#1A2340">Three Generations of Position Encoding Evolution</text>
-  <text x="380" y="54" text-anchor="middle" font-size="12" fill="#7F8C8D">Most modern LLMs use 3rd-gen RoPE, supporting ultra-long context extrapolation</text>
-
-  <!-- Vertical timeline -->
-  <line x1="120" y1="80" x2="120" y2="410" stroke="#BDC3C7" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="120" y="430" text-anchor="middle" font-size="11" fill="#95A5A6">Time →</text>
-
-  <!-- === 1st Generation === -->
-  <circle cx="120" cy="115" r="16" fill="#E74C3C"/>
-  <text x="120" y="120" text-anchor="middle" font-size="11" fill="white" font-weight="bold">1</text>
-
-  <rect x="150" y="83" width="570" height="90" rx="8" fill="#FDEDEC" stroke="#E74C3C" stroke-width="1.5"/>
-  <rect x="150" y="83" width="570" height="34" rx="8" fill="#E74C3C"/>
-  <rect x="150" y="105" width="570" height="12" fill="#E74C3C"/>
-  <text x="180" y="105" font-size="13" font-weight="bold" fill="white">1st Gen: Sinusoidal Absolute Position Encoding</text>
-  <text x="500" y="105" font-size="11" fill="#FADBD8">Used by original Transformer (2017)</text>
-  <text x="165" y="133" font-size="12" fill="#922B21">✦ Generate fixed sine wave vectors for each position m, non-learnable</text>
-  <text x="165" y="151" font-size="12" fill="#C0392B">⚠ Limitation: Cannot learn relative position relationships, poor long-sequence extrapolation</text>
-
-  <!-- === 2nd Generation === -->
-  <circle cx="120" cy="225" r="16" fill="#E67E22"/>
-  <text x="120" y="230" text-anchor="middle" font-size="11" fill="white" font-weight="bold">2</text>
-
-  <rect x="150" y="193" width="570" height="90" rx="8" fill="#FEF9E7" stroke="#E67E22" stroke-width="1.5"/>
-  <rect x="150" y="193" width="570" height="34" rx="8" fill="#E67E22"/>
-  <rect x="150" y="215" width="570" height="12" fill="#E67E22"/>
-  <text x="180" y="215" font-size="13" font-weight="bold" fill="white">2nd Gen: Learned Absolute Position Encoding</text>
-  <text x="560" y="215" font-size="11" fill="#FAD7A0">Used by BERT, GPT-2</text>
-  <text x="165" y="243" font-size="12" fill="#7D6608">✦ Learn position IDs as embeddings directly, more flexible</text>
-  <text x="165" y="261" font-size="12" fill="#D35400">⚠ Limitation: Max length constrained by training length, cannot extrapolate to longer sequences</text>
-
-  <!-- === 3rd Generation === -->
-  <circle cx="120" cy="340" r="16" fill="#27AE60"/>
-  <text x="120" y="345" text-anchor="middle" font-size="11" fill="white" font-weight="bold">3</text>
-
-  <rect x="150" y="305" width="570" height="105" rx="8" fill="#E9F7EF" stroke="#27AE60" stroke-width="2"/>
-  <rect x="150" y="305" width="570" height="34" rx="8" fill="#27AE60"/>
-  <rect x="150" y="327" width="570" height="12" fill="#27AE60"/>
-  <text x="180" y="327" font-size="13" font-weight="bold" fill="white">3rd Gen: Relative Position Encoding (RoPE / ALiBi)</text>
-  <text x="530" y="327" font-size="11" fill="#D4EFDF">LLaMA / Qwen / DeepSeek</text>
-  <text x="165" y="357" font-size="12" fill="#1E8449">✦ Encodes relative distance between tokens, not absolute position</text>
-  <text x="165" y="375" font-size="12" fill="#1E8449">✦ RoPE (2021): Rotation matrix implementation, strong extrapolation, suitable for ultra-long context (1M+ tokens)</text>
-  <text x="165" y="393" font-size="12" fill="#27AE60" font-weight="bold">✦ Advantage: Generalizes to sequences beyond training length, key foundation for LLM long-context capability</text>
-
-  <!-- Right side: current mainstream badge -->
-  <rect x="640" y="309" width="78" height="26" rx="5" fill="#27AE60"/>
-  <text x="679" y="326" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Mainstream</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="463" viewBox="0 0 720 463" role="img" aria-labelledby="title">
+  <title id="title">How does position affect attention?</title>
+  <rect width="720" height="463" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">How does position affect attention?</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">Consider the same word at two positions. Where does position enter the model?</text>
+    <rect x="20" y="96" width="680" height="105" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <circle cx="48" cy="123" r="16" fill="#2259a2" stroke="none"/>
+    <text x="48" y="129" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">1</text>
+    <text x="78" y="130" text-anchor="start" fill="#2259a2" font-size="20" font-weight="700">Sinusoidal encoding</text>
+    <text x="679" y="129" text-anchor="end" fill="#425b78" font-size="16" font-weight="500">Transformer</text>
+    <text x="38" y="161" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Add a fixed vector of sine and cosine values to the token embedding.</text>
+    <text x="38" y="185" text-anchor="start" fill="#425b78" font-size="17" font-weight="500">Vectors exist for any index. Performance on longer inputs can still vary.</text>
+    <rect x="20" y="212" width="680" height="105" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <circle cx="48" cy="239" r="16" fill="#006e5c" stroke="none"/>
+    <text x="48" y="245" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">2</text>
+    <text x="78" y="246" text-anchor="start" fill="#006e5c" font-size="20" font-weight="700">Learned position embeddings</text>
+    <text x="679" y="245" text-anchor="end" fill="#425b78" font-size="16" font-weight="500">BERT  ·  GPT-2</text>
+    <text x="38" y="277" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Look up a learned vector for each position and add it to the token embedding.</text>
+    <text x="38" y="301" text-anchor="start" fill="#425b78" font-size="17" font-weight="500">Positions beyond the table require an extension or a different mapping.</text>
+    <rect x="20" y="328" width="680" height="105" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <circle cx="48" cy="355" r="16" fill="#995412" stroke="none"/>
+    <text x="48" y="361" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">3</text>
+    <text x="78" y="362" text-anchor="start" fill="#995412" font-size="20" font-weight="700">Relative position</text>
+    <text x="679" y="361" text-anchor="end" fill="#425b78" font-size="16" font-weight="500">Llama  ·  Qwen (RoPE)</text>
+    <text x="38" y="393" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">RoPE rotates queries and keys so their dot product reflects distance.</text>
+    <text x="38" y="417" text-anchor="start" fill="#425b78" font-size="17" font-weight="500">ALiBi adds a distance-based bias directly to the attention scores.</text>
+  </g>
 </svg>

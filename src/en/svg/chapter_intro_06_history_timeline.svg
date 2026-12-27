@@ -1,123 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#f0f4f8;stop-opacity:1"/>
-      <stop offset="100%" style="stop-color:#e8eef5;stop-opacity:1"/>
-    </linearGradient>
-    <filter id="shadow">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
-    </filter>
-  </defs>
-  
-  <rect width="1100" height="500" fill="url(#bgGrad)" rx="12"/>
-  
-  <!-- Title -->
-  <text x="550" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" fill="#1a365d">Agent History: Four Paradigm Evolutions</text>
-  
-  <!-- Timeline line -->
-  <line x1="80" y1="100" x2="1020" y2="100" stroke="#4a90d9" stroke-width="3" stroke-linecap="round"/>
-  
-  <!-- Era 1: Symbolism -->
-  <circle cx="150" cy="100" r="12" fill="#e74c3c" stroke="white" stroke-width="2"/>
-  <text x="150" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">1950s-1980s</text>
-  <rect x="60" y="130" width="180" height="180" rx="14" fill="white" stroke="#e74c3c" stroke-width="2" filter="url(#shadow)"/>
-  <text x="150" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#e74c3c">Symbolism</text>
-  <text x="150" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#555">Logic rules + knowledge reasoning</text>
-  <line x1="80" y1="190" x2="220" y2="190" stroke="#eee" stroke-width="1"/>
-  <text x="80" y="210" font-family="system-ui, sans-serif" font-size="10" fill="#666">• ELIZA (1966)</text>
-  <text x="80" y="228" font-family="system-ui, sans-serif" font-size="10" fill="#666">• SHRDLU (1970)</text>
-  <text x="80" y="246" font-family="system-ui, sans-serif" font-size="10" fill="#666">• STRIPS (1971)</text>
-  <text x="80" y="264" font-family="system-ui, sans-serif" font-size="10" fill="#666">• MYCIN (1976)</text>
-  <text x="80" y="290" font-family="system-ui, sans-serif" font-size="10" fill="#999" font-style="italic">Handwritten rules, closed domains</text>
-  
-  <!-- Era 2: Society of Mind -->
-  <circle cx="390" cy="100" r="12" fill="#f39c12" stroke="white" stroke-width="2"/>
-  <text x="390" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#f39c12">1980s-1990s</text>
-  <rect x="300" y="130" width="180" height="180" rx="14" fill="white" stroke="#f39c12" stroke-width="2" filter="url(#shadow)"/>
-  <text x="390" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#f39c12">Distributed Intelligence</text>
-  <text x="390" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#555">Multi-agent collaboration &amp; emergence</text>
-  <line x1="320" y1="190" x2="460" y2="190" stroke="#eee" stroke-width="1"/>
-  <text x="320" y="210" font-family="system-ui, sans-serif" font-size="10" fill="#666">• Society of Mind (1986)</text>
-  <text x="320" y="228" font-family="system-ui, sans-serif" font-size="10" fill="#666">• BDI Architecture (1991)</text>
-  <text x="320" y="246" font-family="system-ui, sans-serif" font-size="10" fill="#666">• Multi-Agent Systems</text>
-  <text x="320" y="264" font-family="system-ui, sans-serif" font-size="10" fill="#666">• Rational Agent theory</text>
-  <text x="320" y="290" font-family="system-ui, sans-serif" font-size="10" fill="#999" font-style="italic">Collaborative emergence, theoretical framework</text>
-  
-  <!-- Era 3: Deep Learning -->
-  <circle cx="630" cy="100" r="12" fill="#27ae60" stroke="white" stroke-width="2"/>
-  <text x="630" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">1990s-2020s</text>
-  <rect x="540" y="130" width="180" height="180" rx="14" fill="white" stroke="#27ae60" stroke-width="2" filter="url(#shadow)"/>
-  <text x="630" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#27ae60">Connectionism</text>
-  <text x="630" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#555">Data-driven + statistical learning</text>
-  <line x1="560" y1="190" x2="700" y2="190" stroke="#eee" stroke-width="1"/>
-  <text x="560" y="210" font-family="system-ui, sans-serif" font-size="10" fill="#666">• AlexNet (2012)</text>
-  <text x="560" y="228" font-family="system-ui, sans-serif" font-size="10" fill="#666">• AlphaGo (2016)</text>
-  <text x="560" y="246" font-family="system-ui, sans-serif" font-size="10" fill="#666">• Transformer (2017)</text>
-  <text x="560" y="264" font-family="system-ui, sans-serif" font-size="10" fill="#666">• GPT/BERT (2018-19)</text>
-  <text x="560" y="290" font-family="system-ui, sans-serif" font-size="10" fill="#999" font-style="italic">Data learning, neural networks</text>
-  
-  <!-- Era 4: LLM Agents -->
-  <circle cx="870" cy="100" r="14" fill="#3498db" stroke="white" stroke-width="3"/>
-  <text x="870" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#3498db">2023-Present</text>
-  <rect x="780" y="130" width="180" height="180" rx="14" fill="white" stroke="#3498db" stroke-width="2.5" filter="url(#shadow)"/>
-  <text x="870" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#3498db">LLM-Driven</text>
-  <text x="870" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#555">General reasoning + tool calls</text>
-  <line x1="800" y1="190" x2="940" y2="190" stroke="#eee" stroke-width="1"/>
-  <text x="800" y="210" font-family="system-ui, sans-serif" font-size="10" fill="#666">• ReAct (2023)</text>
-  <text x="800" y="228" font-family="system-ui, sans-serif" font-size="10" fill="#666">• AutoGPT (2023)</text>
-  <text x="800" y="246" font-family="system-ui, sans-serif" font-size="10" fill="#666">• MCP/A2A (2024)</text>
-  <text x="800" y="264" font-family="system-ui, sans-serif" font-size="10" fill="#666">• Devin/SWE-Agent (2024)</text>
-  <text x="800" y="290" font-family="system-ui, sans-serif" font-size="10" fill="#999" font-style="italic">General intelligence, cross-domain agents</text>
-  
-  <!-- Arrows between eras -->
-  <path d="M240,210 Q270,210 300,210" fill="none" stroke="#ccc" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <path d="M480,210 Q510,210 540,210" fill="none" stroke="#ccc" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <path d="M720,210 Q750,210 780,210" fill="none" stroke="#ccc" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  
-  <defs>
-    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#ccc"/>
-    </marker>
-  </defs>
-  
-  <!-- Bottom summary -->
-  <rect x="60" y="340" width="980" height="140" rx="14" fill="white" stroke="#4a90d9" stroke-width="1.5" opacity="0.9" filter="url(#shadow)"/>
-  <text x="550" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#1a365d">Core Evolution Thread</text>
-  
-  <text x="100" y="395" font-family="system-ui, sans-serif" font-size="12" fill="#555">
-    <tspan font-weight="bold" fill="#e74c3c">Capability Source:</tspan>
-    <tspan>Manually written rules</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan>Multi-agent collaboration</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan>Data-driven learning</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan font-weight="bold" fill="#3498db">Pretrained knowledge + language reasoning</tspan>
-  </text>
-  
-  <text x="100" y="420" font-family="system-ui, sans-serif" font-size="12" fill="#555">
-    <tspan font-weight="bold" fill="#27ae60">Interaction Mode:</tspan>
-    <tspan>Structured instructions</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan>Message passing</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan>Numerical vectors</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan font-weight="bold" fill="#3498db">Natural language</tspan>
-  </text>
-  
-  <text x="100" y="445" font-family="system-ui, sans-serif" font-size="12" fill="#555">
-    <tspan font-weight="bold" fill="#f39c12">Generalization:</tspan>
-    <tspan>Single domain</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan>Multi-agent coordination</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan>Single task</tspan>
-    <tspan fill="#999"> → </tspan>
-    <tspan font-weight="bold" fill="#3498db">Cross-domain general</tspan>
-  </text>
-  
-  <text x="550" y="470" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#999" font-style="italic">
-    "From writing rules to learning rules, to replacing rules with language — Agent capability sources keep abstracting and generalizing"
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="374" viewBox="0 0 720 374" role="img" aria-labelledby="title desc">
+  <title id="title">Four strands of agent research</title>
+  <desc id="desc">Overlapping periods emphasize symbolic planning, distributed intelligence, learning from data, and language models with tools.</desc>
+  <rect width="720" height="374" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="28" y="37" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Research focus</text>
+    <text x="354" y="37" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Periods discussed in this chapter</text>
+    <path d="M29 56H690" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <path d="M355 96V315" stroke="#C6D5E3" stroke-width="1.3" fill="none" stroke-dasharray="3 6"/>
+    <text x="355" y="84" text-anchor="middle" fill="#465F78" font-size="16" font-weight="600">1950</text>
+    <path d="M481 96V315" stroke="#C6D5E3" stroke-width="1.3" fill="none" stroke-dasharray="3 6"/>
+    <text x="481" y="84" text-anchor="middle" fill="#465F78" font-size="16" font-weight="600">1980</text>
+    <path d="M565 96V267" stroke="#C6D5E3" stroke-width="1.3" fill="none" stroke-dasharray="3 6"/>
+    <text x="565" y="84" text-anchor="middle" fill="#465F78" font-size="16" font-weight="600">2000</text>
+    <path d="M649 96V315" stroke="#C6D5E3" stroke-width="1.3" fill="none" stroke-dasharray="3 6"/>
+    <text x="649" y="84" text-anchor="middle" fill="#465F78" font-size="16" font-weight="600">2020</text>
+    <text x="29" y="113" text-anchor="start" fill="#122942" font-size="19" font-weight="700">Symbolic AI</text>
+    <text x="29" y="135" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Rules and planning · STRIPS</text>
+    <path d="M355 116H521" stroke="#2055B4" stroke-width="6" fill="none"/>
+    <circle cx="355" cy="116" r="6" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <text x="29" y="173" text-anchor="start" fill="#122942" font-size="19" font-weight="700">Distributed intelligence</text>
+    <text x="29" y="195" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Coordination · Society of Mind, BDI</text>
+    <path d="M481 176H563" stroke="#2055B4" stroke-width="6" fill="none"/>
+    <circle cx="481" cy="176" r="6" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <text x="29" y="233" text-anchor="start" fill="#122942" font-size="19" font-weight="700">Connectionism</text>
+    <text x="29" y="255" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Learning from data · AlphaGo</text>
+    <path d="M523 236H652" stroke="#2055B4" stroke-width="6" fill="none"/>
+    <path d="M652 236H679" stroke="#2055B4" stroke-width="6" fill="none" stroke-dasharray="2 8"/>
+    <circle cx="523" cy="236" r="6" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <text x="29" y="293" text-anchor="start" fill="#122942" font-size="19" font-weight="700">LLM agents</text>
+    <text x="29" y="315" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Reasoning with tools · ReAct</text>
+    <path d="M662 296H679" stroke="#087668" stroke-width="6" fill="none"/>
+    <circle cx="662" cy="296" r="6" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <text x="636" y="302" text-anchor="end" fill="#087668" font-size="17" font-weight="700">Since 2023</text>
+    <path d="M29 330H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="29" y="357" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Periods overlap. A single agent can still combine several approaches.</text>
+  </g>
 </svg>

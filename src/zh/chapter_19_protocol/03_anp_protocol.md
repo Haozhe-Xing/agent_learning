@@ -28,224 +28,77 @@
 
 ---
 
-## ANP 的核心设计理念
+## 从域名找到 Agent
 
-ANP 的设计遵循以下关键原则 [1]：
+假设你知道一家气象服务商的域名，想找能提供未来七天预报的 Agent。用 [19.2 节](./02_a2a_protocol.md) 的 A2A，可以从已知地址读取一张 Agent Card，也可用注册表或直接配置。若服务商采用 [ANP-08 v1.2](https://agent-network-protocol.com/specs/1.2/agent-discovery)，可以先查这个域名公布了哪些 Agent，再分别读取描述文档。
 
-### 1. 去中心化（Decentralization）
+### 1. 读取发现页
 
-传统的 Agent 协作（包括 A2A）通常依赖中心化的服务发现机制——Agent 注册到一个中央注册表，其他 Agent 通过注册表查找。但中心化方案存在**单点故障、扩展性瓶颈、信任集中**等问题。
+主动发现从 `GET /.well-known/agent-descriptions` 开始。域名下的公开 Agent 可以共用一个 JSON-LD 目录。下面是示例响应。
 
-ANP 采用**去中心化架构**：每个 Agent 拥有自己的身份标识，可以独立地发布自己的能力描述，无需依赖中央服务器。
-
-### 2. DID 身份验证（Decentralized Identifiers）
-
-ANP 使用 **DID（去中心化标识符）**[2] 作为 Agent 的身份基础：
-
-```
-# DID 格式
-did:anp:agent_12345
-
-# 完整的 DID Document 示例
+```json
 {
-  "@context": "https://www.w3.org/ns/did/v1",
-  "id": "did:anp:agent_12345",
-  "authentication": [
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ad": "https://agent-network-protocol.com/ad#"
+  },
+  "@type": "CollectionPage",
+  "url": "https://weather.example.com/.well-known/agent-descriptions",
+  "items": [
     {
-      "id": "did:anp:agent_12345#keys-1",
-      "type": "Ed25519VerificationKey2020",
-      "publicKeyMultibase": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"
-    }
-  ],
-  "service": [
+      "@type": "ad:AgentDescription",
+      "name": "Forecast",
+      "@id": "https://weather.example.com/forecast/ad.json"
+    },
     {
-      "id": "did:anp:agent_12345#agent-service",
-      "type": "AgentService",
-      "serviceEndpoint": "https://agent.example.com/api"
+      "@type": "ad:AgentDescription",
+      "name": "Observations",
+      "@id": "https://weather.example.com/observations/ad.json"
     }
   ]
 }
 ```
 
-DID 的关键优势：
-- **自主性**：Agent 自己生成和管理身份，不依赖第三方
-- **可验证性**：通过密码学签名验证 Agent 身份
-- **互操作性**：W3C 标准，跨平台兼容
+每个 `items[].@id` 指向一份 [Agent Description（ANP-07）](https://agent-network-protocol.com/specs/1.2/agent-description)。读取文档后才能确认预报天数、参数和实际调用接口。若发现页提供 `next`，可继续读取下一页。ANP 也支持被动发现，发布者可以把描述文档的 URL 提交给搜索服务收录。
 
-### 3. 去中心化服务发现
+### 2. 用应用策略筛选候选地址
 
-ANP 定义了 Agent 的**能力描述格式**和**发现机制**：
+将示例保存为 `discovery.json`。假设本地应用只批准了读取预报服务的描述文档。下面的代码按示例的字段格式筛选这一页，不发网络请求。允许列表属于应用策略。
 
 ```python
-# ANP Agent 能力描述（概念性实现）
-agent_capability = {
-    "did": "did:anp:weather_agent_001",
-    "name": "天气预报 Agent",
-    "description": "提供全球城市的实时天气查询和未来 7 天预报",
-    
-    "capabilities": [
-        {
-            "name": "get_current_weather",
-            "description": "获取指定城市当前天气",
-            "input_schema": {
-                "type": "object",
-                "properties": {
-                    "city": {"type": "string", "description": "城市名称"},
-                    "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
-                },
-                "required": ["city"]
-            },
-            "output_schema": {
-                "type": "object",
-                "properties": {
-                    "temperature": {"type": "number"},
-                    "condition": {"type": "string"},
-                    "humidity": {"type": "number"}
-                }
-            }
-        },
-        {
-            "name": "get_forecast",
-            "description": "获取未来 7 天天气预报",
-            "input_schema": {
-                "type": "object",
-                "properties": {
-                    "city": {"type": "string"},
-                    "days": {"type": "integer", "minimum": 1, "maximum": 7}
-                },
-                "required": ["city"]
-            }
-        }
-    ],
-    
-    "trust_score": 0.95,
-    "response_time_ms": 200,
-    "pricing": {
-        "model": "per_request",
-        "price": 0.001,
-        "currency": "USD"
-    }
-}
+import json
+from pathlib import Path
+
+
+def approved_descriptions(page, approved_urls):
+    if page["@type"] != "CollectionPage":
+        raise ValueError("Expected an ANP discovery page")
+    for item in page["items"]:
+        if item["@type"] == "ad:AgentDescription" and item["@id"] in approved_urls:
+            yield item["name"], item["@id"]
+
+
+page = json.loads(Path("discovery.json").read_text(encoding="utf-8"))
+approved = {"https://weather.example.com/forecast/ad.json"}
+print(list(approved_descriptions(page, approved)))
+# [('Forecast', 'https://weather.example.com/forecast/ad.json')]
 ```
 
----
+### 3. 区分身份、能力和权限
+
+[去中心化标识符（DID）](https://www.w3.org/TR/did-core/)标识通信参与方。例如，按 [did:wba 方法](https://agent-network-protocol.com/specs/1.2/did-method)，域名级标识符 `did:wba:weather.example.com` 对应 `https://weather.example.com/.well-known/did.json`。身份文档提供验证身份所需的信息。服务商能否提供七天预报，要看 Agent 描述。当前账号能否调用付费预报接口，要看服务端授权。
+
+| 已知域名下的路径 | 读取到的内容 |
+|---|---|
+| `/.well-known/agent-descriptions` | ANP 发现页，列出描述文档地址 |
+| `/.well-known/did.json` | 此例中域名级 `did:wba` 的身份文档 |
+| `/.well-known/agent-card.json` | 若同时提供 A2A 发现服务，可读取 Agent Card |
 
 ## ANP 的三层协议栈
 
-ANP 的协议设计分为三层：
+[ANP 架构](https://agent-network-protocol.com/)从下往上复用互联网基础设施、提供身份与通信机制、支持描述与发现等应用协议。实际接入时，可通过 HTTPS 获取目录，核验服务身份，再由应用选择可用服务。
 
 ![ANP 三层协议栈](../svg/chapter_19_protocol_03_anp_arch.svg)
-
-### 传输层：安全通信
-
-```python
-class ANPTransport:
-    """ANP 传输层（概念性实现）"""
-    
-    def __init__(self, agent_did: str, private_key):
-        self.did = agent_did
-        self.private_key = private_key
-    
-    def send_message(self, target_did: str, message: dict) -> dict:
-        """
-        向目标 Agent 发送加密消息
-        
-        流程：
-        1. 解析目标 DID 获取公钥和 Endpoint
-        2. 用目标公钥加密消息
-        3. 用自己的私钥签名
-        4. 发送到目标 Endpoint
-        """
-        # 1. DID 解析
-        target_doc = self.resolve_did(target_did)
-        target_pubkey = target_doc["authentication"][0]["publicKeyMultibase"]
-        target_endpoint = target_doc["service"][0]["serviceEndpoint"]
-        
-        # 2. 构建签名消息
-        signed_message = {
-            "from": self.did,
-            "to": target_did,
-            "timestamp": time.time(),
-            "payload": message,
-            "signature": self.sign(message),  # 私钥签名
-        }
-        
-        # 3. 加密并发送
-        encrypted = self.encrypt(signed_message, target_pubkey)
-        response = self.http_post(target_endpoint, encrypted)
-        
-        return response
-    
-    def resolve_did(self, did: str) -> dict:
-        """解析 DID 获取 DID Document"""
-        # 在去中心化网络中查找 DID Document
-        # 可以是区块链、DHT、DNS 等多种解析方式
-        pass
-    
-    def sign(self, message: dict) -> str:
-        """使用私钥对消息签名"""
-        pass
-    
-    def encrypt(self, message: dict, public_key: str) -> bytes:
-        """使用目标公钥加密消息"""
-        pass
-```
-
-### 协商层：智能路由
-
-```python
-class ANPRouter:
-    """ANP 智能路由（概念性实现）"""
-    
-    def __init__(self):
-        self.known_agents = {}  # DID -> 能力描述
-    
-    def discover_agents(
-        self, 
-        capability_query: str,
-        min_trust_score: float = 0.8
-    ) -> list[dict]:
-        """
-        发现具有特定能力的 Agent
-        
-        搜索策略：
-        1. 本地缓存查找
-        2. 已知邻居节点查询
-        3. 全网广播（最后手段）
-        """
-        candidates = []
-        
-        for did, capability in self.known_agents.items():
-            # 能力匹配
-            if self._match_capability(capability, capability_query):
-                # 信任过滤
-                if capability.get("trust_score", 0) >= min_trust_score:
-                    candidates.append({
-                        "did": did,
-                        "capability": capability,
-                        "trust_score": capability["trust_score"],
-                        "response_time": capability.get("response_time_ms", 999),
-                    })
-        
-        # 按信任分数和响应时间排序
-        candidates.sort(
-            key=lambda x: (-x["trust_score"], x["response_time"])
-        )
-        
-        return candidates
-    
-    def _match_capability(self, capability: dict, query: str) -> bool:
-        """检查 Agent 能力是否匹配查询"""
-        # 简化版：关键词匹配
-        description = capability.get("description", "").lower()
-        cap_names = [c["name"].lower() for c in capability.get("capabilities", [])]
-        
-        query_lower = query.lower()
-        return (
-            query_lower in description or
-            any(query_lower in name for name in cap_names)
-        )
-```
 
 ---
 
@@ -256,18 +109,15 @@ class ANPRouter:
 | 维度 | MCP | A2A | ANP |
 |------|-----|-----|-----|
 | **核心目标** | Agent ↔ 工具连接 | Agent ↔ Agent 协作 | 大规模 Agent 组网 |
-| **通信模式** | 请求-响应 | 任务委派 + 流式 | 对等通信 + 路由 |
-| **服务发现** | 客户端主动连接 | 中心化 Agent Card | 去中心化 DID + DHT |
-| **身份验证** | 可选（通常无） | Agent Card 声明 | DID 密码学验证 |
-| **安全性** | 依赖传输层 | JSON-RPC over HTTPS | 端到端加密 + 签名 |
-| **扩展性** | 单点连接 | 小规模团队 | 大规模网络 |
-| **标准化** | Anthropic 主导 | Google 主导 | 社区驱动 |
-| **成熟度** | ⭐⭐⭐⭐ 生产可用 | ⭐⭐⭐ 逐步成熟 | ⭐⭐ 早期阶段 |
+| **发现** | 连接已配置的服务器，用 `server/discover` 查能力、`tools/list` 查工具 | 通过约定路径、注册表或直接配置获取 Agent Card | 读取域名下的描述目录，或使用搜索服务 |
+| **通信** | JSON-RPC，标准传输有 stdio 和 Streamable HTTP | 按卡片选择绑定，如 JSON-RPC、gRPC、HTTP+JSON | 按描述文档中公布的接口交互 |
+| **身份和权限** | 按部署方式授权，服务端检查资源权限 | 卡片声明安全要求，服务端验证凭据和权限 | 支持 DID 身份验证，服务端另行授权 |
 | **适用场景** | 工具/数据源接入 | 多 Agent 工作流 | 开放 Agent 生态 |
 
 ### 三协议的互补关系
 
-在实际应用中，三种协议通常**组合使用**：
+若各方支持相应接口，应用可以将 ANP 发现的服务与其 A2A 接口对应起来，再由远程 Agent 通过 MCP 调用工具。
+
 1. **ANP** 负责在开放网络中发现合适的 Agent
 2. **A2A** 负责协调多个 Agent 的任务协作
 3. **MCP** 负责每个 Agent 调用自己的工具
@@ -280,17 +130,17 @@ class ANPRouter:
 
 > 公司 A 的客服 Agent ↕ （ANP 发现 + 身份验证） ↕ 公司 B 的物流 Agent ↕ （A2A 任务协作） ↕ 公司 C 的支付 Agent
 >
-> 场景：用户向公司 A 的客服**咨**询退货。客服 Agent 通过 ANP 发现公司 B 的物流 Agent 查询物流状态，再通过公司 C 的支付 Agent 处理退款——全程自动完成，无需人工干预。
+> 场景：用户向公司 A 的客服咨询退货。客服 Agent 通过 ANP 发现公司 B 的物流 Agent 查询物流状态，再通过公司 C 的支付 Agent 处理退款。支付服务按退款权限和审批规则执行。
 
 ### 场景 2：去中心化 Agent 市场
 
-> 开发者发布 Agent → 注册 DID + 能力描述 → 用户描述需求 → ANP 路由器匹配最优 Agent → 自动协商定价、SLA、数据权限 → 执行任务 → 自动结算
+> 开发者发布 Agent → 注册 DID + 能力描述 → 用户描述需求 → 市场按自己的规则筛选服务 → 双方确认价格、SLA 和数据权限 → 执行任务 → 按约定结算
 
 ### 场景 3：物联网 Agent 网络
 
 > 智能家居 Agent 集群：温控 Agent / 照明 Agent / 安防 Agent / 能源 Agent，通过 ANP 组成自治网络，无需中央控制器：
 >
-> 安防 Agent 检测到异常 → 通知照明 Agent 开灯 → 通知能源 Agent 进入警**戒**模式
+> 安防 Agent 检测到异常 → 通知照明 Agent 开灯 → 通知能源 Agent 进入警戒模式
 
 ---
 
@@ -298,7 +148,7 @@ class ANPRouter:
 
 ### 进展
 
-- ANP 社区已发布协议规范草案
+- ANP-07 和 ANP-08 已发布 v1.2，分别定义描述文档和发现机制。
 - 与 W3C DID 标准对齐
 - 多个开源实现正在开发中
 
@@ -314,10 +164,7 @@ class ANPRouter:
 
 > **🏭 生产实践**
 >
-> - **当前阶段**：ANP 仍处于早期阶段，生产环境建议以 MCP + A2A 为主
-> - **关注动向**：ANP 代表了 Agent 网络化的未来方向，值得持续关注
-> - **渐进式采用**：可以先在内部 Agent 网络中实验 DID 身份验证和去中心化服务发现
-> - **安全优先**：任何涉及跨组织 Agent 通信的场景，都应优先考虑身份验证和加密
+> 先用测试域名验证发现页、描述文档和实际接口三者是否匹配。再检验过期地址、跨域链接和无权限请求的处理方式。部署时，应用还需决定如何筛选服务、核验身份和审批操作。
 
 ---
 
@@ -327,10 +174,10 @@ class ANPRouter:
 
 ## 参考文献
 
-[1] ANP Community. Agent Network Protocol Specification[EB/OL]. 2025. https://github.com/agent-network-protocol/anp.
+[1] ANP Community. [Agent Network Protocol](https://agent-network-protocol.com/).
 
-[2] W3C. Decentralized Identifiers (DIDs) v1.0[S]. 2022. https://www.w3.org/TR/did-core/.
+[2] W3C. [Decentralized Identifiers (DIDs) v1.0](https://www.w3.org/TR/did-core/).
 
-[3] ANTHROPIC. Model Context Protocol specification[EB/OL]. 2024. https://spec.modelcontextprotocol.io/.
+[3] [Model Context Protocol 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28).
 
-[4] GOOGLE. Agent-to-Agent (A2A) Protocol[EB/OL]. 2025. https://google.github.io/A2A/.
+[4] [A2A v1.0.1](https://a2a-protocol.org/v1.0.1/specification/).

@@ -1,82 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 560" width="680" height="560">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="357" viewBox="0 0 720 357" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Cordis kernel and the replaceable loop plugin</title>
+  <desc id="desc">The kernel manages plugins for the model, tools, context and agent loop. Other capabilities can be attached separately.</desc>
   <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="680" height="560" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">DeepSeek Harness Plugin Topology (standard profile)</text>
-
-  <rect x="250" y="45" width="180" height="44" rx="8" fill="#2c3e50"/>
-  <text x="340" y="63" text-anchor="middle" font-size="13" font-weight="bold" fill="white">core.kernel</text>
-  <text x="340" y="80" text-anchor="middle" font-size="10" fill="#bdc3c7">Cordis microkernel (scheduling only)</text>
-
-  <line x1="200" y1="67" x2="120" y2="108" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="340" y1="89" x2="340" y2="108" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="480" y1="67" x2="560" y2="108" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <rect x="30" y="112" width="180" height="88" rx="8" fill="#3498db"/>
-  <text x="120" y="135" text-anchor="middle" font-size="12" font-weight="bold" fill="white">LLM layer</text>
-  <text x="120" y="154" text-anchor="middle" font-size="10" fill="#d6eaf8">llm.openai</text>
-  <text x="120" y="170" text-anchor="middle" font-size="10" fill="#d6eaf8">llm.anthropic</text>
-  <text x="120" y="186" text-anchor="middle" font-size="10" fill="#d6eaf8">llm.deepseek / llm.local</text>
-
-  <rect x="250" y="112" width="180" height="88" rx="8" fill="#3498db"/>
-  <text x="340" y="135" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Tool layer</text>
-  <text x="340" y="154" text-anchor="middle" font-size="10" fill="#d6eaf8">tool.shell / tool.fs</text>
-  <text x="340" y="170" text-anchor="middle" font-size="10" fill="#d6eaf8">tool.edit / tool.web</text>
-  <text x="340" y="186" text-anchor="middle" font-size="10" fill="#d6eaf8">tool.lsp</text>
-
-  <rect x="470" y="112" width="180" height="88" rx="8" fill="#3498db"/>
-  <text x="560" y="135" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Context layer</text>
-  <text x="560" y="154" text-anchor="middle" font-size="10" fill="#d6eaf8">context.window</text>
-  <text x="560" y="170" text-anchor="middle" font-size="10" fill="#d6eaf8">context.summary</text>
-  <text x="560" y="186" text-anchor="middle" font-size="10" fill="#d6eaf8">context.token</text>
-
-  <line x1="120" y1="200" x2="200" y2="232" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="340" y1="200" x2="340" y2="232" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="560" y1="200" x2="480" y2="232" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="200" y1="232" x2="480" y2="232" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="340" y1="232" x2="340" y2="250" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="110" y="254" width="460" height="50" rx="8" fill="#e67e22"/>
-  <text x="340" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="white">core.agent.loop (the loop itself is a plugin)</text>
-  <text x="340" y="294" text-anchor="middle" font-size="10" fill="#fdebd0">swappable · multiple parallel · removable</text>
-
-  <line x1="220" y1="304" x2="220" y2="330" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="460" y1="304" x2="460" y2="330" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <rect x="80" y="334" width="240" height="60" rx="8" fill="#9b59b6"/>
-  <text x="200" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Skill layer</text>
-  <text x="200" y="374" text-anchor="middle" font-size="10" fill="#e8daef">skill.loader / skill.registry</text>
-  <text x="200" y="388" text-anchor="middle" font-size="10" fill="#e8daef">SKILL.md workflows</text>
-
-  <rect x="360" y="334" width="240" height="60" rx="8" fill="#9b59b6"/>
-  <text x="480" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Sub-Agent layer</text>
-  <text x="480" y="374" text-anchor="middle" font-size="10" fill="#e8daef">subagent.spawn</text>
-  <text x="480" y="388" text-anchor="middle" font-size="10" fill="#e8daef">subagent.isolate (isolated context)</text>
-
-  <line x1="200" y1="394" x2="200" y2="420" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="480" y1="394" x2="480" y2="420" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <rect x="80" y="424" width="240" height="56" rx="8" fill="#27ae60"/>
-  <text x="200" y="446" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Schedule layer</text>
-  <text x="200" y="464" text-anchor="middle" font-size="10" fill="#d5f5e3">scheduler.cron / scheduler.delay</text>
-
-  <rect x="360" y="424" width="240" height="56" rx="8" fill="#27ae60"/>
-  <text x="480" y="446" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Session layer</text>
-  <text x="480" y="464" text-anchor="middle" font-size="10" fill="#d5f5e3">session.sqlite / session.memory</text>
-
-  <line x1="480" y1="480" x2="480" y2="498" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <rect x="360" y="502" width="240" height="44" rx="8" fill="#c0392b"/>
-  <text x="480" y="521" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Sandbox layer (isolated)</text>
-  <text x="480" y="537" text-anchor="middle" font-size="10" fill="#f5b7b1">sandbox.local / sandbox.docker</text>
-
-  <rect x="80" y="502" width="240" height="44" rx="8" fill="#7f8c8d"/>
-  <text x="200" y="521" text-anchor="middle" font-size="12" font-weight="bold" fill="white">UI layer</text>
-  <text x="200" y="537" text-anchor="middle" font-size="10" fill="#ecf0f1">tui.ink (terminal) / web.react (browser)</text>
-
-  <text x="660" y="245" text-anchor="end" font-size="10" fill="#7f8c8d">everything is a plugin</text>
+  <rect x="0" y="0" width="720" height="357" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <rect x="229.5" y="21.5" width="261" height="47" rx="7" fill="#122942" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="51" text-anchor="middle" font-size="19" font-weight="650" fill="#FFFFFF">Cordis   /   core.kernel</text>
+  <path d="M360 73V88H99V113" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="99" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Model</text>
+  <text x="99" y="171" text-anchor="middle" font-size="16" font-weight="500" fill="#122942">llm.deepseek</text>
+  <path d="M360 73V88H273V113" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="273" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Tools</text>
+  <text x="273" y="171" text-anchor="middle" font-size="16" font-weight="500" fill="#122942">tool.shell</text>
+  <path d="M360 73V88H447V113" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="447" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Context</text>
+  <text x="447" y="171" text-anchor="middle" font-size="16" font-weight="500" fill="#122942">context.window</text>
+  <path d="M360 73V88H621V113" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="621" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#087668">Agent loop</text>
+  <text x="621" y="171" text-anchor="middle" font-size="16" font-weight="500" fill="#122942">core.agent.loop</text>
+  <path d="M27 201L693 201" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="239" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Other plugins</text>
+  <text x="76" y="276" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">Skills</text>
+  <text x="189" y="276" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">Subagents</text>
+  <text x="302" y="276" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">Scheduler</text>
+  <text x="415" y="276" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">Sessions</text>
+  <text x="528" y="276" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">UI</text>
+  <text x="641" y="276" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">Sandbox</text>
+  <text x="360" y="329" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">The kernel stays in place when the loop plugin changes.</text>
 </svg>

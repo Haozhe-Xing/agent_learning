@@ -1,56 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" width="680" height="160" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">One embedding model for storage and retrieval</title>
+  <desc id="desc">Store text with its vector. Encode a question with the same model, find a nearby vector and retrieve its text. The projection is illustrative.</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="680" height="160" rx="12" fill="#f8f9fa"/>
-  <text x="340" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">How Vector Databases Work</text>
-
-  <!-- Storage flow -->
-  <text x="340" y="52" text-anchor="middle" font-size="12" fill="#7f8c8d">[ Storage Phase ]</text>
-  <!-- Nodes -->
-  <rect x="20" y="60" width="90" height="36" rx="6" fill="#3498db" opacity="0.15"/>
-  <rect x="20" y="60" width="90" height="4" rx="2" fill="#3498db"/>
-  <text x="65" y="82" text-anchor="middle" font-size="12" fill="#2980b9">Raw Text</text>
-  <line x1="110" y1="78" x2="130" y2="78" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="132" y="60" width="110" height="36" rx="6" fill="#9b59b6" opacity="0.15"/>
-  <rect x="132" y="60" width="110" height="4" rx="2" fill="#9b59b6"/>
-  <text x="187" y="82" text-anchor="middle" font-size="12" fill="#8e44ad">Embedding Model</text>
-  <line x1="242" y1="78" x2="262" y2="78" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="264" y="60" width="130" height="36" rx="6" fill="#27ae60" opacity="0.15"/>
-  <rect x="264" y="60" width="130" height="4" rx="2" fill="#27ae60"/>
-  <text x="329" y="78" text-anchor="middle" font-size="12" fill="#27ae60">Vector (number array)</text>
-  <line x1="394" y1="78" x2="414" y2="78" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="416" y="60" width="120" height="36" rx="6" fill="#e67e22" opacity="0.15"/>
-  <rect x="416" y="60" width="120" height="4" rx="2" fill="#e67e22"/>
-  <text x="476" y="82" text-anchor="middle" font-size="12" fill="#e67e22">Vector Database</text>
-
-  <!-- Query flow -->
-  <text x="340" y="118" text-anchor="middle" font-size="12" fill="#7f8c8d">[ Query Phase ]</text>
-  <rect x="20" y="126" width="90" height="28" rx="6" fill="#3498db" opacity="0.15"/>
-  <text x="65" y="144" text-anchor="middle" font-size="11" fill="#2980b9">Query Text</text>
-  <line x1="110" y1="140" x2="130" y2="140" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="132" y="126" width="80" height="28" rx="6" fill="#9b59b6" opacity="0.15"/>
-  <text x="172" y="144" text-anchor="middle" font-size="11" fill="#8e44ad">Embed</text>
-  <line x1="212" y1="140" x2="232" y2="140" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="234" y="126" width="110" height="28" rx="6" fill="#27ae60" opacity="0.15"/>
-  <text x="289" y="144" text-anchor="middle" font-size="11" fill="#27ae60">Similarity Search</text>
-  <line x1="344" y1="140" x2="364" y2="140" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <rect x="366" y="126" width="140" height="28" rx="6" fill="#e74c3c" opacity="0.15"/>
-  <text x="436" y="144" text-anchor="middle" font-size="11" fill="#e74c3c">Return top-k memories</text>
-
-  <!-- Core concept -->
-  <rect x="540" y="60" width="128" height="94" rx="8" fill="#fff3cd" stroke="#f39c12" stroke-width="1"/>
-  <text x="604" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">Core Idea</text>
-  <text x="604" y="96" text-anchor="middle" font-size="10" fill="#555">Semantically</text>
-  <text x="604" y="110" text-anchor="middle" font-size="10" fill="#555">similar texts</text>
-  <text x="604" y="124" text-anchor="middle" font-size="10" fill="#555">have nearby</text>
-  <text x="604" y="138" text-anchor="middle" font-size="10" fill="#555">vectors</text>
+  <rect x="0" y="0" width="720" height="320" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="43" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Store a memory</text>
+  <text x="27" y="76" text-anchor="start" font-size="18" font-weight="500" fill="#122942">I code in Python.</text>
+  <text x="27" y="157" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Query memory</text>
+  <text x="27" y="190" text-anchor="start" font-size="18" font-weight="500" fill="#122942">Which language do I use?</text>
+  <path d="M211 70L275 70" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M248 185L275 185" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="282" y="40" width="128" height="173" rx="7" fill="#FFFFFF" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M298 73.5L298 90.5" fill="none" stroke="#2055B4" stroke-width="6"/>
+  <path d="M298 161.5L298 178.5" fill="none" stroke="#087668" stroke-width="6"/>
+  <path d="M314 67.0L314 97.0" fill="none" stroke="#2055B4" stroke-width="6"/>
+  <path d="M314 155.0L314 185.0" fill="none" stroke="#087668" stroke-width="6"/>
+  <path d="M330 75.5L330 88.5" fill="none" stroke="#2055B4" stroke-width="6"/>
+  <path d="M330 163.5L330 176.5" fill="none" stroke="#087668" stroke-width="6"/>
+  <path d="M346 69.0L346 95.0" fill="none" stroke="#2055B4" stroke-width="6"/>
+  <path d="M346 157.0L346 183.0" fill="none" stroke="#087668" stroke-width="6"/>
+  <path d="M362 71.5L362 92.5" fill="none" stroke="#2055B4" stroke-width="6"/>
+  <path d="M362 159.5L362 180.5" fill="none" stroke="#087668" stroke-width="6"/>
+  <path d="M378 65.5L378 98.5" fill="none" stroke="#2055B4" stroke-width="6"/>
+  <path d="M378 153.5L378 186.5" fill="none" stroke="#087668" stroke-width="6"/>
+  <path d="M394 74.0L394 90.0" fill="none" stroke="#2055B4" stroke-width="6"/>
+  <path d="M394 162.0L394 178.0" fill="none" stroke="#087668" stroke-width="6"/>
+  <text x="346" y="124" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">Shared</text>
+  <text x="346" y="144" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">encoder</text>
+  <path d="M414 78L467 78" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M414 171L467 171" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="475" y="19" width="218" height="211" rx="8" fill="#FFFFFF" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="584" y="47" text-anchor="middle" font-size="17" font-weight="600" fill="#456079">Vector space sketch</text>
+  <circle cx="507" cy="89" r="4.8" fill="#C5D4E1" stroke="none" stroke-width="2"/>
+  <circle cx="658" cy="70" r="4.8" fill="#C5D4E1" stroke="none" stroke-width="2"/>
+  <circle cx="665" cy="141" r="4.8" fill="#C5D4E1" stroke="none" stroke-width="2"/>
+  <circle cx="518" cy="181" r="4.8" fill="#C5D4E1" stroke="none" stroke-width="2"/>
+  <circle cx="639" cy="191" r="4.8" fill="#C5D4E1" stroke="none" stroke-width="2"/>
+  <circle cx="608" cy="76" r="4.8" fill="#C5D4E1" stroke="none" stroke-width="2"/>
+  <circle cx="543" cy="101" r="4.8" fill="#C5D4E1" stroke="none" stroke-width="2"/>
+  <circle cx="586" cy="140" r="41" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <path d="M596 128L577 152" fill="none" stroke="#087668" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="596" cy="128" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="577" cy="152" r="7" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="607" y="119" text-anchor="start" font-size="16" font-weight="650" fill="#2055B4">Text</text>
+  <text x="565" y="163" text-anchor="end" font-size="16" font-weight="650" fill="#087668">Query</text>
+  <path d="M584 235V271H528" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="27" y="279" text-anchor="start" font-size="18" font-weight="600" fill="#456079">Nearest match</text>
+  <text x="244" y="279" text-anchor="start" font-size="20" font-weight="700" fill="#2055B4">I code in Python.</text>
 </svg>

@@ -36,6 +36,8 @@ harness_demo/
 └── demo.py                    # Demo script
 ```
 
+![AGENTS.md defines the rules. The coding agent manages context, enforces tool permissions, checks changes, detects loops and tracks run metrics.](../svg/chapter_harness_05_architecture.svg)
+
 ---
 
 ## Step 1: Write AGENTS.md

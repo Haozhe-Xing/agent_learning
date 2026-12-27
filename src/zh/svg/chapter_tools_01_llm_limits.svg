@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="293" viewBox="0 0 720 293" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">模型在哪些地方需要工具？</title>
+  <desc id="desc">用实时数据源补充训练后的新信息。由应用执行获准的文件操作。遇到精确计算，交给计算器。</desc>
+  <defs>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="293" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="25" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#122942">模型的局限</text>
+  <text x="359" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">工具能补上什么</text>
+  <path d="M26 57L694 57" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="26" y="108" text-anchor="start" font-size="18" font-weight="600" fill="#122942">训练知识可能过时</text>
+  <path d="M239 102L328 102" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(377,102) scale(0.82)">
+  <circle cx="0" cy="0" r="21" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M0 -21C-18 -18 -18 18 0 21C18 18 18 -18 0 -21M-20 -7H20M-20 7H20" fill="none" stroke="#2055B4" stroke-width="1.8"/>
+  </g>
+  <text x="417" y="108" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">从天气接口读取实时数据</text>
+  <text x="26" y="181" text-anchor="start" font-size="18" font-weight="600" fill="#122942">无法直接执行操作</text>
+  <path d="M239 175L328 175" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(377,175) scale(0.82)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="417" y="181" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">通过文件工具保存文档</text>
+  <text x="26" y="254" text-anchor="start" font-size="18" font-weight="600" fill="#122942">计算结果可能有误</text>
+  <path d="M239 248L328 248" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(377,248) scale(0.82)">
+  <rect x="-16" y="-22" width="32" height="44" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.5"/>
+  <rect x="-10" y="-15" width="20" height="8" rx="2" fill="#E5EEFE" stroke="#2055B4" stroke-width="1.5"/>
+  <circle cx="-9" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="-9" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="-9" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="417" y="254" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">用计算器核对大数乘法</text>
+</svg>

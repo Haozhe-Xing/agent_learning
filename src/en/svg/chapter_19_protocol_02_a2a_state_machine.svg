@@ -1,63 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#f39c12"/>
-    </marker>
-  </defs>
-  <rect width="520" height="260" fill="#f8f9fa" rx="12"/>
-  <text x="260" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">A2A Task State Machine</text>
-
-  <!-- submitted -->
-  <rect x="30" y="80" width="100" height="36" rx="10" fill="#4dabf7" opacity="0.2" stroke="#4dabf7" stroke-width="2"/>
-  <text x="80" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2980b9">submitted</text>
-
-  <!-- Arrow to working -->
-  <path d="M 132 98 L 168 98" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- working -->
-  <rect x="170" y="80" width="100" height="36" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="2"/>
-  <text x="220" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">working</text>
-
-  <!-- Arrow to completed -->
-  <path d="M 272 98 L 308 98" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-green)"/>
-
-  <!-- completed -->
-  <rect x="310" y="80" width="100" height="36" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="360" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">completed</text>
-
-  <!-- input-required -->
-  <path d="M 220 118 L 220 148" stroke="#9b59b6" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="145" y="150" width="150" height="36" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="220" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9b59b6">input-required</text>
-
-  <!-- input-required back to working -->
-  <path d="M 297 168 L 340 168 L 340 118 L 272 118" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-  <text x="358" y="145" font-family="Arial, sans-serif" font-size="8" fill="#9b59b6">After input provided</text>
-
-  <!-- failed -->
-  <path d="M 195 188 L 195 210" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
-  <rect x="155" y="213" width="80" height="28" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="195" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#e74c3c">failed</text>
-
-  <!-- canceled -->
-  <rect x="260" y="213" width="80" height="28" rx="8" fill="#7f8c8d" opacity="0.15" stroke="#7f8c8d" stroke-width="1.5"/>
-  <text x="300" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#7f8c8d">canceled</text>
-  <path d="M 247 188 L 280 211" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Key design notes -->
-  <text x="420" y="148" font-family="Arial, sans-serif" font-size="9" fill="#888">Key design:</text>
-  <text x="420" y="164" font-family="Arial, sans-serif" font-size="9" fill="#555">· input-required:</text>
-  <text x="425" y="178" font-family="Arial, sans-serif" font-size="8" fill="#888">Agent can request info proactively</text>
-  <text x="420" y="196" font-family="Arial, sans-serif" font-size="9" fill="#555">· working:</text>
-  <text x="425" y="210" font-family="Arial, sans-serif" font-size="8" fill="#888">Supports streaming for long tasks</text>
-  <text x="420" y="230" font-family="Arial, sans-serif" font-size="9" fill="#555">· State transitions are timestamped</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 381" width="720" height="381" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Typical A2A task transitions</title>
+  <desc id="desc">A task may wait for input and resume with the same task ID. Stop polling after completion, failure or cancellation. These are selected states.</desc>
+  <rect x="0" y="0" width="720" height="381" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Typical A2A task transitions</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <rect x="28" y="123" width="135" height="54" rx="8" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="95.5" y="156" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#2055B4">submitted</text>
+  <rect x="236" y="123" width="142" height="54" rx="8" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="307.0" y="156" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#2055B4">working</text>
+  <path d="M169 150L228 150" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M221 155L228 150L221 145" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path d="M378 150H417M417 150V112Q417 102 429 102H493M417 150V198Q417 208 429 208H493M417 150H493" stroke="#49627A" stroke-width="1.7" fill="none"/>
+  <path d="M486 107L493 102L486 97" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <circle cx="520" cy="102" r="5" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="538" y="108" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#036E61">completed</text>
+  <path d="M486 155L493 150L486 145" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <circle cx="520" cy="150" r="5" fill="#B64B19" stroke="none" stroke-width="1.5"/>
+  <text x="538" y="156" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#B64B19">failed</text>
+  <path d="M486 213L493 208L486 203" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <circle cx="520" cy="208" r="5" fill="#49627A" stroke="none" stroke-width="1.5"/>
+  <text x="538" y="214" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#49627A">canceled</text>
+  <circle cx="417" cy="150" r="4" fill="#112C46" stroke="none" stroke-width="1.5"/>
+  <rect x="171" y="280" width="206" height="50" rx="7" fill="#FFFFFF" stroke="#91A8BA" stroke-width="1.4"/>
+  <text x="274" y="311" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">input-required</text>
+  <path d="M260 182L260 271" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M255 264L260 271L265 264" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="243" y="232" text-anchor="end" font-weight="500" font-size="16" fill="#49627A">Wait for input</text>
+  <path d="M351 273L351 182" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M356 189L351 182L346 189" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <text x="368" y="261" text-anchor="start" font-weight="500" font-size="16" fill="#2055B4">Same task ID</text>
+  <path d="M484 283L692 283" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="499" y="311" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Stop polling at a</text>
+  <text x="499" y="333" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">terminal state.</text>
+  <text x="28" y="360" text-anchor="start" font-weight="500" font-size="15" fill="#49627A">Selected states only. Labels are abbreviated.</text>
 </svg>

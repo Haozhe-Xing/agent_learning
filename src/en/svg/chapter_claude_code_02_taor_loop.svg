@@ -1,49 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 500" width="520" height="500">
-  <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-  </defs>
-  <rect width="520" height="500" rx="14" fill="#f0f4f8"/>
-  <text x="260" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">TAOR Agent Loop</text>
-
-  <rect x="185" y="44" width="150" height="34" rx="17" fill="#2c3e50"/>
-  <text x="260" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="white">User task input</text>
-  <line x1="260" y1="78" x2="260" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="100" y="102" width="320" height="74" rx="10" fill="#3498db"/>
-  <text x="260" y="126" text-anchor="middle" font-size="15" font-weight="bold" fill="white">Think</text>
-  <text x="260" y="146" text-anchor="middle" font-size="11" fill="#d6eaf8">Claude analyzes state and decides the next action</text>
-  <text x="260" y="162" text-anchor="middle" font-size="10" fill="#aed6f1">may use thinking tags · emits tool-call requests</text>
-  <line x1="260" y1="176" x2="260" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="100" y="202" width="320" height="66" rx="10" fill="#e67e22"/>
-  <text x="260" y="226" text-anchor="middle" font-size="15" font-weight="bold" fill="white">Act</text>
-  <text x="260" y="246" text-anchor="middle" font-size="11" fill="#fdebd0">Tool System runs tools (Read / Bash / Write / Edit …)</text>
-  <text x="260" y="262" text-anchor="middle" font-size="10" fill="#fdebd0" font-style="italic">tool returns results</text>
-  <line x1="260" y1="268" x2="260" y2="292" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="100" y="294" width="320" height="66" rx="10" fill="#9b59b6"/>
-  <text x="260" y="318" text-anchor="middle" font-size="15" font-weight="bold" fill="white">Observe</text>
-  <text x="260" y="338" text-anchor="middle" font-size="11" fill="#e8daef">inject tool results into context, update task-state awareness</text>
-  <line x1="260" y1="360" x2="260" y2="380" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <polygon points="260,382 322,408 260,434 198,408" fill="#f39c12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="260" y="412" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Done?</text>
-
-  <path d="M 198 408 L 60 408 L 60 139 L 96 139" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
-  <text x="44" y="278" text-anchor="middle" font-size="11" fill="#e74c3c" font-weight="bold" transform="rotate(-90, 44, 278)">No · loop</text>
-
-  <line x1="322" y1="408" x2="396" y2="408" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <text x="360" y="400" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">Yes</text>
-  <rect x="400" y="388" width="90" height="42" rx="8" fill="#27ae60"/>
-  <text x="445" y="406" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Output</text>
-  <text x="445" y="421" text-anchor="middle" font-size="11" font-weight="bold" fill="white">final response</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Two turns to find and fix a timer leak</title>
+  <desc id="desc">Read the file and locate a missing cleanup. Then edit the code and inspect the diff. Observations guide the next action.</desc>
+  <rect x="0" y="0" width="720" height="380" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Two turns to find and fix a timer leak</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">TAOR</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(103.5 92.5) scale(0.95833)" d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10ZM15 15L22 22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="139" y="110" text-anchor="start" font-weight="650" font-size="18" fill="#2055B4">Think</text>
+  <path transform="translate(314.5 92.5) scale(0.95833)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="350" y="110" text-anchor="start" font-weight="650" font-size="18" fill="#2055B4">Act</text>
+  <path d="M247 104L278 104" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M271 109L278 104L271 99" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path transform="translate(525.5 92.5) scale(0.95833)" d="M2 2H19V8M2 2V20H9M6 7H14M6 12H9M20 15A4.5 4.5 0 1 1 11 15A4.5 4.5 0 1 1 20 15M19 19L22 22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="561" y="110" text-anchor="start" font-weight="650" font-size="18" fill="#2055B4">Observe</text>
+  <path d="M458 104L489 104" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M482 109L489 104L482 99" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <circle cx="50" cy="175" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="50" y="181" text-anchor="middle" font-weight="700" font-size="17" fill="#FFFFFF">1</text>
+  <text x="158" y="181" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Check timers</text>
+  <text x="369" y="181" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#036E61">Read  /  Grep</text>
+  <path d="M248 175L281 175" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M274 180L281 175L274 170" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="580" y="181" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">No cleanup found</text>
+  <path d="M459 175L492 175" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M485 180L492 175L485 170" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <circle cx="50" cy="292" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="50" y="298" text-anchor="middle" font-weight="700" font-size="17" fill="#FFFFFF">2</text>
+  <text x="158" y="298" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Add cleanup</text>
+  <text x="369" y="298" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#036E61">Edit</text>
+  <path d="M248 292L281 292" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M274 297L281 292L274 287" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="580" y="298" text-anchor="middle" font-weight="600" font-size="17" fill="#112C46">Inspect the diff</text>
+  <path d="M459 292L492 292" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M485 297L492 292L485 287" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <path d="M580 197V214Q580 232 562 232H176Q158 232 158 250V268" stroke="#036E61" stroke-width="2.2" fill="none"/>
+  <path d="M153 261L158 268L163 261" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="369" y="222" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">Repeat with the new evidence</text>
+  <path d="M28 325L692 325" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="359" text-anchor="middle" font-weight="600" font-size="16" fill="#49627A">A successful edit changes the file. A test can verify the fix.</text>
 </svg>

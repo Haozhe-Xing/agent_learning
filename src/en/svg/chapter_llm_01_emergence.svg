@@ -1,41 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260">
-  <rect width="600" height="260" fill="#f8f9fa" rx="12"/>
-  <text x="300" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">Model Scale vs Capability Emergence</text>
-
-  <!-- Y axis -->
-  <line x1="80" y1="50" x2="80" y2="210" stroke="#bdc3c7" stroke-width="2"/>
-  <text x="40" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">100</text>
-  <text x="40" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">50</text>
-  <text x="40" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">0</text>
-  <text x="20" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7f8c8d" transform="rotate(-90, 20, 130)">Capability score</text>
-
-  <!-- X axis -->
-  <line x1="80" y1="210" x2="560" y2="210" stroke="#bdc3c7" stroke-width="2"/>
-
-  <!-- X labels -->
-  <text x="150" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">Small model</text>
-  <text x="270" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">Medium model</text>
-  <text x="390" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">Large model</text>
-  <text x="510" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">Very large model</text>
-
-  <!-- Bars -->
-  <rect x="120" y="202" width="60" height="8" rx="3" fill="#4dabf7" opacity="0.8"/>
-  <text x="150" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">5</text>
-
-  <rect x="240" y="170" width="60" height="40" rx="3" fill="#4dabf7" opacity="0.8"/>
-  <text x="270" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">20</text>
-
-  <rect x="360" y="122" width="60" height="88" rx="3" fill="#4dabf7" opacity="0.8"/>
-  <text x="390" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">45</text>
-
-  <rect x="480" y="55" width="60" height="155" rx="3" fill="#27ae60" opacity="0.85"/>
-  <text x="510" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">95 ⭐</text>
-
-  <!-- Emergence annotation -->
-  <path d="M 420 100 L 460 80" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="465" y="78" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">Emergence!</text>
-
-  <!-- Legend -->
-  <rect x="80" y="245" width="440" height="10" rx="4" fill="#e3f2fd"/>
-  <text x="300" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#2980b9">Very large models suddenly emerge capabilities like reasoning, code generation, and cross-lingual transfer</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="335" viewBox="0 0 720 335" role="img" aria-labelledby="title">
+  <title id="title">How might task scores vary with model size?</title>
+  <rect width="720" height="335" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">How might task scores vary with model size?</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">Illustration only · One task scored out of 100</text>
+    <path d="M75 258H680" stroke="#d3dfec" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="50" y="263" text-anchor="middle" fill="#425b78" font-size="15" font-weight="500">0</text>
+    <path d="M75 185H680" stroke="#d3dfec" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="50" y="190" text-anchor="middle" fill="#425b78" font-size="15" font-weight="500">50</text>
+    <path d="M75 112H680" stroke="#d3dfec" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="50" y="117" text-anchor="middle" fill="#425b78" font-size="15" font-weight="500">100</text>
+    <rect x="109" y="250.7" width="78" height="7.3" rx="3" fill="#467ab9" stroke="none"/>
+    <text x="148" y="241.7" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">5</text>
+    <text x="148" y="283" text-anchor="middle" fill="#172e4c" font-size="18" font-weight="500">Small</text>
+    <rect x="260" y="228.8" width="78" height="29.2" rx="3" fill="#467ab9" stroke="none"/>
+    <text x="299" y="219.8" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">20</text>
+    <text x="299" y="283" text-anchor="middle" fill="#172e4c" font-size="18" font-weight="500">Medium</text>
+    <rect x="411" y="192.3" width="78" height="65.7" rx="3" fill="#467ab9" stroke="none"/>
+    <text x="450" y="183.3" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">45</text>
+    <text x="450" y="283" text-anchor="middle" fill="#172e4c" font-size="18" font-weight="500">Large</text>
+    <rect x="562" y="119.30000000000001" width="78" height="138.7" rx="3" fill="#006e5c" stroke="none"/>
+    <text x="601" y="110.30000000000001" text-anchor="middle" fill="#006e5c" font-size="19" font-weight="700">95</text>
+    <text x="601" y="283" text-anchor="middle" fill="#172e4c" font-size="18" font-weight="500">Very large</text>
+    <text x="360" y="319" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">A jump in score can depend on the metric used to measure a skill.</text>
+  </g>
 </svg>

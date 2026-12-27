@@ -1,41 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260" width="500" height="260" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="289" viewBox="0 0 720 289" role="img" aria-labelledby="title desc">
+  <title id="title">Two signals for one coding task</title>
+  <desc id="desc">Supervised tuning uses demonstration code. Reinforcement learning can score sampled code with tests.</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="500" height="260" rx="12" fill="#f8fafc"/>
-  <text x="250" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">SFT Data vs RL Data</text>
-
-  <!-- SFT -->
-  <rect x="20" y="50" width="215" height="160" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="127" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">SFT Data</text>
-  <text x="127" y="90" text-anchor="middle" font-size="11" fill="#3b82f6">Imitation learning ("follow the example")</text>
-
-  <rect x="36" y="100" width="183" height="30" rx="6" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="127" y="120" text-anchor="middle" font-size="11" fill="#1e40af">Question + Standard Answer</text>
-
-  <line x1="127" y1="130" x2="127" y2="148" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="36" y="150" width="183" height="44" rx="6" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="127" y="168" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Model Learns</text>
-  <text x="127" y="185" text-anchor="middle" font-size="11" fill="#1e3a8a">"Answer like a human"</text>
-
-  <!-- RL -->
-  <rect x="265" y="50" width="215" height="160" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="372" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">RL Data</text>
-  <text x="372" y="90" text-anchor="middle" font-size="11" fill="#22c55e">Exploration learning ("find the optimum yourself")</text>
-
-  <rect x="281" y="100" width="183" height="30" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="372" y="120" text-anchor="middle" font-size="11" fill="#166534">Question + Reward Function</text>
-
-  <line x1="372" y1="130" x2="372" y2="148" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="281" y="150" width="183" height="44" rx="6" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="372" y="168" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Model Learns</text>
-  <text x="372" y="185" text-anchor="middle" font-size="11" fill="#14532d">"Get the task done in the environment"</text>
-
-  <!-- Note -->
-  <rect x="20" y="224" width="460" height="28" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
-  <text x="250" y="243" text-anchor="middle" font-size="11" fill="#3730a3">💡 RL needs no standard answer — let the model explore: reward for winning, penalty for losing</text>
+  <rect width="720" height="289" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(56 42) scale(0.88)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="97" y="50" text-anchor="start" fill="#122942" font-size="21" font-weight="700">What training signal can a coding problem supply?</text>
+    <path d="M30 79H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="34" y="133" text-anchor="start" fill="#2055B4" font-size="21" font-weight="700">SFT</text>
+    <text x="160" y="132" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Task</text>
+    <text x="354" y="132" text-anchor="middle" fill="#122942" font-size="17" font-weight="600">Example solution</text>
+    <text x="581" y="132" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="700">Imitate the example</text>
+    <path d="M205 126h55" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M441 126h40" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="34" y="220" text-anchor="start" fill="#087668" font-size="21" font-weight="700">RL</text>
+    <text x="160" y="219" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Task</text>
+    <text x="354" y="219" text-anchor="middle" fill="#122942" font-size="17" font-weight="600">Sampled solution</text>
+    <text x="581" y="219" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">Run tests</text>
+    <path d="M205 213h55" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M441 213h40" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="581" y="248" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Pass = 1, fail = 0</text>
+  </g>
 </svg>

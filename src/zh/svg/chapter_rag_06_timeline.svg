@@ -1,54 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="560" height="320" fill="#f8f9fa" rx="12"/>
-  <text x="280" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">RAG 发展脉络（2020-2025）</text>
-
-  <!-- 2020 -->
-  <text x="40" y="65" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#888">2020</text>
-  <rect x="90" y="48" width="200" height="35" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="190" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498db">RAG 基础范式（Lewis et al.）</text>
-
-  <path d="M 190 85 L 190 105" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- 2023 -->
-  <text x="40" y="125" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#888">2023</text>
-  <rect x="90" y="108" width="200" height="35" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="190" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#9b59b6">Self-RAG 自适应检索决策</text>
-
-  <path d="M 190 145 L 190 165" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- 2024 left -->
-  <text x="40" y="185" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#888">2024</text>
-  <rect x="90" y="168" width="180" height="35" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="180" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">CRAG 检索质量纠错</text>
-
-  <!-- 2024 right -->
-  <rect x="310" y="168" width="210" height="35" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="415" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">GraphRAG 结构化知识</text>
-
-  <!-- Connection -->
-  <path d="M 292 130 L 415 166" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="4,3"/>
-
-  <path d="M 180 205 L 180 225" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 415 205 L 415 225" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Modular RAG & LightRAG -->
-  <rect x="90" y="228" width="180" height="35" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="180" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">Modular RAG 模块化</text>
-
-  <rect x="310" y="228" width="210" height="35" rx="10" fill="#27ae60" opacity="0.1" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="415" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">LightRAG 轻量级图 RAG</text>
-
-  <!-- Converge to Agentic RAG -->
-  <path d="M 180 265 L 280 285" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="M 415 265 L 315 285" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <!-- 2025 -->
-  <text x="40" y="302" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#888">2025</text>
-  <rect x="180" y="285" width="240" height="28" rx="8" fill="#9b59b6" opacity="0.2" stroke="#9b59b6" stroke-width="2"/>
-  <text x="300" y="304" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#9b59b6">🚀 Agentic RAG — Agent 主导智能检索</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="384" viewBox="0 0 720 384" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">RAG 研究时间线</title>
+  <desc id="desc">从 2020 年的检索增强生成，到 2023 年按需检索，2024 年的纠错、图索引和模块化，再到 2025 年的智能体检索。</desc>
+  <rect x="0" y="0" width="720" height="384" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <path d="M110 42L110 341" fill="none" stroke="#C5D4E1" stroke-width="3.5"/>
+  <text x="85" y="49" text-anchor="end" font-size="20" font-weight="700" fill="#122942">2020</text>
+  <circle cx="110" cy="42" r="8" fill="#2055B4" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="139" y="48" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">RAG</text>
+  <text x="323" y="48" text-anchor="start" font-size="17" font-weight="500" fill="#122942">检索文档辅助生成</text>
+  <path d="M139 68L693 68" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="85" y="99" text-anchor="end" font-size="20" font-weight="700" fill="#122942">2023</text>
+  <circle cx="110" cy="92" r="8" fill="#2055B4" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="139" y="98" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Self-RAG</text>
+  <text x="323" y="98" text-anchor="start" font-size="17" font-weight="500" fill="#122942">决定是否检索</text>
+  <path d="M139 118L693 118" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="85" y="149" text-anchor="end" font-size="20" font-weight="700" fill="#122942">2024</text>
+  <circle cx="110" cy="142" r="8" fill="#2055B4" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="139" y="148" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">CRAG</text>
+  <text x="323" y="148" text-anchor="start" font-size="17" font-weight="500" fill="#122942">评估结果并纠正检索</text>
+  <circle cx="110" cy="192" r="4.5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="139" y="198" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">GraphRAG</text>
+  <text x="323" y="198" text-anchor="start" font-size="17" font-weight="500" fill="#122942">用社区摘要回答全局问题</text>
+  <circle cx="110" cy="242" r="4.5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="139" y="248" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Modular RAG</text>
+  <text x="323" y="248" text-anchor="start" font-size="17" font-weight="500" fill="#122942">按需组合检索模块</text>
+  <circle cx="110" cy="292" r="4.5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="139" y="298" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">LightRAG</text>
+  <text x="323" y="298" text-anchor="start" font-size="17" font-weight="500" fill="#122942">支持增量更新的图索引</text>
+  <path d="M139 318L693 318" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="85" y="349" text-anchor="end" font-size="20" font-weight="700" fill="#122942">2025</text>
+  <circle cx="110" cy="342" r="8" fill="#087668" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="139" y="348" text-anchor="start" font-size="18" font-weight="700" fill="#087668">Agentic RAG</text>
+  <text x="323" y="348" text-anchor="start" font-size="17" font-weight="500" fill="#122942">根据证据调整检索步骤</text>
 </svg>

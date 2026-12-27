@@ -28,224 +28,77 @@ If MCP is "the USB of Agents" and A2A is "the messaging app of Agents," then ANP
 
 ---
 
-## ANP's Core Design Philosophy
+## Find agents under a known domain
 
-ANP's design follows these key principles [1]:
+Suppose you know a weather provider’s domain and need a seven-day forecast. With [A2A in Section 19.2](./02_a2a_protocol.md), you can obtain an Agent Card from a known URL, a registry, or direct configuration. With [ANP-08 v1.2](https://agent-network-protocol.com/specs/1.2/agent-discovery), you can first list the public agents under the domain and then read their individual descriptions.
 
-### 1. Decentralization
+### 1. Read the discovery page
 
-Traditional Agent collaboration (including A2A) typically relies on centralized service discovery — Agents register with a central registry, and other Agents look them up through the registry. But centralized solutions have problems including **single points of failure, scalability bottlenecks, and concentrated trust**.
+Active discovery starts with `GET /.well-known/agent-descriptions`. A domain can list multiple public agents in a JSON-LD collection. Here is an example response.
 
-ANP adopts a **decentralized architecture**: each Agent has its own identity, can independently publish its capability descriptions, and doesn't need to rely on a central server.
-
-### 2. DID Authentication (Decentralized Identifiers)
-
-ANP uses **DIDs (Decentralized Identifiers)** [2] as the identity foundation for Agents:
-
-```
-# DID format
-did:anp:agent_12345
-
-# Complete DID Document example
+```json
 {
-  "@context": "https://www.w3.org/ns/did/v1",
-  "id": "did:anp:agent_12345",
-  "authentication": [
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ad": "https://agent-network-protocol.com/ad#"
+  },
+  "@type": "CollectionPage",
+  "url": "https://weather.example.com/.well-known/agent-descriptions",
+  "items": [
     {
-      "id": "did:anp:agent_12345#keys-1",
-      "type": "Ed25519VerificationKey2020",
-      "publicKeyMultibase": "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"
-    }
-  ],
-  "service": [
+      "@type": "ad:AgentDescription",
+      "name": "Forecast",
+      "@id": "https://weather.example.com/forecast/ad.json"
+    },
     {
-      "id": "did:anp:agent_12345#agent-service",
-      "type": "AgentService",
-      "serviceEndpoint": "https://agent.example.com/api"
+      "@type": "ad:AgentDescription",
+      "name": "Observations",
+      "@id": "https://weather.example.com/observations/ad.json"
     }
   ]
 }
 ```
 
-Key advantages of DIDs:
-- **Autonomy**: Agents generate and manage their own identities without relying on third parties
-- **Verifiability**: Agent identity is verified through cryptographic signatures
-- **Interoperability**: W3C standard, cross-platform compatible
+Each `items[].@id` links to an [Agent Description (ANP-07)](https://agent-network-protocol.com/specs/1.2/agent-description). Read that document to check the forecast horizon, parameters, and actual invocation endpoint. Follow `next` for more pages if present. ANP also supports passive discovery, where a publisher submits a description URL to a search service for indexing.
 
-### 3. Decentralized Service Discovery
+### 2. Apply a local policy to candidate URLs
 
-ANP defines the **capability description format** and **discovery mechanism** for Agents:
+Save the example as `discovery.json`. Suppose the application has approved only the forecast description for retrieval. This offline filter reads one page in the format shown above. The application supplies the allowlist.
 
 ```python
-# ANP Agent capability description (conceptual implementation)
-agent_capability = {
-    "did": "did:anp:weather_agent_001",
-    "name": "Weather Forecast Agent",
-    "description": "Provides real-time weather queries and 7-day forecasts for cities worldwide",
-    
-    "capabilities": [
-        {
-            "name": "get_current_weather",
-            "description": "Get current weather for a specified city",
-            "input_schema": {
-                "type": "object",
-                "properties": {
-                    "city": {"type": "string", "description": "City name"},
-                    "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
-                },
-                "required": ["city"]
-            },
-            "output_schema": {
-                "type": "object",
-                "properties": {
-                    "temperature": {"type": "number"},
-                    "condition": {"type": "string"},
-                    "humidity": {"type": "number"}
-                }
-            }
-        },
-        {
-            "name": "get_forecast",
-            "description": "Get a 7-day weather forecast",
-            "input_schema": {
-                "type": "object",
-                "properties": {
-                    "city": {"type": "string"},
-                    "days": {"type": "integer", "minimum": 1, "maximum": 7}
-                },
-                "required": ["city"]
-            }
-        }
-    ],
-    
-    "trust_score": 0.95,
-    "response_time_ms": 200,
-    "pricing": {
-        "model": "per_request",
-        "price": 0.001,
-        "currency": "USD"
-    }
-}
+import json
+from pathlib import Path
+
+
+def approved_descriptions(page, approved_urls):
+    if page["@type"] != "CollectionPage":
+        raise ValueError("Expected an ANP discovery page")
+    for item in page["items"]:
+        if item["@type"] == "ad:AgentDescription" and item["@id"] in approved_urls:
+            yield item["name"], item["@id"]
+
+
+page = json.loads(Path("discovery.json").read_text(encoding="utf-8"))
+approved = {"https://weather.example.com/forecast/ad.json"}
+print(list(approved_descriptions(page, approved)))
+# [('Forecast', 'https://weather.example.com/forecast/ad.json')]
 ```
 
----
+### 3. Check identity, capability, and permission separately
 
-## ANP's Three-Layer Protocol Stack
+A [decentralized identifier (DID)](https://www.w3.org/TR/did-core/) identifies a participant. Under the [did:wba method](https://agent-network-protocol.com/specs/1.2/did-method), the domain-level identifier `did:wba:weather.example.com` resolves to `https://weather.example.com/.well-known/did.json`. The DID document supplies information for verifying identity. The Agent Description tells you whether the service offers a seven-day forecast. Server authorization determines whether your account may use the paid endpoint.
 
-ANP's protocol design is divided into three layers:
+| Path under the known domain | Document |
+|---|---|
+| `/.well-known/agent-descriptions` | ANP discovery page listing description URLs |
+| `/.well-known/did.json` | DID document for this domain-level `did:wba` |
+| `/.well-known/agent-card.json` | Agent Card if the domain also offers A2A discovery |
 
-![ANP Three-Layer Protocol Stack](../svg/chapter_19_protocol_03_anp_arch.svg)
+## ANP’s three layers
 
-### Transport Layer: Secure Communication
+The [ANP architecture](https://agent-network-protocol.com/) builds on existing internet infrastructure, adds identity and communication mechanisms, and supports application protocols such as description and discovery. In a deployment, use HTTPS to retrieve the directory, verify the service identity, and apply local rules to select a service.
 
-```python
-class ANPTransport:
-    """ANP transport layer (conceptual implementation)"""
-    
-    def __init__(self, agent_did: str, private_key):
-        self.did = agent_did
-        self.private_key = private_key
-    
-    def send_message(self, target_did: str, message: dict) -> dict:
-        """
-        Send an encrypted message to the target Agent
-        
-        Process:
-        1. Resolve the target DID to get the public key and endpoint
-        2. Encrypt the message with the target's public key
-        3. Sign with your own private key
-        4. Send to the target endpoint
-        """
-        # 1. DID resolution
-        target_doc = self.resolve_did(target_did)
-        target_pubkey = target_doc["authentication"][0]["publicKeyMultibase"]
-        target_endpoint = target_doc["service"][0]["serviceEndpoint"]
-        
-        # 2. Build signed message
-        signed_message = {
-            "from": self.did,
-            "to": target_did,
-            "timestamp": time.time(),
-            "payload": message,
-            "signature": self.sign(message),  # Private key signature
-        }
-        
-        # 3. Encrypt and send
-        encrypted = self.encrypt(signed_message, target_pubkey)
-        response = self.http_post(target_endpoint, encrypted)
-        
-        return response
-    
-    def resolve_did(self, did: str) -> dict:
-        """Resolve a DID to get the DID Document"""
-        # Look up the DID Document in the decentralized network
-        # Can use blockchain, DHT, DNS, and other resolution methods
-        pass
-    
-    def sign(self, message: dict) -> str:
-        """Sign a message with the private key"""
-        pass
-    
-    def encrypt(self, message: dict, public_key: str) -> bytes:
-        """Encrypt a message with the target's public key"""
-        pass
-```
-
-### Negotiation Layer: Intelligent Routing
-
-```python
-class ANPRouter:
-    """ANP intelligent routing (conceptual implementation)"""
-    
-    def __init__(self):
-        self.known_agents = {}  # DID -> capability description
-    
-    def discover_agents(
-        self, 
-        capability_query: str,
-        min_trust_score: float = 0.8
-    ) -> list[dict]:
-        """
-        Discover Agents with specific capabilities
-        
-        Search strategy:
-        1. Local cache lookup
-        2. Query known neighbor nodes
-        3. Network-wide broadcast (last resort)
-        """
-        candidates = []
-        
-        for did, capability in self.known_agents.items():
-            # Capability matching
-            if self._match_capability(capability, capability_query):
-                # Trust filtering
-                if capability.get("trust_score", 0) >= min_trust_score:
-                    candidates.append({
-                        "did": did,
-                        "capability": capability,
-                        "trust_score": capability["trust_score"],
-                        "response_time": capability.get("response_time_ms", 999),
-                    })
-        
-        # Sort by trust score and response time
-        candidates.sort(
-            key=lambda x: (-x["trust_score"], x["response_time"])
-        )
-        
-        return candidates
-    
-    def _match_capability(self, capability: dict, query: str) -> bool:
-        """Check if an Agent's capabilities match the query"""
-        # Simplified: keyword matching
-        description = capability.get("description", "").lower()
-        cap_names = [c["name"].lower() for c in capability.get("capabilities", [])]
-        
-        query_lower = query.lower()
-        return (
-            query_lower in description or
-            any(query_lower in name for name in cap_names)
-        )
-```
+![ANP protocol layers](../svg/chapter_19_protocol_03_anp_arch.svg)
 
 ---
 
@@ -256,18 +109,15 @@ class ANPRouter:
 | Dimension | MCP | A2A | ANP |
 |-----------|-----|-----|-----|
 | **Core goal** | Agent ↔ tool connection | Agent ↔ Agent collaboration | Large-scale Agent networking |
-| **Communication mode** | Request-response | Task delegation + streaming | Peer-to-peer + routing |
-| **Service discovery** | Client actively connects | Centralized Agent Card | Decentralized DID + DHT |
-| **Authentication** | Optional (usually none) | Agent Card declaration | DID cryptographic verification |
-| **Security** | Depends on transport layer | JSON-RPC over HTTPS | End-to-end encryption + signatures |
-| **Scalability** | Single-point connection | Small-scale teams | Large-scale networks |
-| **Standardization** | Anthropic-led | Google-led | Community-driven |
-| **Maturity** | ⭐⭐⭐⭐ Production-ready | ⭐⭐⭐ Maturing | ⭐⭐ Early stage |
+| **Discovery** | Connect to a configured server. Use `server/discover` for capabilities and `tools/list` for tools | Obtain an Agent Card via a well-known path, registry, or direct configuration | Read a domain’s directory or use a search service |
+| **Communication** | JSON-RPC over standard transports such as stdio and Streamable HTTP | Use a binding advertised by the card, such as JSON-RPC, gRPC, or HTTP+JSON | Use an interface published in the Agent Description |
+| **Identity and access** | Deployment-specific authorization and server-side access checks | The card declares security requirements. The server checks credentials and permissions | DID-based authentication with separate service authorization |
 | **Use cases** | Tool/data source integration | Multi-Agent workflows | Open Agent ecosystems |
 
 ### The Complementary Relationship of the Three Protocols
 
-In practice, the three protocols are typically **used in combination**:
+When participants support the relevant interfaces, an application can map an ANP discovery result to an A2A endpoint. The remote agent can then call tools over MCP.
+
 1. **ANP** is responsible for discovering suitable Agents in the open network
 2. **A2A** is responsible for coordinating task collaboration among multiple Agents
 3. **MCP** is responsible for each Agent calling its own tools
@@ -288,7 +138,7 @@ Company C's payment Agent
 Scenario: A user asks Company A's customer service about a return.
 The customer service Agent uses ANP to discover Company B's logistics
 Agent to check shipping status, then processes the refund through
-Company C's payment Agent — all completed automatically, no human intervention.
+Company C's payment Agent. The payment service enforces its refund permissions and approval rules.
 ```
 
 ### Scenario 2: Decentralized Agent Marketplace
@@ -296,21 +146,21 @@ Company C's payment Agent — all completed automatically, no human intervention
 ```
 Developer publishes Agent → registers DID + capability description
                                 ↓
-User describes need → ANP router matches the best Agent
+User describes need → Marketplace applies its selection rules
                                 ↓
-            Automatically negotiate pricing, SLA, data permissions
+            Agree on price, SLA, and data permissions
                                 ↓
-              Execute task → automatic settlement
+              Execute task → settle under agreed terms
 ```
 
 ### Scenario 3: IoT Agent Network
 
 ```
 Smart home Agent cluster:
-  - HVAC Agent (DID: did:anp:hvac_001)
-  - Lighting Agent (DID: did:anp:light_001)
-  - Security Agent (DID: did:anp:security_001)
-  - Energy Agent (DID: did:anp:energy_001)
+  - HVAC Agent (DID: did:wba:hvac.example.com)
+  - Lighting Agent (DID: did:wba:light.example.com)
+  - Security Agent (DID: did:wba:security.example.com)
+  - Energy Agent (DID: did:wba:energy.example.com)
 
 Forms an autonomous network via ANP, no central controller needed:
   Security Agent detects anomaly → notifies Lighting Agent to turn on lights
@@ -323,7 +173,7 @@ Forms an autonomous network via ANP, no central controller needed:
 
 ### Progress
 
-- The ANP community has published a protocol specification draft
+- ANP-07 and ANP-08 v1.2 define descriptions and discovery, respectively.
 - Aligned with the W3C DID standard
 - Multiple open-source implementations are under development
 
@@ -339,10 +189,7 @@ Forms an autonomous network via ANP, no central controller needed:
 
 > **🏭 Production Practice**
 >
-> - **Current stage**: ANP is still in its early stages; production environments should primarily use MCP + A2A
-> - **Watch the trend**: ANP represents the future direction of Agent networking and is worth continued attention
-> - **Gradual adoption**: You can start experimenting with DID authentication and decentralized service discovery in internal Agent networks
-> - **Security first**: Any scenario involving cross-organization Agent communication should prioritize authentication and encryption
+> Start with a test domain. Check that the discovery page links to the expected descriptions and that the advertised endpoints work. Test stale addresses, cross-domain links, and denied requests. The application also needs policies for selecting services, verifying identity, and approving operations.
 
 ---
 
@@ -352,10 +199,10 @@ Forms an autonomous network via ANP, no central controller needed:
 
 ## References
 
-[1] ANP Community. Agent Network Protocol Specification[EB/OL]. 2025. https://github.com/agent-network-protocol/anp.
+[1] ANP Community. [Agent Network Protocol](https://agent-network-protocol.com/).
 
-[2] W3C. Decentralized Identifiers (DIDs) v1.0[S]. 2022. https://www.w3.org/TR/did-core/.
+[2] W3C. [Decentralized Identifiers (DIDs) v1.0](https://www.w3.org/TR/did-core/).
 
-[3] ANTHROPIC. Model Context Protocol specification[EB/OL]. 2024. https://spec.modelcontextprotocol.io/.
+[3] [Model Context Protocol 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28).
 
-[4] GOOGLE. Agent-to-Agent (A2A) Protocol[EB/OL]. 2025. https://google.github.io/A2A/.
+[4] [A2A v1.0.1](https://a2a-protocol.org/v1.0.1/specification/).

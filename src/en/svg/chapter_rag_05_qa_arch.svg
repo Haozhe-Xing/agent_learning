@@ -1,19 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 344" width="660" height="344" role="img" aria-labelledby="title desc" lang="en">
-<title id="title">Keep the evidence beside the answer</title><desc id="desc">Store each notice once. Retrieve three candidates and verify the date and branch in C.</desc>
-<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
-<rect width="660" height="344" rx="16" fill="#f4f7fb"/>
-<g font-family="system-ui, Arial, sans-serif">
-<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">Keep the evidence beside the answer</text>
-<rect x="23" y="65" width="263" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="154.5" y="96" text-anchor="middle" fill="#264c9f" font-size="19" font-weight="700">Update the index</text>
-<text x="154.5" y="125" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">A#0   ·   B#0   ·   C#0</text>
-<rect x="368" y="65" width="268" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="502.0" y="96" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">Retrieve up to three</text>
-<text x="502.0" y="125" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Keep IDs and passages</text>
-<path d="M286 106 H359" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<path d="M502 147 V176" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<rect x="23" y="183" width="613" height="138" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="45" y="216" text-anchor="start" fill="#264c9f" font-size="19" font-weight="700">Source   [C#0]  Main · May 16 · Closes at 21:00</text>
-<text x="45" y="258" text-anchor="start" fill="#173453" font-size="18" font-weight="500">Question   Is Main open at 19:00 that day?</text>
-<text x="45" y="299" text-anchor="start" fill="#00695e" font-size="19" font-weight="700">Answer   Yes. It closes at 21:00 [C#0].</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="334" viewBox="0 0 720 334" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Trace an answer to the original notice</title>
+  <desc id="desc">Update the index by source and retrieve three passages here. C#0 supports the answer that Main is open at 19:00 on May 16.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="334" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Is Main open at 19:00 on May 16?</text>
+  <g transform="translate(50,96) scale(0.81)">
+  <path d="M-20 -15V14C-20 24 20 24 20 14V-15" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-20 -15C-20 -25 20 -25 20 -15S-20 -5 -20 -15Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-20 5c0 10 40 10 40 0" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-20 -5c0 10 40 10 40 0" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="86" y="102" text-anchor="start" font-size="17" font-weight="650" fill="#2055B4">Update by source</text>
+  <path d="M260 96L316 96" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="333" y="102" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Up to three hits</text>
+  <rect x="492.0" y="77.0" width="58" height="38" rx="7" fill="#ECF1F7" stroke="none" stroke-width="1.5"/>
+  <text x="521" y="102" text-anchor="middle" font-size="16" font-weight="650" fill="#456079">A#0</text>
+  <rect x="561.0" y="77.0" width="58" height="38" rx="7" fill="#ECF1F7" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="102" text-anchor="middle" font-size="16" font-weight="650" fill="#456079">B#0</text>
+  <rect x="630.0" y="77.0" width="58" height="38" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="659" y="102" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">C#0</text>
+  <path d="M28 146L692 146" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="28" y="187" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Evidence</text>
+  <text x="399" y="187" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Answer</text>
+  <text x="28" y="224" text-anchor="start" font-size="18" font-weight="550" fill="#122942">Main · May 16</text>
+  <text x="28" y="257" text-anchor="start" font-size="19" font-weight="650" fill="#122942">Closes at 21:00</text>
+  <text x="399" y="224" text-anchor="start" font-size="18" font-weight="550" fill="#122942">Yes, it is open.</text>
+  <text x="399" y="257" text-anchor="start" font-size="19" font-weight="650" fill="#122942">It closes at 21:00.</text>
+  <rect x="28.0" y="274.0" width="80" height="36" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="68" y="298" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">C#0</text>
+  <rect x="399.0" y="274.0" width="80" height="36" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="439" y="298" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">[C#0]</text>
+  <path d="M392 292L118 292" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="254" y="281" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">Verify source</text>
+</svg>

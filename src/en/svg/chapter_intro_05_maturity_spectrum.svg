@@ -1,55 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" width="700" height="200">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="700" height="200" rx="14" fill="#f8f9fa"/>
-  <text x="350" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Agent Application Maturity Spectrum (2024-2025)</text>
-
-  <!-- [CN] -->
-  <defs>
-    <linearGradient id="maturity" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#2ecc71;stop-opacity:1"/>
-      <stop offset="50%" style="stop-color:#f39c12;stop-opacity:1"/>
-      <stop offset="100%" style="stop-color:#e74c3c;stop-opacity:1"/>
-    </linearGradient>
-  </defs>
-  <rect x="40" y="55" width="620" height="16" rx="8" fill="url(#maturity)"/>
-  <text x="40" y="90" text-anchor="start" font-size="11" fill="#27ae60" font-weight="bold">Mature</text>
-  <text x="660" y="90" text-anchor="end" font-size="11" fill="#e74c3c" font-weight="bold">Exploring</text>
-
-  <!--5 [CN] Stage-->
-  <circle cx="90" cy="63" r="6" fill="white" stroke="#2ecc71" stroke-width="2"/>
-  <circle cx="230" cy="63" r="6" fill="white" stroke="#27ae60" stroke-width="2"/>
-  <circle cx="370" cy="63" r="6" fill="white" stroke="#f39c12" stroke-width="2"/>
-  <circle cx="510" cy="63" r="6" fill="white" stroke="#e67e22" stroke-width="2"/>
-  <circle cx="620" cy="63" r="6" fill="white" stroke="#e74c3c" stroke-width="2"/>
-
-  <!-- [CN] -->
-  <text x="90" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">🟢 Coding Assistance</text>
-  <text x="90" y="122" text-anchor="middle" font-size="10" fill="#7f8c8d">Code generation</text>
-  <text x="90" y="136" text-anchor="middle" font-size="10" fill="#7f8c8d">Code review</text>
-
-  <text x="230" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">🟢 Customer Service Chat</text>
-  <text x="230" y="122" text-anchor="middle" font-size="10" fill="#7f8c8d">Smart customer service</text>
-  <text x="230" y="136" text-anchor="middle" font-size="10" fill="#7f8c8d">Copywriting</text>
-
-  <text x="370" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#f39c12">🟡 Data Analysis</text>
-  <text x="370" y="122" text-anchor="middle" font-size="10" fill="#7f8c8d">Office automation</text>
-  <text x="370" y="136" text-anchor="middle" font-size="10" fill="#7f8c8d">Actively developing</text>
-
-  <text x="510" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">🟡 Research Assistant</text>
-  <text x="510" y="122" text-anchor="middle" font-size="10" fill="#7f8c8d">Medical diagnosis</text>
-  <text x="510" y="136" text-anchor="middle" font-size="10" fill="#7f8c8d">Partially deployed</text>
-
-  <text x="620" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#e74c3c">🔴 Fully Autonomous</text>
-  <text x="620" y="122" text-anchor="middle" font-size="10" fill="#7f8c8d">Decision systems</text>
-  <text x="620" y="136" text-anchor="middle" font-size="10" fill="#7f8c8d">Early exploration</text>
-
-  <!--Diagram [CN] -->
-  <circle cx="200" cy="175" r="6" fill="#2ecc71"/>
-  <text x="212" y="179" font-size="11" fill="#555">Widely used in production</text>
-  <circle cx="390" cy="175" r="6" fill="#f39c12"/>
-  <text x="402" y="179" font-size="11" fill="#555">Actively developing，Partially deployed</text>
-  <circle cx="560" cy="175" r="6" fill="#e74c3c"/>
-  <text x="572" y="179" font-size="11" fill="#555">Early exploration phase</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="263" viewBox="0 0 720 263" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative stages of agent adoption</title>
+  <desc id="desc">The chapter uses 2024–2025 examples to distinguish common forms of assistance, limited deployments and exploratory autonomous decisions.</desc>
+  <rect width="720" height="263" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="30" y="40" text-anchor="start" fill="#122942" font-size="22" font-weight="700">From assistance to autonomous decisions</text>
+    <text x="685" y="40" text-anchor="end" fill="#465F78" font-size="18" font-weight="700">2024–2025</text>
+    <path d="M31 65H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="132" y="103" text-anchor="middle" fill="#087668" font-size="19" font-weight="700">Common uses</text>
+    <text x="132" y="178" text-anchor="middle" fill="#122942" font-size="16" font-weight="400">Code completion</text>
+    <text x="132" y="202" text-anchor="middle" fill="#122942" font-size="16" font-weight="400">Support and drafting</text>
+    <text x="360" y="103" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">Limited rollout</text>
+    <text x="360" y="178" text-anchor="middle" fill="#122942" font-size="16" font-weight="400">Analytics and workflows</text>
+    <text x="360" y="202" text-anchor="middle" fill="#122942" font-size="16" font-weight="400">Research assistance</text>
+    <text x="588" y="103" text-anchor="middle" fill="#465F78" font-size="19" font-weight="700">Exploratory</text>
+    <text x="588" y="178" text-anchor="middle" fill="#122942" font-size="16" font-weight="400">Autonomous decisions</text>
+    <text x="588" y="202" text-anchor="middle" fill="#122942" font-size="16" font-weight="400">on complex tasks</text>
+    <path d="M45 132H246" stroke="#087668" stroke-width="4" fill="none"/>
+    <path d="M246 132H474" stroke="#2055B4" stroke-width="4" fill="none"/>
+    <path d="M474 132H675" stroke="#465F78" stroke-width="3" fill="none" stroke-dasharray="5 7"/>
+    <circle cx="132" cy="132" r="7" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <circle cx="360" cy="132" r="7" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <circle cx="588" cy="132" r="7" fill="#FFFFFF" stroke="#465F78" stroke-width="3"/>
+    <text x="360" y="241" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">These examples vary with the task and operating environment.</text>
+  </g>
 </svg>

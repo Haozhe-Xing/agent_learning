@@ -1,55 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 280" width="550" height="280">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">PPO 三份模型权重的职责</title>
+  <desc id="desc">策略与 Critic 参与训练，参考策略冻结。奖励与状态价值用于计算优势，参考策略约束策略偏移。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="550" height="280" fill="#f8f9fa" rx="12"/>
-  <text x="275" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">PPO 训练架构（显存 ≈ 3× 模型大小）</text>
-
-  <!-- Policy Model -->
-  <rect x="30" y="50" width="140" height="70" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="100" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">Policy 模型</text>
-  <text x="100" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">(7B+)</text>
-  <text x="100" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">需训练 ✏️</text>
-
-  <!-- Critic Model -->
-  <rect x="205" y="50" width="140" height="70" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="275" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">Critic 模型</text>
-  <text x="275" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">(7B+)</text>
-  <text x="275" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">需训练 ✏️</text>
-
-  <!-- Reference Model -->
-  <rect x="380" y="50" width="140" height="70" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="450" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">参考模型</text>
-  <text x="450" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">(7B+)</text>
-  <text x="450" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">已冻结 🔒</text>
-
-  <!-- Arrows down -->
-  <path d="M 100 122 L 100 150" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 275 122 L 275 150" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 450 122 L 450 150" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Functions -->
-  <rect x="40" y="153" width="120" height="28" rx="6" fill="#3498db" opacity="0.1"/>
-  <text x="100" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">生成动作 a</text>
-
-  <rect x="215" y="153" width="120" height="28" rx="6" fill="#9b59b6" opacity="0.1"/>
-  <text x="275" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9b59b6">估计 V(s)</text>
-
-  <rect x="390" y="153" width="120" height="28" rx="6" fill="#27ae60" opacity="0.1"/>
-  <text x="450" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">计算 KL 惩罚</text>
-
-  <!-- Merge -->
-  <path d="M 100 183 L 190 210" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="M 275 183 L 225 210" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <!-- GAE + Update -->
-  <rect x="115" y="210" width="180" height="25" rx="6" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1"/>
-  <text x="205" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">计算 GAE 优势</text>
-
-  <path d="M 205 237 L 205 253" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <rect x="115" y="255" width="180" height="20" rx="6" fill="#e74c3c" opacity="0.1"/>
-  <text x="205" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">更新 Policy + Critic</text>
+  <rect x="0" y="0" width="720" height="316" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="117" y="43" text-anchor="middle" font-size="20" font-weight="700" fill="#2055B4">策略</text>
+  <text x="117" y="75" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">采样动作</text>
+  <path d="M117 91L117 119" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="117" y="147" text-anchor="middle" font-size="18" font-weight="650" fill="#2055B4">奖励 r</text>
+  <text x="360" y="43" text-anchor="middle" font-size="20" font-weight="700" fill="#2055B4">Critic</text>
+  <text x="360" y="75" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">估计状态价值</text>
+  <path d="M360 91L360 119" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="360" y="147" text-anchor="middle" font-size="18" font-weight="650" fill="#2055B4">V(s)</text>
+  <text x="603" y="43" text-anchor="middle" font-size="20" font-weight="700" fill="#087668">参考策略</text>
+  <text x="603" y="75" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">冻结参数</text>
+  <path d="M603 91L603 119" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="603" y="147" text-anchor="middle" font-size="18" font-weight="650" fill="#087668">β · KL</text>
+  <path d="M117 162V181H239" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M360 162V181H239" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M239 181L239 203" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="103.0" y="211.0" width="272" height="48" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="239" y="241" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">GAE 优势估计</text>
+  <path d="M385 235L437 235" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M603 160L603 202" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="446.5" y="211.0" width="245" height="48" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="569" y="241" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">策略损失</text>
+  <text x="360" y="294" text-anchor="middle" font-size="17" font-weight="550" fill="#456079">更新策略与 Critic，保持参考策略不变。</text>
 </svg>

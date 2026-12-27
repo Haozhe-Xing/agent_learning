@@ -1,42 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 520" width="540" height="520">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="347" viewBox="0 0 720 347" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Four checks for factual answers</title>
+  <desc id="desc">Retrieve relevant evidence, draft an answer, record sources and verify key claims.</desc>
   <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="540" height="520" rx="14" fill="#f0f4f8"/>
-  <text x="270" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Multi-Layer Factuality Defense (4 layers)</text>
-  <text x="270" y="46" text-anchor="middle" font-size="10" fill="#7f8c8d">question → retrieval → reasoning → structured → verification chain → answer (with confidence)</text>
-
-  <rect x="150" y="60" width="240" height="40" rx="6" fill="#2c3e50"/>
-  <text x="270" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="white">User question</text>
-  <line x1="270" y1="100" x2="270" y2="120" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="60" y="124" width="420" height="68" rx="8" fill="#3498db"/>
-  <text x="270" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 1 · Real-time retrieval (strategy 10)</text>
-  <text x="270" y="166" text-anchor="middle" font-size="11" fill="#d6eaf8">judge if real-time info is needed → search / RAG</text>
-  <text x="270" y="182" text-anchor="middle" font-size="10" fill="#aed6f1" font-style="italic">most critical: give the model a factual source, leave no room for hallucination</text>
-  <line x1="270" y1="192" x2="270" y2="212" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="60" y="216" width="420" height="68" rx="8" fill="#e67e22"/>
-  <text x="270" y="238" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 2 · Reasoning model (strategy 5)</text>
-  <text x="270" y="258" text-anchor="middle" font-size="11" fill="#fdebd0">generate the answer with a reasoning model + retrieved context</text>
-  <text x="270" y="274" text-anchor="middle" font-size="10" fill="#fadbd8" font-style="italic">reasoning models hallucinate less (think + self-check)</text>
-  <line x1="270" y1="284" x2="270" y2="304" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="60" y="308" width="420" height="68" rx="8" fill="#9b59b6"/>
-  <text x="270" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 3 · Structured output (strategy 8)</text>
-  <text x="270" y="350" text-anchor="middle" font-size="11" fill="#e8daef">force structured fields (confidence, sources)</text>
-  <text x="270" y="366" text-anchor="middle" font-size="10" fill="#d2b4de" font-style="italic">structure makes downstream validation cheaper</text>
-  <line x1="270" y1="376" x2="270" y2="396" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="60" y="400" width="420" height="68" rx="8" fill="#27ae60"/>
-  <text x="270" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Layer 4 · Verification chain (CoVe / strategy 7)</text>
-  <text x="270" y="442" text-anchor="middle" font-size="11" fill="#d5f5e3">auto-generate verification questions → self-answer → compare &amp; fix</text>
-  <text x="270" y="458" text-anchor="middle" font-size="10" fill="#a9dfbf" font-style="italic">"let it find its own errors" — best for simple facts</text>
-  <line x1="270" y1="468" x2="270" y2="486" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="150" y="488" width="240" height="26" rx="13" fill="#16a085"/>
-  <text x="270" y="506" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Final answer (with confidence)</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="347" rx="0" fill="#F8FAFC"/>
+  <circle cx="62" cy="56" r="21" fill="#E2ECFF"/>
+  <g transform="translate(62 56) scale(0.79)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M6 5L16 15 M-15 -4a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/>
+  </g>
+  <text x="105" y="62" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Retrieve</text>
+  <text x="285" y="62" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Look up relevant or recent sources</text>
+  <path d="M62 81V109" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M109 95.0L685 95.0" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="62" cy="134" r="21" fill="#E2ECFF"/>
+  <g transform="translate(62 134) scale(0.79)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M0 -8L-12 8H12L0 -8 M-5 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M-17 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="#FFFFFF"/>
+  </g>
+  <text x="105" y="140" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Reason</text>
+  <text x="285" y="140" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Use the evidence to draft an answer</text>
+  <path d="M62 159V187" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M109 173.0L685 173.0" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="62" cy="212" r="21" fill="#E2ECFF"/>
+  <g transform="translate(62 212) scale(0.79)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-12 -13H-5 M5 -13H12V17H-12V-13 M-5 -16H5V-10H-5Z M-7 -2H-6 M-1 -2H6 M-7 5H-6 M-1 5H6 M-7 12H-6 M-1 12H3"/>
+  </g>
+  <text x="105" y="218" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Structure</text>
+  <text x="285" y="218" text-anchor="start" font-size="17" font-weight="500" fill="#122942">List claims, sources and confidence</text>
+  <path d="M62 237V265" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M109 251.0L685 251.0" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="62" cy="290" r="21" fill="#DAF2EC"/>
+  <g transform="translate(62 290) scale(0.79)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <text x="105" y="296" text-anchor="start" font-size="18" font-weight="700" fill="#087668">Verify</text>
+  <text x="285" y="296" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Check each claim and resolve conflicts</text>
+  </g>
 </svg>

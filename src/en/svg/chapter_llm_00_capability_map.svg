@@ -1,50 +1,44 @@
-<svg width="980" height="520" viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="331" viewBox="0 0 720 331" role="img" aria-labelledby="title desc">
+  <title id="title">What can a model do with one transcript?</title>
+  <desc id="desc">The same meeting notes can become a summary, a follow-up email or a table of owners, tasks and deadlines.</desc>
   <defs>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#B7C5D8" flood-opacity="0.32"/>
-    </filter>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="980" height="520" rx="28" fill="#F8FBFF"/>
-  <text x="490" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#243B64">What can a language model help you do?</text>
-  <g font-family="Arial, sans-serif" text-anchor="middle">
-    <circle cx="490" cy="268" r="86" fill="#385FA8" filter="url(#shadow)"/>
-    <text x="490" y="258" font-size="25" font-weight="700" fill="#FFFFFF">LLM</text>
-    <text x="490" y="291" font-size="15" fill="#E9F1FF">Language assistant</text>
-    <g filter="url(#shadow)">
-      <rect x="105" y="115" width="160" height="76" rx="20" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="185" y="147" font-size="19" font-weight="700" fill="#243B64">Study</text>
-      <text x="185" y="172" font-size="13" fill="#5E6D82">Explain, quiz, plan</text>
-      <rect x="410" y="92" width="160" height="76" rx="20" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="490" y="124" font-size="19" font-weight="700" fill="#243B64">Write</text>
-      <text x="490" y="149" font-size="13" fill="#5E6D82">Draft, edit, restyle</text>
-      <rect x="715" y="115" width="160" height="76" rx="20" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="795" y="147" font-size="19" font-weight="700" fill="#243B64">Office work</text>
-      <text x="795" y="172" font-size="13" fill="#5E6D82">Email, notes, tables</text>
-      <rect x="85" y="250" width="160" height="76" rx="20" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="165" y="282" font-size="19" font-weight="700" fill="#243B64">Read</text>
-      <text x="165" y="307" font-size="13" fill="#5E6D82">Summarize, compare</text>
-      <rect x="735" y="250" width="160" height="76" rx="20" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="815" y="282" font-size="19" font-weight="700" fill="#243B64">Code</text>
-      <text x="815" y="307" font-size="13" fill="#5E6D82">Explain, write, debug</text>
-      <rect x="105" y="385" width="160" height="76" rx="20" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="185" y="417" font-size="19" font-weight="700" fill="#243B64">Create</text>
-      <text x="185" y="442" font-size="13" fill="#5E6D82">Names, scripts, ideas</text>
-      <rect x="410" y="408" width="160" height="76" rx="20" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="490" y="440" font-size="19" font-weight="700" fill="#243B64">Decide</text>
-      <text x="490" y="465" font-size="13" fill="#5E6D82">Options and trade-offs</text>
-      <rect x="715" y="385" width="160" height="76" rx="20" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="795" y="417" font-size="19" font-weight="700" fill="#243B64">Interpret images</text>
-      <text x="795" y="442" font-size="13" fill="#5E6D82">Images, charts, photos</text>
+  <rect width="720" height="331" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 41H187L234 88V291H32Z" stroke="#95B0D6" stroke-width="2" fill="#FFFFFF"/>
+    <path d="M187 41V88H234" stroke="#95B0D6" stroke-width="2" fill="#E7EFFC"/>
+    <text x="53" y="88" text-anchor="start" fill="#122942" font-size="20" font-weight="700">Transcript</text>
+    <circle cx="61" cy="126" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <path d="M78 126h132" stroke="#465F78" stroke-width="3" fill="none"/>
+    <path d="M78 142h85" stroke="#95B0D6" stroke-width="3" fill="none"/>
+    <circle cx="61" cy="175" r="5" fill="#087668" stroke="none" stroke-width="2"/>
+    <path d="M78 175h120" stroke="#465F78" stroke-width="3" fill="none"/>
+    <path d="M78 191h96" stroke="#95B0D6" stroke-width="3" fill="none"/>
+    <circle cx="61" cy="224" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <path d="M78 224h108" stroke="#465F78" stroke-width="3" fill="none"/>
+    <path d="M78 240h107" stroke="#95B0D6" stroke-width="3" fill="none"/>
+    <path d="M238 165H259Q286 165 286 142V83Q286 60 309 60H335" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M238 165H259Q286 165 286 165V165Q286 165 309 165H335" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M238 165H259Q286 165 286 188V247Q286 270 309 270H335" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(379 60) scale(0.93)">
+    <path d="M-17 -22H5L17 -10V22H-17Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M5 -22V-10H17" stroke="#087668" stroke-width="2.7" fill="#DDF3EE"/>
+    <path d="M-9 -9H-3M-9 0H9M-9 8H6" stroke="#087668" stroke-width="2.7" fill="none"/>
     </g>
-  </g>
-  <g stroke="#C9D9EF" stroke-width="3">
-    <line x1="265" y1="153" x2="415" y2="224"/>
-    <line x1="490" y1="168" x2="490" y2="182"/>
-    <line x1="715" y1="153" x2="565" y2="224"/>
-    <line x1="245" y1="288" x2="404" y2="274"/>
-    <line x1="735" y1="288" x2="576" y2="274"/>
-    <line x1="265" y1="423" x2="416" y2="315"/>
-    <line x1="490" y1="408" x2="490" y2="354"/>
-    <line x1="715" y1="423" x2="564" y2="315"/>
+    <text x="429" y="56" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Read and summarize</text>
+    <text x="429" y="83" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Sum up decisions in three lines.</text>
+    <g transform="translate(379 165) scale(0.93)">
+    <rect x="-22" y="-16" width="44" height="32" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M-21 -13L0 3L21 -13M-20 13L-8 -1M8 -1L20 13" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="429" y="161" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Draft an email</text>
+    <text x="429" y="188" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Ask people to confirm tasks.</text>
+    <g transform="translate(379 270) scale(0.93)">
+    <rect x="-22" y="-18" width="44" height="36" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M-22 -7H22M-22 5H22M-6 -6V18M9 -6V18" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="429" y="266" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Structure the details</text>
+    <text x="429" y="293" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">List owners, tasks and deadlines.</text>
   </g>
 </svg>

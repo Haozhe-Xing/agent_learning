@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">两层审核都通过才放行</title>
+  <desc id="desc">规则和模型都通过时放行。明确拒绝时阻断，超时或结果不确定时交给人工。</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="316" rx="0" fill="#F8FAFC"/>
+  <rect x="50.5" y="39.5" width="123" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="112" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">输入</text>
+  <rect x="216.5" y="39.5" width="123" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="278" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">规则初筛</text>
+  <path d="M179.5 62H210.5" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="380.5" y="39.5" width="123" height="45" rx="7" fill="#E2ECFF"/>
+  <text x="442" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">模型复审</text>
+  <path d="M345.5 62H374.5" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="546.5" y="39.5" width="123" height="45" rx="7" fill="#DAF2EC"/>
+  <text x="608" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">放行</text>
+  <path d="M509.5 62H540.5" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M278 94V166" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="191" y="137" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">命中规则</text>
+  <path d="M442 94V166" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="518" y="137" text-anchor="middle" font-size="16" font-weight="500" fill="#BF501E">明确拒绝</text>
+  <rect x="178.0" y="173.0" width="364" height="44" rx="7" fill="#FCE9DE"/>
+  <text x="360" y="201" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">阻断并记录原因</text>
+  <rect x="24" y="250" width="672" height="43" rx="6" fill="#E2ECFF"/>
+  <text x="360" y="277.5" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">任一层缺失、超时或结论不明，暂停并转人工复核。</text>
+  </g>
+</svg>

@@ -1,43 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="293" viewBox="0 0 720 293" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Where does a model need a tool?</title>
+  <desc id="desc">Search can look up changes since training. A weather API can return a live observation. An authorized file tool can act on the environment.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="700" height="280" fill="#f8f9fa" rx="12"/>
-  <text x="350" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">Three Innate Limitations of LLMs → Tools to the Rescue!</text>
-
-  <!-- LLM center -->
-  <rect x="260" y="55" width="180" height="50" rx="10" fill="#e74c3c" opacity="0.85"/>
-  <text x="350" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="white">🧠 Three Innate LLM Limitations</text>
-
-  <!-- Three limitations -->
-  <rect x="30" y="140" width="180" height="55" rx="10" fill="#ffe3e3" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="120" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">📅 Knowledge Cutoff</text>
-  <text x="120" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Unaware of latest prices/news</text>
-
-  <rect x="260" y="140" width="180" height="55" rx="10" fill="#ffe3e3" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="350" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">🚫 Cannot Take Action</text>
-  <text x="350" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Can't send emails or manage files</text>
-
-  <rect x="490" y="140" width="180" height="55" rx="10" fill="#ffe3e3" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="580" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">📡 No Real-Time Data</text>
-  <text x="580" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Can't check weather or book flights</text>
-
-  <!-- Arrows from LLM to limitations -->
-  <path d="M 300 105 L 170 138" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 350 105 L 350 138" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 400 105 L 530 138" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Arrows to solution -->
-  <path d="M 120 197 L 310 235" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <path d="M 350 197 L 350 235" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <path d="M 580 197 L 390 235" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-
-  <!-- Solution -->
-  <rect x="200" y="238" width="300" height="32" rx="10" fill="#27ae60" opacity="0.9"/>
-  <text x="350" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">🔧 Tools to the Rescue!</text>
+  <rect x="0" y="0" width="720" height="293" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="25" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Model limitation</text>
+  <text x="359" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Tool capability</text>
+  <path d="M26 57L694 57" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="26" y="108" text-anchor="start" font-size="18" font-weight="600" fill="#122942">Knowledge can age</text>
+  <path d="M239 102L328 102" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(377,102) scale(0.82)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="417" y="108" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">Look up recent news</text>
+  <text x="26" y="181" text-anchor="start" font-size="18" font-weight="600" fill="#122942">No live observations</text>
+  <path d="M239 175L328 175" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(377,175) scale(0.82)">
+  <circle cx="0" cy="0" r="21" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M0 -21C-18 -18 -18 18 0 21C18 18 18 -18 0 -21M-20 -7H20M-20 7H20" fill="none" stroke="#2055B4" stroke-width="1.8"/>
+  </g>
+  <text x="417" y="181" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">Read a weather API</text>
+  <text x="26" y="254" text-anchor="start" font-size="18" font-weight="600" fill="#122942">No direct file access</text>
+  <path d="M239 248L328 248" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(377,248) scale(0.82)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="417" y="254" text-anchor="start" font-size="18" font-weight="650" fill="#2055B4">Save an authorized file</text>
 </svg>

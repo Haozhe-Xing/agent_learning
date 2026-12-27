@@ -1,136 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" width="780" height="460">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-
-  <rect width="780" height="460" fill="#f8f9fa" rx="14"/>
-  <text x="390" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Pipeline Parallelism (PP): Sequential vs 1F1B Schedule</text>
-
-  <!--══ Section 1: No PP ══-->
-  <text x="20" y="50" font-size="13" font-weight="bold" fill="#e74c3c">No PP (Sequential) — 4 micro-batches, 4 layers</text>
-  <text x="20" y="64" font-size="9" fill="#7f8c8d">Each micro-batch passes all layers sequentially; other GPUs wait</text>
-
-  <!--GPU labels-->
-  <text x="116" y="85" text-anchor="end" font-size="9" fill="#7f8c8d">GPU</text>
-  <text x="116" y="108" text-anchor="end" font-size="9" fill="#2c3e50">L1</text>
-  <text x="116" y="132" text-anchor="end" font-size="9" fill="#2c3e50">L2</text>
-  <text x="116" y="156" text-anchor="end" font-size="9" fill="#2c3e50">L3</text>
-  <text x="116" y="180" text-anchor="end" font-size="9" fill="#2c3e50">L4</text>
-  <text x="350" y="85" text-anchor="middle" font-size="9" fill="#7f8c8d">→ Timeline</text>
-
-  <!--slot w=40-->
-  <!--m1 forward L1→L4 diagonal-->
-  <rect x="120" y="96"  width="40" height="22" rx="3" fill="#3498db" opacity="0.85"/>
-  <text x="140" y="111" text-anchor="middle" font-size="8" fill="#fff">F m1</text>
-  <!--L2~L4 idle at t=0-->
-  <rect x="120" y="120" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.25"/>
-  <text x="140" y="135" text-anchor="middle" font-size="7" fill="#999">Idle</text>
-  <rect x="120" y="144" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.25"/>
-  <text x="140" y="159" text-anchor="middle" font-size="7" fill="#999">Idle</text>
-  <rect x="120" y="168" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.25"/>
-  <text x="140" y="183" text-anchor="middle" font-size="7" fill="#999">Idle</text>
-
-  <rect x="162" y="120" width="40" height="22" rx="3" fill="#3498db" opacity="0.85"/>
-  <text x="182" y="135" text-anchor="middle" font-size="8" fill="#fff">F m1</text>
-  <rect x="204" y="144" width="40" height="22" rx="3" fill="#3498db" opacity="0.85"/>
-  <text x="224" y="159" text-anchor="middle" font-size="8" fill="#fff">F m1</text>
-  <rect x="246" y="168" width="40" height="22" rx="3" fill="#3498db" opacity="0.85"/>
-  <text x="266" y="183" text-anchor="middle" font-size="8" fill="#fff">F m1</text>
-
-  <!--m1 backward L4→L1-->
-  <rect x="288" y="168" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.75"/>
-  <text x="308" y="183" text-anchor="middle" font-size="8" fill="#fff">B m1</text>
-  <rect x="330" y="144" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.75"/>
-  <text x="350" y="159" text-anchor="middle" font-size="8" fill="#fff">B m1</text>
-  <rect x="372" y="120" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.75"/>
-  <text x="392" y="135" text-anchor="middle" font-size="8" fill="#fff">B m1</text>
-  <rect x="414" y="96"  width="40" height="22" rx="3" fill="#e74c3c" opacity="0.75"/>
-  <text x="434" y="111" text-anchor="middle" font-size="8" fill="#fff">B m1</text>
-
-  <!--idle box-->
-  <rect x="460" y="96" width="300" height="94" rx="5" fill="#fef0f0" stroke="#e74c3c" stroke-width="1" stroke-dasharray="4,2"/>
-  <text x="610" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">GPU idle wait time</text>
-  <text x="610" y="144" text-anchor="middle" font-size="9" fill="#7f8c8d">Most layers waiting for previous layer</text>
-  <text x="610" y="160" text-anchor="middle" font-size="9" fill="#e74c3c">Utilization ≈ 1/4 (when PP=4)</text>
-  <text x="610" y="176" text-anchor="middle" font-size="9" fill="#7f8c8d">m2, m3, m4 cannot parallelize</text>
-
-  <!--══ Section 2: 1F1B ══-->
-  <line x1="10" y1="210" x2="770" y2="210" stroke="#ddd" stroke-width="1.5"/>
-  <text x="20" y="232" font-size="13" font-weight="bold" fill="#27ae60">1F1B Schedule (One Forward One Backward) — same 4 layers × 4 micro-batches</text>
-  <text x="20" y="248" font-size="9" fill="#7f8c8d">Steady state: each GPU alternates 1F+1B, lower memory peak than GPipe</text>
-
-  <!--GPU labels-->
-  <text x="116" y="268" text-anchor="end" font-size="9" fill="#2c3e50">GPU 0 (L1)</text>
-  <text x="116" y="294" text-anchor="end" font-size="9" fill="#2c3e50">GPU 1 (L2)</text>
-  <text x="116" y="320" text-anchor="end" font-size="9" fill="#2c3e50">GPU 2 (L3)</text>
-  <text x="116" y="346" text-anchor="end" font-size="9" fill="#2c3e50">GPU 3 (L4)</text>
-
-  <!--slot w=40, row h=22, row gap=26-->
-  <!--GPU 0 (y=256): F1 F2 F3 F4 B4 B3 B2 B1-->
-  <rect x="120" y="256" width="40" height="22" rx="3" fill="#3498db" opacity="0.85"/><text x="140" y="271" text-anchor="middle" font-size="8" fill="#fff">F 1</text>
-  <rect x="162" y="256" width="40" height="22" rx="3" fill="#3498db" opacity="0.85"/><text x="182" y="271" text-anchor="middle" font-size="8" fill="#fff">F 2</text>
-  <rect x="204" y="256" width="40" height="22" rx="3" fill="#3498db" opacity="0.85"/><text x="224" y="271" text-anchor="middle" font-size="8" fill="#fff">F 3</text>
-  <rect x="246" y="256" width="40" height="22" rx="3" fill="#3498db" opacity="0.85"/><text x="266" y="271" text-anchor="middle" font-size="8" fill="#fff">F 4</text>
-  <rect x="288" y="256" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.8"/><text x="308" y="271" text-anchor="middle" font-size="8" fill="#fff">B 4</text>
-  <rect x="330" y="256" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.8"/><text x="350" y="271" text-anchor="middle" font-size="8" fill="#fff">B 3</text>
-  <rect x="372" y="256" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.8"/><text x="392" y="271" text-anchor="middle" font-size="8" fill="#fff">B 2</text>
-  <rect x="414" y="256" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.8"/><text x="434" y="271" text-anchor="middle" font-size="8" fill="#fff">B 1</text>
-
-  <!--GPU 1 (y=282): bubble F1 F2 F3 F4 B4 B3 B2 B1-->
-  <rect x="120" y="282" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.3"/><text x="140" y="297" text-anchor="middle" font-size="7" fill="#999">Bubble</text>
-  <rect x="162" y="282" width="40" height="22" rx="3" fill="#3498db" opacity="0.65"/><text x="182" y="297" text-anchor="middle" font-size="8" fill="#fff">F 1</text>
-  <rect x="204" y="282" width="40" height="22" rx="3" fill="#3498db" opacity="0.65"/><text x="224" y="297" text-anchor="middle" font-size="8" fill="#fff">F 2</text>
-  <rect x="246" y="282" width="40" height="22" rx="3" fill="#3498db" opacity="0.65"/><text x="266" y="297" text-anchor="middle" font-size="8" fill="#fff">F 3</text>
-  <rect x="288" y="282" width="40" height="22" rx="3" fill="#3498db" opacity="0.65"/><text x="308" y="297" text-anchor="middle" font-size="8" fill="#fff">F 4</text>
-  <rect x="330" y="282" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.65"/><text x="350" y="297" text-anchor="middle" font-size="8" fill="#fff">B 4</text>
-  <rect x="372" y="282" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.65"/><text x="392" y="297" text-anchor="middle" font-size="8" fill="#fff">B 3</text>
-  <rect x="414" y="282" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.65"/><text x="434" y="297" text-anchor="middle" font-size="8" fill="#fff">B 2</text>
-  <rect x="456" y="282" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.65"/><text x="476" y="297" text-anchor="middle" font-size="8" fill="#fff">B 1</text>
-
-  <!--GPU 2 (y=308): 2 bubbles F1 F2 F3 F4 B4 B3 B2 B1-->
-  <rect x="120" y="308" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.3"/><text x="140" y="323" text-anchor="middle" font-size="7" fill="#999">Bubble</text>
-  <rect x="162" y="308" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.3"/><text x="182" y="323" text-anchor="middle" font-size="7" fill="#999">Bubble</text>
-  <rect x="204" y="308" width="40" height="22" rx="3" fill="#3498db" opacity="0.5"/><text x="224" y="323" text-anchor="middle" font-size="8" fill="#fff">F 1</text>
-  <rect x="246" y="308" width="40" height="22" rx="3" fill="#3498db" opacity="0.5"/><text x="266" y="323" text-anchor="middle" font-size="8" fill="#fff">F 2</text>
-  <rect x="288" y="308" width="40" height="22" rx="3" fill="#3498db" opacity="0.5"/><text x="308" y="323" text-anchor="middle" font-size="8" fill="#fff">F 3</text>
-  <rect x="330" y="308" width="40" height="22" rx="3" fill="#3498db" opacity="0.5"/><text x="350" y="323" text-anchor="middle" font-size="8" fill="#fff">F 4</text>
-  <rect x="372" y="308" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.5"/><text x="392" y="323" text-anchor="middle" font-size="8" fill="#fff">B 4</text>
-  <rect x="414" y="308" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.5"/><text x="434" y="323" text-anchor="middle" font-size="8" fill="#fff">B 3</text>
-  <rect x="456" y="308" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.5"/><text x="476" y="323" text-anchor="middle" font-size="8" fill="#fff">B 2</text>
-  <rect x="498" y="308" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.5"/><text x="518" y="323" text-anchor="middle" font-size="8" fill="#fff">B 1</text>
-
-  <!--GPU 3 (y=334): 3 bubbles F1 F2 F3 F4 B4 B3 B2 B1-->
-  <rect x="120" y="334" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.3"/><text x="140" y="349" text-anchor="middle" font-size="7" fill="#999">Bubble</text>
-  <rect x="162" y="334" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.3"/><text x="182" y="349" text-anchor="middle" font-size="7" fill="#999">Bubble</text>
-  <rect x="204" y="334" width="40" height="22" rx="3" fill="#bdc3c7" opacity="0.3"/><text x="224" y="349" text-anchor="middle" font-size="7" fill="#999">Bubble</text>
-  <rect x="246" y="334" width="40" height="22" rx="3" fill="#3498db" opacity="0.38"/><text x="266" y="349" text-anchor="middle" font-size="8" fill="#fff">F 1</text>
-  <rect x="288" y="334" width="40" height="22" rx="3" fill="#3498db" opacity="0.38"/><text x="308" y="349" text-anchor="middle" font-size="8" fill="#fff">F 2</text>
-  <rect x="330" y="334" width="40" height="22" rx="3" fill="#3498db" opacity="0.38"/><text x="350" y="349" text-anchor="middle" font-size="8" fill="#fff">F 3</text>
-  <rect x="372" y="334" width="40" height="22" rx="3" fill="#3498db" opacity="0.38"/><text x="392" y="349" text-anchor="middle" font-size="8" fill="#fff">F 4</text>
-  <rect x="414" y="334" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.38"/><text x="434" y="349" text-anchor="middle" font-size="8" fill="#fff">B 4</text>
-  <rect x="456" y="334" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.38"/><text x="476" y="349" text-anchor="middle" font-size="8" fill="#fff">B 3</text>
-  <rect x="498" y="334" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.38"/><text x="518" y="349" text-anchor="middle" font-size="8" fill="#fff">B 2</text>
-  <rect x="540" y="334" width="40" height="22" rx="3" fill="#e74c3c" opacity="0.38"/><text x="560" y="349" text-anchor="middle" font-size="8" fill="#fff">B 1</text>
-
-  <!--Bubble Rate Formula —-->
-  <rect x="598" y="256" width="168" height="100" rx="8" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="682" y="274" text-anchor="middle" font-size="10" font-weight="bold" fill="#e67e22">Bubble Rate Formula</text>
-  <text x="682" y="292" text-anchor="middle" font-size="10" fill="#2c3e50">bubble = (P−1) / (M+P−1)</text>
-  <text x="682" y="309" text-anchor="middle" font-size="9" fill="#555">P = PP stages = 4</text>
-  <text x="682" y="323" text-anchor="middle" font-size="9" fill="#555">M = micro batches = 4</text>
-  <text x="682" y="340" text-anchor="middle" font-size="9" fill="#e67e22">→ 3/(4+3) ≈ 42.9%</text>
-  <text x="682" y="352" text-anchor="middle" font-size="8" fill="#7f8c8d">Approaches 0 when M≫P</text>
-
-  <!---->
-  <rect x="20" y="374" width="18" height="14" rx="3" fill="#3498db" opacity="0.75"/>
-  <text x="42" y="385" font-size="9" fill="#2c3e50">Forward (F)</text>
-  <rect x="130" y="374" width="18" height="14" rx="3" fill="#e74c3c" opacity="0.75"/>
-  <text x="152" y="385" font-size="9" fill="#2c3e50">Backward (B)</text>
-  <rect x="240" y="374" width="18" height="14" rx="3" fill="#bdc3c7" opacity="0.35"/>
-  <text x="262" y="385" font-size="9" fill="#2c3e50">Bubble (Idle)</text>
-
-  <!--key insight-->
-  <rect x="20" y="398" width="748" height="24" rx="7" fill="#d5f5e3" stroke="#27ae60" stroke-width="1"/>
-  <text x="394" y="411" text-anchor="middle" font-size="9" fill="#27ae60" font-weight="bold">1F1B Key Advantage: Lower steady-state memory peak — only cache P micro-batch activations (GPipe needs M)</text>
-  <text x="394" y="422" text-anchor="middle" font-size="8" fill="#555">Same bubble rate but better memory efficiency; suitable for cross-node InfiniBand (PP=4~16)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="398" viewBox="0 0 720 398" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Sequential execution and a four-stage 1F1B schedule</title>
+  <desc id="desc">The sequential view shows the first microbatch. With four microbatches, 1F1B has six idle slots out of fourteen per GPU.</desc>
+  <rect x="0" y="0" width="720" height="398" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="25" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Sequential</text>
+  <text x="691" y="39" text-anchor="end" font-size="16" font-weight="500" fill="#456079">First microbatch only</text>
+  <rect x="28.0" y="64.0" width="76" height="36" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="66" y="88" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">L1 F1</text>
+  <rect x="112.0" y="64.0" width="76" height="36" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="150" y="88" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">L2 F1</text>
+  <rect x="196.0" y="64.0" width="76" height="36" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="234" y="88" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">L3 F1</text>
+  <rect x="280.0" y="64.0" width="76" height="36" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="318" y="88" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">L4 F1</text>
+  <rect x="364.0" y="64.0" width="76" height="36" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="402" y="88" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">L4 B1</text>
+  <rect x="448.0" y="64.0" width="76" height="36" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="486" y="88" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">L3 B1</text>
+  <rect x="532.0" y="64.0" width="76" height="36" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="570" y="88" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">L2 B1</text>
+  <rect x="616.0" y="64.0" width="76" height="36" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="654" y="88" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">L1 B1</text>
+  <text x="26" y="142" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">1F1B</text>
+  <text x="692" y="142" text-anchor="end" font-size="16" font-weight="500" fill="#456079">F forward     B backward     Gray idle</text>
+  <text x="27" y="185" text-anchor="start" font-size="16" font-weight="650" fill="#122942">GPU 0</text>
+  <rect x="96.0" y="162.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="116" y="185" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F1</text>
+  <rect x="139.0" y="162.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="159" y="185" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F2</text>
+  <rect x="182.0" y="162.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="202" y="185" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F3</text>
+  <rect x="225.0" y="162.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="245" y="185" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F4</text>
+  <rect x="268.0" y="162.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="311.0" y="162.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="354.0" y="162.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="397.0" y="162.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="417" y="185" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B1</text>
+  <rect x="440.0" y="162.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="483.0" y="162.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="503" y="185" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B2</text>
+  <rect x="526.0" y="162.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="569.0" y="162.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="589" y="185" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B3</text>
+  <rect x="612.0" y="162.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="655.0" y="162.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="675" y="185" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B4</text>
+  <text x="27" y="224" text-anchor="start" font-size="16" font-weight="650" fill="#122942">GPU 1</text>
+  <rect x="96.0" y="201.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="139.0" y="201.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="159" y="224" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F1</text>
+  <rect x="182.0" y="201.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="202" y="224" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F2</text>
+  <rect x="225.0" y="201.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="245" y="224" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F3</text>
+  <rect x="268.0" y="201.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="311.0" y="201.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="354.0" y="201.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="374" y="224" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B1</text>
+  <rect x="397.0" y="201.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="417" y="224" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F4</text>
+  <rect x="440.0" y="201.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="460" y="224" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B2</text>
+  <rect x="483.0" y="201.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="526.0" y="201.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="546" y="224" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B3</text>
+  <rect x="569.0" y="201.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="612.0" y="201.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="632" y="224" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B4</text>
+  <rect x="655.0" y="201.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="263" text-anchor="start" font-size="16" font-weight="650" fill="#122942">GPU 2</text>
+  <rect x="96.0" y="240.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="139.0" y="240.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="182.0" y="240.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="202" y="263" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F1</text>
+  <rect x="225.0" y="240.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="245" y="263" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F2</text>
+  <rect x="268.0" y="240.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="311.0" y="240.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="331" y="263" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B1</text>
+  <rect x="354.0" y="240.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="374" y="263" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F3</text>
+  <rect x="397.0" y="240.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="417" y="263" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B2</text>
+  <rect x="440.0" y="240.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="460" y="263" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F4</text>
+  <rect x="483.0" y="240.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="503" y="263" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B3</text>
+  <rect x="526.0" y="240.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="569.0" y="240.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="589" y="263" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B4</text>
+  <rect x="612.0" y="240.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="655.0" y="240.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="302" text-anchor="start" font-size="16" font-weight="650" fill="#122942">GPU 3</text>
+  <rect x="96.0" y="279.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="139.0" y="279.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="182.0" y="279.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="225.0" y="279.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="245" y="302" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F1</text>
+  <rect x="268.0" y="279.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="288" y="302" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B1</text>
+  <rect x="311.0" y="279.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="331" y="302" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F2</text>
+  <rect x="354.0" y="279.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="374" y="302" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B2</text>
+  <rect x="397.0" y="279.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="417" y="302" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F3</text>
+  <rect x="440.0" y="279.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="460" y="302" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B3</text>
+  <rect x="483.0" y="279.0" width="40" height="34" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="503" y="302" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">F4</text>
+  <rect x="526.0" y="279.0" width="40" height="34" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="546" y="302" text-anchor="middle" font-size="16" font-weight="650" fill="#FFFFFF">B4</text>
+  <rect x="569.0" y="279.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="612.0" y="279.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <rect x="655.0" y="279.0" width="40" height="34" rx="7" fill="#DFE7EF" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="347" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Idle fraction   (P − 1) / (M + P − 1) = 6/14 ≈ 42.9%</text>
+  <text x="360" y="378" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">P = 4 stages       M = 4 microbatches</text>
 </svg>

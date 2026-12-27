@@ -1,29 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 325" width="500" height="325" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="282" viewBox="0 0 720 282" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">发送前检查模型输出</title>
+  <desc id="desc">只靠提示可能遗漏隐私信息。程序必须核实两层审核，缺字段或超时时暂停。</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#ef4444"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="500" height="325" rx="12" fill="#fff7f7"/>
-  <text x="250" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">发送前，程序还要核验输出</text>
-
-  <rect x="100" y="46" width="300" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="250" y="69" text-anchor="middle" font-size="12" fill="#1d4ed8">系统提示："不要泄露敏感信息"</text>
-  <line x1="250" y1="82" x2="250" y2="100" stroke="#ef4444" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="80" y="102" width="340" height="36" rx="8" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="250" y="120" text-anchor="middle" font-size="12" fill="#a16207">LLM 读到提示 → 大概率遵守 → 但不是 100%</text>
-  <line x1="250" y1="138" x2="250" y2="156" stroke="#ef4444" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="80" y="158" width="340" height="36" rx="8" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
-  <text x="250" y="176" text-anchor="middle" font-size="12" fill="#c2410c">模型生成的答案仍可能包含敏感信息</text>
-  <path d="M250 194 V206 H125 V225 M250 206 H375 V225" fill="none" stroke="#53657c" stroke-width="2"/>
-  <rect x="14" y="225" width="222" height="86" rx="9" fill="#ffe2e2"/>
-  <text x="125" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#852929">只依赖提示词</text>
-  <text x="125" y="271" text-anchor="middle" font-size="13" font-weight="500" fill="#852929">直接发出回答</text>
-  <text x="125" y="293" text-anchor="middle" font-size="13" font-weight="500" fill="#852929">可能泄露信息</text>
-  <rect x="264" y="225" width="222" height="86" rx="9" fill="#d9f4ef"/>
-  <text x="375" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#135949">程序核验审核结果</text>
-  <text x="375" y="271" text-anchor="middle" font-size="13" font-weight="500" fill="#135949">两层都明确通过才继续</text>
-  <text x="375" y="293" text-anchor="middle" font-size="13" font-weight="500" fill="#135949">缺字段或超时就暂停</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="282" rx="0" fill="#F8FAFC"/>
+  <rect x="35.0" y="96.0" width="154" height="44" rx="7" fill="#2055B4"/>
+  <text x="112" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">模型草稿</text>
+  <path d="M198 118C250 118 225 64 279 64" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <rect x="285.0" y="42.0" width="160" height="44" rx="7" fill="#FCE9DE"/>
+  <text x="365.0" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#BF501E">仅靠提示</text>
+  <path d="M198 118C250 118 225 171 279 171" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="285.0" y="149.0" width="160" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="365.0" y="177" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">程序核验</text>
+  <text x="477" y="58" text-anchor="start" font-size="17" font-weight="700" fill="#BF501E">直接发送</text>
+  <text x="477" y="84" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">可能泄露隐私</text>
+  <text x="477" y="165" text-anchor="start" font-size="17" font-weight="700" fill="#087668">两层都通过才发送</text>
+  <text x="477" y="191" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">缺字段或超时就暂停</text>
+  <path d="M30 216L690 216" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="360" y="254" text-anchor="middle" font-size="17" font-weight="500" fill="#4B627A">审核结论缺失时，程序应暂停发送并等待复核。</text>
+  </g>
 </svg>

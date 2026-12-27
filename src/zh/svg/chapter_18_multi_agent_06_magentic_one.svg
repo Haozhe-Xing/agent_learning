@@ -1,51 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="323" viewBox="0 0 720 323" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">Magentic-One 的任务分派与重规划</title>
+  <desc id="desc">指挥官选择合适的专家执行步骤，根据反馈更新计划。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="520" height="300" fill="#f8f9fa" rx="12"/>
-  <text x="260" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Magentic-One：指挥官 + 专家团架构</text>
-
-  <!-- Orchestrator -->
-  <rect x="110" y="45" width="300" height="75" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="260" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9b59b6">🎯 Orchestrator（指挥官）</text>
-  <text x="150" y="90" font-family="Arial, sans-serif" font-size="10" fill="#555">· 任务分解与规划</text>
-  <text x="150" y="106" font-family="Arial, sans-serif" font-size="10" fill="#555">· 子任务分配</text>
-  <text x="310" y="90" font-family="Arial, sans-serif" font-size="10" fill="#555">· 进度追踪与重规划</text>
-  <text x="310" y="106" font-family="Arial, sans-serif" font-size="10" fill="#555">· 错误检测与恢复</text>
-
-  <!-- Arrows down to experts -->
-  <path d="M 145 122 L 95 150" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 210 122 L 210 150" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 310 122 L 330 150" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 375 122 L 440 150" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Expert 1: WebSurfer -->
-  <rect x="30" y="153" width="110" height="55" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="1.5"/>
-  <text x="85" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498db">🌐 WebSurfer</text>
-  <text x="85" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">浏览网页</text>
-
-  <!-- Expert 2: FileSurfer -->
-  <rect x="155" y="153" width="110" height="55" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="210" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">📁 FileSurfer</text>
-  <text x="210" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">读取文件</text>
-
-  <!-- Expert 3: Coder -->
-  <rect x="280" y="153" width="110" height="55" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="335" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">💻 Coder</text>
-  <text x="335" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">写代码</text>
-
-  <!-- Expert 4: Terminal -->
-  <rect x="405" y="153" width="95" height="55" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="452" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">⚡ Terminal</text>
-  <text x="452" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">执行命令</text>
-
-  <!-- Key features -->
-  <rect x="50" y="225" width="420" height="65" rx="8" fill="#4dabf7" opacity="0.08" stroke="#4dabf7" stroke-width="1"/>
-  <text x="260" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2c3e50">关键特性</text>
-  <text x="140" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">🧩 模块化设计</text>
-  <text x="260" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">🔄 模型无关</text>
-  <text x="380" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">📐 动态重规划</text>
-  <text x="260" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">基于 AutoGen 0.4 事件驱动架构构建</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="323" rx="0" fill="#F8FAFC"/>
+  <rect x="192" y="23" width="336" height="86" rx="9" fill="#122942"/>
+  <text x="360" y="59" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Orchestrator</text>
+  <text x="360" y="87" text-anchor="middle" font-size="17" font-weight="500" fill="#FFFFFF">按进度规划下一步</text>
+  <path d="M232 117C232 150 93 139 93 188" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)" marker-start="url(#arrow-2055B4)"/>
+  <circle cx="93" cy="222" r="28" fill="#E2ECFF"/>
+  <g transform="translate(93 222) scale(1.1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0 M-16 0H16 M0 -16C-10 -12 -10 12 0 16C10 12 10 -12 0 -16 M-13 -8H13 M-13 8H13"/>
+  </g>
+  <text x="93" y="277" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">WebSurfer</text>
+  <text x="93" y="302" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">浏览网页</text>
+  <path d="M317 117C317 150 271 139 271 188" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)" marker-start="url(#arrow-2055B4)"/>
+  <circle cx="271" cy="222" r="28" fill="#E2ECFF"/>
+  <g transform="translate(271 222) scale(1.1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-17 13V-13H-4L0 -9H16V13Z M-16 -3H16"/>
+  </g>
+  <text x="271" y="277" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">FileSurfer</text>
+  <text x="271" y="302" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">读取文件</text>
+  <path d="M402 117C402 150 449 139 449 188" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)" marker-start="url(#arrow-2055B4)"/>
+  <circle cx="449" cy="222" r="28" fill="#E2ECFF"/>
+  <g transform="translate(449 222) scale(1.1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="449" y="277" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">Coder</text>
+  <text x="449" y="302" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">编写代码</text>
+  <path d="M487 117C487 150 627 139 627 188" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)" marker-start="url(#arrow-2055B4)"/>
+  <circle cx="627" cy="222" r="28" fill="#E2ECFF"/>
+  <g transform="translate(627 222) scale(1.1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-17 -13H17V13H-17Z M-10 -5L-4 0L-10 5 M1 5H9"/>
+  </g>
+  <text x="627" y="277" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">Terminal</text>
+  <text x="627" y="302" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">执行命令</text>
+  <path d="M535 78H639Q659 78 659 58Q659 36 639 36H535" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="601" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">重规划</text>
+  </g>
 </svg>

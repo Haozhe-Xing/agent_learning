@@ -1,58 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="680" height="430" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Hermes Self-Evolving Skills Closed Loop</text>
-
-  <rect x="40" y="55" width="200" height="70" rx="10" fill="#2c3e50"/>
-  <text x="140" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Task complete</text>
-  <text x="140" y="102" text-anchor="middle" font-size="11" fill="#bdc3c7">Record execution trajectory</text>
-  <text x="140" y="116" text-anchor="middle" font-size="10" fill="#95a5a6">step / tool / result</text>
-
-  <line x1="240" y1="90" x2="290" y2="90" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="293" y="55" width="160" height="70" rx="10" fill="#3498db"/>
-  <text x="373" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="white">① Evaluate</text>
-  <text x="373" y="102" text-anchor="middle" font-size="11" fill="#d6eaf8">steps ≥5? repeat?</text>
-  <text x="373" y="116" text-anchor="middle" font-size="10" fill="#aed6f1">feedback? success?</text>
-
-  <line x1="373" y1="125" x2="373" y2="160" stroke="#c0392b" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="383" y="148" font-size="10" fill="#c0392b">no → stop</text>
-
-  <line x1="453" y1="90" x2="500" y2="90" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="478" y="78" font-size="10" fill="#27ae60">yes</text>
-  <rect x="503" y="55" width="140" height="70" rx="10" fill="#9b59b6"/>
-  <text x="573" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="white">② Extract</text>
-  <text x="573" y="102" text-anchor="middle" font-size="11" fill="#e8daef">Draft SKILL.md</text>
-  <text x="573" y="116" text-anchor="middle" font-size="10" fill="#d2b4de">frontmatter + flow</text>
-
-  <line x1="573" y1="125" x2="573" y2="180" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="433" y="183" width="224" height="60" rx="10" fill="#e67e22"/>
-  <text x="545" y="208" text-anchor="middle" font-size="13" font-weight="bold" fill="white">③ Write via skill_manage</text>
-  <text x="545" y="228" text-anchor="middle" font-size="11" fill="#fdebd0">Review if write_approval: true</text>
-
-  <line x1="573" y1="243" x2="573" y2="280" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="433" y="283" width="224" height="60" rx="10" fill="#27ae60"/>
-  <text x="545" y="308" text-anchor="middle" font-size="13" font-weight="bold" fill="white">④ Iterate in Use (offline)</text>
-  <text x="545" y="328" text-anchor="middle" font-size="11" fill="#d5f5e3">Study recent failures</text>
-
-  <line x1="433" y1="313" x2="300" y2="313" stroke="#27ae60" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
-  <rect x="120" y="290" width="165" height="46" rx="8" fill="#e8f6e8" stroke="#27ae60"/>
-  <text x="202" y="308" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e8449">record each invocation</text>
-  <text x="202" y="326" text-anchor="middle" font-size="10" fill="#27ae60">last 20 results</text>
-  <line x1="202" y1="336" x2="202" y2="380" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="70" y="383" width="265" height="38" rx="8" fill="#fdedec" stroke="#c0392b"/>
-  <text x="202" y="407" text-anchor="middle" font-size="12" font-weight="bold" fill="#922b21">⑤ Keep / improve / prune</text>
-
-  <rect x="470" y="360" width="170" height="60" rx="8" fill="#fef9e7" stroke="#f39c12"/>
-  <text x="555" y="378" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a7d0a">Exercise safeguards</text>
-  <text x="555" y="394" text-anchor="middle" font-size="10" fill="#5d6d7e">draft / audit / rollback / veto</text>
-  <text x="555" y="410" text-anchor="middle" font-size="10" fill="#5d6d7e">Check new permissions</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 362" width="720" height="362" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Turning a successful run into a skill</title>
+  <desc id="desc">Review the completed task for reusable steps. Write a skill, try it on later tasks and revise it from evidence.</desc>
+  <rect x="0" y="0" width="720" height="362" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Turning a successful run into a skill</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(116 115) scale(1.41667)" d="M2 2H19V8M2 2V20H9M6 7H14M6 12H9M20 15A4.5 4.5 0 1 1 11 15A4.5 4.5 0 1 1 20 15M19 19L22 22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="133" y="184" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Review</text>
+  <text x="133" y="216" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Identify useful steps</text>
+  <path transform="translate(343 115) scale(1.41667)" d="M4 15L16 3L21 8L9 20L3 21ZM13 6L18 11M13 21H22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="360" y="184" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Document</text>
+  <text x="360" y="216" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">SKILL.md</text>
+  <path d="M197 132L296 132" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M289 137L296 132L289 127" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path transform="translate(570 115) scale(1.41667)" d="M20 9A9 9 0 0 0 4 7M15 9H21V3M4 15A9 9 0 0 0 20 17M9 15H3V21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="587" y="184" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Reuse</text>
+  <text x="587" y="216" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Record results</text>
+  <path d="M424 132L523 132" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M516 137L523 132L516 127" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path d="M587 238V276Q587 291 572 291H375Q360 291 360 276V238" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M365 245L360 238L355 245" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="475" y="276" text-anchor="middle" font-weight="600" font-size="16" fill="#036E61">Revise from feedback</text>
+  <path d="M133 238L133 288" stroke="#49627A" stroke-width="1.8" fill="none" stroke-dasharray="4 5"/>
+  <path d="M128 281L133 288L138 281" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="133" y="320" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Skip one-off steps</text>
 </svg>

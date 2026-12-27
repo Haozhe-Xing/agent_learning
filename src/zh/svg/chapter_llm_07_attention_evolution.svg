@@ -1,45 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <rect width="520" height="220" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">注意力机制演进：MHA → GQA → MLA</text>
-
-  <!-- MHA -->
-  <rect x="16" y="44" width="148" height="130" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="90" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">MHA（2017）</text>
-  <text x="90" y="78" text-anchor="middle" font-size="10" fill="#ef4444">每个 Q 头独立 KV</text>
-  <rect x="28" y="84" width="112" height="52" rx="4" fill="#fca5a5" stroke="#f87171" stroke-width="1"/>
-  <text x="84" y="100" text-anchor="middle" font-size="9" fill="#7f1d1d">32 组 Q</text>
-  <text x="84" y="114" text-anchor="middle" font-size="9" fill="#7f1d1d">32 组 K</text>
-  <text x="84" y="128" text-anchor="middle" font-size="9" fill="#7f1d1d">32 组 V</text>
-  <text x="90" y="152" text-anchor="middle" font-size="10" fill="#b91c1c">KV Cache 最大</text>
-  <text x="90" y="166" text-anchor="middle" font-size="9" fill="#ef4444">~2.5 GB / 1K Token</text>
-
-  <!-- GQA -->
-  <rect x="186" y="44" width="148" height="130" rx="8" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="260" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#a16207">GQA（2023）</text>
-  <text x="260" y="78" text-anchor="middle" font-size="10" fill="#a16207">多 Q 共享一组 KV</text>
-  <rect x="198" y="84" width="112" height="52" rx="4" fill="#fef08a" stroke="#facc15" stroke-width="1"/>
-  <text x="254" y="100" text-anchor="middle" font-size="9" fill="#a16207">32 组 Q</text>
-  <text x="254" y="114" text-anchor="middle" font-size="9" fill="#a16207">8 组 K（共享）</text>
-  <text x="254" y="128" text-anchor="middle" font-size="9" fill="#a16207">8 组 V（共享）</text>
-  <text x="260" y="152" text-anchor="middle" font-size="10" fill="#a16207">KV Cache 缩小 4x</text>
-  <text x="260" y="166" text-anchor="middle" font-size="9" fill="#a16207">~0.32 GB / 1K Token</text>
-
-  <!-- MLA -->
-  <rect x="356" y="44" width="148" height="130" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="430" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">MLA（2024）</text>
-  <text x="430" y="78" text-anchor="middle" font-size="10" fill="#22c55e">KV 压缩到低维向量</text>
-  <rect x="368" y="84" width="112" height="52" rx="4" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="424" y="100" text-anchor="middle" font-size="9" fill="#166534">128 组 Q</text>
-  <text x="424" y="114" text-anchor="middle" font-size="9" fill="#166534">512 维压缩向量</text>
-  <text x="424" y="128" text-anchor="middle" font-size="9" fill="#166534">（实时解压 K/V）</text>
-  <text x="430" y="152" text-anchor="middle" font-size="10" fill="#15803d">KV Cache 缩小 70x</text>
-  <text x="430" y="166" text-anchor="middle" font-size="9" fill="#22c55e">~0.04 GB / 1K Token</text>
-
-  <!-- 演进箭头 -->
-  <text x="172" y="112" text-anchor="middle" font-size="18" fill="#6366f1">→</text>
-  <text x="342" y="112" text-anchor="middle" font-size="18" fill="#6366f1">→</text>
-
-  <!-- 底部说明 -->
-  <rect x="16" y="186" width="488" height="28" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
-  <text x="260" y="205" text-anchor="middle" font-size="11" fill="#3730a3">驱动力：KV Cache 显存压力 → 推理效率 → 支持更长上下文</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="415" viewBox="0 0 720 415" role="img" aria-labelledby="title">
+  <title id="title">四个查询头怎样使用键和值？</title>
+  <rect width="720" height="415" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">四个查询头怎样使用键和值？</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">同一个历史词元，在不同注意力结构中留下的缓存不同。</text>
+    <rect x="20" y="96" width="220" height="255" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="21" y="97" width="218" height="46" rx="10" fill="#e5efff" stroke="none"/>
+    <text x="130" y="127" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">MHA</text>
+    <rect x="35" y="162" width="45" height="27" rx="6" fill="#e5efff" stroke="none"/>
+    <text x="57" y="182" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">Q₁</text>
+    <rect x="128" y="160" width="96" height="32" rx="6" fill="#e5efff" stroke="none"/>
+    <text x="176" y="182" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">K₁ , V₁</text>
+    <path d="M86 176L122 176m-7.0 -5.6L122 176l-7.0 5.6" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="35" y="199" width="45" height="27" rx="6" fill="#e5efff" stroke="none"/>
+    <text x="57" y="219" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">Q₂</text>
+    <rect x="128" y="197" width="96" height="32" rx="6" fill="#e5efff" stroke="none"/>
+    <text x="176" y="219" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">K₂ , V₂</text>
+    <path d="M86 213L122 213m-7.0 -5.6L122 213l-7.0 5.6" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="35" y="236" width="45" height="27" rx="6" fill="#e5efff" stroke="none"/>
+    <text x="57" y="256" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">Q₃</text>
+    <rect x="128" y="234" width="96" height="32" rx="6" fill="#e5efff" stroke="none"/>
+    <text x="176" y="256" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">K₃ , V₃</text>
+    <path d="M86 250L122 250m-7.0 -5.6L122 250l-7.0 5.6" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="35" y="273" width="45" height="27" rx="6" fill="#e5efff" stroke="none"/>
+    <text x="57" y="293" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">Q₄</text>
+    <rect x="128" y="271" width="96" height="32" rx="6" fill="#e5efff" stroke="none"/>
+    <text x="176" y="293" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">K₄ , V₄</text>
+    <path d="M86 287L122 287m-7.0 -5.6L122 287l-7.0 5.6" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="130" y="331" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">每个头单独存储</text>
+    <rect x="250" y="96" width="220" height="255" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="251" y="97" width="218" height="46" rx="10" fill="#dcf4ec" stroke="none"/>
+    <text x="360" y="127" text-anchor="middle" fill="#006e5c" font-size="19" font-weight="700">GQA</text>
+    <rect x="265" y="162" width="45" height="27" rx="6" fill="#dcf4ec" stroke="none"/>
+    <text x="287" y="182" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">Q₁</text>
+    <rect x="358" y="178" width="96" height="32" rx="6" fill="#dcf4ec" stroke="none"/>
+    <text x="406" y="200" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">K₁ , V₁</text>
+    <path d="M316 176L352 187m-5.1 -7.4L352 187l-8.3 3.3" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="265" y="199" width="45" height="27" rx="6" fill="#dcf4ec" stroke="none"/>
+    <text x="287" y="219" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">Q₂</text>
+    <path d="M316 213L352 201m-8.4 -3.1L352 201l-4.9 7.5" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="265" y="236" width="45" height="27" rx="6" fill="#dcf4ec" stroke="none"/>
+    <text x="287" y="256" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">Q₃</text>
+    <rect x="358" y="252" width="96" height="32" rx="6" fill="#dcf4ec" stroke="none"/>
+    <text x="406" y="274" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">K₂ , V₂</text>
+    <path d="M316 250L352 261m-5.1 -7.4L352 261l-8.3 3.3" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="265" y="273" width="45" height="27" rx="6" fill="#dcf4ec" stroke="none"/>
+    <text x="287" y="293" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">Q₄</text>
+    <path d="M316 287L352 275m-8.4 -3.1L352 275l-4.9 7.5" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="360" y="331" text-anchor="middle" fill="#006e5c" font-size="16" font-weight="700">两个头共享一组</text>
+    <rect x="480" y="96" width="220" height="255" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="481" y="97" width="218" height="46" rx="10" fill="#fff1db" stroke="none"/>
+    <text x="590" y="127" text-anchor="middle" fill="#995412" font-size="19" font-weight="700">MLA</text>
+    <rect x="495" y="162" width="45" height="27" rx="6" fill="#fff1db" stroke="none"/>
+    <text x="517" y="182" text-anchor="middle" fill="#995412" font-size="17" font-weight="700">Q₁</text>
+    <path d="M546 176L582 202.5m-2.3 -8.7L582 202.5l-9.0 0.4" stroke="#995412" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="495" y="199" width="45" height="27" rx="6" fill="#fff1db" stroke="none"/>
+    <text x="517" y="219" text-anchor="middle" fill="#995412" font-size="17" font-weight="700">Q₂</text>
+    <path d="M546 213L582 221.5m-5.5 -7.1L582 221.5l-8.1 3.8" stroke="#995412" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="495" y="236" width="45" height="27" rx="6" fill="#fff1db" stroke="none"/>
+    <text x="517" y="256" text-anchor="middle" fill="#995412" font-size="17" font-weight="700">Q₃</text>
+    <path d="M546 250L582 240.5m-8.2 -3.6L582 240.5l-5.3 7.2" stroke="#995412" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="495" y="273" width="45" height="27" rx="6" fill="#fff1db" stroke="none"/>
+    <text x="517" y="293" text-anchor="middle" fill="#995412" font-size="17" font-weight="700">Q₄</text>
+    <path d="M546 287L582 259.5m-9.0 -0.2L582 259.5l-2.2 8.7" stroke="#995412" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="588" y="181" width="96" height="100" rx="7" fill="#fff1db" stroke="none"/>
+    <text x="636" y="209" text-anchor="middle" fill="#995412" font-size="17" font-weight="700">压缩向量</text>
+    <text x="636" y="236" text-anchor="middle" fill="#995412" font-size="17" font-weight="700">+</text>
+    <text x="636" y="263" text-anchor="middle" fill="#995412" font-size="17" font-weight="700">位置键</text>
+    <text x="590" y="331" text-anchor="middle" fill="#995412" font-size="16" font-weight="700">按需计算各头信息</text>
+    <text x="360" y="379" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">图中连线表示各查询头使用哪些信息。MLA 将内容压缩后缓存，</text>
+    <text x="360" y="402" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">再结合位置键计算注意力。</text>
+  </g>
 </svg>

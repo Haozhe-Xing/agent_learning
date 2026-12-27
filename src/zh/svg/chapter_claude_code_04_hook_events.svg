@@ -1,89 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="720" height="380" rx="14" fill="#f0f4f8"/>
-  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Hook 事件触发时机与用途</text>
-
-  <!-- 时间轴 -->
-  <line x1="40" y1="65" x2="680" y2="65" stroke="#2c3e50" stroke-width="2.5"/>
-
-  <!-- 6个Hook节点 -->
-  <!-- PreToolUse -->
-  <circle cx="100" cy="65" r="10" fill="#e74c3c"/>
-  <line x1="100" y1="75" x2="100" y2="100" stroke="#e74c3c" stroke-width="1.5"/>
-  <rect x="30" y="103" width="140" height="110" rx="8" fill="#fce8e8" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="100" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">PreToolUse</text>
-  <text x="100" y="138" text-anchor="middle" font-size="10" fill="#7f8c8d">工具执行前</text>
-  <text x="100" y="153" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 0 = 允许</text>
-  <text x="100" y="167" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 2 = 阻断</text>
-  <text x="100" y="182" text-anchor="middle" font-size="10" fill="#e74c3c" font-weight="bold">安全审计</text>
-  <text x="100" y="196" text-anchor="middle" font-size="10" fill="#e74c3c" font-weight="bold">阻断危险命令</text>
-
-  <!-- PostToolUse -->
-  <circle cx="220" cy="65" r="10" fill="#3498db"/>
-  <line x1="220" y1="75" x2="220" y2="100" stroke="#3498db" stroke-width="1.5"/>
-  <rect x="150" y="103" width="140" height="110" rx="8" fill="#eaf4fb" stroke="#3498db" stroke-width="1.5"/>
-  <text x="220" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#2980b9">PostToolUse</text>
-  <text x="220" y="138" text-anchor="middle" font-size="10" fill="#7f8c8d">工具执行后</text>
-  <text x="220" y="153" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 0 = 正常</text>
-  <text x="220" y="167" text-anchor="middle" font-size="10" fill="#7f8c8d">无法回滚</text>
-  <text x="220" y="182" text-anchor="middle" font-size="10" fill="#3498db" font-weight="bold">代码格式化</text>
-  <text x="220" y="196" text-anchor="middle" font-size="10" fill="#3498db" font-weight="bold">自动运行测试</text>
-
-  <!-- SessionStart -->
-  <circle cx="340" cy="65" r="10" fill="#27ae60"/>
-  <line x1="340" y1="75" x2="340" y2="100" stroke="#27ae60" stroke-width="1.5"/>
-  <rect x="270" y="103" width="140" height="110" rx="8" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="340" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e8449">SessionStart</text>
-  <text x="340" y="138" text-anchor="middle" font-size="10" fill="#7f8c8d">会话创建/恢复时</text>
-  <text x="340" y="153" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 0 = 继续</text>
-  <text x="340" y="167" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 2 = 中止</text>
-  <text x="340" y="182" text-anchor="middle" font-size="10" fill="#27ae60" font-weight="bold">注入动态上下文</text>
-  <text x="340" y="196" text-anchor="middle" font-size="10" fill="#27ae60" font-weight="bold">环境检查</text>
-
-  <!-- SessionEnd -->
-  <circle cx="460" cy="65" r="10" fill="#9b59b6"/>
-  <line x1="460" y1="75" x2="460" y2="100" stroke="#9b59b6" stroke-width="1.5"/>
-  <rect x="390" y="103" width="140" height="110" rx="8" fill="#e8daef" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="460" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#7d3c98">SessionEnd</text>
-  <text x="460" y="138" text-anchor="middle" font-size="10" fill="#7f8c8d">会话正常结束时</text>
-  <text x="460" y="153" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 0 = 继续</text>
-  <text x="460" y="167" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 2 = 阻止</text>
-  <text x="460" y="182" text-anchor="middle" font-size="10" fill="#9b59b6" font-weight="bold">保存会话摘要</text>
-  <text x="460" y="196" text-anchor="middle" font-size="10" fill="#9b59b6" font-weight="bold">清理临时文件</text>
-
-  <!-- Stop -->
-  <circle cx="570" cy="65" r="10" fill="#e67e22"/>
-  <line x1="570" y1="75" x2="570" y2="100" stroke="#e67e22" stroke-width="1.5"/>
-  <rect x="500" y="103" width="140" height="110" rx="8" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="570" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#ca6f1e">Stop</text>
-  <text x="570" y="138" text-anchor="middle" font-size="10" fill="#7f8c8d">Claude 停止响应时</text>
-  <text x="570" y="153" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 0 = 允许停止</text>
-  <text x="570" y="167" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 2 = 阻止停止</text>
-  <text x="570" y="182" text-anchor="middle" font-size="10" fill="#e67e22" font-weight="bold">任务完成通知</text>
-
-  <!-- PreCompact -->
-  <circle cx="660" cy="65" r="10" fill="#f39c12"/>
-  <line x1="660" y1="75" x2="660" y2="100" stroke="#f39c12" stroke-width="1.5"/>
-  <rect x="590" y="103" width="120" height="110" rx="8" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="650" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a7d0a">PreCompact</text>
-  <text x="650" y="138" text-anchor="middle" font-size="10" fill="#7f8c8d">上下文压缩前</text>
-  <text x="650" y="153" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 0 = 继续</text>
-  <text x="650" y="167" text-anchor="middle" font-size="10" fill="#7f8c8d">退出码 2 = 阻止</text>
-  <text x="650" y="182" text-anchor="middle" font-size="10" fill="#f39c12" font-weight="bold">写入关键状态</text>
-  <text x="650" y="196" text-anchor="middle" font-size="10" fill="#f39c12" font-weight="bold">到 CLAUDE.md</text>
-
-  <!-- 说明 -->
-  <rect x="30" y="230" width="660" height="36" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="1"/>
-  <text x="360" y="253" text-anchor="middle" font-size="12" fill="#2980b9">💡 PreToolUse 是最强大的 Hook：唯一能阻断操作的事件（退出码 2）</text>
-
-  <!-- 图例 -->
-  <text x="40" y="300" font-size="12" fill="#2c3e50" font-weight="bold">Hook 脚本通过标准输入（stdin）接收工具调用的 JSON 数据，通过退出码控制行为</text>
-  <rect x="40" y="315" width="14" height="14" rx="3" fill="#e74c3c"/>
-  <text x="60" y="327" font-size="11" fill="#7f8c8d">可阻断操作</text>
-  <rect x="150" y="315" width="14" height="14" rx="3" fill="#3498db"/>
-  <text x="170" y="327" font-size="11" fill="#7f8c8d">辅助动作（不阻断）</text>
-  <rect x="310" y="315" width="14" height="14" rx="3" fill="#27ae60"/>
-  <text x="330" y="327" font-size="11" fill="#7f8c8d">会话生命周期</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 389" width="720" height="389" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">把 Hook 放在正确的时点</title>
+  <desc id="desc">会话开始后可反复调用工具。执行前可检查请求，执行后可记录结果。压缩和停止有独立事件。</desc>
+  <rect x="0" y="0" width="720" height="389" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">把 Hook 放在正确的时点</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="106" text-anchor="start" font-weight="550" font-size="16" fill="#112C46">会话开始</text>
+  <text x="207" y="106" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">SessionStart</text>
+  <text x="418" y="106" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">准备工作环境</text>
+  <path d="M28 126L692 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="157" text-anchor="start" font-weight="550" font-size="16" fill="#112C46">工具运行前</text>
+  <text x="207" y="157" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">PreToolUse</text>
+  <text x="418" y="157" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">核对请求，必要时阻止执行</text>
+  <path d="M28 177L692 177" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="208" text-anchor="start" font-weight="550" font-size="16" fill="#112C46">工具运行后</text>
+  <text x="207" y="208" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#036E61">PostToolUse</text>
+  <text x="418" y="208" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">检查变更，记录结果</text>
+  <path d="M28 228L692 228" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="259" text-anchor="start" font-weight="550" font-size="16" fill="#112C46">压缩前</text>
+  <text x="207" y="259" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">PreCompact</text>
+  <text x="418" y="259" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">保存待办事项与关键决定</text>
+  <path d="M28 279L692 279" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="310" text-anchor="start" font-weight="550" font-size="16" fill="#112C46">准备停止</text>
+  <text x="207" y="310" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">Stop</text>
+  <text x="418" y="310" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">检查是否还有工作未完成</text>
+  <path d="M28 330L692 330" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="361" text-anchor="start" font-weight="550" font-size="16" fill="#112C46">会话结束</text>
+  <text x="207" y="361" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#2055B4">SessionEnd</text>
+  <text x="418" y="361" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">清理临时资源</text>
 </svg>

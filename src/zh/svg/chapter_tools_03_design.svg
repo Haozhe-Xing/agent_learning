@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="312" viewBox="0 0 720 312" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">把搜索、分析和摘要拆成三个工具</title>
+  <desc id="desc">三个工具各做一件事。以 search_web 为例，声明参数类型，校验空值和长度，出错时说明如何修正。</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="312" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">每个工具只做一件事</text>
+  <text x="27" y="85" text-anchor="start" font-size="18" font-weight="650" fill="#122942">search_web(query)</text>
+  <path d="M201 79L258 79" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="346" y="85" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">analyze_data</text>
+  <path d="M428 79L487 79" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="508" y="85" text-anchor="start" font-size="18" font-weight="650" fill="#122942">summarize_text</text>
+  <path d="M27 115L692 115" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="157" text-anchor="start" font-size="21" font-weight="700" fill="#087668">进入 search_web 后如何检查参数？</text>
+  <g transform="translate(90,209) scale(0.79)">
+  <path d="M-11 -12L-23 0L-11 12M11 -12L23 0L11 12M5 -19L-5 19" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="90" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">检查类型</text>
+  <text x="90" y="285" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">参数应为字符串</text>
+  <path d="M136 209L221 209" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <g transform="translate(269,209) scale(0.79)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="269" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">检查内容</text>
+  <text x="269" y="285" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">排除空字符串</text>
+  <path d="M315 209L400 209" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <g transform="translate(448,209) scale(0.79)">
+  <path d="M-23 -10L0 -21L23 -10L0 1Z" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-23 0l23 11l23 -11" fill="none" stroke="#087668" stroke-width="2.4"/>
+  <path d="M-23 10l23 11l23 -11" fill="none" stroke="#087668" stroke-width="2.4"/>
+  </g>
+  <text x="448" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">检查范围</text>
+  <text x="448" y="285" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">限制文本长度</text>
+  <path d="M494 209L579 209" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <g transform="translate(627,209) scale(0.79)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="627" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">说明错误</text>
+  <text x="627" y="285" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">给出修改建议</text>
+</svg>

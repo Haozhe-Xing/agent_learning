@@ -1,95 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
-  <!-- Background -->
-  <rect width="800" height="480" fill="#f8f9fa" rx="12"/>
-  
-  <!-- Title -->
-  <text x="400" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">大语言模型工作原理</text>
-  
-  <!-- Input Section -->
-  <rect x="30" y="70" width="160" height="80" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="110" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">用户输入</text>
-  <text x="110" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">"今天天气怎么样？"</text>
-  <text x="110" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Prompt / Context</text>
-  
-  <!-- Arrow 1 -->
-  <path d="M 195 110 L 235 110" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Tokenizer -->
-  <rect x="238" y="70" width="130" height="80" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="2"/>
-  <text x="303" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">分词器</text>
-  <text x="303" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">文字 → Token</text>
-  <text x="303" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">[今天][天气][怎么样]</text>
-  
-  <!-- Arrow 2 -->
-  <path d="M 372 110 L 412 110" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Transformer Block -->
-  <rect x="415" y="55" width="180" height="110" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="505" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">Transformer</text>
-  <text x="505" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• 注意力机制</text>
-  <text x="505" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• 多层编码</text>
-  <text x="505" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• 上下文理解</text>
-  <text x="505" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• 概率预测</text>
-  
-  <!-- Arrow 3 -->
-  <path d="M 598 110 L 638 110" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Output -->
-  <rect x="641" y="70" width="130" height="80" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="706" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">模型输出</text>
-  <text x="706" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Token → 文字</text>
-  <text x="706" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">"我无法获取实时..."</text>
-  
-  <!-- Training Stages Section -->
-  <text x="400" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">训练三阶段</text>
-  
-  <!-- Stage 1 -->
-  <rect x="50" y="225" width="200" height="90" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="150" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">① 预训练</text>
-  <text x="150" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">万亿 Token 文本</text>
-  <text x="150" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">预测下一个词</text>
-  <text x="150" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">→ 语言理解 + 知识</text>
-  
-  <!-- Arrow between stages -->
-  <path d="M 255 270 L 293 270" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Stage 2 -->
-  <rect x="296" y="225" width="200" height="90" rx="10" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="396" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">② 指令微调</text>
-  <text x="396" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">人工标注指令对</text>
-  <text x="396" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">监督学习</text>
-  <text x="396" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">→ 遵循指令</text>
-  
-  <!-- Arrow between stages -->
-  <path d="M 500 270 L 538 270" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Stage 3 -->
-  <rect x="541" y="225" width="210" height="90" rx="10" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="646" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">③ RLHF</text>
-  <text x="646" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">人类偏好反馈</text>
-  <text x="646" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">强化学习</text>
-  <text x="646" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">→ 安全 + 有用 + 无害</text>
-  
-  <!-- Limitations Section -->
-  <rect x="50" y="345" width="330" height="105" rx="10" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="215" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">⚠️ 核心局限性</text>
-  <text x="70" y="390" font-family="Arial, sans-serif" font-size="11" fill="#555">• 知识截止日期：不了解训练后的事件</text>
-  <text x="70" y="408" font-family="Arial, sans-serif" font-size="11" fill="#555">• 幻觉问题：自信地给出错误信息</text>
-  <text x="70" y="426" font-family="Arial, sans-serif" font-size="11" fill="#555">• 上下文窗口：有限的"工作记忆"</text>
-  <text x="70" y="444" font-family="Arial, sans-serif" font-size="11" fill="#555">• 概率性输出：相同输入不同输出</text>
-  
-  <!-- Solutions Section -->
-  <rect x="420" y="345" width="330" height="105" rx="10" fill="#27ae60" opacity="0.08" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="585" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">✅ Agent 解决方案</text>
-  <text x="440" y="390" font-family="Arial, sans-serif" font-size="11" fill="#555">• 工具调用：搜索引擎获取实时信息</text>
-  <text x="440" y="408" font-family="Arial, sans-serif" font-size="11" fill="#555">• RAG：外挂知识库提升准确性</text>
-  <text x="440" y="426" font-family="Arial, sans-serif" font-size="11" fill="#555">• 记忆管理：对话历史与摘要压缩</text>
-  <text x="440" y="444" font-family="Arial, sans-serif" font-size="11" fill="#555">• Temperature 调节：控制输出稳定性</text>
-  
-  <!-- Arrow marker -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="313" viewBox="0 0 720 313" role="img" aria-labelledby="title desc">
+  <title id="title">从上文到下一个词元</title>
+  <desc id="desc">模型把文本转成词元，利用注意力汇总上文信息，得到后续词元的分数。选中的好被接入上文，下一轮再预测。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
+  <rect width="720" height="313" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="122" y="41" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">输入词元</text>
+    <text x="360" y="41" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">注意力</text>
+    <text x="592" y="41" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">下一词元</text>
+    <rect x="33.0" y="95" width="65" height="46" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="65.5" y="124" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">今天</text>
+    <rect x="102.0" y="95" width="65" height="46" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="134.5" y="124" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">天气</text>
+    <rect x="171.0" y="95" width="40" height="46" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="191.0" y="124" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">很</text>
+    <path d="M230 118H267" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M297 76C335 76 350 118 394 118" stroke="#2055B4" stroke-width="2" fill="none"/>
+    <circle cx="294" cy="76" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M297 118C335 118 350 118 394 118" stroke="#2055B4" stroke-width="4" fill="none"/>
+    <circle cx="294" cy="118" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M297 160C335 160 350 118 394 118" stroke="#2055B4" stroke-width="3" fill="none"/>
+    <circle cx="294" cy="160" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <circle cx="402" cy="118" r="12" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <path d="M430 118H473" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="489" y="81" text-anchor="start" fill="#087668" font-size="16" font-weight="700">好</text>
+    <rect x="545" y="71" width="90" height="10" rx="3" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="690" y="81" text-anchor="end" fill="#087668" font-size="16" font-weight="700">70%</text>
+    <text x="489" y="109" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">不错</text>
+    <rect x="545" y="99" width="19" height="10" rx="3" fill="#95B0D6" stroke="none" stroke-width="1.6"/>
+    <text x="690" y="109" text-anchor="end" fill="#465F78" font-size="16" font-weight="700">15%</text>
+    <text x="489" y="137" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">晴朗</text>
+    <rect x="545" y="127" width="13" height="10" rx="3" fill="#95B0D6" stroke="none" stroke-width="1.6"/>
+    <text x="690" y="137" text-anchor="end" fill="#465F78" font-size="16" font-weight="700">10%</text>
+    <text x="489" y="165" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">其他</text>
+    <rect x="545" y="155" width="6" height="10" rx="3" fill="#95B0D6" stroke="none" stroke-width="1.6"/>
+    <text x="690" y="165" text-anchor="end" fill="#465F78" font-size="16" font-weight="700">5%</text>
+    <text x="123" y="204" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">按顺序读入</text>
+    <text x="355" y="204" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">汇总上文信息</text>
+    <text x="588" y="204" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">按示例概率采样</text>
+    <path d="M592 224V247Q592 266 573 266H514" stroke="#087668" stroke-width="2.6" fill="none"/>
+    <path d="M210 266H141Q122 266 122 247V224" stroke="#087668" stroke-width="2.6" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="362" y="254" text-anchor="middle" fill="#087668" font-size="17" font-weight="600">把选中的词元接回上文</text>
+    <text x="362" y="282" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">今天天气很好</text>
+  </g>
 </svg>

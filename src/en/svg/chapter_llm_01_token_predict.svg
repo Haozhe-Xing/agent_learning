@@ -1,50 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" width="700" height="200">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="700" height="200" fill="#f8f9fa" rx="12"/>
-  <text x="350" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">LLM's Essence: Predicting the Next Token</text>
-
-  <!-- Input -->
-  <rect x="30" y="70" width="140" height="60" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="100" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3498db">"Today the weather is"</text>
-  <text x="100" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">Input text</text>
-
-  <!-- Arrow -->
-  <path d="M 173 100 L 210 100" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- LLM -->
-  <rect x="213" y="60" width="140" height="80" rx="12" fill="#4dabf7" opacity="0.9"/>
-  <text x="283" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="white">🧠 LLM</text>
-  <text x="283" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">Predict next Token</text>
-
-  <!-- Arrow -->
-  <path d="M 356 100 L 393 100" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Probability distribution -->
-  <rect x="396" y="50" width="280" height="110" rx="10" fill="white" stroke="#ecf0f1" stroke-width="2"/>
-  <text x="536" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#555">Probability distribution</text>
-
-  <!-- Bars -->
-  <rect x="415" y="115" width="50" height="35" rx="4" fill="#51cf66" opacity="0.8"/>
-  <text x="440" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">70%</text>
-  <text x="440" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">"Good"</text>
-
-  <rect x="480" y="125" width="50" height="25" rx="4" fill="#74c0fc" opacity="0.8"/>
-  <text x="505" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3498db">15%</text>
-  <text x="505" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#3498db">"Nice"</text>
-
-  <rect x="545" y="130" width="50" height="20" rx="4" fill="#ffa94d" opacity="0.8"/>
-  <text x="570" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#e67e22">10%</text>
-  <text x="570" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e67e22">"Sunny"</text>
-
-  <rect x="610" y="143" width="50" height="7" rx="4" fill="#bdc3c7" opacity="0.8"/>
-  <text x="635" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">5%</text>
-  <text x="635" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#888">"..."</text>
-
-  <!-- Key insight -->
-  <rect x="30" y="155" width="640" height="30" rx="8" fill="#e3f2fd"/>
-  <text x="350" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2980b9">💡 Key Insight: LLM is not "understanding" then "answering", but "predicting the most likely continuation based on context"</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="371" viewBox="0 0 720 371" role="img" aria-labelledby="title">
+  <title id="title">Which token is most likely to come next?</title>
+  <rect width="720" height="371" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">Which token is most likely to come next?</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">Example input    Today the weather is…</text>
+    <rect x="20" y="95" width="680" height="208" rx="13" fill="#fff" stroke="#dae3ed"/>
+    <text x="94" y="138" text-anchor="middle" fill="#172e4c" font-size="20" font-weight="600">good</text>
+    <rect x="162" y="121" width="405" height="22" rx="10" fill="#eaf0f6" stroke="none"/>
+    <rect x="162" y="121" width="283.5" height="22" rx="8" fill="#006e5c" stroke="none"/>
+    <text x="627" y="138" text-anchor="middle" fill="#006e5c" font-size="20" font-weight="700">70%</text>
+    <text x="94" y="183" text-anchor="middle" fill="#172e4c" font-size="20" font-weight="600">nice</text>
+    <rect x="162" y="166" width="405" height="22" rx="10" fill="#eaf0f6" stroke="none"/>
+    <rect x="162" y="166" width="60.75" height="22" rx="8" fill="#7ea1cb" stroke="none"/>
+    <text x="627" y="183" text-anchor="middle" fill="#2259a2" font-size="20" font-weight="700">15%</text>
+    <text x="94" y="228" text-anchor="middle" fill="#172e4c" font-size="20" font-weight="600">sunny</text>
+    <rect x="162" y="211" width="405" height="22" rx="10" fill="#eaf0f6" stroke="none"/>
+    <rect x="162" y="211" width="40.5" height="22" rx="8" fill="#7ea1cb" stroke="none"/>
+    <text x="627" y="228" text-anchor="middle" fill="#2259a2" font-size="20" font-weight="700">10%</text>
+    <text x="94" y="273" text-anchor="middle" fill="#172e4c" font-size="20" font-weight="600">other</text>
+    <rect x="162" y="256" width="405" height="22" rx="10" fill="#eaf0f6" stroke="none"/>
+    <rect x="162" y="256" width="20.25" height="22" rx="8" fill="#7ea1cb" stroke="none"/>
+    <text x="627" y="273" text-anchor="middle" fill="#2259a2" font-size="20" font-weight="700">5%</text>
+    <text x="360" y="334" text-anchor="middle" fill="#172e4c" font-size="18" font-weight="600">These probabilities illustrate one prediction step.</text>
+    <text x="360" y="358" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">The chosen token joins the input for the next prediction.</text>
+  </g>
 </svg>

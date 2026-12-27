@@ -1,35 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 434" width="660" height="434" role="img" aria-labelledby="title desc" lang="en">
-<title id="title">What time does Main close on Saturday?</title><desc id="desc">The query retrieves A and B from the index. Neither covers the Main library on exam Saturday.</desc>
-<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
-<rect width="660" height="434" rx="16" fill="#f4f7fb"/>
-<g font-family="system-ui, Arial, sans-serif">
-<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">What time does Main close on Saturday?</text>
-<text x="28" y="79" text-anchor="start" fill="#264c9f" font-size="17" font-weight="700">01    Index the notices as they arrive</text>
-<rect x="24" y="94" width="172" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="110.0" y="125" text-anchor="middle" fill="#264c9f" font-size="19" font-weight="700">Notices A and B</text>
-<text x="110.0" y="154" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Keep site and date</text>
-<rect x="243" y="94" width="172" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="329.0" y="125" text-anchor="middle" fill="#264c9f" font-size="19" font-weight="700">Split and encode</text>
-<text x="329.0" y="154" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Keep source IDs</text>
-<rect x="462" y="94" width="172" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="548.0" y="125" text-anchor="middle" fill="#264c9f" font-size="19" font-weight="700">Search index</text>
-<text x="548.0" y="154" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Vectors and text</text>
-<path d="M196 135 H235" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<path d="M415 135 H454" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<text x="28" y="220" text-anchor="start" fill="#00695e" font-size="17" font-weight="700">02    Retrieve evidence when asked</text>
-<rect x="24" y="236" width="172" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="110.0" y="267" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">Main · Exam week</text>
-<text x="110.0" y="296" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Open at 19:00?</text>
-<rect x="243" y="236" width="172" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="329.0" y="267" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">Encode query</text>
-<text x="329.0" y="296" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Same model</text>
-<rect x="462" y="236" width="172" height="82" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="548.0" y="267" text-anchor="middle" fill="#00695e" font-size="19" font-weight="700">Get top two</text>
-<text x="548.0" y="296" text-anchor="middle" fill="#324c68" font-size="16" font-weight="500">Candidates A and B</text>
-<path d="M196 277 H235" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<path d="M415 277 H454" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<path d="M548 176 V228" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<path d="M548 318 V345" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<rect x="24" y="351" width="610" height="61" rx="10" fill="#fff6e7" stroke="#edc790"/>
-<text x="329" y="388" text-anchor="middle" fill="#954b12" font-size="18" font-weight="700">A has the wrong date. B has the wrong branch. Keep looking.</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="346" viewBox="0 0 720 346" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">What needs checking after retrieval?</title>
+  <desc id="desc">Index A and B with branch, period and source. Encode the question with the same model. Of the two results, A has the wrong period and B the wrong branch.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="346" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Build the index</text>
+  <text x="26" y="152" text-anchor="start" font-size="21" font-weight="700" fill="#087668">At query time</text>
+  <g transform="translate(48,83) scale(0.88)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="85" y="81" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Notices A and B</text>
+  <text x="85" y="106" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Split, encode and keep IDs</text>
+  <g transform="translate(48,198) scale(0.88)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#087668" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#087668" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="85" y="196" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Main open at 19:00 on exam Saturday?</text>
+  <text x="85" y="221" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Use the same encoder</text>
+  <path d="M319 83H563Q580 83 580 100V104" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(580,143) scale(1.2)">
+  <path d="M-20 -15V14C-20 24 20 24 20 14V-15" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-20 -15C-20 -25 20 -25 20 -15S-20 -5 -20 -15Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-20 5c0 10 40 10 40 0" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-20 -5c0 10 40 10 40 0" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="580" y="198" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Vectors and text</text>
+  <path d="M406 198H425Q439 198 439 184V157Q439 143 453 143H539" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M26 244L694 244" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="283" text-anchor="start" font-size="18" font-weight="700" fill="#122942">Top two results</text>
+  <circle cx="233" cy="277" r="14" fill="#BF501E" stroke="none" stroke-width="2"/>
+  <text x="233" y="283" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">A</text>
+  <text x="258" y="283" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Regular Saturday</text>
+  <circle cx="469" cy="277" r="14" fill="#BF501E" stroke="none" stroke-width="2"/>
+  <text x="469" y="283" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">B</text>
+  <text x="494" y="283" text-anchor="start" font-size="17" font-weight="600" fill="#122942">East branch</text>
+  <text x="27" y="323" text-anchor="start" font-size="18" font-weight="650" fill="#BF501E">Neither notice confirms exam-week hours at Main.</text>
+</svg>

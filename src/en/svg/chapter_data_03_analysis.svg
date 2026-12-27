@@ -1,79 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="314" viewBox="0 0 720 314" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Choosing a chart for an analysis</title>
+  <desc id="desc">Analyze query results, then choose a bar, line, pie, scatter or heatmap chart according to the question.</desc>
   <defs>
-    <style>text { font-family: Arial, sans-serif; }</style>
-    <marker id="av" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#8e44ad"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="350" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Automated Data Analysis and Visualization Flow</text>
-
-  <!-- DataInput -->
-  <rect x="30" y="60" width="130" height="45" rx="8" fill="#3498db" opacity="0.9"/>
-  <text x="95" y="88" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Query results</text>
-
-  <line x1="160" y1="82" x2="195" y2="82" stroke="#8e44ad" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#av)"/>
-
-  <!--Analysis [CN] -->
-  <rect x="197" y="55" width="190" height="55" rx="10" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="292" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#8e44ad">DataAnalyzer</text>
-  <text x="292" y="98" text-anchor="middle" font-size="10" fill="#555">Descriptive stats + trend detection</text>
-
-  <line x1="387" y1="82" x2="422" y2="82" stroke="#8e44ad" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#av)"/>
-
-  <!-- ChartGeneration -->
-  <rect x="424" y="55" width="190" height="55" rx="10" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="519" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">ChartGenerator</text>
-  <text x="519" y="98" text-anchor="middle" font-size="10" fill="#555">Auto-select chart type</text>
-
-  <line x1="614" y1="82" x2="649" y2="82" stroke="#8e44ad" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#av)"/>
-
-  <rect x="651" y="60" width="120" height="45" rx="8" fill="#27ae60" opacity="0.9"/>
-  <text x="711" y="88" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Visualization report</text>
-
-  <!--Analysis [CN] -->
-  <text x="400" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Automated Analysis Capabilities</text>
-
-  <rect x="30" y="155" width="175" height="80" rx="8" fill="white" stroke="#3498db" stroke-width="1.5"/>
-  <text x="117" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">Descriptive Statistics</text>
-  <text x="117" y="198" text-anchor="middle" font-size="10" fill="#555">Mean/median/std dev</text>
-  <text x="117" y="216" text-anchor="middle" font-size="10" fill="#555">Max/min values/quantiles</text>
-
-  <rect x="220" y="155" width="175" height="80" rx="8" fill="white" stroke="#8e44ad" stroke-width="1.5"/>
-  <text x="307" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">Trend Analysis</text>
-  <text x="307" y="198" text-anchor="middle" font-size="10" fill="#555">Time series trend detection</text>
-  <text x="307" y="216" text-anchor="middle" font-size="10" fill="#555">Growth rate/MoM/YoY</text>
-
-  <rect x="410" y="155" width="175" height="80" rx="8" fill="white" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="497" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Anomaly Detection</text>
-  <text x="497" y="198" text-anchor="middle" font-size="10" fill="#555">Outlier identification</text>
-  <text x="497" y="216" text-anchor="middle" font-size="10" fill="#555">Change point detection</text>
-
-  <rect x="600" y="155" width="175" height="80" rx="8" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="687" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">Insight Extraction</text>
-  <text x="687" y="198" text-anchor="middle" font-size="10" fill="#555">LLM-generated business insights</text>
-  <text x="687" y="216" text-anchor="middle" font-size="10" fill="#555">Actionable recommendations</text>
-
-  <!--Chart [CN] -->
-  <text x="400" y="263" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Smart Chart Type Selection</text>
-
-  <rect x="50" y="278" width="130" height="50" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="1"/>
-  <text x="115" y="298" text-anchor="middle" font-size="11" font-weight="bold" fill="#3498db">📊 Bar Chart</text>
-  <text x="115" y="316" text-anchor="middle" font-size="9" fill="#555">Category comparison</text>
-
-  <rect x="195" y="278" width="130" height="50" rx="8" fill="#f0e6f6" stroke="#8e44ad" stroke-width="1"/>
-  <text x="260" y="298" text-anchor="middle" font-size="11" font-weight="bold" fill="#8e44ad">📈 Line Chart</text>
-  <text x="260" y="316" text-anchor="middle" font-size="9" fill="#555">Time trends</text>
-
-  <rect x="340" y="278" width="130" height="50" rx="8" fill="#fdf2e9" stroke="#e67e22" stroke-width="1"/>
-  <text x="405" y="298" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">🥧 Pie Chart</text>
-  <text x="405" y="316" text-anchor="middle" font-size="9" fill="#555">Proportion distribution</text>
-
-  <rect x="485" y="278" width="130" height="50" rx="8" fill="#e8f8e8" stroke="#27ae60" stroke-width="1"/>
-  <text x="550" y="298" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">📉 Scatter Plot</text>
-  <text x="550" y="316" text-anchor="middle" font-size="9" fill="#555">Correlation analysis</text>
-
-  <rect x="630" y="278" width="140" height="50" rx="8" fill="#fce4e4" stroke="#e74c3c" stroke-width="1"/>
-  <text x="700" y="298" text-anchor="middle" font-size="11" font-weight="bold" fill="#e74c3c">🗺 Heatmap</text>
-  <text x="700" y="316" text-anchor="middle" font-size="9" fill="#555">Multi-dimensional distribution</text>
+  <rect x="0" y="0" width="720" height="314" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="91" y="48" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">Query results</text>
+  <path d="M164 42L201 42" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="274" y="48" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">DataAnalyzer</text>
+  <path d="M347 42L384 42" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="457" y="48" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">ChartGenerator</text>
+  <path d="M530 42L567 42" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="640" y="48" text-anchor="middle" font-size="17" font-weight="650" fill="#122942">Report</text>
+  <path d="M27 83L693 83" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <g transform="translate(83,151) scale(1)">
+  <rect x="-40" y="1" width="16" height="34" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="-18" y="-22" width="16" height="57" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="4" y="-8" width="16" height="43" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="26" y="-36" width="16" height="71" rx="2" fill="#087668" stroke="none" stroke-width="1.5"/>
+  </g>
+  <text x="83" y="237" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Bar chart</text>
+  <text x="83" y="269" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Categories</text>
+  <g transform="translate(221,151) scale(1)">
+  <path d="M-45 34L-19 -10L8 8L44 -33" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <circle cx="-45" cy="34" r="4.5" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="-19" cy="-10" r="4.5" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="8" cy="8" r="4.5" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="44" cy="-33" r="4.5" fill="#087668" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="221" y="237" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Line chart</text>
+  <text x="221" y="269" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Time trend</text>
+  <g transform="translate(359,151) scale(1)">
+  <circle cx="0" cy="0" r="40" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <path d="M0 0V-40A40 40 0 0 1 40 0Z" fill="#D9F3ED" stroke="#F8FAFC" stroke-width="2"/>
+  </g>
+  <text x="359" y="237" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Pie chart</text>
+  <text x="359" y="269" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Proportions</text>
+  <g transform="translate(497,151) scale(1)">
+  <circle cx="-37" cy="25" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="-29" cy="7" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="-16" cy="19" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="-10" cy="-8" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="8" cy="-2" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="24" cy="-22" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="40" cy="-31" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="29" cy="-7" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="12" cy="-25" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="-43" cy="3" r="4.3" fill="#087668" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="497" y="237" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Scatterplot</text>
+  <text x="497" y="269" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Association</text>
+  <g transform="translate(635,151) scale(1)">
+  <rect x="-41" y="-41" width="19" height="19" rx="1" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <rect x="-41" y="-20" width="19" height="19" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="-41" y="1" width="19" height="19" rx="1" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <rect x="-41" y="22" width="19" height="19" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="-20" y="-41" width="19" height="19" rx="1" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <rect x="-20" y="-20" width="19" height="19" rx="1" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="-20" y="1" width="19" height="19" rx="1" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <rect x="-20" y="22" width="19" height="19" rx="1" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="1" y="-41" width="19" height="19" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="1" y="-20" width="19" height="19" rx="1" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <rect x="1" y="1" width="19" height="19" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="1" y="22" width="19" height="19" rx="1" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <rect x="22" y="-41" width="19" height="19" rx="1" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="22" y="-20" width="19" height="19" rx="1" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <rect x="22" y="1" width="19" height="19" rx="1" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="22" y="22" width="19" height="19" rx="1" fill="#087668" stroke="none" stroke-width="1.5"/>
+  </g>
+  <text x="635" y="237" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Heatmap</text>
+  <text x="635" y="269" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Two axes</text>
 </svg>

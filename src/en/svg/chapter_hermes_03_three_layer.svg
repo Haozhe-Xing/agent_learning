@@ -1,33 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400">
-  <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="680" height="400" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Hermes Three-Layer Architecture</text>
-
-  <rect x="40" y="50" width="600" height="90" rx="10" fill="#2c3e50"/>
-  <text x="60" y="75" font-size="14" font-weight="bold" fill="white">Layer 1: Gateway (message hub)</text>
-  <text x="60" y="98" font-size="11" fill="#bdc3c7">15+ channel adapters · cross-channel identity resolution</text>
-  <text x="60" y="118" font-size="11" fill="#95a5a6">cross-session persona fusion</text>
-
-  <line x1="340" y1="140" x2="340" y2="165" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="40" y="168" width="600" height="110" rx="10" fill="#e67e22"/>
-  <text x="60" y="193" font-size="14" font-weight="bold" fill="white">Layer 2: Engine (core)</text>
-  <text x="60" y="216" font-size="11" fill="#fdebd0">Agent Loop (streaming + tool calls) · Context Manager (3-layer memory)</text>
-  <text x="60" y="236" font-size="11" fill="#fdebd0">Self-Evolving Loop · Nudge Engine (proactive reflection)</text>
-  <text x="60" y="256" font-size="11" fill="#fdebd0">Honcho Dialectic (user modeling)</text>
-
-  <line x1="340" y1="278" x2="340" y2="303" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="40" y="306" width="600" height="80" rx="10" fill="#9b59b6"/>
-  <text x="60" y="331" font-size="14" font-weight="bold" fill="white">Layer 3: Plugin Subsystems (swappable)</text>
-  <text x="60" y="354" font-size="11" fill="#e8daef">LLM Provider (200+) · Tool Backend (6 backends) · Memory Store (SQLite + FTS5)</text>
-  <text x="60" y="374" font-size="11" fill="#e8daef">Skill Format (agentskills.io) · Voice Transcriber · Scheduler (cron) · …</text>
-
-  <text x="655" y="245" text-anchor="end" font-size="10" fill="#7f8c8d">dependency always flows downward</text>
-  <text x="655" y="262" text-anchor="end" font-size="10" fill="#7f8c8d">lower layers never call back upward</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 322" width="720" height="322" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How Hermes handles a request</title>
+  <desc id="desc">The gateway normalizes a message, the engine decides what to do and a plugin runs the tool. Results return through the engine and gateway.</desc>
+  <rect x="0" y="0" width="720" height="322" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">How Hermes handles a request</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <circle cx="132" cy="128" r="39" fill="#E4EDFE" stroke="#2055B4" stroke-width="1.4"/>
+  <path transform="translate(114 110) scale(1.50000)" d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM2 12H22M12 2Q3 12 12 22Q21 12 12 2Z" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="132" y="205" text-anchor="middle" font-weight="650" font-size="18" fill="#2055B4">Gateway</text>
+  <text x="132" y="235" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Identify the session</text>
+  <path d="M196 128L295 128" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M288 133L295 128L288 123" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <circle cx="360" cy="128" r="39" fill="#FFFFFF" stroke="#112C46" stroke-width="1.4"/>
+  <path transform="translate(342 110) scale(1.50000)" d="M20 9A9 9 0 0 0 4 7M15 9H21V3M4 15A9 9 0 0 0 20 17M9 15H3V21" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="360" y="205" text-anchor="middle" font-weight="650" font-size="18" fill="#112C46">Engine</text>
+  <text x="360" y="235" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Choose an action</text>
+  <path d="M424 128L523 128" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M516 133L523 128L516 123" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <circle cx="588" cy="128" r="39" fill="#DCF3ED" stroke="#036E61" stroke-width="1.4"/>
+  <path transform="translate(570 110) scale(1.50000)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="588" y="205" text-anchor="middle" font-weight="650" font-size="18" fill="#036E61">Plugin</text>
+  <text x="588" y="235" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Access a tool or model</text>
+  <path d="M28 261L692 261" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="298" text-anchor="middle" font-weight="550" font-size="17" fill="#112C46">The engine receives the result. The gateway sends the reply back.</text>
 </svg>

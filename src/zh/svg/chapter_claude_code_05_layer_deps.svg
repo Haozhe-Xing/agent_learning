@@ -1,45 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <!-- 背景 -->
-  <rect width="420" height="340" rx="12" fill="#f8fafc"/>
-  <!-- 标题 -->
-  <text x="210" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">分层架构依赖规则</text>
-
-  <!-- 层 4：api/routes -->
-  <rect x="60" y="55" width="300" height="52" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="210" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">api/routes/（路由层）</text>
-  <text x="210" y="95" text-anchor="middle" font-size="11" fill="#3b82f6">← 只能被 server.ts 调用</text>
-
-  <!-- 箭头 4→3 -->
-  <line x1="210" y1="107" x2="210" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="225" y="121" font-size="10" fill="#64748b">依赖</text>
-
-  <!-- 层 3：services -->
-  <rect x="60" y="130" width="300" height="52" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="210" y="151" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">services/（业务逻辑层）</text>
-  <text x="210" y="170" text-anchor="middle" font-size="11" fill="#22c55e">← 只能被 api/routes 调用</text>
-
-  <!-- 箭头 3→2 -->
-  <line x1="210" y1="182" x2="210" y2="203" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="225" y="196" font-size="10" fill="#64748b">依赖</text>
-
-  <!-- 层 2：lib/db -->
-  <rect x="60" y="205" width="300" height="52" rx="8" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="210" y="226" text-anchor="middle" font-size="13" font-weight="bold" fill="#a16207">lib/db/（数据访问层）</text>
-  <text x="210" y="245" text-anchor="middle" font-size="11" fill="#eab308">← 只能被 services 调用</text>
-
-  <!-- 箭头 2→1 -->
-  <line x1="210" y1="257" x2="210" y2="278" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="225" y="271" font-size="10" fill="#64748b">依赖</text>
-
-  <!-- 层 1：types -->
-  <rect x="60" y="280" width="300" height="44" rx="8" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="210" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#7e22ce">types/（类型定义）</text>
-  <text x="210" y="317" text-anchor="middle" font-size="11" fill="#a855f7">← 不依赖任何内部模块</text>
-
-  <!-- 箭头标记 -->
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#64748b"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 347" width="720" height="347" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">一次查询经过哪些层</title>
+  <desc id="desc">路由层调用服务层，服务层通过数据模块访问存储。各层可使用共享类型，路由不能越过服务直接访问存储。</desc>
+  <rect x="0" y="0" width="720" height="347" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">一次查询经过哪些层</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(113.5 101.5) scale(1.37500)" d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM2 12H22M12 2Q3 12 12 22Q21 12 12 2Z" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="130" y="168" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="18" fill="#112C46">api/routes/</text>
+  <text x="130" y="198" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">接收请求</text>
+  <path d="M130 218L130 263" stroke="#036E61" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+  <path d="M125 256L130 263L135 256" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <path transform="translate(343.5 101.5) scale(1.37500)" d="M2 2H9V9H2ZM15 15H22V22H15ZM9 5.5H18.5V12M15 9L18.5 12L22 9M5 13V18H11" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="360" y="168" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="18" fill="#112C46">services/</text>
+  <text x="360" y="198" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">执行业务规则</text>
+  <path d="M198 118L290 118" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M283 123L290 118L283 113" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path d="M360 218L360 263" stroke="#036E61" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+  <path d="M355 256L360 263L365 256" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <path transform="translate(573.5 101.5) scale(1.37500)" d="M3 4H21V20H3ZM3 10H21M10 10V20M3 15H21M3 7H21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="590" y="168" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="18" fill="#112C46">lib/db/</text>
+  <text x="590" y="198" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">读取数据</text>
+  <path d="M428 118L520 118" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M513 123L520 118L513 113" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path d="M590 218L590 263" stroke="#036E61" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+  <path d="M585 256L590 263L595 256" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <rect x="28" y="274" width="664" height="51" rx="6" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <text x="360" y="306" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">types/  ·  三层共享的类型定义</text>
 </svg>

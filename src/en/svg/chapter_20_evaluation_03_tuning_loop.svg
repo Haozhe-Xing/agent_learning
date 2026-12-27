@@ -1,62 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="311" viewBox="0 0 720 311" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Testing a prompt change on the same cases</title>
+  <desc id="desc">Collect failed cases, diagnose the cause, change one variable and compare the prompts on the same cases. Revisit remaining failures.</desc>
   <defs>
-    <marker id="arr-ev03" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <filter id="sh-ev03">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-
-  <rect width="800" height="350" fill="#f8f9fa" rx="12"/>
-  <text x="400" y="30" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Prompt Tuning Iterative Loop</text>
-  <text x="400" y="48" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#777">Systematic Four-step Iteration, Continuously Improve Agent Performance</text>
-
-  <!---->
-  <!--1-->
-  <rect x="300" y="70" width="200" height="65" rx="10" fill="#e74c3c" filter="url(#sh-ev03)"/>
-  <text x="400" y="92" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">① 🔍 Define Problem</text>
-  <text x="400" y="110" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#f5c6cb">Agent Performance on Which Tasks</text>
-  <text x="400" y="126" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#f5c6cb">Poor Performance? Collect Failures</text>
-
-  <!--2-->
-  <rect x="560" y="170" width="200" height="65" rx="10" fill="#e67e22" filter="url(#sh-ev03)"/>
-  <text x="660" y="192" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">② 🔬 Analyze Root Cause</text>
-  <text x="660" y="210" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#fde2c4">Unclear Instructions? Insufficient Context?</text>
-  <text x="660" y="226" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#fde2c4">Format Error? Find Root Cause</text>
-
-  <!--3  Prompt-->
-  <rect x="300" y="260" width="200" height="65" rx="10" fill="#27ae60" filter="url(#sh-ev03)"/>
-  <text x="400" y="282" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">③ ✏️ Modify Prompt</text>
-  <text x="400" y="300" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#d4f0e0">Targeted Adjustment</text>
-  <text x="400" y="316" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#d4f0e0">Change One Variable at a Time</text>
-
-  <!--4-->
-  <rect x="40" y="170" width="200" height="65" rx="10" fill="#3498db" filter="url(#sh-ev03)"/>
-  <text x="140" y="192" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">④ 📊 Comparative Evaluation</text>
-  <text x="140" y="210" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#d4e6f9">Verify Improvement with Benchmarks</text>
-  <text x="140" y="226" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#d4e6f9">Compare A/B Version Results</text>
-
-  <!--1 → 2-->
-  <path d="M500,102 Q535,102 555,150 L558,168" fill="none" stroke="#e74c3c" stroke-width="2" marker-end="url(#arr-ev03)"/>
-
-  <!--2 → 3-->
-  <path d="M660,235 Q660,255 555,270 L500,280" fill="none" stroke="#e67e22" stroke-width="2" marker-end="url(#arr-ev03)"/>
-
-  <!--3 → 4-->
-  <path d="M300,293 Q260,293 245,260 L242,235" fill="none" stroke="#27ae60" stroke-width="2" marker-end="url(#arr-ev03)"/>
-
-  <!--4 → 1-->
-  <path d="M140,170 Q140,130 240,100 L298,88" fill="none" stroke="#3498db" stroke-width="2" marker-end="url(#arr-ev03)"/>
-
-  <!---->
-  <circle cx="400" cy="195" r="30" fill="#2c3e50" opacity="0.9"/>
-  <text x="400" y="192" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="bold" fill="white">🔄 Iterate</text>
-  <text x="400" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#bdc3c7">Until Satisfied</text>
-
-  <!--tip-->
-  <rect x="560" y="270" width="210" height="60" rx="6" fill="white" stroke="#f39c12" stroke-width="1"/>
-  <text x="665" y="290" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="bold" fill="#f39c12">📌 Tuning Principles</text>
-  <text x="665" y="306" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555">• Change One Variable at a Time</text>
-  <text x="665" y="320" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555">• Data-driven, Not Intuition</text>
+  <rect x="0" y="0" width="720" height="311" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <circle cx="73" cy="66" r="30" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(73,66) scale(0.81)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="121" y="62" text-anchor="start" font-size="19" font-weight="700" fill="#122942">Find the problem</text>
+  <text x="121" y="88" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Collect failed cases</text>
+  <circle cx="464" cy="66" r="30" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(464,66) scale(0.81)">
+  <path d="M-23 -10L0 -21L23 -10L0 1Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-23 0l23 11l23 -11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  <path d="M-23 10l23 11l23 -11" fill="none" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <text x="512" y="62" text-anchor="start" font-size="19" font-weight="700" fill="#122942">Diagnose</text>
+  <text x="512" y="88" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Review instructions</text>
+  <circle cx="464" cy="238" r="30" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(464,238) scale(0.81)">
+  <path d="M-18 18L-15 7L9 -17Q13 -21 17 -17T17 -9L-7 15ZM-15 7L-7 15M7 -15L15 -7M0 19H20" fill="#D9F3ED" stroke="#087668" stroke-width="2.4"/>
+  </g>
+  <text x="512" y="234" text-anchor="start" font-size="19" font-weight="700" fill="#122942">Edit the prompt</text>
+  <text x="512" y="260" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Change one variable</text>
+  <circle cx="73" cy="238" r="30" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(73,238) scale(0.81)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="121" y="234" text-anchor="start" font-size="19" font-weight="700" fill="#122942">Compare A and B</text>
+  <text x="121" y="260" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Use the same test set</text>
+  <path d="M309 66L420 66" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M464 107L464 197" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M420 238L310 238" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M73 197L73 107" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="6 5"/>
+  <text x="94" y="158" text-anchor="start" font-size="17" font-weight="650" fill="#087668">Revisit remaining failures</text>
 </svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="242" viewBox="0 0 720 242" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Where JSON constraints take effect</title>
+  <desc id="desc">A prompt describes the requested format. A hosted API or a local decoder can enforce structure during generation. A validator checks the result. For text output, jsonrepair can help recover the syntax.</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="242" rx="0" fill="#F8FAFC"/>
+  <circle cx="116" cy="56" r="30" fill="#E2ECFF"/>
+  <g transform="translate(116 56) scale(1.08)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="116" y="121" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Prompt</text>
+  <text x="116" y="150" text-anchor="middle" font-size="16" font-weight="500" fill="#122942">Request JSON</text>
+  <path d="M155 56H321" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="360" cy="56" r="30" fill="#E2ECFF"/>
+  <g transform="translate(360 56) scale(1.08)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="360" y="121" text-anchor="middle" font-size="19" font-weight="700" fill="#2055B4">Generation</text>
+  <text x="360" y="150" text-anchor="middle" font-size="16" font-weight="500" fill="#122942">API or constrained decoding</text>
+  <path d="M399 56H565" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="604" cy="56" r="30" fill="#DAF2EC"/>
+  <g transform="translate(604 56) scale(1.08)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M0 -17L14 -11V-1Q14 11 0 18Q-14 11 -14 -1V-11Z M-7 0L-2 5L7 -5"/>
+  </g>
+  <text x="604" y="121" text-anchor="middle" font-size="19" font-weight="700" fill="#087668">Validation</text>
+  <text x="604" y="150" text-anchor="middle" font-size="16" font-weight="500" fill="#122942">Check field values</text>
+  <rect x="24" y="178" width="672" height="45" rx="6" fill="#E2ECFF"/>
+  <text x="360" y="206.5" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">For raw text, try jsonrepair before parsing and validation.</text>
+  </g>
+</svg>

@@ -156,6 +156,8 @@ for key, value in result.items():
     print(value[:200] + "..." if len(value) > 200 else value)
 ```
 
+![The architect turns user stories into a design. The developer implements it, then QA and DevOps each receive an excerpt of the code.](../svg/chapter_18_multi_agent_03_roles_pipeline.svg)
+
 ## Dynamic Role Assignment
 
 ```python

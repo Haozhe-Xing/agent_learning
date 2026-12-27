@@ -1,55 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-
-  <!-- Background -->
-  <rect width="760" height="540" fill="#f8f9fa" rx="12"/>
-
-  <!-- Title -->
-  <text x="380" y="38" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a2e">Superpowers 五层能力架构</text>
-  <text x="380" y="58" text-anchor="middle" font-size="12" fill="#666">obra/superpowers · Agent Skills for Claude Code</text>
-
-  <!-- Layer 1: Meta Layer -->
-  <rect x="30" y="76" width="700" height="72" rx="8" fill="#7c3aed" opacity="0.12"/>
-  <rect x="30" y="76" width="700" height="72" rx="8" fill="none" stroke="#7c3aed" stroke-width="2"/>
-  <text x="380" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">元层（Meta Layer）</text>
-  <text x="380" y="118" text-anchor="middle" font-size="11" fill="#5b21b6">using-superpowers　·　writing-skills　·　self-improving-agent</text>
-  <text x="380" y="136" text-anchor="middle" font-size="10" fill="#5b21b6">规定所有 Skills 的发现与调用规则 · 编写新技能 · 持续自我进化</text>
-
-  <!-- Layer 2: Structure Layer -->
-  <rect x="30" y="160" width="700" height="72" rx="8" fill="#0369a1" opacity="0.10"/>
-  <rect x="30" y="160" width="700" height="72" rx="8" fill="none" stroke="#0369a1" stroke-width="2"/>
-  <text x="380" y="184" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">结构层（Structure）</text>
-  <text x="380" y="202" text-anchor="middle" font-size="11" fill="#075985">brainstorming　·　writing-plans</text>
-  <text x="380" y="220" text-anchor="middle" font-size="10" fill="#075985">动手前建立清晰问题认知与可执行计划 · 防止方向性错误</text>
-
-  <!-- Layer 3: Isolation Layer -->
-  <rect x="30" y="244" width="700" height="72" rx="8" fill="#065f46" opacity="0.10"/>
-  <rect x="30" y="244" width="700" height="72" rx="8" fill="none" stroke="#065f46" stroke-width="2"/>
-  <text x="380" y="268" text-anchor="middle" font-size="13" font-weight="bold" fill="#065f46">隔离层（Isolation）</text>
-  <text x="380" y="286" text-anchor="middle" font-size="11" fill="#064e3b">using-git-worktrees</text>
-  <text x="380" y="304" text-anchor="middle" font-size="10" fill="#064e3b">为每次实现创建独立工作区 · 防止污染主分支 · 支持并行开发</text>
-
-  <!-- Layer 4: Execution Layer -->
-  <rect x="30" y="328" width="700" height="72" rx="8" fill="#92400e" opacity="0.10"/>
-  <rect x="30" y="328" width="700" height="72" rx="8" fill="none" stroke="#92400e" stroke-width="2"/>
-  <text x="380" y="352" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">执行层（Execution）</text>
-  <text x="380" y="370" text-anchor="middle" font-size="11" fill="#78350f">subagent-driven-development（优先）　·　executing-plans（备选）　·　dispatching-parallel-agents</text>
-  <text x="380" y="388" text-anchor="middle" font-size="10" fill="#78350f">测试为客观验收标准 · 双阶段审查保障质量 · 杜绝"假装完成"</text>
-
-  <!-- Layer 5: Quality Layer -->
-  <rect x="30" y="412" width="700" height="72" rx="8" fill="#991b1b" opacity="0.10"/>
-  <rect x="30" y="412" width="700" height="72" rx="8" fill="none" stroke="#991b1b" stroke-width="2"/>
-  <text x="380" y="436" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">质量层（Quality）</text>
-  <text x="380" y="454" text-anchor="middle" font-size="11" fill="#7f1d1d">test-driven-development　·　systematic-debugging　·　verification-before-completion　·　code-review（双向）</text>
-  <text x="380" y="472" text-anchor="middle" font-size="10" fill="#7f1d1d">根因分析 + 技术严谨性 = 不可妥协的质量规范</text>
-
-  <!-- Layer 6: Completion Layer -->
-  <rect x="30" y="494" width="700" height="36" rx="8" fill="#374151" opacity="0.10"/>
-  <rect x="30" y="494" width="700" height="36" rx="8" fill="none" stroke="#374151" stroke-width="2"/>
-  <text x="380" y="511" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">收尾层（Completion）　·　finishing-a-development-branch　·　验证测试 → 4 选项收尾 → 清理 Worktree</text>
-
-  <!-- Self-improving arrow on right side -->
-  <line x1="742" y1="90" x2="742" y2="475" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3" opacity="0.6"/>
-  <polygon points="742,480 738,470 746,470" fill="#7c3aed" opacity="0.6"/>
-  <text x="752" y="285" text-anchor="middle" font-size="9" fill="#7c3aed" transform="rotate(90,752,285)" opacity="0.8">self-improving-agent 贯穿全流程</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">按职责理解 Superpowers 的五层架构</title>
+  <desc id="desc">元层规定技能用法，结构层把需求写成计划，隔离层准备工作区，执行层分派任务，质量层负责测试与审查。完成开发后再收尾。</desc>
+  <rect x="0" y="0" width="720" height="448" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">按职责理解 Superpowers 的五层架构</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="30" y="99" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">职责</text>
+  <text x="182" y="99" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">作用</text>
+  <text x="419" y="99" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">技能示例</text>
+  <path d="M28 113L692 113" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(33.5 128.5) scale(0.95833)" d="M3 7H7M13 7H21M3 17H11M17 17H21M7 4H13V10H7ZM11 14H17V20H11Z" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="70" y="146" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">元层</text>
+  <text x="182" y="146" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">规定如何使用技能</text>
+  <text x="419" y="146" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#2055B4">using-superpowers</text>
+  <path d="M28 167L692 167" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(33.5 182.5) scale(0.95833)" d="M4 15L16 3L21 8L9 20L3 21ZM13 6L18 11M13 21H22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="70" y="200" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">结构层</text>
+  <text x="182" y="200" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">把需求拆成计划</text>
+  <text x="419" y="200" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#2055B4">writing-plans</text>
+  <path d="M28 221L692 221" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(33.5 236.5) scale(0.95833)" d="M2 5H10L12 8H22V20H2ZM2 11H22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="70" y="254" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">隔离层</text>
+  <text x="182" y="254" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">准备独立工作区</text>
+  <text x="419" y="254" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#2055B4">using-git-worktrees</text>
+  <path d="M28 275L692 275" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(33.5 290.5) scale(0.95833)" d="M9 2H15V8H9ZM2 16H8V22H2ZM16 16H22V22H16ZM12 8V12M5 16V12H19V16" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="70" y="308" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">执行层</text>
+  <text x="182" y="308" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">按计划分派任务</text>
+  <text x="419" y="308" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#2055B4">subagent-driven-development</text>
+  <path d="M28 329L692 329" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(33.5 344.5) scale(0.95833)" d="M2 2H19V8M2 2V20H9M6 7H14M6 12H9M20 15A4.5 4.5 0 1 1 11 15A4.5 4.5 0 1 1 20 15M19 19L22 22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="70" y="362" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">质量层</text>
+  <text x="182" y="362" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">用测试验证行为</text>
+  <text x="419" y="362" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#2055B4">test-driven-development</text>
+  <rect x="28" y="390" width="664" height="41" rx="6" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <text x="46" y="417" text-anchor="start" font-weight="600" font-size="16" fill="#036E61">开发完成后处理分支</text>
+  <text x="676" y="417" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#036E61">finishing-a-development-branch</text>
 </svg>

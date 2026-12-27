@@ -1,16 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 216" font-family="Arial, sans-serif" text-anchor="middle">
-<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#34495e"/></marker></defs>
-<rect x="12" y="50" width="106" height="62" rx="9" fill="#256399"/><text x="65" y="75" font-size="15" fill="white">Product</text><text x="65" y="96" font-size="13" fill="white">Spec</text>
-<rect x="146" y="50" width="106" height="62" rx="9" fill="#594699"/><text x="199" y="75" font-size="15" fill="white">Architect</text><text x="199" y="96" font-size="13" fill="white">Design</text>
-<path d="M118 81h26" stroke="#34495e" stroke-width="2" marker-end="url(#tip)"/>
-<rect x="280" y="50" width="106" height="62" rx="9" fill="#9a5511"/><text x="333" y="75" font-size="15" fill="white">Developer</text><text x="333" y="96" font-size="13" fill="white">Code + tests</text>
-<path d="M252 81h26" stroke="#34495e" stroke-width="2" marker-end="url(#tip)"/>
-<rect x="414" y="50" width="106" height="62" rx="9" fill="#265574"/><text x="467" y="75" font-size="15" fill="white">Tester</text><text x="467" y="96" font-size="13" fill="white">Run pytest</text>
-<path d="M386 81h26" stroke="#34495e" stroke-width="2" marker-end="url(#tip)"/>
-<rect x="548" y="50" width="106" height="62" rx="9" fill="#216657"/><text x="601" y="75" font-size="15" fill="white">DevOps</text><text x="601" y="96" font-size="13" fill="white">Dockerfile</text>
-<path d="M520 81h26" stroke="#34495e" stroke-width="2" marker-end="url(#tip)"/>
-<rect x="682" y="50" width="106" height="62" rx="9" fill="#20665c"/><text x="735" y="75" font-size="15" fill="white">Writer</text><text x="735" y="96" font-size="13" fill="white">README</text>
-<path d="M654 81h26" stroke="#34495e" stroke-width="2" marker-end="url(#tip)"/>
-<path d="M467 112v35H333v-34" fill="none" stroke="#a05016" stroke-width="2" marker-end="url(#tip)"/>
-<path d="M502 112v74H560" fill="none" stroke="#a05016" stroke-width="2" marker-end="url(#tip)"/>
-<text x="532" y="32" fill="#11634c">Pass → deliver</text><text x="387" y="170" font-size="14" fill="#904207">Failed, retry available</text><text x="676" y="191" font-size="14" fill="#904207">Third failure → human review</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="341" viewBox="0 0 720 341" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Tests decide whether to ship</title>
+  <desc id="desc">After either of the first two failures, the developer retries. A third failure goes to a person. Only passing tests lead to delivery.</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="341" rx="0" fill="#F8FAFC"/>
+  <text x="76" y="41" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Product</text>
+  <circle cx="76" cy="94" r="30" fill="#E2ECFF"/>
+  <g transform="translate(76 94) scale(1.12)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-12 -13H-5 M5 -13H12V17H-12V-13 M-5 -16H5V-10H-5Z M-7 -2H-6 M-1 -2H6 M-7 5H-6 M-1 5H6 M-7 12H-6 M-1 12H3"/>
+  </g>
+  <text x="76" y="158" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Requirements</text>
+  <path d="M114 94H177" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="215" y="41" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Architect</text>
+  <circle cx="215" cy="94" r="30" fill="#E2ECFF"/>
+  <g transform="translate(215 94) scale(1.12)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M0 -8L-12 8H12L0 -8 M-5 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M-17 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="#FFFFFF"/>
+  </g>
+  <text x="215" y="158" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Interfaces</text>
+  <path d="M253 94H316" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="354" y="41" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Developer</text>
+  <circle cx="354" cy="94" r="30" fill="#E2ECFF"/>
+  <g transform="translate(354 94) scale(1.12)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="354" y="158" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Code and tests</text>
+  <path d="M392 94H455" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="493" y="41" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">QA</text>
+  <circle cx="493" cy="94" r="30" fill="#E2ECFF"/>
+  <g transform="translate(493 94) scale(1.12)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-17 -13H17V13H-17Z M-10 -5L-4 0L-10 5 M1 5H9"/>
+  </g>
+  <text x="493" y="158" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">pytest</text>
+  <path d="M531 94H606" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="644" y="41" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">DevOps</text>
+  <circle cx="644" cy="94" r="30" fill="#DAF2EC"/>
+  <g transform="translate(644 94) scale(1.12)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-16 -14H16V-3H-16Z M-16 3H16V14H-16Z M-10 -9H-9 M-10 8H-9 M-3 -9H9 M-3 8H9"/>
+  </g>
+  <text x="644" y="158" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Dockerfile</text>
+  <text x="568" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">Pass</text>
+  <path d="M644 174V205" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="644" cy="238" r="27" fill="#DAF2EC"/>
+  <g transform="translate(644 238) scale(1)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-13 -17H5L13 -9V17H-13Z M5 -17V-9H13 M-7 -3H6 M-7 3H6 M-7 9H0"/>
+  </g>
+  <text x="644" y="295" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Docs</text>
+  <text x="644" y="316" text-anchor="middle" font-size="15" font-weight="500" fill="#4B627A">README</text>
+  <path d="M480 174V204Q480 214 470 214H364Q354 214 354 204V174" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="324" y="220" text-anchor="end" font-size="17" font-weight="600" fill="#BF501E">Retry after failure 1 or 2</text>
+  <path d="M508 174V275Q508 285 498 285H410" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="280" y="291" text-anchor="middle" font-size="17" font-weight="700" fill="#BF501E">Failure 3 needs human review</text>
+  </g>
+</svg>

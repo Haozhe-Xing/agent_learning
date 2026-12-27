@@ -1,37 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="500" height="300" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="332" viewBox="0 0 720 332" role="img" aria-labelledby="title desc">
+  <title id="title">逐步生成词元</title>
+  <desc id="desc">每轮把新词元加入前缀，再预测下一词元。</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="500" height="300" rx="12" fill="#f8fafc"/>
-  <text x="250" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">自回归生成：逐步预测下一个 Token</text>
-
-  <!-- 输入 -->
-  <rect x="30" y="50" width="440" height="36" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="250" y="73" text-anchor="middle" font-size="13" fill="#1d4ed8">用户输入："今天天气"</text>
-
-  <!-- 步骤 -->
-  <rect x="30" y="104" width="440" height="32" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-  <text x="30" y="125" font-size="11" fill="#166534" dx="12">第1步：模型输入 ["今天天气"]</text>
-  <text x="380" y="125" font-size="12" font-weight="bold" fill="#15803d">→ 预测出 "真"</text>
-
-  <rect x="30" y="142" width="440" height="32" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-  <text x="30" y="163" font-size="11" fill="#166534" dx="12">第2步：模型输入 ["今天天气真"]</text>
-  <text x="380" y="163" font-size="12" font-weight="bold" fill="#15803d">→ 预测出 "好"</text>
-
-  <rect x="30" y="180" width="440" height="32" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-  <text x="30" y="201" font-size="11" fill="#166534" dx="12">第3步：模型输入 ["今天天气真好"]</text>
-  <text x="380" y="201" font-size="12" font-weight="bold" fill="#15803d">→ 预测出 "！"</text>
-
-  <rect x="30" y="218" width="440" height="32" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-  <text x="30" y="239" font-size="11" fill="#166534" dx="12">第4步：模型输入 ["今天天气真好！"]</text>
-  <text x="380" y="239" font-size="12" font-weight="bold" fill="#15803d">→ 预测出 [结束]</text>
-
-  <!-- 结果 -->
-  <rect x="130" y="264" width="240" height="28" rx="8" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="250" y="283" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">最终输出："真好！"</text>
-
-  <!-- 说明 -->
-  <text x="250" y="298" text-anchor="middle" font-size="10" fill="#64748b">每次只生成一个 Token，将其追加到输入后再预测下一个</text>
+  <rect width="720" height="332" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="31" y="43" text-anchor="start" fill="#122942" font-size="22" font-weight="700">每生成一个词元，下一轮的输入就多一个</text>
+    <text x="32" y="102" text-anchor="start" fill="#465F78" font-size="17" font-weight="700">第 1 步</text>
+    <rect x="130" y="75" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="162.0" y="102" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">今</text>
+    <rect x="200" y="75" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="232.0" y="102" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">天</text>
+    <rect x="270" y="75" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="302.0" y="102" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">天</text>
+    <rect x="340" y="75" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="372.0" y="102" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">气</text>
+    <path d="M413 96h32" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <rect x="452" y="75" width="64" height="42" rx="5" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="484.0" y="102" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600">真</text>
+    <text x="32" y="167" text-anchor="start" fill="#465F78" font-size="17" font-weight="700">第 2 步</text>
+    <rect x="130" y="140" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="162.0" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">今</text>
+    <rect x="200" y="140" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="232.0" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">天</text>
+    <rect x="270" y="140" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="302.0" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">天</text>
+    <rect x="340" y="140" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="372.0" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">气</text>
+    <rect x="410" y="140" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="442.0" y="167" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">真</text>
+    <path d="M483 161h32" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <rect x="522" y="140" width="64" height="42" rx="5" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="554.0" y="167" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600">好</text>
+    <text x="32" y="232" text-anchor="start" fill="#465F78" font-size="17" font-weight="700">第 3 步</text>
+    <rect x="130" y="205" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="162.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">今</text>
+    <rect x="200" y="205" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="232.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">天</text>
+    <rect x="270" y="205" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="302.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">天</text>
+    <rect x="340" y="205" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="372.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">气</text>
+    <rect x="410" y="205" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="442.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">真</text>
+    <rect x="480" y="205" width="64" height="42" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="512.0" y="232" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="600">好</text>
+    <path d="M553 226h32" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <rect x="592" y="205" width="64" height="42" rx="5" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="624.0" y="232" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600">！</text>
+    <path d="M30 276H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="305" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">蓝色是已有的前缀，绿色是本轮新选的词元。这里采用示意切分。</text>
+  </g>
 </svg>

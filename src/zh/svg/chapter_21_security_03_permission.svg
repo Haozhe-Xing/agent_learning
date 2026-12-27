@@ -1,67 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="800" height="440" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Agent 权限控制与沙箱隔离架构</text>
-
-  <!-- 三层防线 -->
-  <!-- 外层：网络隔离 -->
-  <rect x="30" y="55" width="740" height="370" rx="12" fill="#e74c3c" opacity="0.06" stroke="#e74c3c" stroke-width="2" stroke-dasharray="8,4"/>
-  <text x="400" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#e74c3c">🛡 第一层：网络与环境隔离</text>
-  <text x="400" y="96" text-anchor="middle" font-size="10" fill="#777">Docker 容器 / 网络策略 / 资源配额限制</text>
-
-  <!-- 中层：权限系统 -->
-  <rect x="60" y="110" width="680" height="200" rx="10" fill="#e67e22" opacity="0.08" stroke="#e67e22" stroke-width="2" stroke-dasharray="6,3"/>
-  <text x="400" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#e67e22">🔐 第二层：权限控制系统</text>
-
-  <!-- 权限类型 -->
-  <rect x="90" y="145" width="150" height="70" rx="8" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="165" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">文件权限</text>
-  <text x="165" y="183" text-anchor="middle" font-size="10" fill="#555">READ_FILE</text>
-  <text x="165" y="198" text-anchor="middle" font-size="10" fill="#555">WRITE_FILE</text>
-
-  <rect x="260" y="145" width="150" height="70" rx="8" fill="white" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="335" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">执行权限</text>
-  <text x="335" y="183" text-anchor="middle" font-size="10" fill="#555">EXECUTE_CODE</text>
-  <text x="335" y="198" text-anchor="middle" font-size="10" fill="#555">RUN_SHELL</text>
-
-  <rect x="430" y="145" width="150" height="70" rx="8" fill="white" stroke="#3498db" stroke-width="1.5"/>
-  <text x="505" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">网络权限</text>
-  <text x="505" y="183" text-anchor="middle" font-size="10" fill="#555">HTTP_REQUEST</text>
-  <text x="505" y="198" text-anchor="middle" font-size="10" fill="#555">DATABASE_ACCESS</text>
-
-  <rect x="600" y="145" width="120" height="70" rx="8" fill="white" stroke="#8e44ad" stroke-width="1.5"/>
-  <text x="660" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">管理权限</text>
-  <text x="660" y="183" text-anchor="middle" font-size="10" fill="#555">ADMIN</text>
-  <text x="660" y="198" text-anchor="middle" font-size="10" fill="#555">GRANT_PERM</text>
-
-  <!-- 预设角色 -->
-  <rect x="90" y="230" width="190" height="65" rx="8" fill="#e8f8e8" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="185" y="250" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">👁 只读 Agent</text>
-  <text x="185" y="268" text-anchor="middle" font-size="10" fill="#555">READ_FILE | HTTP_REQUEST</text>
-  <text x="185" y="283" text-anchor="middle" font-size="9" fill="#888">信息检索、问答场景</text>
-
-  <rect x="300" y="230" width="190" height="65" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="395" y="250" text-anchor="middle" font-size="11" font-weight="bold" fill="#3498db">✍️ 标准 Agent</text>
-  <text x="395" y="268" text-anchor="middle" font-size="10" fill="#555">读/写文件 + 网络请求</text>
-  <text x="395" y="283" text-anchor="middle" font-size="9" fill="#888">日常开发助手场景</text>
-
-  <rect x="510" y="230" width="210" height="65" rx="8" fill="#fdf2e9" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="615" y="250" text-anchor="middle" font-size="11" font-weight="bold" fill="#e67e22">⚡ 高权限 Agent</text>
-  <text x="615" y="268" text-anchor="middle" font-size="10" fill="#555">全部权限（需审批）</text>
-  <text x="615" y="283" text-anchor="middle" font-size="9" fill="#888">运维自动化场景</text>
-
-  <!-- 内层：操作审计 -->
-  <rect x="60" y="325" width="680" height="85" rx="10" fill="#27ae60" opacity="0.08" stroke="#27ae60" stroke-width="2"/>
-  <text x="400" y="348" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">📋 第三层：操作审计与兜底保护</text>
-
-  <rect x="90" y="360" width="180" height="38" rx="6" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="180" y="384" text-anchor="middle" font-size="10" fill="#555">🔍 所有操作记录日志</text>
-
-  <rect x="290" y="360" width="200" height="38" rx="6" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="390" y="384" text-anchor="middle" font-size="10" fill="#555">⏱ 超时自动终止 + 重试限制</text>
-
-  <rect x="510" y="360" width="210" height="38" rx="6" fill="white" stroke="#27ae60" stroke-width="1"/>
-  <text x="615" y="384" text-anchor="middle" font-size="10" fill="#555">🚨 敏感操作需人工确认</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="329" viewBox="0 0 720 329" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">三组权限的范围</title>
+  <desc id="desc">示例中标准权限包含只读权限，全部权限另外增加执行代码、写数据库和发邮件。</desc>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="329" rx="0" fill="#F8FAFC"/>
+  <text x="323" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">READONLY</text>
+  <text x="472" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">STANDARD</text>
+  <text x="619" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">FULL</text>
+  <text x="30" y="43" text-anchor="start" font-size="17" font-weight="700" fill="#4B627A">操作</text>
+  <path d="M32 59L688 59" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="90" text-anchor="start" font-size="17" font-weight="500" fill="#122942">读取文件和数据库</text>
+  <circle cx="323" cy="84" r="15" fill="#DAF2EC"/>
+  <g transform="translate(323 84) scale(0.62)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <circle cx="472" cy="84" r="15" fill="#DAF2EC"/>
+  <g transform="translate(472 84) scale(0.62)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <circle cx="619" cy="84" r="15" fill="#DAF2EC"/>
+  <g transform="translate(619 84) scale(0.62)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <path d="M32 107L688 107" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="138" text-anchor="start" font-size="17" font-weight="500" fill="#122942">写文件、访问网络</text>
+  <path d="M316 132L330 132" fill="none" stroke="#CCD8E5" stroke-width="2.8"/>
+  <circle cx="472" cy="132" r="15" fill="#DAF2EC"/>
+  <g transform="translate(472 132) scale(0.62)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <circle cx="619" cy="132" r="15" fill="#DAF2EC"/>
+  <g transform="translate(619 132) scale(0.62)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <path d="M32 155L688 155" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="186" text-anchor="start" font-size="17" font-weight="500" fill="#122942">执行代码、写数据库</text>
+  <path d="M316 180L330 180" fill="none" stroke="#CCD8E5" stroke-width="2.8"/>
+  <path d="M465 180L479 180" fill="none" stroke="#CCD8E5" stroke-width="2.8"/>
+  <circle cx="619" cy="180" r="15" fill="#DAF2EC"/>
+  <g transform="translate(619 180) scale(0.62)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <path d="M32 203L688 203" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="234" text-anchor="start" font-size="17" font-weight="500" fill="#122942">发邮件</text>
+  <path d="M316 228L330 228" fill="none" stroke="#CCD8E5" stroke-width="2.8"/>
+  <path d="M465 228L479 228" fill="none" stroke="#CCD8E5" stroke-width="2.8"/>
+  <circle cx="619" cy="228" r="15" fill="#DAF2EC"/>
+  <g transform="translate(619 228) scale(0.62)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-12 0L-4 8L12 -9"/>
+  </g>
+  <rect x="24" y="260" width="672" height="50" rx="6" fill="#DAF2EC"/>
+  <text x="360" y="291.0" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">按任务授予最少权限。敏感操作仍需审批，并记录执行结果。</text>
+  </g>
 </svg>

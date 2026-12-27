@@ -1,132 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="288" viewBox="0 0 720 288" role="img" aria-labelledby="title desc">
+  <title id="title">三类训练数据的计量单位</title>
+  <desc id="desc">预训练按词元计，指令微调按示例计，强化学习可按问题计。</desc>
   <defs>
-    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="gradBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#f8f9ff;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#eef1f8;stop-opacity:1" />
-    </linearGradient>
-    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.12"/>
-    </filter>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
   </defs>
-
-  <!-- Background -->
-  <rect width="900" height="420" rx="16" fill="url(#gradBg)"/>
-
-  <!-- Title -->
-  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#2d3748">训练数据三阶段流水线</text>
-
-  <!-- Stage 1: Pre-training -->
-  <g filter="url(#shadow)">
-    <rect x="40" y="75" width="250" height="280" rx="14" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-    <rect x="40" y="75" width="250" height="52" rx="14" fill="url(#grad1)"/>
-    <rect x="40" y="113" width="250" height="14" fill="url(#grad1)"/>
-    <text x="165" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="white">阶段 1：预训练</text>
-    
-    <!-- Data icon -->
-    <g transform="translate(85, 150)">
-      <rect width="160" height="36" rx="6" fill="#eef0ff" stroke="#667eea" stroke-width="1"/>
-      <text x="80" y="23" text-anchor="middle" font-size="12" font-weight="600" fill="#667eea">📚 海量无标注文本</text>
+  <rect width="720" height="288" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(121 51) scale(1.06)">
+    <path d="M0 -14Q-9 -20 -22 -17V15Q-10 12 0 18Q10 12 22 15V-17Q9 -20 0 -14Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M0 -14V18M-15 -8L-7 -6M7 -6L15 -8M-15 0L-7 2M7 2L15 0" stroke="#2055B4" stroke-width="2.7" fill="none"/>
     </g>
-    
-    <text x="165" y="215" text-anchor="middle" font-size="13" fill="#4a5568">网页、书籍、代码、论文</text>
-    
-    <!-- Stats -->
-    <g transform="translate(65, 240)">
-      <rect width="200" height="24" rx="4" fill="#f0f0ff"/>
-      <text x="100" y="17" text-anchor="middle" font-size="12" font-weight="600" fill="#667eea">数据量：1T—15T tokens</text>
+    <text x="121" y="109" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">预训练</text>
+    <text x="121" y="138" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">文本与代码</text>
+    <text x="121" y="177" text-anchor="middle" fill="#087668" font-size="20" font-weight="700">词元</text>
+    <path d="M189 51h102" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(359 51) scale(1.06)">
+    <path d="M-16 -17H16Q22 -17 22 -11V8Q22 14 16 14H-2L-13 22V14H-16Q-22 14 -22 8V-11Q-22 -17 -16 -17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="-10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
     </g>
-    <g transform="translate(65, 270)">
-      <rect width="200" height="24" rx="4" fill="#f0f0ff"/>
-      <text x="100" y="17" text-anchor="middle" font-size="12" font-weight="600" fill="#667eea">目标：语言能力 + 世界知识</text>
+    <text x="359" y="109" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">监督微调 · SFT</text>
+    <text x="359" y="138" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">指令与示范回答</text>
+    <text x="359" y="177" text-anchor="middle" fill="#087668" font-size="20" font-weight="700">样例</text>
+    <path d="M427 51h102" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(597 51) scale(1.06)">
+    <circle cx="-2" cy="2" r="19" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <circle cx="-2" cy="2" r="10" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.5"/>
+    <path d="M-2 2L17 -17M11 -11L12 -20L20 -27L20 -20L27 -20L20 -12Z" stroke="#2055B4" stroke-width="2.4" fill="#FFFFFF"/>
     </g>
-    <g transform="translate(65, 300)">
-      <rect width="200" height="24" rx="4" fill="#f8f8ff"/>
-      <text x="100" y="17" text-anchor="middle" font-size="11" fill="#718096">质量要求：中等（量优先）</text>
-    </g>
-  </g>
-
-  <!-- Arrow 1 -->
-  <g>
-    <line x1="295" y1="215" x2="325" y2="215" stroke="#a0aec0" stroke-width="2.5" marker-end="url(#arrowhead)"/>
-    <defs><marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#a0aec0"/></marker></defs>
-  </g>
-
-  <!-- Stage 2: SFT -->
-  <g filter="url(#shadow)">
-    <rect x="330" y="75" width="250" height="280" rx="14" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-    <rect x="330" y="75" width="250" height="52" rx="14" fill="url(#grad2)"/>
-    <rect x="330" y="113" width="250" height="14" fill="url(#grad2)"/>
-    <text x="455" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="white">阶段 2：SFT 微调</text>
-    
-    <g transform="translate(375, 150)">
-      <rect width="160" height="36" rx="6" fill="#fff0f5" stroke="#f5576c" stroke-width="1"/>
-      <text x="80" y="23" text-anchor="middle" font-size="12" font-weight="600" fill="#e53e6b">✍️ 指令-回答对</text>
-    </g>
-    
-    <text x="455" y="215" text-anchor="middle" font-size="13" fill="#4a5568">人工标注 / 强模型蒸馏</text>
-    
-    <g transform="translate(355, 240)">
-      <rect width="200" height="24" rx="4" fill="#fff0f5"/>
-      <text x="100" y="17" text-anchor="middle" font-size="12" font-weight="600" fill="#e53e6b">数据量：1K—100K 条</text>
-    </g>
-    <g transform="translate(355, 270)">
-      <rect width="200" height="24" rx="4" fill="#fff0f5"/>
-      <text x="100" y="17" text-anchor="middle" font-size="12" font-weight="600" fill="#e53e6b">目标：行为格式 + 任务能力</text>
-    </g>
-    <g transform="translate(355, 300)">
-      <rect width="200" height="24" rx="4" fill="#fff8fa"/>
-      <text x="100" y="17" text-anchor="middle" font-size="11" fill="#718096">质量要求：极高（质量优先）</text>
-    </g>
-  </g>
-
-  <!-- Arrow 2 -->
-  <g>
-    <line x1="585" y1="215" x2="615" y2="215" stroke="#a0aec0" stroke-width="2.5" marker-end="url(#arrowhead)"/>
-  </g>
-
-  <!-- Stage 3: RL -->
-  <g filter="url(#shadow)">
-    <rect x="620" y="75" width="250" height="280" rx="14" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-    <rect x="620" y="75" width="250" height="52" rx="14" fill="url(#grad3)"/>
-    <rect x="620" y="113" width="250" height="14" fill="url(#grad3)"/>
-    <text x="745" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="white">阶段 3：RL 强化学习</text>
-    
-    <g transform="translate(665, 150)">
-      <rect width="160" height="36" rx="6" fill="#f0faff" stroke="#4facfe" stroke-width="1"/>
-      <text x="80" y="23" text-anchor="middle" font-size="12" font-weight="600" fill="#2b8fd6">🎯 问题 + 奖励信号</text>
-    </g>
-    
-    <text x="745" y="215" text-anchor="middle" font-size="13" fill="#4a5568">规则奖励 / 模型奖励</text>
-    
-    <g transform="translate(645, 240)">
-      <rect width="200" height="24" rx="4" fill="#f0faff"/>
-      <text x="100" y="17" text-anchor="middle" font-size="12" font-weight="600" fill="#2b8fd6">数据量：10K—1M 问题</text>
-    </g>
-    <g transform="translate(645, 270)">
-      <rect width="200" height="24" rx="4" fill="#f0faff"/>
-      <text x="100" y="17" text-anchor="middle" font-size="12" font-weight="600" fill="#2b8fd6">目标：超越模仿、涌现策略</text>
-    </g>
-    <g transform="translate(645, 300)">
-      <rect width="200" height="24" rx="4" fill="#f8fcff"/>
-      <text x="100" y="17" text-anchor="middle" font-size="11" fill="#718096">质量要求：问题质量 + 奖励设计</text>
-    </g>
-  </g>
-
-  <!-- Bottom annotation -->
-  <g transform="translate(100, 385)">
-    <rect width="700" height="28" rx="14" fill="#f0f4ff" stroke="#cbd5e0" stroke-width="0.5"/>
-    <text x="350" y="19" text-anchor="middle" font-size="12" font-weight="500" fill="#4a5568">💡 数据量差异 3—4 个数量级，但每个阶段都有最佳"甜点"——不是越多越好，是在对的量级做到最高质量</text>
+    <text x="597" y="109" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">强化学习 · RL</text>
+    <text x="597" y="138" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">问题与奖励信号</text>
+    <text x="597" y="177" text-anchor="middle" fill="#087668" font-size="20" font-weight="700">问题</text>
+    <path d="M32 202H688" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="236" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">1,000 道题 × 每题采样 8 次 × 每次回答 250 个词元</text>
+    <text x="360" y="264" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">仅回答就有 200 万个词元，还要另计输入。</text>
   </g>
 </svg>

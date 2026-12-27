@@ -1,63 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350">
-  <rect width="760" height="350" fill="#f0f4f8" rx="14"/>
-  <text x="380" y="32" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Multimodal Agent Processing Pipeline</text>
-
-  <!-- Input modalities -->
-  <rect x="30" y="60" width="160" height="250" rx="14" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="1.5"/>
-  <text x="110" y="85" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#3498db">Input Modalities</text>
-
-  <rect x="45" y="100" width="130" height="35" rx="8" fill="#3498db"/>
-  <text x="110" y="122" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">📝 Text</text>
-
-  <rect x="45" y="145" width="130" height="35" rx="8" fill="#27ae60"/>
-  <text x="110" y="167" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">🖼️ Image</text>
-
-  <rect x="45" y="190" width="130" height="35" rx="8" fill="#e67e22"/>
-  <text x="110" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">🎤 Audio</text>
-
-  <rect x="45" y="235" width="130" height="35" rx="8" fill="#9b59b6"/>
-  <text x="110" y="257" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">🎬 Video</text>
-
-  <!-- Arrow -->
-  <line x1="190" y1="185" x2="230" y2="185" stroke="#95a5a6" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- Processing core -->
-  <rect x="230" y="80" width="300" height="210" rx="14" fill="#34495e" opacity="0.08" stroke="#34495e" stroke-width="1.5"/>
-  <text x="380" y="105" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#34495e">Multimodal LLM Processing Core</text>
-
-  <rect x="250" y="120" width="260" height="35" rx="8" fill="#e74c3c" opacity="0.8"/>
-  <text x="380" y="142" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">① Modality Encoding (Encoder)</text>
-
-  <rect x="250" y="165" width="260" height="35" rx="8" fill="#e67e22" opacity="0.8"/>
-  <text x="380" y="187" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">② Cross-Modal Fusion (Cross-Attention)</text>
-
-  <rect x="250" y="210" width="260" height="35" rx="8" fill="#27ae60" opacity="0.8"/>
-  <text x="380" y="232" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">③ Reasoning &amp; Tool Calls</text>
-
-  <rect x="250" y="255" width="260" height="25" rx="8" fill="#3498db" opacity="0.8"/>
-  <text x="380" y="272" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">④ Generate Multimodal Output</text>
-
-  <!-- Arrow -->
-  <line x1="530" y1="185" x2="570" y2="185" stroke="#95a5a6" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- Output modalities -->
-  <rect x="570" y="100" width="160" height="180" rx="14" fill="#9b59b6" opacity="0.1" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="650" y="125" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">Output</text>
-
-  <rect x="585" y="140" width="130" height="30" rx="8" fill="#3498db"/>
-  <text x="650" y="160" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">💬 Text reply</text>
-
-  <rect x="585" y="180" width="130" height="30" rx="8" fill="#27ae60"/>
-  <text x="650" y="200" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">🖼️ Image generation</text>
-
-  <rect x="585" y="220" width="130" height="30" rx="8" fill="#e67e22"/>
-  <text x="650" y="240" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">🔊 Speech synthesis</text>
-
-  <text x="380" y="335" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#95a5a6">Multimodal Agent = Multimodal LLM + Tool calls + Modality conversion pipeline</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="329" viewBox="0 0 720 329" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">How different input types meet</title>
+  <desc id="desc">Encode and combine text, images, audio or video, then reason and use tools to produce the requested output.</desc>
   <defs>
-    <marker id="a" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="329" rx="0" fill="#F8FAFC"/>
+  <g transform="translate(54 51) scale(1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="104" y="57" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Text</text>
+  <path d="M170 51Q219 51 249 134" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="27" y="104" width="54" height="42" rx="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="67" cy="115" r="4" fill="#2055B4"/>
+  <path d="M28 136l16 -18 14 15 8 -8 14 13" fill="none" stroke="#2055B4" stroke-width="2.1"/>
+  <text x="104" y="131" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Image</text>
+  <path d="M170 125Q219 125 249 154" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M31 196.5L31 201.5" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M37 193.0L37 205.0" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M43 185.0L43 213.0" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M49 190.0L49 208.0" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M55 181.0L55 217.0" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M61 191.5L61 206.5" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M67 195.0L67 203.0" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M73 188.0L73 210.0" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <text x="104" y="205" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Audio</text>
+  <path d="M170 199Q219 199 249 174" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <g transform="translate(54 273) scale(1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-7 -12L11 0L-7 12Z"/>
+  </g>
+  <text x="104" y="279" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Video</text>
+  <path d="M170 273Q219 273 249 194" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="259" y="74" width="210" height="180" rx="11" fill="#E2ECFF"/>
+  <text x="364" y="114" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Encode inputs</text>
+  <text x="364" y="169" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Combine features</text>
+  <path d="M364 125V146" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <text x="364" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Reason and use tools</text>
+  <path d="M364 180V201" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M478 164C530 164 495 78 549 78" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="555.0" y="56.0" width="135" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="622.5" y="84" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Text reply</text>
+  <path d="M478 164C530 164 495 164 549 164" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="555.0" y="142.0" width="135" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="622.5" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Image</text>
+  <path d="M478 164C530 164 495 250 549 250" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="555.0" y="228.0" width="135" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="622.5" y="256" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Speech</text>
+  </g>
 </svg>

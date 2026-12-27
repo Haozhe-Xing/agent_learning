@@ -1,46 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" width="700" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="275" viewBox="0 0 720 275" role="img" aria-labelledby="title desc">
+  <title id="title">From a bug report to a tested fix</title>
+  <desc id="desc">Reproduce the bug, inspect the code, make an edit and test it. Use failure logs to revise the change. Submit after the tests pass.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
+    <marker id="arrowBF501E" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="700" height="200" rx="14" fill="#f8f9fa"/>
-  <text x="350" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">AI Coding Agent Workflow</text>
-
-  <!-- Node -->
-  <rect x="20" y="60" width="90" height="44" rx="8" fill="#3498db"/>
-  <text x="65" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="white">User Requirements</text>
-
-  <rect x="140" y="60" width="90" height="44" rx="8" fill="#27ae60"/>
-  <text x="185" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Understand requirements</text>
-
-  <rect x="260" y="60" width="100" height="44" rx="8" fill="#8e44ad"/>
-  <text x="310" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Search relevant</text>
-  <text x="310" y="96" text-anchor="middle" font-size="11" fill="#e8daef">code/docs</text>
-
-  <rect x="390" y="60" width="90" height="44" rx="8" fill="#e67e22"/>
-  <text x="435" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Write code</text>
-
-  <rect x="510" y="60" width="90" height="44" rx="8" fill="#16a085"/>
-  <text x="555" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Run tests</text>
-
-  <!-- Arrow -->
-  <line x1="110" y1="82" x2="138" y2="82" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="230" y1="82" x2="258" y2="82" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="360" y1="82" x2="388" y2="82" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="480" y1="82" x2="508" y2="82" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- [CN] -->
-  <line x1="555" y1="104" x2="555" y2="130" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="555" y1="130" x2="435" y2="130" stroke="#e74c3c" stroke-width="1.5"/>
-  <line x1="435" y1="130" x2="435" y2="106" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="495" y="148" text-anchor="middle" font-size="11" fill="#e74c3c">Test failed → Analyze error → Fix code</text>
-
-  <!-- [CN] -->
-  <rect x="620" y="60" width="60" height="44" rx="8" fill="#2ecc71"/>
-  <text x="650" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Submit</text>
-  <text x="650" y="96" text-anchor="middle" font-size="11" fill="#d5f5e3">code</text>
-  <line x1="600" y1="82" x2="618" y2="82" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="609" y="75" text-anchor="middle" font-size="10" fill="#27ae60">Pass</text>
+  <rect width="720" height="275" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="84" cy="67" r="38" fill="#E7EFFC" stroke="none" stroke-width="2"/>
+    <g transform="translate(84 67) scale(1.04)">
+    <circle cx="-4" cy="-4" r="15" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.8"/>
+    <path d="M7 7L20 20M-12 -5Q-11 -11 -5 -12" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="84" y="137" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Reproduce</text>
+    <text x="84" y="164" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Find the code</text>
+    <circle cx="263" cy="67" r="38" fill="#E7EFFC" stroke="none" stroke-width="2"/>
+    <g transform="translate(263 67) scale(1.04)">
+    <path d="M-20 20L-16 7L10 -19Q13 -22 16 -19L20 -15Q22 -13 20 -10L-6 16Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M-16 7L-6 16M5 -14L15 -5M3 20H21" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="263" y="137" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Edit</text>
+    <text x="263" y="164" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Fix the cause</text>
+    <circle cx="449" cy="67" r="38" fill="#E7EFFC" stroke="none" stroke-width="2"/>
+    <g transform="translate(449 67) scale(1.04)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="449" y="137" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Test</text>
+    <text x="449" y="164" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Check the fix</text>
+    <circle cx="636" cy="67" r="38" fill="#DDF3EE" stroke="none" stroke-width="2"/>
+    <g transform="translate(636 67) scale(1.04)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-10 0L-3 7L11 -7" stroke="#087668" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="636" y="137" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Submit</text>
+    <text x="636" y="164" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Include results</text>
+    <path d="M128 67h91" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M307 67h98" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M493 67h99" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="542" y="53" text-anchor="middle" fill="#087668" font-size="16" font-weight="700">Pass</text>
+    <path d="M449 183V198Q449 217 430 217H402" stroke="#BF501E" stroke-width="2.5" fill="none"/>
+    <path d="M310 217H282Q263 217 263 198V183" stroke="#BF501E" stroke-width="2.5" fill="none" marker-end="url(#arrowBF501E)"/>
+    <text x="356" y="223" text-anchor="middle" fill="#BF501E" font-size="18" font-weight="700">Fail</text>
+    <text x="356" y="254" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Read the error log and revise the fix.</text>
+  </g>
 </svg>

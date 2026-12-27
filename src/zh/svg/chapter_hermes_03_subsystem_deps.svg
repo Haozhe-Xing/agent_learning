@@ -1,63 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="680" height="440" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Hermes 子系统依赖关系</text>
-
-  <!-- Channels -->
-  <rect x="260" y="44" width="160" height="40" rx="8" fill="#27ae60"/>
-  <text x="340" y="69" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Channels（渠道）</text>
-  <line x1="340" y1="84" x2="340" y2="104" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Gateway -->
-  <rect x="260" y="106" width="160" height="40" rx="8" fill="#2c3e50"/>
-  <text x="340" y="131" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Gateway（网关）</text>
-  <line x1="340" y1="146" x2="340" y2="166" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Engine (big box with 5 subsystems) -->
-  <rect x="140" y="168" width="400" height="150" rx="8" fill="#34495e"/>
-  <text x="340" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Engine（5 个子系统）</text>
-
-  <rect x="165" y="202" width="110" height="30" rx="6" fill="#16a085"/>
-  <text x="220" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Agent Loop</text>
-
-  <rect x="165" y="238" width="110" height="30" rx="6" fill="#16a085"/>
-  <text x="220" y="258" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Context Mgr</text>
-
-  <rect x="165" y="274" width="110" height="30" rx="6" fill="#16a085"/>
-  <text x="220" y="294" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Self-Evolving</text>
-
-  <rect x="405" y="202" width="110" height="30" rx="6" fill="#16a085"/>
-  <text x="460" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Nudge Engine</text>
-
-  <rect x="405" y="238" width="110" height="30" rx="6" fill="#16a085"/>
-  <text x="460" y="258" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Honcho</text>
-
-  <!-- arrows from subsystems to plugins -->
-  <line x1="275" y1="253" x2="345" y2="253" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="310" y="246" font-size="9" fill="#7f8c8d">→</text>
-  <line x1="275" y1="289" x2="345" y2="289" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <line x1="405" y1="253" x2="345" y2="253" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#arrow)"/>
-
-  <!-- Plugin boxes on right -->
-  <rect x="520" y="238" width="140" height="30" rx="6" fill="#8e44ad"/>
-  <text x="590" y="258" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Memory Store</text>
-  <rect x="520" y="274" width="140" height="30" rx="6" fill="#8e44ad"/>
-  <text x="590" y="294" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Skill Format</text>
-  <rect x="520" y="202" width="140" height="30" rx="6" fill="#8e44ad"/>
-  <text x="590" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="white">User Model</text>
-
-  <text x="590" y="318" text-anchor="middle" font-size="9" fill="#7f8c8d">（Plugin，可换）</text>
-
-  <line x1="340" y1="318" x2="340" y2="342" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Plugins -->
-  <rect x="120" y="344" width="440" height="72" rx="8" fill="#8e44ad"/>
-  <text x="340" y="368" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Plugins（可替换）</text>
-  <text x="340" y="388" text-anchor="middle" font-size="11" fill="#e8daef">LLM Provider · Tool Backend · Voice · Scheduler · 等</text>
-  <text x="340" y="404" text-anchor="middle" font-size="10" fill="#d2b4de">任何能力都能在不改源码的情况下被替换</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 359" width="720" height="359" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">一条消息在 Hermes 中用到哪些组件</title>
+  <desc id="desc">网关转发请求，主循环从上下文管理器读取信息并请求插件。记忆与技能在各自的存储中维护。</desc>
+  <rect x="0" y="0" width="720" height="359" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">一条消息在 Hermes 中用到哪些组件</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(114.5 104.5) scale(1.37500)" d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM2 12H22M12 2Q3 12 12 22Q21 12 12 2Z" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="131" y="169" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">渠道网关</text>
+  <text x="131" y="198" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">整理消息与身份</text>
+  <path transform="translate(343.5 104.5) scale(1.37500)" d="M20 9A9 9 0 0 0 4 7M15 9H21V3M4 15A9 9 0 0 0 20 17M9 15H3V21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="360" y="169" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">Agent 主循环</text>
+  <text x="360" y="198" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">决定下一步操作</text>
+  <path d="M196 112L292 112" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M285 117L292 112L285 107" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path d="M292 130L196 130" stroke="#036E61" stroke-width="1.8" fill="none" stroke-dasharray="4 4"/>
+  <path d="M203 125L196 130L203 135" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <path transform="translate(572.5 104.5) scale(1.37500)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="589" y="169" text-anchor="middle" font-weight="600" font-size="18" fill="#112C46">工具插件</text>
+  <text x="589" y="198" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">执行获准的操作</text>
+  <path d="M425 112L521 112" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M514 117L521 112L514 107" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path d="M521 130L425 130" stroke="#036E61" stroke-width="1.8" fill="none" stroke-dasharray="4 4"/>
+  <path d="M432 125L425 130L432 135" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <path d="M360 215V238H198V259M360 238H522V259" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M193 252L198 259L203 252" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="198" y="294" text-anchor="middle" font-weight="600" font-size="18" fill="#036E61">上下文管理</text>
+  <text x="198" y="323" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">读取记忆和历史记录</text>
+  <path d="M517 252L522 259L527 252" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <text x="522" y="294" text-anchor="middle" font-weight="600" font-size="18" fill="#036E61">技能管理</text>
+  <text x="522" y="323" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">查找或保存技能说明</text>
 </svg>

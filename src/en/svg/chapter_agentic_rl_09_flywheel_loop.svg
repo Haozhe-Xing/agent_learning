@@ -1,82 +1,46 @@
-<svg viewBox="0 0 780 480" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="308" viewBox="0 0 720 308" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How traces feed the next release</title>
+  <desc id="desc">Log traces, filter and train, evaluate before deploying and collect fresh traces from the new version.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#4A90D9"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#27AE60"/>
-    </marker>
-    <marker id="arrow-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#E67E22"/>
-    </marker>
-    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#00000022"/>
-    </filter>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-
-  <!-- Background -->
-  <rect width="780" height="480" fill="#F8FAFC" rx="12"/>
-
-  <!-- Title -->
-  <text x="390" y="38" text-anchor="middle" font-size="20" font-weight="bold" fill="#1A2340">Agentic Data Flywheel</text>
-  <text x="390" y="58" text-anchor="middle" font-size="13" fill="#7F8C8D">Agent Online → Data Collection → Training Reinforcement → Redeploy, Self-Reinforcing Loop</text>
-
-  <!-- Large background arc hinting flywheel feel -->
-  <ellipse cx="390" cy="280" rx="300" ry="180" fill="none" stroke="#E8EDF3" stroke-width="2" stroke-dasharray="8,6"/>
-
-  <!-- === Four Core Modules === -->
-  <!-- Agent Online Service (left) -->
-  <rect x="40" y="220" width="130" height="90" rx="10" fill="#2C3E6B" filter="url(#shadow)"/>
-  <text x="105" y="254" text-anchor="middle" font-size="14" fill="white" font-weight="bold">🤖 Agent</text>
-  <text x="105" y="272" text-anchor="middle" font-size="13" fill="#BDC8E8">Online Service</text>
-  <text x="105" y="291" text-anchor="middle" font-size="11" fill="#8DA0C4">Generates Trajectory Data</text>
-
-  <!-- Collection Layer (top right) -->
-  <rect x="580" y="130" width="140" height="80" rx="10" fill="#27AE60" filter="url(#shadow)"/>
-  <text x="650" y="161" text-anchor="middle" font-size="14" fill="white" font-weight="bold">📥 Collection</text>
-  <text x="650" y="179" text-anchor="middle" font-size="12" fill="#D4EFDF">Layer</text>
-  <text x="650" y="197" text-anchor="middle" font-size="11" fill="#D4EFDF">Records Complete Trajectories</text>
-
-  <!-- Filter/Evaluation Layer (bottom right) -->
-  <rect x="580" y="270" width="140" height="90" rx="10" fill="#8E44AD" filter="url(#shadow)"/>
-  <text x="650" y="303" text-anchor="middle" font-size="14" fill="white" font-weight="bold">🔍 Filter · Evaluation</text>
-  <text x="650" y="321" text-anchor="middle" font-size="12" fill="#E8DAEF">Filter + Eval</text>
-  <text x="650" y="339" text-anchor="middle" font-size="11" fill="#E8DAEF">Quality Score > 0.7</text>
-
-  <!-- Training Layer (bottom center) -->
-  <rect x="300" y="380" width="140" height="80" rx="10" fill="#E67E22" filter="url(#shadow)"/>
-  <text x="370" y="411" text-anchor="middle" font-size="14" fill="white" font-weight="bold">🎓 Training</text>
-  <text x="370" y="429" text-anchor="middle" font-size="12" fill="#FAD7A0">Layer</text>
-  <text x="370" y="447" text-anchor="middle" font-size="11" fill="#FAD7A0">Fine-tune Stronger Model</text>
-
-  <!-- === Connecting Arrows === -->
-  <!-- Agent → Collection: Trajectory Logs -->
-  <line x1="170" y1="240" x2="575" y2="180" stroke="#27AE60" stroke-width="2.5" marker-end="url(#arrow-green)" stroke-dasharray="0"/>
-  <rect x="280" y="183" width="130" height="22" rx="4" fill="#E9F7EF"/>
-  <text x="345" y="198" text-anchor="middle" font-size="12" fill="#1E8449">📤 Trajectory Logs</text>
-
-  <!-- Collection → Filter: High-quality Trajectories -->
-  <line x1="650" y1="210" x2="650" y2="265" stroke="#4A90D9" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <rect x="655" y="226" width="88" height="22" rx="4" fill="#EBF5FB"/>
-  <text x="699" y="241" text-anchor="middle" font-size="11" fill="#2471A3">High-quality</text>
-
-  <!-- Filter → Training: Filtered Data -->
-  <line x1="600" y1="360" x2="445" y2="420" stroke="#4A90D9" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <rect x="485" y="368" width="100" height="22" rx="4" fill="#EBF5FB"/>
-  <text x="535" y="383" text-anchor="middle" font-size="11" fill="#2471A3">Filtered Data</text>
-
-  <!-- Training → Agent: New Version Deploy -->
-  <line x1="300" y1="420" x2="175" y2="300" stroke="#E67E22" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
-  <rect x="168" y="340" width="120" height="22" rx="4" fill="#FEF9E7"/>
-  <text x="228" y="355" text-anchor="middle" font-size="12" fill="#D35400">🚀 New Version Deploy</text>
-
-  <!-- Evaluation Layer Annotation -->
-  <text x="650" y="388" text-anchor="middle" font-size="11" fill="#7D3C98">Auto Validation + Reward Scoring</text>
-
-  <!-- Cycle arrow (center arc) -->
-  <path d="M 380 270 A 150 100 0 0 1 390 270" fill="none" stroke="#BDC3C7" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <!-- Bottom note -->
-  <rect x="40" y="455" width="700" height="18" rx="4" fill="#EBF5FB"/>
-  <text x="390" y="468" text-anchor="middle" font-size="11" fill="#5D6D7E">Each flywheel rotation elevates model capability; stronger models produce higher quality trajectories, creating positive compounding</text>
+  <rect x="0" y="0" width="720" height="308" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <circle cx="95" cy="66" r="31" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(95,66) scale(0.82)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="95" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Run agent</text>
+  <text x="95" y="147" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Log traces</text>
+  <circle cx="272" cy="66" r="31" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(272,66) scale(0.82)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="272" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Filter and score</text>
+  <text x="272" y="147" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Check the process</text>
+  <path d="M137 66L230 66" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="448" cy="66" r="31" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(448,66) scale(0.82)">
+  <path d="M-23 -10L0 -21L23 -10L0 1Z" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-23 0l23 11l23 -11" fill="none" stroke="#087668" stroke-width="2.4"/>
+  <path d="M-23 10l23 11l23 -11" fill="none" stroke="#087668" stroke-width="2.4"/>
+  </g>
+  <text x="448" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Train</text>
+  <text x="448" y="147" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">SFT or DPO</text>
+  <path d="M313 66L406 66" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="625" cy="66" r="31" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(625,66) scale(0.82)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="625" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Validate</text>
+  <text x="625" y="147" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Test vs. baseline</text>
+  <path d="M490 66L583 66" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M625 166V226Q625 241 610 241H110Q95 241 95 226V166" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="360" y="223" text-anchor="middle" font-size="18" font-weight="650" fill="#087668">Deploy the new version if it passes</text>
+  <text x="360" y="283" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">Continue collecting traces after deployment.</text>
 </svg>

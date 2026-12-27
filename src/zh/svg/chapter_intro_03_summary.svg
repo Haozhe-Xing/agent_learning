@@ -1,28 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280">
-  <rect width="700" height="280" fill="#f8f9fa" rx="12"/>
-  <text x="350" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">本节核心要点</text>
-
-  <!-- Center node -->
-  <rect x="260" y="55" width="180" height="50" rx="10" fill="#4dabf7" opacity="0.9"/>
-  <text x="350" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="white">📌 本节核心要点</text>
-  <text x="350" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">感知-思考-行动循环</text>
-
-  <!-- Key points -->
-  <rect x="30" y="130" width="300" height="40" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1.5"/>
-  <text x="180" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2980b9">1. Agent 运行机制 = 感知-思考-行动 循环</text>
-
-  <rect x="370" y="130" width="300" height="40" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="520" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#27ae60">2. 感知：从用户、工具、环境获取信息</text>
-
-  <rect x="30" y="185" width="300" height="40" rx="8" fill="#9b59b6" opacity="0.12" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="180" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#9b59b6">3. 思考：LLM 进行推理和决策</text>
-
-  <rect x="370" y="185" width="300" height="40" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="520" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#e67e22">4. 行动：调用工具执行操作</text>
-
-  <rect x="30" y="240" width="300" height="30" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="180" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#e74c3c">5. 循环直到目标达成或触发终止条件</text>
-
-  <rect x="370" y="240" width="300" height="30" rx="8" fill="#f39c12" opacity="0.12" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="520" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#e67e22">6. 好的 Agent 需要有合理的终止机制</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
+  <title id="title">什么时候结束感知、思考、行动循环？</title>
+  <desc id="desc">行动后根据反馈核对目标。有充分证据就结束，证据不够则继续。达到限制时停止并报告。</desc>
+  <defs>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect width="720" height="280" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(113 46) scale(0.85)">
+    <path d="M-25 0Q0 -31 25 0Q0 31 -25 0Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="0" cy="0" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.7"/>
+    <circle cx="0" cy="0" r="3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="113" y="96" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">感知</text>
+    <text x="113" y="124" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">读入新的观察</text>
+    <g transform="translate(360 46) scale(0.85)">
+    <path d="M-16 17V1Q-16 -5 -10 -5H13M-16 -16V1M5 -13L14 -5L5 3" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-17" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <circle cx="-16" cy="17" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    </g>
+    <text x="360" y="96" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">思考</text>
+    <text x="360" y="124" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">决定下一步</text>
+    <g transform="translate(607 46) scale(0.85)">
+    <path d="M-20 19L-4 3Q-9 -6 -2 -13Q3 -18 10 -16L2 -8L10 0L18 -8Q20 -1 15 4Q9 10 1 8L-15 24Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    </g>
+    <text x="607" y="96" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">行动</text>
+    <text x="607" y="124" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">执行并检查结果</text>
+    <path d="M183 61h107" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M430 61h107" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M607 142V155Q607 174 588 174H504" stroke="#2055B4" stroke-width="2.5" fill="none"/>
+    <path d="M216 174H132Q113 174 113 155V141" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="360" y="180" text-anchor="middle" fill="#2055B4" font-size="17" font-weight="700">还缺证据，带着反馈再试</text>
+    <path d="M31 207H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <g transform="translate(51 244) scale(0.83)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-10 0L-3 7L11 -7" stroke="#087668" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="85" y="250" text-anchor="start" fill="#087668" font-size="17" font-weight="700">目标达成，给出结果</text>
+    <g transform="translate(381 244) scale(0.83)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#BF501E" stroke-width="2.7"/>
+    <path d="M-7 -7L7 7M-7 7L7 -7" stroke="#BF501E" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="415" y="250" text-anchor="start" fill="#BF501E" font-size="17" font-weight="700">达到上限，说明未完成的原因</text>
+  </g>
 </svg>

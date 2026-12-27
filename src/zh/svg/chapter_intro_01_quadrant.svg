@@ -1,52 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400">
-  <rect width="760" height="400" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">四代 AI 系统能力对比</text>
-
-  <!-- Axes -->
-  <!-- X axis -->
-  <line x1="100" y1="310" x2="700" y2="310" stroke="#bdc3c7" stroke-width="2"/>
-  <text x="100" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">语言理解能力低</text>
-  <text x="700" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">语言理解能力高</text>
-  <text x="400" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7f8c8d">→ 语言理解能力</text>
-
-  <!-- Y axis -->
-  <line x1="100" y1="60" x2="100" y2="310" stroke="#bdc3c7" stroke-width="2"/>
-  <text x="55" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">低</text>
-  <text x="55" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">高</text>
-  <text x="30" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7f8c8d" transform="rotate(-90, 30, 185)">↑ 任务执行能力</text>
-
-  <!-- Quadrant dividers -->
-  <line x1="100" y1="185" x2="700" y2="185" stroke="#ecf0f1" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <line x1="400" y1="60" x2="400" y2="310" stroke="#ecf0f1" stroke-width="1.5" stroke-dasharray="6,4"/>
-
-  <!-- Quadrant labels -->
-  <text x="250" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#bdc3c7">能做但不理解</text>
-  <text x="550" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#bdc3c7">理想 Agent ⭐</text>
-  <text x="250" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#bdc3c7">既不理解也不能做</text>
-  <text x="550" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#bdc3c7">能说不能做</text>
-
-  <!-- Data points -->
-  <!-- 规则机器人: low language, low execution -->
-  <circle cx="155" cy="290" r="18" fill="#e74c3c" opacity="0.8"/>
-  <text x="155" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">规则</text>
-  <text x="155" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">规则机器人</text>
-
-  <!-- 意图识别: medium language, medium execution -->
-  <circle cx="310" cy="245" r="18" fill="#e67e22" opacity="0.8"/>
-  <text x="310" y="249" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">意图</text>
-  <text x="310" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">意图识别系统</text>
-
-  <!-- LLM对话AI: high language, low execution -->
-  <circle cx="620" cy="285" r="18" fill="#3498db" opacity="0.8"/>
-  <text x="620" y="289" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">LLM</text>
-  <text x="620" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">LLM 对话 AI</text>
-
-  <!-- Agent: high language, high execution -->
-  <circle cx="650" cy="90" r="22" fill="#27ae60" opacity="0.9"/>
-  <text x="650" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">Agent</text>
-  <text x="650" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">Agent ⭐</text>
-
-  <!-- Legend / Capability table -->
-  <rect x="100" y="360" width="560" height="30" rx="6" fill="#ecf0f1"/>
-  <text x="380" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">✅ 支持  🟡 部分支持  ❌ 不支持  |  Agent 是唯一同时具备高语言理解和高任务执行能力的系统</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="342" viewBox="0 0 720 342" role="img" aria-labelledby="title desc">
+  <title id="title">四种系统怎样处理天气问题？</title>
+  <desc id="desc">横向区分关键词匹配和灵活的语言理解，纵向区分只回复文字和能执行查询。四种配置用天气问题作比较。</desc>
+  <defs>
+    <marker id="arrow465F78" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#465F78"/></marker>
+  </defs>
+  <rect width="720" height="342" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 281V33" stroke="#465F78" stroke-width="2.1" fill="none" marker-end="url(#arrow465F78)"/>
+    <path d="M120 281H694" stroke="#465F78" stroke-width="2.1" fill="none" marker-end="url(#arrow465F78)"/>
+    <path d="M120 152H681M401 30V281" stroke="#C6D5E3" stroke-width="1.6" fill="none" stroke-dasharray="5 7"/>
+    <text x="62" y="94" text-anchor="middle" fill="#465F78" font-size="17" font-weight="600">能查询</text>
+    <text x="62" y="225" text-anchor="middle" fill="#465F78" font-size="17" font-weight="600">只回复</text>
+    <text x="258" y="318" text-anchor="middle" fill="#465F78" font-size="17" font-weight="600">限定说法</text>
+    <text x="546" y="318" text-anchor="middle" fill="#465F78" font-size="17" font-weight="600">灵活表达</text>
+    <g transform="translate(265 58) scale(0.76)">
+    <path d="M-16 17V1Q-16 -5 -10 -5H13M-16 -16V1M5 -13L14 -5L5 3" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-17" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <circle cx="-16" cy="17" r="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    </g>
+    <text x="265" y="102" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">意图识别系统</text>
+    <text x="265" y="128" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">按预置流程查天气</text>
+    <g transform="translate(545 58) scale(0.76)">
+    <circle cx="-16" cy="13" r="5" fill="#FFFFFF" stroke="#087668" stroke-width="2.8"/>
+    <path d="M-11 13H11Q22 13 22 5Q22 -3 11 -3H-12Q-22 -3 -22 -11Q-22 -19 -12 -19H10M4 -25L11 -19L4 -13" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="545" y="102" text-anchor="middle" fill="#087668" font-size="19" font-weight="700">接入工具的 Agent</text>
+    <text x="545" y="128" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">根据预报决定是否再查</text>
+    <g transform="translate(265 188) scale(0.76)">
+    <path d="M-17 -22H5L17 -10V22H-17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M5 -22V-10H17" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    <path d="M-9 -9H-3M-9 0H9M-9 8H6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="265" y="232" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">关键词机器人</text>
+    <text x="265" y="258" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">匹配“天气”返回模板</text>
+    <g transform="translate(545 188) scale(0.76)">
+    <path d="M-16 -17H16Q22 -17 22 -11V8Q22 14 16 14H-2L-13 22V14H-16Q-22 14 -22 8V-11Q-22 -17 -16 -17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="-10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="545" y="232" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">纯文本对话模型</text>
+    <text x="545" y="258" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">解释带伞时要考虑什么</text>
+  </g>
 </svg>

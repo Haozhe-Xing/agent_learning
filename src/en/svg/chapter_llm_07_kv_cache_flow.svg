@@ -1,34 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" width="520" height="240" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
-  </defs>
-  <rect width="520" height="240" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">KV Cache: Prefill vs Decode Two Phases</text>
-
-  <!-- Prefill -->
-  <rect x="16" y="44" width="230" height="100" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="131" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">Prefill Phase (Compute-bound)</text>
-  <text x="131" y="78" text-anchor="middle" font-size="10" fill="#3b82f6">Input full prompt (parallel processing)</text>
-  <text x="131" y="94" text-anchor="middle" font-size="10" fill="#3b82f6">Compute Q/K/V for all tokens at once</text>
-  <text x="131" y="110" text-anchor="middle" font-size="10" fill="#3b82f6">Initialize KV Cache</text>
-  <rect x="28" y="118" width="206" height="20" rx="4" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="131" y="132" text-anchor="middle" font-size="10" fill="#1e40af">GPU compute fully utilized ✅</text>
-
-  <!-- Decode -->
-  <rect x="274" y="44" width="230" height="100" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="389" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Decode Phase (Memory bandwidth-bound)</text>
-  <text x="389" y="78" text-anchor="middle" font-size="10" fill="#22c55e">Process only 1 new token at a time</text>
-  <text x="389" y="94" text-anchor="middle" font-size="10" fill="#22c55e">Read historical K/V from KV Cache</text>
-  <text x="389" y="110" text-anchor="middle" font-size="10" fill="#22c55e">Attention matrix: 1 × N (vs N×N)</text>
-  <rect x="286" y="118" width="206" height="20" rx="4" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="389" y="132" text-anchor="middle" font-size="10" fill="#166534">Bottleneck is memory bandwidth, not compute ⚠️</text>
-
-  <!-- KV Cache explanation -->
-  <rect x="16" y="158" width="488" height="70" rx="8" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="260" y="176" text-anchor="middle" font-size="12" font-weight="bold" fill="#a16207">Cost of KV Cache</text>
-  <text x="260" y="194" text-anchor="middle" font-size="11" fill="#a16207">Memory = 2 × n_layers × n_kv_heads × head_dim × seq_len × dtype_bytes</text>
-  <text x="260" y="212" text-anchor="middle" font-size="10" fill="#a16207">Llama 2-70B (MHA): ~2.5 GB / 1K tokens | Llama 3-70B (GQA): ~0.32 GB / 1K tokens</text>
-  <text x="260" y="224" text-anchor="middle" font-size="10" fill="#a16207">DeepSeek-V3 (MLA): ~0.04 GB / 1K tokens  ← ~70x improvement!</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="428" viewBox="0 0 720 428" role="img" aria-labelledby="title">
+  <title id="title">How does generation reuse the KV cache?</title>
+  <rect width="720" height="428" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">How does generation reuse the KV cache?</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">Start with four prompt tokens. The model then generates a fifth token.</text>
+    <rect x="20" y="97" width="334" height="197" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="21" y="98" width="332" height="46" rx="10" fill="#e5efff" stroke="none"/>
+    <text x="187" y="128" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">Prefill</text>
+    <rect x="71" y="168" width="52" height="36" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="97" y="192" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">KV1</text>
+    <rect x="131" y="168" width="52" height="36" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="157" y="192" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">KV2</text>
+    <rect x="191" y="168" width="52" height="36" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="217" y="192" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">KV3</text>
+    <rect x="251" y="168" width="52" height="36" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="277" y="192" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">KV4</text>
+    <text x="187" y="236" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">Compute prompt keys and values.</text>
+    <text x="187" y="269" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">Predict token 5 at the last position.</text>
+    <rect x="366" y="97" width="334" height="197" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="367" y="98" width="332" height="46" rx="10" fill="#dcf4ec" stroke="none"/>
+    <text x="533" y="128" text-anchor="middle" fill="#006e5c" font-size="19" font-weight="700">Decode</text>
+    <rect x="387" y="168" width="52" height="36" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="413" y="192" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">KV1</text>
+    <rect x="447" y="168" width="52" height="36" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="473" y="192" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">KV2</text>
+    <rect x="507" y="168" width="52" height="36" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="533" y="192" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">KV3</text>
+    <rect x="567" y="168" width="52" height="36" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="593" y="192" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">KV4</text>
+    <rect x="627" y="168" width="52" height="36" rx="7" fill="#dcf4ec" stroke="none"/>
+    <text x="653" y="192" text-anchor="middle" fill="#006e5c" font-size="16" font-weight="700">KV5</text>
+    <text x="533" y="236" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">Reuse four pairs and append pair 5.</text>
+    <text x="533" y="269" text-anchor="middle" fill="#006e5c" font-size="16" font-weight="700">Query 5 uses all five pairs.</text>
+    <text x="360" y="328" text-anchor="middle" fill="#172e4c" font-size="19" font-weight="700">KV storage for one sequence with MHA or GQA</text>
+    <text x="360" y="358" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">2 × layers × KV heads × head size × tokens × bytes per value</text>
+    <text x="360" y="388" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">Example: 2 × 32 × 8 × 128 × 1,024 × 2 = 134,217,728 bytes (128 MiB)</text>
+    <text x="360" y="413" text-anchor="middle" fill="#425b78" font-size="16" font-weight="500">Assume equal key and value widths and ignore allocation overhead.</text>
+  </g>
 </svg>

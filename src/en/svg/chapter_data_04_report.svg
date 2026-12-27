@@ -1,81 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="329" viewBox="0 0 720 329" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">From analysis to a verifiable report</title>
+  <desc id="desc">Turn results and charts into findings, render the template and check the report. Keep queries and sources in the appendix.</desc>
   <defs>
-    <style>text { font-family: Arial, sans-serif; }</style>
-    <marker id="rp" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#27ae60"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
   </defs>
-  <rect width="800" height="320" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Automated Report Generation Pipeline</text>
-
-  <!-- Workflow -->
-  <rect x="30" y="65" width="120" height="50" rx="8" fill="#3498db" opacity="0.9"/>
-  <text x="90" y="88" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Analysis results</text>
-  <text x="90" y="104" text-anchor="middle" font-size="9" fill="#d4e6f1">Data + charts</text>
-
-  <line x1="150" y1="90" x2="180" y2="90" stroke="#27ae60" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rp)"/>
-
-  <rect x="182" y="60" width="150" height="60" rx="8" fill="white" stroke="#8e44ad" stroke-width="2"/>
-  <text x="257" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">LLM insights</text>
-  <text x="257" y="103" text-anchor="middle" font-size="10" fill="#555">Extract key findings</text>
-
-  <line x1="332" y1="90" x2="362" y2="90" stroke="#27ae60" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rp)"/>
-
-  <rect x="364" y="60" width="150" height="60" rx="8" fill="white" stroke="#e67e22" stroke-width="2"/>
-  <text x="439" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Template rendering</text>
-  <text x="439" y="103" text-anchor="middle" font-size="10" fill="#555">Markdown structuring</text>
-
-  <line x1="514" y1="90" x2="544" y2="90" stroke="#27ae60" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rp)"/>
-
-  <rect x="546" y="60" width="150" height="60" rx="8" fill="white" stroke="#27ae60" stroke-width="2"/>
-  <text x="621" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">Quality review</text>
-  <text x="621" y="103" text-anchor="middle" font-size="10" fill="#555">Completeness + consistency</text>
-
-  <line x1="696" y1="90" x2="726" y2="90" stroke="#27ae60" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rp)"/>
-
-  <rect x="728" y="65" width="50" height="50" rx="25" fill="#27ae60" opacity="0.9"/>
-  <text x="753" y="94" text-anchor="middle" font-size="12" fill="white" font-weight="bold">📄</text>
-
-  <!--Report [CN] -->
-  <text x="400" y="152" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Auto-generated Report Structure</text>
-
-  <rect x="30" y="168" width="145" height="130" rx="8" fill="white" stroke="#3498db" stroke-width="1.5"/>
-  <text x="102" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">📋 Summary</text>
-  <text x="102" y="210" text-anchor="middle" font-size="10" fill="#555">Core findings</text>
-  <text x="102" y="228" text-anchor="middle" font-size="10" fill="#555">Key metrics</text>
-  <text x="102" y="246" text-anchor="middle" font-size="10" fill="#555">Conclusion overview</text>
-  <rect x="40" y="260" width="125" height="25" rx="4" fill="#e8f4fd"/>
-  <text x="102" y="278" text-anchor="middle" font-size="9" fill="#3498db">LLM auto-written</text>
-
-  <rect x="190" y="168" width="145" height="130" rx="8" fill="white" stroke="#8e44ad" stroke-width="1.5"/>
-  <text x="262" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">📊 Data Details</text>
-  <text x="262" y="210" text-anchor="middle" font-size="10" fill="#555">Statistical tables</text>
-  <text x="262" y="228" text-anchor="middle" font-size="10" fill="#555">Trend charts</text>
-  <text x="262" y="246" text-anchor="middle" font-size="10" fill="#555">Comparative analysis</text>
-  <rect x="200" y="260" width="125" height="25" rx="4" fill="#f0e6f6"/>
-  <text x="262" y="278" text-anchor="middle" font-size="9" fill="#8e44ad">Auto-generated</text>
-
-  <rect x="350" y="168" width="145" height="130" rx="8" fill="white" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="422" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">💡 Insights</text>
-  <text x="422" y="210" text-anchor="middle" font-size="10" fill="#555">Anomaly analysis</text>
-  <text x="422" y="228" text-anchor="middle" font-size="10" fill="#555">Root cause inference</text>
-  <text x="422" y="246" text-anchor="middle" font-size="10" fill="#555">Impact assessment</text>
-  <rect x="360" y="260" width="125" height="25" rx="4" fill="#fdf2e9"/>
-  <text x="422" y="278" text-anchor="middle" font-size="9" fill="#e67e22">LLM deep analysis</text>
-
-  <rect x="510" y="168" width="145" height="130" rx="8" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="582" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">📝 Recommendations</text>
-  <text x="582" y="210" text-anchor="middle" font-size="10" fill="#555">Action recommendations</text>
-  <text x="582" y="228" text-anchor="middle" font-size="10" fill="#555">Priority ranking</text>
-  <text x="582" y="246" text-anchor="middle" font-size="10" fill="#555">Expected outcomes</text>
-  <rect x="520" y="260" width="125" height="25" rx="4" fill="#e8f8e8"/>
-  <text x="582" y="278" text-anchor="middle" font-size="9" fill="#27ae60">LLM strategic suggestions</text>
-
-  <rect x="670" y="168" width="105" height="130" rx="8" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="722" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">📎 Appendix</text>
-  <text x="722" y="210" text-anchor="middle" font-size="10" fill="#555">Raw SQL</text>
-  <text x="722" y="228" text-anchor="middle" font-size="10" fill="#555">Data sources</text>
-  <text x="722" y="246" text-anchor="middle" font-size="10" fill="#555">Methodology notes</text>
-  <rect x="680" y="260" width="85" height="25" rx="4" fill="#fce4e4"/>
-  <text x="722" y="278" text-anchor="middle" font-size="9" fill="#e74c3c">Auto-tracing</text>
+  <rect x="0" y="0" width="720" height="329" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Generation</text>
+  <text x="427" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Report outline</text>
+  <path d="M45 103L45 133" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 161L45 191" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <path d="M45 219L45 249" fill="none" stroke="#C5D4E1" stroke-width="2.5"/>
+  <circle cx="45" cy="89" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="95" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="76" y="95" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Data</text>
+  <text x="177" y="95" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Stats and charts</text>
+  <circle cx="45" cy="147" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="153" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="76" y="153" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Findings</text>
+  <text x="177" y="153" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Explain changes</text>
+  <circle cx="45" cy="205" r="14" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="45" y="211" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="76" y="211" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Template</text>
+  <text x="177" y="211" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Markdown</text>
+  <circle cx="45" cy="263" r="14" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="45" y="269" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="76" y="269" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Review</text>
+  <text x="177" y="269" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Check consistency</text>
+  <path d="M350 175L403 175" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M419 64H646L681 99V303H419Z" fill="#FFFFFF" stroke="#C5D4E1" stroke-width="1.8"/>
+  <path d="M646 64V99H681" fill="#ECF1F7" stroke="#C5D4E1" stroke-width="1.8"/>
+  <text x="438" y="106" text-anchor="start" font-size="16" font-weight="650" fill="#087668">1</text>
+  <text x="468" y="106" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Summary</text>
+  <text x="438" y="147" text-anchor="start" font-size="16" font-weight="650" fill="#087668">2</text>
+  <text x="468" y="147" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Data and charts</text>
+  <text x="438" y="188" text-anchor="start" font-size="16" font-weight="650" fill="#087668">3</text>
+  <text x="468" y="188" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Findings</text>
+  <text x="438" y="229" text-anchor="start" font-size="16" font-weight="650" fill="#087668">4</text>
+  <text x="468" y="229" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Recommendations</text>
+  <text x="438" y="270" text-anchor="start" font-size="16" font-weight="650" fill="#087668">5</text>
+  <text x="468" y="270" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Sources and SQL</text>
 </svg>

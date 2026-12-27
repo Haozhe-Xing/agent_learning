@@ -1,78 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" width="520" height="310">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="309" viewBox="0 0 720 309" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Within-group comparison in GRPO</title>
+  <desc id="desc">Score multiple answers to the same question. Normalize their rewards for advantages and add a reference KL penalty. No separate critic is required.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow456079" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#456079"/></marker>
   </defs>
-  <rect width="520" height="310" fill="#f8f9fa" rx="12"/>
-  <text x="260" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">GRPO compares answers to one question</text>
-
-  <!-- Policy Model -->
-  <rect x="100" y="48" width="140" height="60" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="170" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">Policy Model</text>
-  <text x="170" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">Requires training ✏️</text>
-
-  <!-- Reference Model -->
-  <rect x="290" y="48" width="140" height="60" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="360" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">Reference Model</text>
-  <text x="360" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Frozen 🔒</text>
-
-  <!-- No Critic badge -->
-  <rect x="30" y="56" width="55" height="44" rx="8" fill="#e74c3c" opacity="0.1" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,2"/>
-  <text x="57" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#e74c3c">No</text>
-  <text x="57" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#e74c3c">Critic ✅</text>
-
-  <!-- Arrows down from Policy -->
-  <path d="M 120 110 L 95 136" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 170 110 L 195 136" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 220 110 L 295 136" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Arrow from Reference -->
-  <path d="M 360 110 L 420 136" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- G outputs -->
-  <rect x="50" y="139" width="70" height="25" rx="6" fill="#4dabf7" opacity="0.15"/>
-  <text x="85" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#2980b9">Output y₁</text>
-
-  <rect x="160" y="139" width="70" height="25" rx="6" fill="#4dabf7" opacity="0.15"/>
-  <text x="195" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#2980b9">Output y₂</text>
-
-  <text x="258" y="156" font-family="Arial, sans-serif" font-size="10" fill="#888">...</text>
-
-  <rect x="275" y="139" width="70" height="25" rx="6" fill="#4dabf7" opacity="0.15"/>
-  <text x="310" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#2980b9">Output y_G</text>
-
-  <rect x="385" y="139" width="80" height="25" rx="6" fill="#27ae60" opacity="0.1"/>
-  <text x="425" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">KL Penalty</text>
-
-  <!-- Arrows to rewards -->
-  <path d="M 85 166 L 85 186" stroke="#7f8c8d" stroke-width="1" marker-end="url(#arrow)"/>
-  <path d="M 195 166 L 195 186" stroke="#7f8c8d" stroke-width="1" marker-end="url(#arrow)"/>
-  <path d="M 310 166 L 310 186" stroke="#7f8c8d" stroke-width="1" marker-end="url(#arrow)"/>
-
-  <!-- Rewards -->
-  <rect x="50" y="189" width="70" height="25" rx="6" fill="#f39c12" opacity="0.15"/>
-  <text x="85" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">Reward r₁</text>
-
-  <rect x="160" y="189" width="70" height="25" rx="6" fill="#f39c12" opacity="0.15"/>
-  <text x="195" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">Reward r₂</text>
-
-  <text x="258" y="206" font-family="Arial, sans-serif" font-size="10" fill="#888">...</text>
-
-  <rect x="275" y="189" width="70" height="25" rx="6" fill="#f39c12" opacity="0.15"/>
-  <text x="310" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">Reward r_G</text>
-
-  <!-- Merge to normalization -->
-  <path d="M 85 216 L 195 240" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="4,3"/>
-  <path d="M 195 216 L 200 240" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="4,3"/>
-  <path d="M 310 216 L 220 240" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="4,3"/>
-
-  <!-- Group normalization -->
-  <rect x="90" y="242" width="260" height="28" rx="8" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="220" y="261" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9b59b6">Group Normalization → Â_i = (r_i - μ_r) / (σ_r + ε)</text>
-
-  <!-- Arrow to update -->
-  <path d="M 220 272 L 220 290" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <text x="220" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">Update Policy (No Critic update needed)</text>
+  <rect x="0" y="0" width="720" height="309" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">One prompt</text>
+  <text x="270" y="40" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">Answers and rewards</text>
+  <text x="554" y="40" text-anchor="middle" font-size="18" font-weight="650" fill="#087668">Policy update</text>
+  <rect x="27.0" y="116.0" width="126" height="56" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="90" y="150" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">Policy πθ</text>
+  <path d="M160 144C194 144 182 85 214 85" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="270" y="92" text-anchor="middle" font-size="19" font-weight="600" fill="#122942">y₁  →  r₁</text>
+  <path d="M327 85C368 85 351 144 385 144" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M160 144C194 144 182 144 214 144" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="270" y="151" text-anchor="middle" font-size="19" font-weight="600" fill="#122942">y₂  →  r₂</text>
+  <path d="M327 144C368 144 351 144 385 144" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M160 144C194 144 182 203 214 203" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="270" y="210" text-anchor="middle" font-size="19" font-weight="600" fill="#122942">yG  →  rG</text>
+  <path d="M327 203C368 203 351 144 385 144" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M385 144L411 144" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="419" y="105" width="265" height="80" rx="8" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="551" y="136" text-anchor="middle" font-size="18" font-weight="650" fill="#087668">Group advantage</text>
+  <text x="551" y="164" text-anchor="middle" font-size="19" font-weight="600" fill="#122942">Aᵢ = (rᵢ − μ) / (σ + ε)</text>
+  <path d="M551 193L551 220" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="27" y="257" text-anchor="start" font-size="17" font-weight="600" fill="#456079">Frozen reference πref</text>
+  <path d="M233 251L409 251" fill="none" stroke="#456079" stroke-width="2" marker-end="url(#arrow456079)"/>
+  <rect x="418.5" y="228.5" width="265" height="45" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="551" y="257" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">Clipped loss + β · KL</text>
+  <text x="318" y="237" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">No critic</text>
 </svg>

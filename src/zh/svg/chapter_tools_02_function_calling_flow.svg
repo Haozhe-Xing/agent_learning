@@ -1,34 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="285" viewBox="0 0 720 285" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">两次天气调用如何按编号配对</title>
+  <desc id="desc">同一个 get_weather 函数收到北京和上海两次请求。即使上海先完成，两个结果也通过各自的调用编号配回原请求，模型可以据此比较温度。</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="480" height="340" rx="12" fill="#f8fafc"/>
-  <text x="240" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Function Calling 完整流程</text>
-
-  <rect x="140" y="44" width="200" height="28" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="240" y="63" text-anchor="middle" font-size="11" fill="#1d4ed8">你（用户）："北京今天天气怎么样？"</text>
-  <line x1="240" y1="72" x2="240" y2="88" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="80" y="90" width="320" height="44" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="240" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">LLM（大脑）分析</text>
-  <text x="240" y="126" text-anchor="middle" font-size="10" fill="#4338ca">"需要实时天气数据，我有 get_weather 工具可以用！"</text>
-  <line x1="240" y1="134" x2="240" y2="150" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="80" y="152" width="320" height="28" rx="6" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="240" y="171" text-anchor="middle" font-size="11" fill="#a16207">LLM 输出工具调用指令：get_weather(city='北京')</text>
-  <line x1="240" y1="180" x2="240" y2="196" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="80" y="198" width="320" height="28" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="240" y="217" text-anchor="middle" font-size="11" fill="#15803d">你的代码执行：调用天气 API → 15°C，晴，湿度40%</text>
-  <line x1="240" y1="226" x2="240" y2="242" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="80" y="244" width="320" height="28" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="240" y="263" text-anchor="middle" font-size="11" fill="#9d174d">把结果反馈给 LLM：工具返回 {temp:15, condition:'晴'}</text>
-  <line x1="240" y1="272" x2="240" y2="288" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="80" y="290" width="320" height="40" rx="6" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="240" y="308" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">LLM 基于真实数据组织回答：</text>
-  <text x="240" y="322" text-anchor="middle" font-size="10" fill="#166534">"北京今天 15°C，晴天，湿度适中，挺适合出门的~"</text>
+  <rect x="0" y="0" width="720" height="285" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#122942">同一轮请求</text>
+  <text x="193" y="40" text-anchor="start" font-size="19" font-weight="650" fill="#2055B4">get_weather(city)</text>
+  <text x="508" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#122942">按完成顺序返回</text>
+  <text x="29" y="102" text-anchor="start" font-size="20" font-weight="650" fill="#122942">北京</text>
+  <rect x="100.5" y="71.5" width="125" height="47" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="163" y="101" text-anchor="middle" font-size="19" font-weight="650" fill="#2055B4">call_bj</text>
+  <path d="M234 95C337 95 377 184 480 184" fill="none" stroke="#2055B4" stroke-width="2.6" marker-end="url(#arrow2055B4)"/>
+  <rect x="488.5" y="160.5" width="125" height="47" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="551" y="190" text-anchor="middle" font-size="19" font-weight="650" fill="#2055B4">call_bj</text>
+  <text x="691" y="191" text-anchor="end" font-size="20" font-weight="650" fill="#122942">15 °C</text>
+  <text x="29" y="191" text-anchor="start" font-size="20" font-weight="650" fill="#122942">上海</text>
+  <rect x="100.5" y="160.5" width="125" height="47" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="163" y="190" text-anchor="middle" font-size="19" font-weight="650" fill="#087668">call_sh</text>
+  <path d="M234 184C337 184 377 95 480 95" fill="none" stroke="#F8FAFC" stroke-width="10"/>
+  <path d="M234 184C337 184 377 95 480 95" fill="none" stroke="#087668" stroke-width="2.6" marker-end="url(#arrow087668)"/>
+  <rect x="488.5" y="71.5" width="125" height="47" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="551" y="101" text-anchor="middle" font-size="19" font-weight="650" fill="#087668">call_sh</text>
+  <text x="691" y="102" text-anchor="end" font-size="20" font-weight="650" fill="#122942">18 °C</text>
+  <path d="M28 225L692 225" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="360" y="261" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">上海先返回，call_sh 对应上海。两地相差 3 °C。</text>
 </svg>

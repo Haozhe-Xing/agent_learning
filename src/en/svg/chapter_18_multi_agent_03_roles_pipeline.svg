@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="288" viewBox="0 0 720 288" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">How the five roles use each other’s work</title>
+  <desc id="desc">The product manager writes user stories. The architect designs the system, then the developer writes code. QA and DevOps each receive a code excerpt for their own tasks.</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="288" rx="0" fill="#F8FAFC"/>
+  <circle cx="95" cy="134" r="29" fill="#E2ECFF"/>
+  <g transform="translate(95 134) scale(1.08)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-12 -13H-5 M5 -13H12V17H-12V-13 M-5 -16H5V-10H-5Z M-7 -2H-6 M-1 -2H6 M-7 5H-6 M-1 5H6 M-7 12H-6 M-1 12H3"/>
+  </g>
+  <text x="95" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Product manager</text>
+  <text x="95" y="194" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">User stories</text>
+  <path d="M132 134H208" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="238" cy="134" r="29" fill="#E2ECFF"/>
+  <g transform="translate(238 134) scale(1.08)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M0 -8L-12 8H12L0 -8 M-5 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M-17 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="#FFFFFF"/>
+  </g>
+  <text x="238" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Architect</text>
+  <text x="238" y="194" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Design plan</text>
+  <path d="M275 134H351" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="385" cy="134" r="29" fill="#E2ECFF"/>
+  <g transform="translate(385 134) scale(1.08)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="385" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Developer</text>
+  <text x="385" y="194" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Python code</text>
+  <path d="M421 134C469 134 451 63 502 63" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="539" cy="63" r="26" fill="#DAF2EC"/>
+  <g transform="translate(539 63) scale(0.95)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M6 5L16 15 M-15 -4a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/>
+  </g>
+  <text x="582" y="60" text-anchor="start" font-size="17" font-weight="700" fill="#087668">QA engineer</text>
+  <text x="582" y="83" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">pytest cases</text>
+  <path d="M421 134C469 134 451 209 502 209" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="539" cy="209" r="26" fill="#DAF2EC"/>
+  <g transform="translate(539 209) scale(0.95)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-17 -13H17V13H-17Z M-10 -5L-4 0L-10 5 M1 5H9"/>
+  </g>
+  <text x="582" y="206" text-anchor="start" font-size="17" font-weight="700" fill="#087668">DevOps</text>
+  <text x="582" y="229" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Docker files</text>
+  <text x="283" y="253" text-anchor="middle" font-size="17" font-weight="500" fill="#4B627A">QA and DevOps each receive an excerpt of the code.</text>
+  </g>
+</svg>

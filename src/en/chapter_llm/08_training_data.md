@@ -20,7 +20,7 @@ Large language model training is typically divided into three stages, each with 
 | **SFT (Supervised Fine-Tuning)** | Instruction-answer pairs / multi-turn dialogues | 1K–100K samples | Small volume but extremely high quality, strict format | Learn behavioral format and task capability |
 | **RL (Reinforcement Learning)** | Questions + reward signals | 10K–1M questions | Requires evaluable reward functions | Go beyond imitation, emerge new strategies |
 
-> 💡 **Key insight**: The data volumes across the three stages differ by 3–4 orders of magnitude, but each stage has its own "data sweet spot" — more is not always better; the goal is to achieve **the highest quality at the right scale**.
+> Check the units first. This table counts tokens for pre-training, examples for SFT and questions for RL. With 1,000 questions, eight answers per question and 250 tokens per answer on average, the answers alone total two million tokens. Include prompt lengths before comparing token volumes.
 
 ---
 
@@ -470,11 +470,15 @@ The logic for choosing data volume in the RL stage is completely different from 
 | **Effective training samples** | Questions × G = total training samples | 100K–millions of samples |
 | **Training epochs** | Usually 1–3 epochs | Too many leads to overfitting |
 
-**The key for RL data is not volume, but the "effective reward range"**:
+**Can we tell which of eight answers are better?**
 
-![Effective vs Ineffective RL Training Data](../svg/chapter_llm_08_valid_rl_data.svg)
+Suppose we score each answer as right or wrong. GRPO uses the mean reward for the group as a reference. In the second row, seven answers are right and one is wrong. The mean is 7 ÷ 8 = 0.875. For now, just subtract that mean, before dividing by the standard deviation.
 
-> ⚠️ **Key principle**: If a question is too easy (model gets it right 100% of the time) or too hard (model gets it right 0% of the time), it has **absolutely no value** in RL training. The most valuable data is questions where the model has a 30%–70% pass rate — "just hard enough."
+![With seven successes and one mistake, the centered scores are +0.125 for a success and −0.875 for a mistake.](../svg/chapter_llm_08_valid_rl_data.svg)
+
+[Change the last mistake to a success](../animations/grpo_sampling.html). The eight identical scores now leave eight zeros after centering. Correctness alone gives no way to rank these answers.
+
+The code below shortlists questions with estimated pass rates from 20% to 80% to make the most of a limited sampling budget. You can adjust those thresholds. This filter would skip the 87.5% example even though its scores differ.
 
 ### RL Data Filtering: Difficulty Calibration
 
@@ -487,7 +491,7 @@ def calibrate_difficulty(
     target_pass_rate: tuple[float, float] = (0.2, 0.8),
 ) -> list[dict]:
     """
-    Difficulty calibration: filter questions that are "just hard enough" for the current model
+    For a decoder-only model that returns the prompt followed by the answer, score only new tokens.
     
     Process:
     1. Sample n_samples responses for each question
@@ -500,19 +504,25 @@ def calibrate_difficulty(
         n_samples: Number of samples per question
         target_pass_rate: Target pass rate range (lower bound, upper bound)
     """
+    if n_samples < 1:
+        raise ValueError("n_samples must be positive")
+    if not questions:
+        return []
     calibrated = []
     
     for q in questions:
         # Sample multiple responses
+        prompt = tokenizer.encode(q["prompt"], return_tensors="pt").to(model.device)
         responses = []
         for _ in range(n_samples):
             response = model.generate(
-                tokenizer.encode(q["prompt"], return_tensors="pt"),
+                prompt,
                 max_new_tokens=2048,
                 temperature=0.7,
                 do_sample=True,
             )
-            responses.append(tokenizer.decode(response[0]))
+            answer = response[0, prompt.size(1):]
+            responses.append(tokenizer.decode(answer, skip_special_tokens=True))
         
         # Calculate pass rate
         rewards = [q["reward_fn"](r) for r in responses]
@@ -642,7 +652,7 @@ Before starting training, use the following checklist to review your data prepar
 
 - [ ] Can the reward function be automatically evaluated?
 - [ ] Does the reward signal have discriminative power? (Not all 0s or all 1s)
-- [ ] Has question difficulty been calibrated? (30%–70% pass rate)
+- [ ] How often do sampled answers to a single question receive different rewards?
 - [ ] Has a multi-dimensional reward been designed? (To prevent Reward Hacking)
 - [ ] Is there a curriculum learning strategy? (Easy to hard)
 - [ ] Are training outputs regularly manually sampled for review?
@@ -680,20 +690,9 @@ Before starting training, use the following checklist to review your data prepar
 > - Plot a **scaling curve**: start from 100 samples, gradually increase to 500, 1000, 5000, observe the performance inflection point
 > - If performance improvement from 1000 to 5000 is < 2%, 1000 samples may already be sufficient
 
-**3. In reinforcement learning training, what kinds of questions are most valuable for training? What kinds are completely worthless?**
+**3. On eight attempts at the same question, when can GRPO distinguish answers by correctness?**
 
-> **Key points**:
->
-> **Most valuable**: Questions where the model has a 30%–70% probability of answering correctly
-> - These questions are in the model's "Zone of Proximal Development"
-> - After sampling G responses, some are good and some are bad, forming effective contrasts
-> - GRPO's within-group normalization can produce discriminative advantage signals
->
-> **Completely worthless**:
-> - Too easy (100% correct): all response rewards are 1, after normalization all advantages are 0
-> - Too hard (0% correct): all response rewards are 0, equally unable to learn
->
-> **Analogy**: Exam question design — if a question is too easy everyone gets full marks, if too hard everyone gets zero; neither can distinguish student ability. The best questions are "moderately difficult questions with discriminative power"
+> A mix of right and wrong answers gives different rewards. Eight identical scores leave only zeros after mean subtraction. This tells us about correctness in this group alone. Other reward components could vary, and a different model or a fresh sample could give a different result.
 
 ### Deep Understanding
 
@@ -737,7 +736,7 @@ Before starting training, use the following checklist to review your data prepar
 | **SFT data quality** | Five-dimensional evaluation: correctness, format consistency, completeness, difficulty distribution, diversity |
 | **SFT data sources** | Manual annotation > strong model distillation > automated selection |
 | **RL data core** | No standard answers needed; need good questions + good reward functions |
-| **RL difficulty calibration** | Most valuable questions have 30%–70% pass rate |
+| **RL difficulty calibration** | Screen by pass rate, then count groups with varying rewards |
 | **Curriculum learning** | Easy-to-hard training rhythm; avoid "throwing into the deep end" |
 | **Common pitfalls** | Data contamination, distribution shift, Reward Hacking, catastrophic forgetting |
 
@@ -766,18 +765,14 @@ This is the "most counterintuitive but most important rule" stated in this chapt
 
 </details>
 
-**Exercise 2 (Distinguish)**: Judge whether the following statement is correct and explain why — "RL training, like SFT, benefits from more and harder questions, so we should collect those super-hard problems the model can't solve at all to force it to improve." Analyze this in light of the "effective reward range" concept.
+**Exercise 2**　A teammate wants to train only on questions the current model consistently fails. Would you take that advice for GRPO with binary rewards? Explain with a group of eight samples.
 
 <details>
 <summary>Reference answer</summary>
 
-This statement is **wrong**, on two counts.
+The claim is false. Suppose GRPO awards 1 for a correct answer and 0 for a mistake. If all eight attempts fail, subtracting the group mean leaves eight zeros. These scores give the model no way to distinguish the attempts.
 
-**First, RL data is not "more is better" — it's about the "effective reward range."** RL learns by contrasting multiple sampled responses to the same question (some good, some bad). If a problem is **100% correct**, all sampled rewards are 1, and after within-group normalization all advantages are 0 — nothing is learned. If it's **0% correct**, all sampled rewards are 0, equally lacking discriminative power. Only problems where the model's **pass rate is 30%–70%** — "just hard enough" — produce a mix of good and bad samples after sampling, forming an effective contrast signal.
-
-**Second, "the more super-hard problems the better" is exactly the counterexample.** A problem the model can't solve at all has a 0% pass rate and belongs to the "completely worthless" data.
-
-An analogy to exam design: a too-easy question gives the whole class full marks, a too-hard one gives everyone zero — neither distinguishes student ability. The most valuable are "moderately difficult questions with discriminative power." So the correct approach is **difficulty calibration** — filter out the too-easy and too-hard, keeping only problems that fall in the model's "zone of proximal development." Note this is completely different from SFT logic: SFT wants high-quality standard answers, while RL wants "just-right difficulty" problems plus a good reward function.
+Seven successes and one mistake give a pass rate of 87.5%, yet the mistake still stands out. Use an estimated pass rate to shortlist questions, then track how often sampled groups contain different rewards. If every attempt keeps failing, check the grader and the wording, then revisit the question as the model improves.
 
 </details>
 

@@ -1,54 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="363" viewBox="0 0 720 363" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Replicas and dependencies in Kubernetes</title>
+  <desc id="desc">Ingress routes traffic to stateless API replicas. Model inference and data stores run separately.</desc>
   <defs>
-    <style>text { font-family: 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="620" height="320" rx="14" fill="#f0f4f8"/>
-  <text x="310" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Agent Service K8s Architecture</text>
-  <text x="310" y="46" text-anchor="middle" font-size="10" fill="#7f8c8d">Ingress → API Service (stateless, replicas) → Inference / Redis / Vector DB (StatefulSet)</text>
-
-  <rect x="220" y="60" width="180" height="40" rx="6" fill="#2c3e50"/>
-  <text x="310" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Ingress / API Gateway</text>
-  <text x="310" y="92" text-anchor="middle" font-size="9" fill="#bdc3c7">traffic entry · rate limit · TLS</text>
-  <line x1="310" y1="100" x2="310" y2="118" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <text x="180" y="135" text-anchor="middle" font-size="9" fill="#7f8c8d" font-style="italic">Deployment (multi-replica, horizontal scale)</text>
-  <rect x="60" y="124" width="180" height="48" rx="6" fill="#3498db"/>
-  <text x="150" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="white">API Service #1</text>
-  <text x="150" y="164" text-anchor="middle" font-size="10" fill="#d6eaf8">stateless agent loop</text>
-
-  <rect x="270" y="124" width="180" height="48" rx="6" fill="#3498db"/>
-  <text x="360" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="white">API Service #2</text>
-  <text x="360" y="164" text-anchor="middle" font-size="10" fill="#d6eaf8">stateless agent loop</text>
-
-  <rect x="480" y="124" width="100" height="48" rx="6" fill="#3498db" stroke-dasharray="4,3"/>
-  <text x="530" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="white">#N</text>
-  <text x="530" y="164" text-anchor="middle" font-size="9" fill="#d6eaf8">N replicas</text>
-
-  <line x1="150" y1="172" x2="150" y2="190" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="360" y1="172" x2="360" y2="190" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="530" y1="172" x2="530" y2="190" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="150" y1="190" x2="530" y2="190" stroke="#7f8c8d" stroke-width="1.5"/>
-  <line x1="340" y1="190" x2="340" y2="210" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <text x="310" y="206" text-anchor="middle" font-size="9" fill="#7f8c8d" font-style="italic">↓ calls stateful dependencies</text>
-
-  <rect x="60" y="216" width="160" height="64" rx="6" fill="#e67e22"/>
-  <text x="140" y="238" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Inference Service</text>
-  <text x="140" y="256" text-anchor="middle" font-size="10" fill="#fdebd0">GPU Pod (model serving)</text>
-  <text x="140" y="270" text-anchor="middle" font-size="9" fill="#fadbd8" font-style="italic">vLLM / TGI</text>
-
-  <rect x="240" y="216" width="160" height="64" rx="6" fill="#27ae60"/>
-  <text x="320" y="238" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Redis</text>
-  <text x="320" y="256" text-anchor="middle" font-size="10" fill="#d5f5e3">session / short-term / queue</text>
-  <text x="320" y="270" text-anchor="middle" font-size="9" fill="#a9dfbf" font-style="italic">StatefulSet + PVC</text>
-
-  <rect x="420" y="216" width="160" height="64" rx="6" fill="#8e44ad"/>
-  <text x="500" y="238" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Vector DB</text>
-  <text x="500" y="256" text-anchor="middle" font-size="10" fill="#e8daef">long-term memory / RAG</text>
-  <text x="500" y="270" text-anchor="middle" font-size="9" fill="#d2b4de" font-style="italic">Qdrant / Milvus</text>
-
-  <text x="310" y="298" text-anchor="middle" font-size="9" fill="#7f8c8d" font-style="italic">stateless → Deployment (scale freely); stateful → StatefulSet (stable identity + persistent volume)</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="363" rx="0" fill="#F8FAFC"/>
+  <rect x="239.0" y="22.0" width="242" height="44" rx="7" fill="#122942"/>
+  <text x="360" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Ingress / Gateway</text>
+  <path d="M360 73Q135 73 135 112" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="48.5" y="118.0" width="173" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="135" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">API Pod 1</text>
+  <path d="M135 171L135 194" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M360 73Q360 73 360 112" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="273.5" y="118.0" width="173" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="360" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">API Pod 2</text>
+  <path d="M360 171L360 194" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M360 73Q585 73 585 112" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="498.5" y="118.0" width="173" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="585" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">API Pod N</text>
+  <path d="M585 171L585 194" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M135 194L585 194" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <path d="M135 194V226" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="135" y="255" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Inference</text>
+  <text x="135" y="280" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">GPU Pod</text>
+  <path d="M360 194V226" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="360" y="255" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Redis</text>
+  <text x="360" y="280" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Sessions and queue</text>
+  <path d="M585 194V226" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="585" y="255" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Vector store</text>
+  <text x="585" y="280" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Retrieval index</text>
+  <rect x="24" y="303" width="672" height="43" rx="6" fill="#E2ECFF"/>
+  <text x="360" y="330.5" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">Scale stateless API replicas separately from persistent storage.</text>
+  </g>
 </svg>

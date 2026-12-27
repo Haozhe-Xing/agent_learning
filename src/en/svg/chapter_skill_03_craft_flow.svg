@@ -1,50 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-  </defs>
-  <rect width="700" height="300" fill="#f0f4f8" rx="14"/>
-  <text x="350" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">CRAFT Workflow</text>
-
-  <!-- Create phase -->
-  <rect x="30" y="45" width="310" height="110" rx="10" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="1.5"/>
-  <text x="185" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">1. Create Phase</text>
-  <text x="50" y="90" font-size="11" fill="#555">Problem: "Compute the sum of all primes in an array"</text>
-  <text x="50" y="108" font-size="11" fill="#555">↓ LLM creates a specialized tool function</text>
-  <text x="50" y="126" font-size="11" fill="#888" font-style="italic">def sum_of_primes(arr): ...</text>
-  <text x="50" y="144" font-size="11" fill="#888" font-style="italic">    return sum(x for x in arr if is_prime(x))</text>
-
-  <!-- Verify phase -->
-  <rect x="360" y="45" width="310" height="70" rx="10" fill="#27ae60" opacity="0.1" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="515" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">2. Verify Phase</text>
-  <text x="380" y="90" font-size="11" fill="#555">Validate the tool with test cases</text>
-  <text x="380" y="108" font-size="11" fill="#27ae60">sum_of_primes([1,2,3,4,5]) == 10  ✅</text>
-
-  <!-- Arrow -->
-  <line x1="340" y1="90" x2="358" y2="90" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr7)"/>
-
-  <!-- Store phase -->
-  <rect x="30" y="175" width="310" height="55" rx="10" fill="#9b59b6" opacity="0.1" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="185" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#9b59b6">3. Store Phase</text>
-  <text x="50" y="220" font-size="11" fill="#555">Save validated tool to the tool library 💾</text>
-
-  <!-- Arrows -->
-  <line x1="515" y1="115" x2="515" y2="145" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="515" y1="145" x2="185" y2="145" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="185" y1="145" x2="185" y2="173" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr7)"/>
-
-  <!-- Retrieve phase -->
-  <rect x="360" y="175" width="310" height="75" rx="10" fill="#e67e22" opacity="0.1" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="515" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">4. Retrieve Phase</text>
-  <text x="380" y="220" font-size="11" fill="#555">Next time a similar problem arises, retrieve existing tool</text>
-  <text x="380" y="240" font-size="11" fill="#888">"Sum of even numbers" → retrieves sum_of_primes</text>
-
-  <!-- Arrow -->
-  <line x1="340" y1="202" x2="358" y2="202" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr7)"/>
-
-  <!-- Note -->
-  <rect x="30" y="262" width="640" height="28" rx="6" fill="#ecf0f1"/>
-  <text x="350" y="281" text-anchor="middle" font-size="11" fill="#555">💡 Key insight: "abstract first, then use" is more reliable than "solve directly"; tool reuse rate ≈ 60%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 374" width="720" height="374" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Reuse the sum, change the filter</title>
+  <desc id="desc">The primes 2, 3 and 5 sum to 10. Reusing the same structure with an even-number test selects 2 and 4, which sum to 6.</desc>
+  <rect x="0" y="0" width="720" height="374" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Reuse the sum, change the filter</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">CRAFT</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="30" y="104" text-anchor="start" font-weight="600" font-size="16" fill="#49627A">Function and test</text>
+  <text x="433" y="104" text-anchor="middle" font-weight="600" font-size="16" fill="#49627A">Selected values</text>
+  <text x="641" y="104" text-anchor="middle" font-weight="600" font-size="16" fill="#49627A">Test</text>
+  <text x="30" y="156" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="18" fill="#2055B4">sum_of_primes</text>
+  <text x="30" y="185" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="16" fill="#49627A">is_prime(x)</text>
+  <rect x="313" y="140" width="40" height="44" rx="7" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="333" y="169" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#49627A">1</text>
+  <rect x="363" y="140" width="40" height="44" rx="7" fill="#2055B4" stroke="#2055B4" stroke-width="1.4"/>
+  <text x="383" y="169" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#FFFFFF">2</text>
+  <rect x="413" y="140" width="40" height="44" rx="7" fill="#2055B4" stroke="#2055B4" stroke-width="1.4"/>
+  <text x="433" y="169" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#FFFFFF">3</text>
+  <rect x="463" y="140" width="40" height="44" rx="7" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="483" y="169" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#49627A">4</text>
+  <rect x="513" y="140" width="40" height="44" rx="7" fill="#2055B4" stroke="#2055B4" stroke-width="1.4"/>
+  <text x="533" y="169" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#FFFFFF">5</text>
+  <path d="M567 162L600 162" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M593 167L600 162L593 157" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="637" y="171" text-anchor="middle" font-weight="700" font-size="28" fill="#2055B4">10</text>
+  <circle cx="679" cy="162" r="12" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <path transform="translate(671.5 154.5) scale(0.62500)" d="M3 12L9 18L21 5" fill="none" stroke="#FFFFFF" stroke-width="1.75"/>
+  <path d="M28 212L692 212" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="30" y="258" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="18" fill="#036E61">sum_of_evens</text>
+  <text x="30" y="287" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="16" fill="#49627A">x % 2 == 0</text>
+  <rect x="313" y="242" width="40" height="44" rx="7" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="333" y="271" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#49627A">1</text>
+  <rect x="363" y="242" width="40" height="44" rx="7" fill="#036E61" stroke="#036E61" stroke-width="1.4"/>
+  <text x="383" y="271" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#FFFFFF">2</text>
+  <rect x="413" y="242" width="40" height="44" rx="7" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="433" y="271" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#49627A">3</text>
+  <rect x="463" y="242" width="40" height="44" rx="7" fill="#036E61" stroke="#036E61" stroke-width="1.4"/>
+  <text x="483" y="271" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#FFFFFF">4</text>
+  <rect x="513" y="242" width="40" height="44" rx="7" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="533" y="271" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="20" fill="#49627A">5</text>
+  <path d="M567 264L600 264" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M593 269L600 264L593 259" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="637" y="273" text-anchor="middle" font-weight="700" font-size="28" fill="#036E61">6</text>
+  <circle cx="679" cy="264" r="12" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <path transform="translate(671.5 256.5) scale(0.62500)" d="M3 12L9 18L21 5" fill="none" stroke="#FFFFFF" stroke-width="1.75"/>
+  <rect x="28" y="316" width="664" height="40" rx="6" fill="#E4EDFE" stroke="none" stroke-width="1.4"/>
+  <text x="360" y="342" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#2055B4">sum(x for x in arr if condition(x))</text>
 </svg>

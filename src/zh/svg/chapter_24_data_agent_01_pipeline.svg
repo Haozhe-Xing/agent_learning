@@ -1,53 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300">
-  <rect width="760" height="300" fill="#f0f4f8" rx="14"/>
-  <text x="380" y="32" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">数据分析 Agent 处理流程</text>
-
-  <!-- Step 1 -->
-  <rect x="30" y="70" width="130" height="70" rx="14" fill="#3498db"/>
-  <text x="95" y="98" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">📝 需求理解</text>
-  <text x="95" y="118" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">自然语言 → 分析意图</text>
-
-  <line x1="160" y1="105" x2="180" y2="105" stroke="#95a5a6" stroke-width="2" marker-end="url(#ar)"/>
-
-  <!-- Step 2 -->
-  <rect x="180" y="70" width="130" height="70" rx="14" fill="#27ae60"/>
-  <text x="245" y="98" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">🔌 数据连接</text>
-  <text x="245" y="118" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">SQL · CSV · API</text>
-
-  <line x1="310" y1="105" x2="330" y2="105" stroke="#95a5a6" stroke-width="2" marker-end="url(#ar)"/>
-
-  <!-- Step 3 -->
-  <rect x="330" y="70" width="130" height="70" rx="14" fill="#e67e22"/>
-  <text x="395" y="98" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">📊 分析计算</text>
-  <text x="395" y="118" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">统计 · 建模 · 挖掘</text>
-
-  <line x1="460" y1="105" x2="480" y2="105" stroke="#95a5a6" stroke-width="2" marker-end="url(#ar)"/>
-
-  <!-- Step 4 -->
-  <rect x="480" y="70" width="130" height="70" rx="14" fill="#9b59b6"/>
-  <text x="545" y="98" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">📈 可视化</text>
-  <text x="545" y="118" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">图表 · 仪表板</text>
-
-  <line x1="610" y1="105" x2="630" y2="105" stroke="#95a5a6" stroke-width="2" marker-end="url(#ar)"/>
-
-  <!-- Step 5 -->
-  <rect x="630" y="70" width="100" height="70" rx="14" fill="#e74c3c"/>
-  <text x="680" y="98" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">📋 报告</text>
-  <text x="680" y="118" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">洞察 · 建议</text>
-
-  <!-- 反馈循环 -->
-  <path d="M 680 140 L 680 185 L 95 185 L 95 140" fill="none" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
-  <text x="390" y="180" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#95a5a6">🔄 迭代优化：根据反馈调整分析策略</text>
-
-  <!-- 底部工具栏 -->
-  <rect x="40" y="220" width="680" height="55" rx="14" fill="#34495e" opacity="0.08" stroke="#34495e" stroke-width="1"/>
-  <text x="60" y="245" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="#34495e">🔧 技术栈：</text>
-  <text x="140" y="245" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7f8c8d">Pandas · SQLAlchemy · Matplotlib · Plotly · OpenAI Code Interpreter</text>
-  <text x="60" y="265" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7f8c8d">🤖 Agent 能力：自然语言转 SQL · 自动选择统计方法 · 异常值检测 · 趋势预测</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="297" viewBox="0 0 720 297" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">比较不同区域的销售增长</title>
+  <desc id="desc">从上月销售问题出发，读取数据、按区域计算并把结果制成图表和报告。</desc>
   <defs>
-    <marker id="ar" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="297" rx="0" fill="#F8FAFC"/>
+  <text x="360" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#122942">上个月，各区域的销售增长率有什么不同？</text>
+  <circle cx="91" cy="111" r="25" fill="#E2ECFF"/>
+  <g transform="translate(91 111) scale(0.96)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="91" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">理解需求</text>
+  <text x="91" y="204" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">上月、区域</text>
+  <circle cx="225" cy="111" r="25" fill="#E2ECFF"/>
+  <g transform="translate(225 111) scale(0.96)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-15 -10C-15 -18 15 -18 15 -10S-15 -2 -15 -10V10C-15 18 15 18 15 10V-10 M-15 0C-15 8 15 8 15 0"/>
+  </g>
+  <text x="225" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">读取数据</text>
+  <text x="225" y="204" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">销售记录</text>
+  <path d="M126 111H190" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="359" cy="111" r="25" fill="#E2ECFF"/>
+  <g transform="translate(359 111) scale(0.96)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="359" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">计算</text>
+  <text x="359" y="204" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">增长率</text>
+  <path d="M260 111H324" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M466 90V133H520" fill="none" stroke="#4B627A" stroke-width="1.7"/>
+  <rect x="470.32" y="116" width="7.290000000000001" height="17" rx="2" fill="#087668"/>
+  <rect x="482.47" y="99" width="7.290000000000001" height="34" rx="2" fill="#087668"/>
+  <rect x="494.62" y="108" width="7.290000000000001" height="25" rx="2" fill="#087668"/>
+  <rect x="506.77" y="93" width="7.290000000000001" height="40" rx="2" fill="#087668"/>
+  <text x="493" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">绘图</text>
+  <text x="493" y="204" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">区域对比</text>
+  <path d="M394 111H458" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="627" cy="111" r="25" fill="#DAF2EC"/>
+  <g transform="translate(627 111) scale(0.96)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-13 -17H5L13 -9V17H-13Z M5 -17V-9H13 M-7 -3H6 M-7 3H6 M-7 9H0"/>
+  </g>
+  <text x="627" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">报告</text>
+  <text x="627" y="204" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">结论与建议</text>
+  <path d="M528 111H592" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M627 223V256H91V223" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="360" y="244" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">根据反馈调整分析</text>
+  </g>
 </svg>

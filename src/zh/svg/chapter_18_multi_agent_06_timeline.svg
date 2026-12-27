@@ -1,65 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" width="560" height="350">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="560" height="350" fill="#f8f9fa" rx="12"/>
-  <text x="280" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">多 Agent 系统发展脉络（2023-2025）</text>
-
-  <!-- 2023 early -->
-  <text x="35" y="62" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#888">2023初</text>
-  <rect x="100" y="46" width="280" height="30" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="240" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#e74c3c">AutoGPT / BabyAGI（单 Agent 自主循环）</text>
-
-  <path d="M 180 78 L 140 100" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 300 78 L 360 100" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- 2023 mid -->
-  <text x="35" y="122" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#888">2023</text>
-  <rect x="50" y="103" width="175" height="30" rx="8" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="1.5"/>
-  <text x="137" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#3498db">ChatDev（聊天驱动）</text>
-
-  <rect x="290" y="103" width="175" height="30" rx="8" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="377" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#9b59b6">MetaGPT（SOP 驱动）</text>
-
-  <path d="M 137 135 L 137 160" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 377 135 L 377 160" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- 2023 late -->
-  <rect x="50" y="163" width="175" height="30" rx="8" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="137" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">AutoGen（灵活对话）</text>
-
-  <rect x="290" y="163" width="175" height="30" rx="8" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="377" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#e67e22">AgentVerse（涌现行为）</text>
-
-  <path d="M 137 195 L 137 220" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 377 195 L 377 220" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- 2024 -->
-  <text x="35" y="240" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#888">2024</text>
-  <rect x="50" y="223" width="175" height="30" rx="8" fill="#4dabf7" opacity="0.15" stroke="#4dabf7" stroke-width="1.5"/>
-  <text x="137" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2980b9">Swarm（极简交接）</text>
-
-  <rect x="290" y="223" width="195" height="30" rx="8" fill="#4dabf7" opacity="0.15" stroke="#4dabf7" stroke-width="1.5"/>
-  <text x="387" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2980b9">Magentic-One（通用系统）</text>
-
-  <path d="M 137 255 L 137 278" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 387 255 L 387 278" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- 2025 -->
-  <rect x="50" y="281" width="175" height="28" rx="8" fill="#9b59b6" opacity="0.12" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="137" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#9b59b6">OpenAI Agents SDK</text>
-
-  <rect x="290" y="281" width="195" height="28" rx="8" fill="#9b59b6" opacity="0.12" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="387" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#9b59b6">AutoGen 0.4 事件驱动</text>
-
-  <!-- Converge -->
-  <path d="M 137 311 L 260 325" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="M 387 311 L 310 325" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <!-- 2025 standard -->
-  <text x="35" y="342" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#888">2025</text>
-  <rect x="140" y="324" width="300" height="22" rx="6" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="290" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#27ae60">🚀 A2A + MCP 标准化 Agent 互操作</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="403" viewBox="0 0 720 403" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">多 Agent 系统的发展脉络</title>
+  <desc id="desc">2023 年涌现多种协作框架，2024 年出现交接和通用调度的代表项目，2025 年扩展到 SDK 与互操作。</desc>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="403" rx="0" fill="#F8FAFC"/>
+  <path d="M118 48L118 349" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <circle cx="118" cy="48" r="9" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+  <text x="91" y="55" text-anchor="end" font-size="22" font-weight="700" fill="#2055B4">2023</text>
+  <text x="145" y="54" text-anchor="start" font-size="19" font-weight="700" fill="#122942">自主循环</text>
+  <text x="340" y="54" text-anchor="start" font-size="16" font-weight="600" fill="#122942">AutoGPT · BabyAGI</text>
+  <text x="526" y="54" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">单个 Agent 连续执行</text>
+  <path d="M145 91L691 91" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="118" cy="133" r="9" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+  <text x="91" y="140" text-anchor="end" font-size="22" font-weight="700" fill="#2055B4">2023</text>
+  <text x="145" y="139" text-anchor="start" font-size="19" font-weight="700" fill="#122942">团队协作</text>
+  <text x="340" y="124" text-anchor="start" font-size="16" font-weight="600" fill="#122942">ChatDev · MetaGPT</text>
+  <text x="526" y="124" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">对话与标准流程</text>
+  <text x="340" y="154" text-anchor="start" font-size="16" font-weight="600" fill="#122942">AutoGen · AgentVerse</text>
+  <text x="526" y="154" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">多方对话与涌现行为</text>
+  <path d="M145 191L691 191" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="118" cy="249" r="9" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+  <text x="91" y="256" text-anchor="end" font-size="22" font-weight="700" fill="#2055B4">2024</text>
+  <text x="145" y="255" text-anchor="start" font-size="19" font-weight="700" fill="#122942">交接与调度</text>
+  <text x="340" y="240" text-anchor="start" font-size="16" font-weight="600" fill="#122942">Swarm</text>
+  <text x="526" y="240" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">轻量级交接</text>
+  <text x="340" y="270" text-anchor="start" font-size="16" font-weight="600" fill="#122942">Magentic-One</text>
+  <text x="526" y="270" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">通用任务调度</text>
+  <path d="M145 299L691 299" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="118" cy="349" r="9" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+  <text x="91" y="356" text-anchor="end" font-size="22" font-weight="700" fill="#087668">2025</text>
+  <text x="145" y="355" text-anchor="start" font-size="19" font-weight="700" fill="#122942">生态扩展</text>
+  <text x="340" y="340" text-anchor="start" font-size="16" font-weight="600" fill="#122942">OpenAI Agents SDK</text>
+  <text x="526" y="340" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">延续交接机制</text>
+  <text x="340" y="370" text-anchor="start" font-size="16" font-weight="600" fill="#122942">A2A · MCP</text>
+  <text x="526" y="370" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">跨系统互操作</text>
+  </g>
 </svg>

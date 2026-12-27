@@ -1,63 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">A scratchpad for a quarterly report</title>
+  <desc id="desc">Store revenue, product growth and cost anomalies by key. Read all three for the report, then clear the scratchpad.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="wm" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#e67e22"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow7893AD" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#7893AD"/></marker>
   </defs>
-  <rect width="800" height="360" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Working Memory: Scratchpad Pattern</text>
-
-  <!-- Without vs With working memory -->
-  <!-- Left: Without -->
-  <rect x="20" y="55" width="370" height="140" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="205" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#e74c3c">❌ Without Working Memory</text>
-  <text x="35" y="100" font-size="11" fill="#444">Step 1: Compute total revenue → got ¥5.2M</text>
-  <text x="35" y="120" font-size="11" fill="#444">Step 2: Analyze product lines → forgot total revenue</text>
-  <text x="35" y="140" font-size="11" fill="#888">Step 3: Identify anomalies → forgot prior results</text>
-  <text x="35" y="160" font-size="11" fill="#ccc">Step 4: Write report → data is confused</text>
-  <rect x="35" y="170" width="340" height="18" rx="4" fill="#e74c3c" opacity="0.15"/>
-  <text x="205" y="183" text-anchor="middle" font-size="10" fill="#e74c3c" font-weight="bold">Intermediate results lost → final output unreliable</text>
-
-  <!-- Right: With -->
-  <rect x="410" y="55" width="370" height="140" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="595" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">✅ With Working Memory (Scratchpad)</text>
-  <text x="425" y="100" font-size="11" fill="#444">Step 1: Compute total revenue → write to scratchpad</text>
-  <text x="425" y="120" font-size="11" fill="#444">Step 2: Analyze product lines → refer to scratchpad</text>
-  <text x="425" y="140" font-size="11" fill="#444">Step 3: Identify anomalies → read previous results</text>
-  <text x="425" y="160" font-size="11" fill="#444">Step 4: Write report → consolidate all intermediates</text>
-  <rect x="425" y="170" width="340" height="18" rx="4" fill="#27ae60" opacity="0.15"/>
-  <text x="595" y="183" text-anchor="middle" font-size="10" fill="#27ae60" font-weight="bold">Fully traceable → complete and reliable output</text>
-
-  <!-- Scratchpad structure -->
-  <text x="400" y="220" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Scratchpad Data Structure</text>
-
-  <rect x="20" y="235" width="185" height="110" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="112" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">Task State</text>
-  <text x="32" y="278" font-size="11" fill="#444">• current_step</text>
-  <text x="32" y="296" font-size="11" fill="#444">• completed_steps</text>
-  <text x="32" y="314" font-size="11" fill="#444">• remaining_tasks</text>
-  <text x="32" y="332" font-size="11" fill="#444">• error_log</text>
-
-  <rect x="215" y="235" width="185" height="110" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="307" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Intermediate Results</text>
-  <text x="227" y="278" font-size="11" fill="#444">• key-value store</text>
-  <text x="227" y="296" font-size="11" fill="#444">• computation cache</text>
-  <text x="227" y="314" font-size="11" fill="#444">• API response data</text>
-  <text x="227" y="332" font-size="11" fill="#444">• query result sets</text>
-
-  <rect x="410" y="235" width="185" height="110" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="502" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">Reasoning Chain</text>
-  <text x="422" y="278" font-size="11" fill="#444">• decision log</text>
-  <text x="422" y="296" font-size="11" fill="#444">• hypotheses and validations</text>
-  <text x="422" y="314" font-size="11" fill="#444">• tool call records</text>
-  <text x="422" y="332" font-size="11" fill="#444">• backtracking markers</text>
-
-  <rect x="605" y="235" width="175" height="110" rx="8" fill="#2980b9" opacity="0.12" stroke="#2980b9" stroke-width="2"/>
-  <text x="692" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#2980b9">Attention Hints</text>
-  <text x="617" y="278" font-size="11" fill="#444">• key findings flagged</text>
-  <text x="617" y="296" font-size="11" fill="#444">• items to verify</text>
-  <text x="617" y="314" font-size="11" fill="#444">• priority ranking</text>
-  <text x="617" y="332" font-size="11" fill="#444">• time constraints</text>
-
+  <rect x="0" y="0" width="720" height="322" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="47" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Analyze Q1</text>
+  <text x="272" y="47" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Write to scratchpad</text>
+  <rect x="252" y="68" width="242" height="181" rx="5" fill="#FFFFFF" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M275 69L275 248" fill="none" stroke="#A8BFE9" stroke-width="1.3"/>
+  <path d="M245 84L259 84" fill="none" stroke="#7893AD" stroke-width="2.6"/>
+  <path d="M245 109L259 109" fill="none" stroke="#7893AD" stroke-width="2.6"/>
+  <path d="M245 134L259 134" fill="none" stroke="#7893AD" stroke-width="2.6"/>
+  <path d="M245 159L259 159" fill="none" stroke="#7893AD" stroke-width="2.6"/>
+  <path d="M245 184L259 184" fill="none" stroke="#7893AD" stroke-width="2.6"/>
+  <path d="M245 209L259 209" fill="none" stroke="#7893AD" stroke-width="2.6"/>
+  <path d="M245 234L259 234" fill="none" stroke="#7893AD" stroke-width="2.6"/>
+  <circle cx="39" cy="100" r="13.5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="39" y="106" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="63" y="106" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Total revenue</text>
+  <path d="M222 100L242 100" fill="none" stroke="#7893AD" stroke-width="2" marker-end="url(#arrow7893AD)"/>
+  <text x="292" y="106" text-anchor="start" font-size="18" font-weight="600" fill="#2055B4">total_revenue</text>
+  <path d="M276 129L493 129" fill="none" stroke="#C5D4E1" stroke-width="1"/>
+  <path d="M495 100H520V158" fill="none" stroke="#087668" stroke-width="2"/>
+  <circle cx="39" cy="158" r="13.5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="39" y="164" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="63" y="164" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Growth leader</text>
+  <path d="M222 158L242 158" fill="none" stroke="#7893AD" stroke-width="2" marker-end="url(#arrow7893AD)"/>
+  <text x="292" y="164" text-anchor="start" font-size="18" font-weight="600" fill="#2055B4">top_product</text>
+  <path d="M276 187L493 187" fill="none" stroke="#C5D4E1" stroke-width="1"/>
+  <path d="M495 158H520V158" fill="none" stroke="#087668" stroke-width="2"/>
+  <circle cx="39" cy="216" r="13.5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <text x="39" y="222" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="63" y="222" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Cost anomalies</text>
+  <path d="M222 216L242 216" fill="none" stroke="#7893AD" stroke-width="2" marker-end="url(#arrow7893AD)"/>
+  <text x="292" y="222" text-anchor="start" font-size="18" font-weight="600" fill="#2055B4">cost_anomalies</text>
+  <path d="M495 216H520V158" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M520 158L553 158" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <g transform="translate(619,132) scale(1.35)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="619" y="196" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Read all three</text>
+  <text x="619" y="221" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Write report</text>
+  <path d="M28 269L692 269" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="360" y="299" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">Clear the scratchpad once the report is complete.</text>
 </svg>

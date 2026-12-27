@@ -1,62 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 360" width="550" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="321" viewBox="0 0 720 321" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">CRAG 如何处理三类检索结果</title>
+  <desc id="desc">评估检索质量。正确则精炼段落，模糊则结合网页资料，不正确则弃用原结果并搜索网页。根据处理后的证据生成回答。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrowBF501E" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#BF501E"/></marker>
   </defs>
-  <rect width="550" height="360" fill="#f8f9fa" rx="12"/>
-  <text x="275" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">CRAG：检索评估三分支决策</text>
-
-  <!-- Retrieve -->
-  <rect x="185" y="42" width="180" height="38" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="275" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">🔍 检索到文档</text>
-
-  <!-- Arrow down -->
-  <path d="M 275 82 L 275 105" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Evaluator -->
-  <rect x="155" y="108" width="240" height="38" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="275" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">⚖️ 检索评估器判断文档质量</text>
-
-  <!-- Three branches -->
-  <path d="M 160 148 L 90 175" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <path d="M 275 148 L 275 175" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 390 148 L 460 175" stroke="#f39c12" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Branch 1: Correct -->
-  <rect x="15" y="178" width="150" height="130" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="90" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">✅ 正确 Correct</text>
-  <line x1="30" y1="206" x2="150" y2="206" stroke="#27ae60" stroke-width="0.5" opacity="0.5"/>
-  <text x="90" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">使用检索文档</text>
-  <text x="90" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">· 分割为知识条</text>
-  <text x="90" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">· 过滤不相关条目</text>
-  <text x="90" y="266" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">· 保留最相关片段</text>
-  <text x="90" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">→ 精细化处理</text>
-
-  <!-- Branch 2: Incorrect -->
-  <rect x="200" y="178" width="150" height="130" rx="10" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="275" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">❌ 不正确 Incorrect</text>
-  <line x1="215" y1="206" x2="335" y2="206" stroke="#e74c3c" stroke-width="0.5" opacity="0.5"/>
-  <text x="275" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">丢弃检索结果</text>
-  <text x="275" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">切换到 Web 搜索</text>
-  <text x="275" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">补充外部信息</text>
-  <text x="275" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">→ 降级到 Web</text>
-
-  <!-- Branch 3: Ambiguous -->
-  <rect x="385" y="178" width="150" height="130" rx="10" fill="#f39c12" opacity="0.12" stroke="#f39c12" stroke-width="2"/>
-  <text x="460" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">🔶 模糊 Ambiguous</text>
-  <line x1="400" y1="206" x2="520" y2="206" stroke="#f39c12" stroke-width="0.5" opacity="0.5"/>
-  <text x="460" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">同时使用</text>
-  <text x="460" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">检索结果</text>
-  <text x="460" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">+ Web 搜索</text>
-  <text x="460" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">→ 综合两者</text>
-
-  <!-- Bottom: Generate -->
-  <path d="M 90 310 L 275 335" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="M 275 310 L 275 335" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="M 460 310 L 275 335" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="275" y="352" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">📋 生成最终回答</text>
+  <rect x="0" y="0" width="720" height="321" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="101" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">检索评估器</text>
+  <text x="283" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">判断</text>
+  <text x="480" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">证据来源</text>
+  <path d="M27 58L692 58" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <g transform="translate(99,166) scale(1.15)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="99" y="222" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">评估候选</text>
+  <path d="M142 183C174 183 163 101 203 101" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="211.0" y="78.5" width="144" height="45" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="283" y="107" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">正确</text>
+  <path d="M362 101L392 101" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="481" y="107" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">提炼相关片段</text>
+  <path d="M566 101C605 101 579 183 601 183" fill="none" stroke="#087668" stroke-width="1.8"/>
+  <path d="M142 183C174 183 163 183 203 183" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="211.0" y="160.5" width="144" height="45" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="283" y="189" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">模糊</text>
+  <path d="M362 183L392 183" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="481" y="189" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">原文和网页</text>
+  <path d="M566 183C605 183 579 183 601 183" fill="none" stroke="#2055B4" stroke-width="1.8"/>
+  <path d="M142 183C174 183 163 265 203 265" fill="none" stroke="#BF501E" stroke-width="2" marker-end="url(#arrowBF501E)"/>
+  <rect x="211.0" y="242.5" width="144" height="45" rx="7" fill="#FDEDE4" stroke="none" stroke-width="1.5"/>
+  <text x="283" y="271" text-anchor="middle" font-size="17" font-weight="650" fill="#BF501E">不正确</text>
+  <path d="M362 265L392 265" fill="none" stroke="#BF501E" stroke-width="2" marker-end="url(#arrowBF501E)"/>
+  <text x="481" y="271" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">改用网页检索</text>
+  <path d="M566 265C605 265 579 183 601 183" fill="none" stroke="#BF501E" stroke-width="1.8"/>
+  <path d="M601 183L624 183" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <g transform="translate(659,183) scale(0.88)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="659" y="231" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">回答</text>
 </svg>

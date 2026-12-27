@@ -1,59 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400">
-  <rect width="760" height="400" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Traditional Program vs Agent: Use Cases</text>
-
-  <!-- Axes -->
-  <line x1="100" y1="310" x2="700" y2="310" stroke="#bdc3c7" stroke-width="2"/>
-  <text x="100" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">Clear rules</text>
-  <text x="700" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">Vague/open-ended</text>
-  <text x="400" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7f8c8d">→ Task openness</text>
-
-  <line x1="100" y1="60" x2="100" y2="310" stroke="#bdc3c7" stroke-width="2"/>
-  <text x="55" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">Low</text>
-  <text x="55" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#888">High</text>
-  <text x="30" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7f8c8d" transform="rotate(-90, 30, 185)">↑ Reliability requirements</text>
-
-  <!-- Quadrant dividers -->
-  <line x1="100" y1="185" x2="700" y2="185" stroke="#ecf0f1" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <line x1="400" y1="60" x2="400" y2="310" stroke="#ecf0f1" stroke-width="1.5" stroke-dasharray="6,4"/>
-
-  <!-- Quadrant labels -->
-  <text x="250" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3498db" font-weight="bold">Traditional program domain</text>
-  <text x="550" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60" font-weight="bold">Needs hybrid solution</text>
-  <text x="250" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#bdc3c7">Not suitable for any solution</text>
-  <text x="550" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60" font-weight="bold">Agent domain</text>
-
-  <!-- Data points -->
-  <circle cx="150" cy="100" r="16" fill="#3498db" opacity="0.85"/>
-  <text x="150" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">Calculation</text>
-  <text x="150" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Calculate salary</text>
-
-  <circle cx="200" cy="120" r="16" fill="#3498db" opacity="0.85"/>
-  <text x="200" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">Import</text>
-  <text x="200" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Data import</text>
-
-  <circle cx="160" cy="80" r="16" fill="#3498db" opacity="0.85"/>
-  <text x="160" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">Finance</text>
-  <text x="160" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Financial trading</text>
-
-  <circle cx="600" cy="240" r="16" fill="#27ae60" opacity="0.85"/>
-  <text x="600" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">Customer service</text>
-  <text x="600" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Customer service chat</text>
-
-  <circle cx="650" cy="220" r="16" fill="#27ae60" opacity="0.85"/>
-  <text x="650" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">Research</text>
-  <text x="650" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Smart research</text>
-
-  <circle cx="580" cy="130" r="16" fill="#e67e22" opacity="0.85"/>
-  <text x="580" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="white">Requirements</text>
-  <text x="580" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">Requirement analysis</text>
-
-  <!-- Legend -->
-  <rect x="100" y="365" width="560" height="25" rx="6" fill="#ecf0f1"/>
-  <circle cx="130" cy="377" r="7" fill="#3498db" opacity="0.85"/>
-  <text x="145" y="381" font-family="Arial, sans-serif" font-size="11" fill="#555">Traditional programs best</text>
-  <circle cx="280" cy="377" r="7" fill="#27ae60" opacity="0.85"/>
-  <text x="295" y="381" font-family="Arial, sans-serif" font-size="11" fill="#555">Agents best</text>
-  <circle cx="420" cy="377" r="7" fill="#e67e22" opacity="0.85"/>
-  <text x="435" y="381" font-family="Arial, sans-serif" font-size="11" fill="#555">Hybrid approach</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="456" viewBox="0 0 720 456" role="img" aria-labelledby="title desc">
+  <title id="title">Where can an agent help?</title>
+  <desc id="desc">Use checks for payroll, delegate low-stakes drafts and review contract terms.</desc>
+  <rect width="720" height="456" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">Where can an agent help?</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">Consider how clear the rules are and what a mistake would cost.</text>
+    <rect x="116" y="100" width="279" height="143" rx="10" fill="#e5efff" stroke="none"/>
+    <rect x="405" y="100" width="279" height="143" rx="10" fill="#fff1db" stroke="none"/>
+    <rect x="116" y="253" width="279" height="124" rx="10" fill="#e9eef4" stroke="none"/>
+    <rect x="405" y="253" width="279" height="124" rx="10" fill="#dcf4ec" stroke="none"/>
+    <path d="M102 390L102 95m-5.6 7.0L102 95l5.6 7.0" stroke="#63809b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M102 390L690 390m-7.0 -5.6L690 390l-7.0 5.6" stroke="#63809b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="53" y="126" text-anchor="middle" fill="#425b78" font-size="16" font-weight="700">High</text>
+    <text x="53" y="364" text-anchor="middle" fill="#425b78" font-size="16" font-weight="700">Low</text>
+    <text x="53" y="235" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="700">Cost of</text>
+    <text x="53" y="258" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="700">an error</text>
+    <text x="246" y="424" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="700">Clear rules</text>
+    <text x="551" y="424" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="700">Open-ended task</text>
+    <text x="138" y="135" text-anchor="start" fill="#2259a2" font-size="18" font-weight="700">Use rules and checks</text>
+    <circle cx="143" cy="163" r="5" fill="#2259a2" stroke="none"/>
+    <text x="160" y="169" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Calculate pay</text>
+    <circle cx="143" cy="194" r="5" fill="#2259a2" stroke="none"/>
+    <text x="160" y="200" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Reconcile transactions</text>
+    <text x="427" y="135" text-anchor="start" fill="#995412" font-size="18" font-weight="700">Include human review</text>
+    <circle cx="432" cy="163" r="5" fill="#995412" stroke="none"/>
+    <text x="449" y="169" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Outline contract terms</text>
+    <circle cx="432" cy="194" r="5" fill="#995412" stroke="none"/>
+    <text x="449" y="200" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Verify key clauses</text>
+    <text x="138" y="288" text-anchor="start" fill="#2259a2" font-size="18" font-weight="700">Use a simple script</text>
+    <circle cx="143" cy="316" r="5" fill="#2259a2" stroke="none"/>
+    <text x="160" y="322" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Import practice data</text>
+    <text x="427" y="288" text-anchor="start" fill="#006e5c" font-size="18" font-weight="700">Let an agent draft</text>
+    <circle cx="432" cy="316" r="5" fill="#006e5c" stroke="none"/>
+    <text x="449" y="322" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Draft a customer reply</text>
+    <circle cx="432" cy="347" r="5" fill="#006e5c" stroke="none"/>
+    <text x="449" y="353" text-anchor="start" fill="#172e4c" font-size="17" font-weight="500">Collect research leads</text>
+  </g>
 </svg>

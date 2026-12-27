@@ -1,43 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-  </defs>
-  <rect width="700" height="280" fill="#f8f9fa" rx="12"/>
-  <text x="350" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">LLM's Two Major Limitations and Solutions</text>
-
-  <!-- LLM center -->
-  <rect x="270" y="55" width="160" height="50" rx="10" fill="#4dabf7" opacity="0.9"/>
-  <text x="350" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">🧠 LLM</text>
-
-  <!-- Knowledge cutoff -->
-  <rect x="30" y="140" width="270" height="80" rx="10" fill="#ffe3e3" stroke="#e74c3c" stroke-width="2"/>
-  <text x="165" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">📅 Knowledge Cutoff Date</text>
-  <text x="165" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Unaware of events after cutoff date</text>
-  <text x="165" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">May fabricate recent information</text>
-
-  <!-- Hallucination -->
-  <rect x="400" y="140" width="270" height="80" rx="10" fill="#ffe3e3" stroke="#e74c3c" stroke-width="2"/>
-  <text x="535" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">🌀 Hallucination</text>
-  <text x="535" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Confidently gives wrong answers</text>
-  <text x="535" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Goal is to predict continuation, not ensure truthfulness</text>
-
-  <!-- Arrows from LLM -->
-  <path d="M 310 105 L 200 138" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <path d="M 390 105 L 500 138" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Solutions -->
-  <rect x="30" y="238" width="270" height="32" rx="8" fill="#d3f9d8" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="165" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">🔧 Solution: Tool calls (search engine)</text>
-
-  <rect x="400" y="238" width="270" height="32" rx="8" fill="#d3f9d8" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="535" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">🔧 Solution: Tool validation + RAG</text>
-
-  <!-- Arrows to solutions -->
-  <path d="M 165 222 L 165 236" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <path d="M 535 222 L 535 236" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" role="img" aria-labelledby="title desc">
+  <title id="title">Outdated information and invented claims</title>
+  <desc id="desc">A weather question needs a current source. An unsupported citation needs to be checked against the original text.</desc>
+  <rect width="720" height="316" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 25V290" stroke="#C6D5E3" stroke-width="1.6" fill="none"/>
+    <text x="180" y="45" text-anchor="middle" fill="#122942" font-size="21" font-weight="700">Knowledge cutoff</text>
+    <path d="M60 117H180" stroke="#2055B4" stroke-width="3" fill="none"/>
+    <path d="M180 117H302" stroke="#465F78" stroke-width="2.1" fill="none" stroke-dasharray="5 6"/>
+    <path d="M180 79V135" stroke="#BF501E" stroke-width="2.5" fill="none"/>
+    <g transform="translate(103 92) scale(0.64)">
+    <path d="M0 -14Q-9 -20 -22 -17V15Q-10 12 0 18Q10 12 22 15V-17Q9 -20 0 -14Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M0 -14V18M-15 -8L-7 -6M7 -6L15 -8M-15 0L-7 2M7 2L15 0" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <circle cx="103" cy="117" r="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <circle cx="260" cy="117" r="5" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <g transform="translate(260 89) scale(0.74)">
+    <path d="M-12 13C-26 13 -26 -6 -14 -6C-9 -24 15 -19 15 -3C27 -1 25 13 15 13Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    </g>
+    <text x="103" y="149" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Training data</text>
+    <text x="260" y="149" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Today</text>
+    <text x="180" y="191" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">“Is it raining in Beijing?”</text>
+    <text x="180" y="218" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Training predates today’s weather.</text>
+    <path d="M57 242h246" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <text x="180" y="280" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">Check a live, local forecast.</text>
+    <text x="540" y="45" text-anchor="middle" fill="#122942" font-size="21" font-weight="700">Hallucination</text>
+    <g transform="translate(506 109) scale(1.28)">
+    <path d="M-17 -22H5L17 -10V22H-17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M5 -22V-10H17" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    <path d="M-9 -9H-3M-9 0H9M-9 8H6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <g transform="translate(567 119) scale(1.13)">
+    <circle cx="-4" cy="-4" r="15" fill="#DDF3EE" stroke="#087668" stroke-width="2.8"/>
+    <path d="M7 7L20 20M-12 -5Q-11 -11 -5 -12" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="567" y="122" text-anchor="middle" fill="#087668" font-size="18" font-weight="700">?</text>
+    <text x="540" y="191" text-anchor="middle" fill="#122942" font-size="17" font-weight="700">“Does the paper support this?”</text>
+    <text x="540" y="218" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">A plausible citation can be invented.</text>
+    <path d="M417 242h246" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <text x="540" y="280" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">Find the paper and check the claim.</text>
+  </g>
 </svg>

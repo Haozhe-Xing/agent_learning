@@ -1,42 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="800" height="320" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">KL 散度直觉理解</text>
-
-  <!-- 核心概念 -->
-  <rect x="200" y="50" width="400" height="40" rx="8" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="2"/>
-  <text x="400" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">D_KL(P || Q) = 用 Q 近似 P 时损失的信息量</text>
-
-  <!-- 直觉类比 -->
-  <rect x="20" y="105" width="370" height="100" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="205" y="128" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">🌤 气象预报类比</text>
-  <text x="35" y="150" font-size="11" fill="#444">P = 真实天气分布（晴60%、雨30%、雪10%）</text>
-  <text x="35" y="170" font-size="11" fill="#444">Q = 你的预测模型（晴80%、雨15%、雪5%）</text>
-  <text x="35" y="190" font-size="11" fill="#e74c3c" font-weight="bold">KL 散度 = 你的模型有多"不准"</text>
-
-  <rect x="410" y="105" width="370" height="100" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="595" y="128" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">🧠 三个关键直觉</text>
-  <text x="425" y="150" font-size="11" fill="#444">• KL ≥ 0，P = Q 时为 0</text>
-  <text x="425" y="170" font-size="11" fill="#444">• 不对称：D(P||Q) ≠ D(Q||P)</text>
-  <text x="425" y="190" font-size="11" fill="#444">• 单位：bits（以2为底）或 nats（以e为底）</text>
-
-  <!-- 在 Agentic-RL 中的应用 -->
-  <text x="400" y="228" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">在 Agentic-RL 中的作用</text>
-
-  <rect x="20" y="242" width="245" height="65" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="142" y="262" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">PPO: KL 惩罚项</text>
-  <text x="32" y="282" font-size="11" fill="#444">防止策略偏离参考模型太远</text>
-  <text x="32" y="298" font-size="11" fill="#444">β · D_KL(π_θ || π_ref)</text>
-
-  <rect x="278" y="242" width="245" height="65" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="400" y="262" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">DPO: 隐式 KL 约束</text>
-  <text x="293" y="282" font-size="11" fill="#444">偏好对中的隐式正则化</text>
-  <text x="293" y="298" font-size="11" fill="#444">无需显式计算 KL</text>
-
-  <rect x="536" y="242" width="244" height="65" rx="8" fill="#2980b9" opacity="0.12" stroke="#2980b9" stroke-width="2"/>
-  <text x="658" y="262" text-anchor="middle" font-size="12" font-weight="bold" fill="#2980b9">GRPO 与 DAPO</text>
-  <text x="549" y="282" font-size="11" fill="#444">原始 GRPO 有参考策略 KL 惩罚</text>
-  <text x="549" y="298" font-size="11" fill="#444">DAPO 移除该惩罚项</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 398" width="720" height="398" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">用两种分布预测掷骰子</title>
+  <desc id="desc">实际分布 P 各面均为六分之一。Q 预测第一面为二分之一，其余为十分之一。KL 散度约为 0.350 比特。</desc>
+  <rect x="0" y="0" width="720" height="398" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">用两种分布预测掷骰子</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">D_KL(P ‖ Q₂)</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <rect x="114" y="90" width="14" height="14" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <text x="138" y="103" text-anchor="start" font-weight="600" font-size="17" fill="#2055B4">实际分布 P</text>
+  <rect x="412" y="90" width="14" height="14" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="436" y="103" text-anchor="start" font-weight="600" font-size="17" fill="#036E61">预测分布 Q₂</text>
+  <path d="M90 133L686 133" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="77" y="138" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="15" fill="#49627A">1/2</text>
+  <path d="M90 237L686 237" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="77" y="242" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="15" fill="#49627A">1/6</text>
+  <path d="M90 257.8L686 257.8" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="77" y="262.8" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="15" fill="#49627A">1/10</text>
+  <path d="M90 289L686 289" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="77" y="294" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="550" font-size="15" fill="#49627A">0</text>
+  <rect x="118" y="237" width="19" height="52" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="141" y="133" width="19" height="156" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="139" y="317" text-anchor="middle" font-weight="550" font-size="16" fill="#112C46">1</text>
+  <rect x="217" y="237" width="19" height="52" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="240" y="257.8" width="19" height="31.2" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="238" y="317" text-anchor="middle" font-weight="550" font-size="16" fill="#112C46">2</text>
+  <rect x="316" y="237" width="19" height="52" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="339" y="257.8" width="19" height="31.2" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="337" y="317" text-anchor="middle" font-weight="550" font-size="16" fill="#112C46">3</text>
+  <rect x="415" y="237" width="19" height="52" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="438" y="257.8" width="19" height="31.2" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="436" y="317" text-anchor="middle" font-weight="550" font-size="16" fill="#112C46">4</text>
+  <rect x="514" y="237" width="19" height="52" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="537" y="257.8" width="19" height="31.2" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="535" y="317" text-anchor="middle" font-weight="550" font-size="16" fill="#112C46">5</text>
+  <rect x="613" y="237" width="19" height="52" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <rect x="636" y="257.8" width="19" height="31.2" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="634" y="317" text-anchor="middle" font-weight="550" font-size="16" fill="#112C46">6</text>
+  <path d="M90 289L686 289" stroke="#91A8BA" stroke-width="1.5" fill="none"/>
+  <text x="360" y="366" text-anchor="middle" font-weight="550" font-size="17" fill="#112C46">预测给第 1 面的概率偏高。每次掷骰平均多用约 0.350 比特。</text>
 </svg>

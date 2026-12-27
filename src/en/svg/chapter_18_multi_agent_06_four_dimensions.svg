@@ -1,43 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400">
-  <rect width="560" height="400" fill="#f8f9fa" rx="12"/>
-  <text x="280" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Four Dimensions of Multi-Agent Collaboration</text>
-
-  <!-- Dimension 1: Communication -->
-  <rect x="20" y="48" width="250" height="150" rx="10" fill="#3498db" opacity="0.1" stroke="#3498db" stroke-width="2"/>
-  <text x="145" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">📡 1. Communication Mechanisms</text>
-  <line x1="35" y1="78" x2="255" y2="78" stroke="#3498db" stroke-width="0.5" opacity="0.3"/>
-  <text x="40" y="98" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Natural language (ChatDev)</text>
-  <text x="40" y="116" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Structured message passing (MetaGPT)</text>
-  <text x="40" y="134" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Shared state space (LangGraph)</text>
-  <text x="40" y="152" font-family="Arial, sans-serif" font-size="10" fill="#555">└── Standardized protocols (A2A, MCP)</text>
-
-  <!-- Dimension 2: Coordination -->
-  <rect x="290" y="48" width="250" height="150" rx="10" fill="#27ae60" opacity="0.1" stroke="#27ae60" stroke-width="2"/>
-  <text x="415" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">🤝 2. Coordination Strategies</text>
-  <line x1="305" y1="78" x2="525" y2="78" stroke="#27ae60" stroke-width="0.5" opacity="0.3"/>
-  <text x="310" y="98" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Centralized (Orchestrator pattern)</text>
-  <text x="310" y="116" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Decentralized (peer negotiation)</text>
-  <text x="310" y="134" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Hierarchical (Manager-Worker)</text>
-  <text x="310" y="152" font-family="Arial, sans-serif" font-size="10" fill="#555">└── Hybrid (dynamic switching)</text>
-
-  <!-- Dimension 3: Roles -->
-  <rect x="20" y="215" width="250" height="130" rx="10" fill="#9b59b6" opacity="0.1" stroke="#9b59b6" stroke-width="2"/>
-  <text x="145" y="237" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">🎭 3. Role Design</text>
-  <line x1="35" y1="245" x2="255" y2="245" stroke="#9b59b6" stroke-width="0.5" opacity="0.3"/>
-  <text x="40" y="265" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Static roles (predefined experts)</text>
-  <text x="40" y="283" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Dynamic roles (adaptive per task)</text>
-  <text x="40" y="301" font-family="Arial, sans-serif" font-size="10" fill="#555">└── Emergent roles (self-organized in training)</text>
-
-  <!-- Dimension 4: Evaluation -->
-  <rect x="290" y="215" width="250" height="130" rx="10" fill="#f39c12" opacity="0.1" stroke="#f39c12" stroke-width="2"/>
-  <text x="415" y="237" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">📊 4. Evaluation Methods</text>
-  <line x1="305" y1="245" x2="525" y2="245" stroke="#f39c12" stroke-width="0.5" opacity="0.3"/>
-  <text x="310" y="265" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Task completion rate</text>
-  <text x="310" y="283" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Collaboration efficiency (rounds)</text>
-  <text x="310" y="301" font-family="Arial, sans-serif" font-size="10" fill="#555">├── Scalability (as agent count grows)</text>
-  <text x="310" y="319" font-family="Arial, sans-serif" font-size="10" fill="#555">└── Robustness (failure recovery)</text>
-
-  <!-- Bottom insight -->
-  <rect x="80" y="360" width="400" height="28" rx="8" fill="#4dabf7" opacity="0.15" stroke="#4dabf7" stroke-width="1"/>
-  <text x="280" y="379" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2c3e50">💡 Key finding: 3–5 agents works best; coordination cost rises sharply beyond 7</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="357" viewBox="0 0 720 357" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Four dimensions of collaboration</title>
+  <desc id="desc">Study a team through its communication, coordination, roles and evaluation criteria.</desc>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="357" rx="0" fill="#F8FAFC"/>
+  <circle cx="57" cy="48" r="25" fill="#E2ECFF"/>
+  <g transform="translate(57 48) scale(0.93)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="100" y="54" text-anchor="start" font-size="17" font-weight="700" fill="#2055B4">Communication</text>
+  <text x="274" y="42" text-anchor="start" font-size="18" font-weight="700" fill="#122942">How do members exchange information?</text>
+  <text x="274" y="69" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Natural language, structured messages or shared state</text>
+  <path d="M34 91L685 91" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="57" cy="135" r="25" fill="#E2ECFF"/>
+  <g transform="translate(57 135) scale(0.93)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 0H-7Q0 0 0 -8Q0 -12 6 -12H16 M-7 0Q0 0 0 8Q0 12 6 12H16 M11 -17L16 -12L11 -7 M11 7L16 12L11 17"/>
+  </g>
+  <text x="100" y="141" text-anchor="start" font-size="17" font-weight="700" fill="#2055B4">Coordination</text>
+  <text x="274" y="129" text-anchor="start" font-size="18" font-weight="700" fill="#122942">Who assigns the work?</text>
+  <text x="274" y="156" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Central supervision, hierarchy or peer negotiation</text>
+  <path d="M34 178L685 178" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="57" cy="222" r="25" fill="#DAF2EC"/>
+  <g transform="translate(57 222) scale(0.93)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-7 -9a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M-14 15V12C-14 -1 14 -1 14 12V15Z"/>
+  </g>
+  <text x="100" y="228" text-anchor="start" font-size="17" font-weight="700" fill="#087668">Roles</text>
+  <text x="274" y="216" text-anchor="start" font-size="18" font-weight="700" fill="#122942">How are roles defined?</text>
+  <text x="274" y="243" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Predefined, reassigned or emergent roles</text>
+  <path d="M34 265L685 265" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="57" cy="309" r="25" fill="#DAF2EC"/>
+  <g transform="translate(57 309) scale(0.93)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M-15 -14V14H16 M-8 7V0 M1 7V-9 M10 7V-4"/>
+  </g>
+  <text x="100" y="315" text-anchor="start" font-size="17" font-weight="700" fill="#087668">Evaluation</text>
+  <text x="274" y="303" text-anchor="start" font-size="18" font-weight="700" fill="#122942">How well does the team perform?</text>
+  <text x="274" y="330" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Completion rate, message rounds, scaling and recovery</text>
+  </g>
 </svg>

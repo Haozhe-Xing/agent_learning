@@ -1,74 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" role="img" aria-labelledby="title desc">
+  <title id="title">A working prompt optimization pipeline</title>
+  <desc id="desc">Start with versioned prompts and task cases, record traces, evaluate and revise, then select a validated version.</desc>
   <defs>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L0,8 L9,4 z" fill="#4f46e5"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="900" height="520" rx="18" fill="#f8fafc"/>
-  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Auto Prompt Optimization: Minimal Viable Architecture</text>
-  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#64748b">Start with three core components, add features incrementally</text>
-
-  <!-- Core three-piece label -->
-  <rect x="40" y="78" width="820" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
-  <text x="450" y="102" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">Step 1: Core Three Components (Required)</text>
-
-  <!-- Evaluator -->
-  <rect x="40" y="130" width="250" height="120" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="165" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">Evaluator</text>
-  <text x="165" y="180" text-anchor="middle" font-size="12" fill="#16a34a">Rule-based Eval (Simplest)</text>
-  <line x1="70" y1="195" x2="260" y2="195" stroke="#bbf7d0" stroke-width="1"/>
-  <text x="165" y="215" text-anchor="middle" font-size="11" fill="#15803d">· Keyword matching</text>
-  <text x="165" y="233" text-anchor="middle" font-size="11" fill="#15803d">· JSON schema validation</text>
-  <text x="165" y="251" text-anchor="middle" font-size="11" fill="#15803d">· Unit test pass rate</text>
-
-  <!-- Prompt Candidate Pool -->
-  <rect x="325" y="130" width="250" height="120" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="450" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d4ed8">Prompt Candidate Pool</text>
-  <text x="450" y="180" text-anchor="middle" font-size="12" fill="#2563eb">Version Management (Core)</text>
-  <line x1="355" y1="195" x2="545" y2="195" stroke="#bfdbfe" stroke-width="1"/>
-  <text x="450" y="215" text-anchor="middle" font-size="11" fill="#1d4ed8">· Initial version + variant versions</text>
-  <text x="450" y="233" text-anchor="middle" font-size="11" fill="#1d4ed8">· Each version bound to eval score</text>
-  <text x="450" y="251" text-anchor="middle" font-size="11" fill="#1d4ed8">· Validation set + safety checks</text>
-
-  <!-- Simple Selector -->
-  <rect x="610" y="130" width="250" height="120" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
-  <text x="735" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#6d28d9">Simple Selector</text>
-  <text x="735" y="180" text-anchor="middle" font-size="12" fill="#7c3aed">Greedy / Bandit</text>
-  <line x1="640" y1="195" x2="830" y2="195" stroke="#ddd6fe" stroke-width="1"/>
-  <text x="735" y="215" text-anchor="middle" font-size="11" fill="#6d28d9">· Greedy: Pick highest validation score</text>
-  <text x="735" y="233" text-anchor="middle" font-size="11" fill="#6d28d9">· Bandit: Balance exploration &amp; exploitation</text>
-  <text x="735" y="251" text-anchor="middle" font-size="11" fill="#6d28d9">· Safety gate: Block dangerous changes</text>
-
-  <!-- Arrow connections for core three -->
-  <line x1="290" y1="190" x2="320" y2="190" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr)"/>
-  <line x1="575" y1="190" x2="605" y2="190" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr)"/>
-
-  <!-- Advanced label -->
-  <rect x="40" y="278" width="820" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-  <text x="450" y="302" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">Step 2: Add Reflection (Recommended)</text>
-
-  <!-- Reflection Rewriter -->
-  <rect x="40" y="330" width="280" height="80" rx="14" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="180" y="358" text-anchor="middle" font-size="15" font-weight="bold" fill="#be185d">Reflection Rewriter</text>
-  <text x="180" y="378" text-anchor="middle" font-size="11" fill="#db2777">LLM reads error trace, rewrites Prompt</text>
-  <text x="180" y="396" text-anchor="middle" font-size="11" fill="#db2777">Key: Require concrete edit suggestions</text>
-
-  <!-- Enhanced Evaluator -->
-  <rect x="350" y="330" width="230" height="80" rx="14" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
-  <text x="465" y="358" text-anchor="middle" font-size="15" font-weight="bold" fill="#0e7490">Enhanced Evaluator</text>
-  <text x="465" y="378" text-anchor="middle" font-size="11" fill="#0891b2">LLM-as-judge</text>
-  <text x="465" y="396" text-anchor="middle" font-size="11" fill="#0891b2">Human spot-check + hybrid rules</text>
-
-  <!-- Trace Collector -->
-  <rect x="610" y="330" width="250" height="80" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
-  <text x="735" y="358" text-anchor="middle" font-size="15" font-weight="bold" fill="#c2410c">Trace Collector</text>
-  <text x="735" y="378" text-anchor="middle" font-size="11" fill="#ea580c">Record full execution trace</text>
-  <text x="735" y="396" text-anchor="middle" font-size="11" fill="#ea580c">Input / Output / Intermediates / Tool calls</text>
-
-  <!-- Advanced label -->
-  <rect x="40" y="430" width="820" height="36" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1"/>
-  <text x="450" y="454" text-anchor="middle" font-size="14" font-weight="bold" fill="#6d28d9">Step 3: Advanced Optimization (GEPA-Style)</text>
-
-  <rect x="40" y="478" width="820" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="450" y="498" text-anchor="middle" font-size="11" fill="#64748b">Pareto Front · Population Evolution · Multi-Objective Eval · Skill Retention · Auto Adversarial Testing</text>
+  <rect width="720" height="344" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M125 110H596" stroke="#C6D5E3" stroke-width="2" fill="none"/>
+    <g transform="translate(125 45) scale(0.81)">
+    <path d="M-22 5L0 16L22 5M-22 14L0 25L22 14" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <path d="M-23 -6L0 -18L23 -6L0 6Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <text x="125" y="92" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Versions and cases</text>
+    <circle cx="125" cy="110" r="6" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <text x="125" y="144" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Load prompts and cases</text>
+    <g transform="translate(360 45) scale(0.81)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="360" y="92" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Runner</text>
+    <circle cx="360" cy="110" r="6" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <text x="360" y="144" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Log outputs and traces</text>
+    <g transform="translate(596 45) scale(0.81)">
+    <path d="M-22 19H22M-17 13V1H-10V13M-4 13V-8H3V13M10 13V-20H17V13" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <text x="596" y="92" text-anchor="middle" fill="#122942" font-size="18" font-weight="700">Evaluator</text>
+    <circle cx="596" cy="110" r="6" fill="#FFFFFF" stroke="#2055B4" stroke-width="3"/>
+    <text x="596" y="144" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Score and explain</text>
+    <path d="M225 110h36" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M463 110h36" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M125 229H596" stroke="#C6D5E3" stroke-width="2" fill="none"/>
+    <text x="125" y="209" text-anchor="middle" fill="#087668" font-size="19" font-weight="700">Selector</text>
+    <circle cx="125" cy="229" r="6" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <text x="125" y="262" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Check regressions and cost</text>
+    <text x="360" y="209" text-anchor="middle" fill="#087668" font-size="19" font-weight="700">Rewriter</text>
+    <circle cx="360" cy="229" r="6" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <text x="360" y="262" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Produce a new version</text>
+    <text x="596" y="209" text-anchor="middle" fill="#087668" font-size="19" font-weight="700">Reflector</text>
+    <circle cx="596" cy="229" r="6" fill="#FFFFFF" stroke="#087668" stroke-width="3"/>
+    <text x="596" y="262" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Identify failure causes</text>
+    <path d="M261 229h-36" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M500 229h-36" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M613 110H667Q691 110 691 134V205Q691 229 667 229H613" stroke="#087668" stroke-width="2.5" fill="none" marker-end="url(#arrow087668)"/>
+    <path d="M108 229H53Q29 229 29 205V134Q29 110 53 110H108" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M30 293H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="322" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Keep safety rules intact. Save a new version only after validation.</text>
+  </g>
 </svg>

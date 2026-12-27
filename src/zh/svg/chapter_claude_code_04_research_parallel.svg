@@ -1,61 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#3498db"/>
-    </marker>
-  </defs>
-  <rect width="600" height="320" rx="14" fill="#f0f4f8"/>
-  <text x="300" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">复杂研究任务并行拆分</text>
-
-  <!-- 主 Agent -->
-  <rect x="200" y="45" width="200" height="52" rx="10" fill="#2c3e50"/>
-  <text x="300" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="white">🧠 主 Agent</text>
-  <text x="300" y="86" text-anchor="middle" font-size="11" fill="#bdc3c7">调研分布式事务方案</text>
-
-  <!-- 分叉 -->
-  <line x1="300" y1="97" x2="300" y2="115" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="100" y1="115" x2="500" y2="115" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="100" y1="115" x2="100" y2="138" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <line x1="300" y1="115" x2="300" y2="138" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <line x1="500" y1="115" x2="500" y2="138" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <text x="300" y="112" text-anchor="middle" font-size="11" fill="#3498db" font-weight="bold">并行</text>
-
-  <!-- 子 Agent 1 -->
-  <rect x="20" y="140" width="160" height="80" rx="8" fill="#3498db"/>
-  <text x="100" y="162" text-anchor="middle" font-size="11" font-weight="bold" fill="white">子 Agent 1</text>
-  <text x="100" y="178" text-anchor="middle" font-size="10" fill="#d6eaf8">深度调研 Saga 模式</text>
-  <text x="100" y="192" text-anchor="middle" font-size="10" fill="#d6eaf8">实现原理、优缺点</text>
-  <text x="100" y="206" text-anchor="middle" font-size="10" fill="#d6eaf8">适用场景</text>
-
-  <!-- 子 Agent 2 -->
-  <rect x="220" y="140" width="160" height="80" rx="8" fill="#3498db"/>
-  <text x="300" y="162" text-anchor="middle" font-size="11" font-weight="bold" fill="white">子 Agent 2</text>
-  <text x="300" y="178" text-anchor="middle" font-size="10" fill="#d6eaf8">深度调研 TCC 模式</text>
-  <text x="300" y="192" text-anchor="middle" font-size="10" fill="#d6eaf8">实现原理、优缺点</text>
-  <text x="300" y="206" text-anchor="middle" font-size="10" fill="#d6eaf8">适用场景</text>
-
-  <!-- 子 Agent 3 -->
-  <rect x="420" y="140" width="160" height="80" rx="8" fill="#3498db"/>
-  <text x="500" y="162" text-anchor="middle" font-size="11" font-weight="bold" fill="white">子 Agent 3</text>
-  <text x="500" y="178" text-anchor="middle" font-size="10" fill="#d6eaf8">深度调研 2PC 协议</text>
-  <text x="500" y="192" text-anchor="middle" font-size="10" fill="#d6eaf8">实现原理、优缺点</text>
-  <text x="500" y="206" text-anchor="middle" font-size="10" fill="#d6eaf8">适用场景</text>
-
-  <!-- 汇总 -->
-  <line x1="100" y1="220" x2="100" y2="248" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="300" y1="220" x2="300" y2="248" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="500" y1="220" x2="500" y2="248" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="100" y1="248" x2="500" y2="248" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="300" y1="248" x2="300" y2="268" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-
-  <rect x="140" y="270" width="320" height="36" rx="10" fill="#27ae60"/>
-  <text x="300" y="288" text-anchor="middle" font-size="12" font-weight="bold" fill="white">📊 主 Agent 汇总对比</text>
-  <text x="300" y="302" text-anchor="middle" font-size="10" fill="#d5f5e3">结合项目特点给出选型建议</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 359" width="720" height="359" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">并行调研分布式事务方案</title>
+  <desc id="desc">三位研究者分别考察 Saga、TCC 和 2PC，再用相同问题比较失败时的恢复方式。</desc>
+  <rect x="0" y="0" width="720" height="359" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">并行调研分布式事务方案</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="106" text-anchor="middle" font-weight="650" font-size="18" fill="#112C46">统一场景  /  转账的第二步失败</text>
+  <path d="M360 121V140H137V160M360 140H583V160M360 140V160" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M132 153L137 160L142 153" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <text x="137" y="194" text-anchor="middle" font-weight="600" font-size="19" fill="#2055B4">Saga</text>
+  <text x="137" y="224" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">检查补偿操作</text>
+  <path d="M355 153L360 160L365 153" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <text x="360" y="194" text-anchor="middle" font-weight="600" font-size="19" fill="#2055B4">TCC</text>
+  <text x="360" y="224" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">检查预留与取消</text>
+  <path d="M578 153L583 160L588 153" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <text x="583" y="194" text-anchor="middle" font-weight="600" font-size="19" fill="#2055B4">2PC</text>
+  <text x="583" y="224" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">检查投票与中止</text>
+  <path d="M137 245V267H583V245M360 245V288" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M355 281L360 288L365 281" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="360" y="325" text-anchor="middle" font-weight="650" font-size="18" fill="#036E61">汇总  /  哪些资源要释放，哪些步骤要撤销</text>
 </svg>

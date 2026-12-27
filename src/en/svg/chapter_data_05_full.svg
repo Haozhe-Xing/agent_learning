@@ -1,69 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Fixed steps and dynamic tool choice</title>
+  <desc id="desc">The base pipeline queries once. The resilient version retries only the query. An agent can select the next tool from its observation.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="da" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#2980b9"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="360" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Data Analysis Agent: Pipeline vs Agent Loop Architecture</text>
-
-  <!-- Pipeline Architecture -->
-  <rect x="30" y="55" width="740" height="120" rx="10" fill="#3498db" opacity="0.08" stroke="#3498db" stroke-width="2"/>
-  <text x="70" y="78" font-size="13" font-weight="bold" fill="#3498db">Pipeline Architecture — This Chapter's Choice</text>
-
-  <rect x="50" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="95" y="112" text-anchor="middle" font-size="9" fill="white">Text-to-SQL</text>
-  <line x1="140" y1="107" x2="158" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="160" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="205" y="104" text-anchor="middle" font-size="10" fill="white">Run query</text>
-  <text x="205" y="118" text-anchor="middle" font-size="9" fill="white">Up to 2 fixes*</text>
-  <line x1="250" y1="107" x2="268" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="270" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="315" y="112" text-anchor="middle" font-size="9" fill="white">Statistical Analysis</text>
-  <line x1="360" y1="107" x2="378" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="380" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="425" y="112" text-anchor="middle" font-size="9" fill="white">Chart Generation</text>
-  <line x1="470" y1="107" x2="488" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="490" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="535" y="112" text-anchor="middle" font-size="9" fill="white">Insight Extraction</text>
-  <line x1="580" y1="107" x2="598" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="600" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="645" y="112" text-anchor="middle" font-size="9" fill="white">Report Generation</text>
-
-  <text x="50" y="155" font-size="10" fill="#2980b9">✅ Predictable, easy to debug, controllable latency</text>
-  <text x="400" y="155" font-size="11" fill="#9b481f">*Resilient version only. Step order stays fixed.</text>
-
-  <!-- Agent Loop Architecture -->
-  <rect x="30" y="180" width="740" height="155" rx="10" fill="#8e44ad" opacity="0.08" stroke="#8e44ad" stroke-width="2"/>
-  <text x="70" y="203" font-size="13" font-weight="bold" fill="#8e44ad">Agent Loop Architecture — More Flexible</text>
-
-  <rect x="280" y="215" width="240" height="45" rx="10" fill="#8e44ad" opacity="0.9"/>
-  <text x="400" y="238" text-anchor="middle" font-size="12" fill="white" font-weight="bold">🧠 Agent Reasoning Core</text>
-  <text x="400" y="253" text-anchor="middle" font-size="9" fill="#d2b4de">Observe → Think → Select Tool → Act</text>
-
-  <!-- Tools surrounding -->
-  <rect x="50" y="220" width="100" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="100" y="242" text-anchor="middle" font-size="9" fill="#8e44ad">SQL Generator</text>
-
-  <rect x="160" y="220" width="100" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="210" y="242" text-anchor="middle" font-size="9" fill="#8e44ad">Data Analyzer</text>
-
-  <rect x="540" y="220" width="100" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="590" y="242" text-anchor="middle" font-size="9" fill="#8e44ad">Chart Generator</text>
-
-  <rect x="650" y="220" width="100" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="700" y="242" text-anchor="middle" font-size="9" fill="#8e44ad">Report Generator</text>
-
-  <!-- Loop indicator -->
-  <path d="M400,260 Q400,290 350,290 Q300,290 300,270" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="4,3"/>
-  <text x="400" y="300" text-anchor="middle" font-size="10" fill="#8e44ad">🔄 Dynamic multi-turn interaction, self-correcting</text>
-
-  <text x="50" y="320" font-size="10" fill="#27ae60">✅ Flexible, self-correcting, adapts to complex scenarios</text>
-  <text x="400" y="320" font-size="10" fill="#e74c3c">❌ Unpredictable latency, higher cost, harder to debug</text>
+  <rect x="0" y="0" width="720" height="306" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Pipeline</text>
+  <text x="690" y="39" text-anchor="end" font-size="16" font-weight="500" fill="#456079">Resilient version allows two query retries</text>
+  <rect x="28.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="81" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Query</text>
+  <rect x="168.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="221" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Analyze</text>
+  <path d="M142 91L161 91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="308.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="361" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Plot</text>
+  <path d="M282 91L301 91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="448.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="501" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Findings</text>
+  <path d="M422 91L441 91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="588.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="641" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Report</text>
+  <path d="M562 91L581 91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M107 117V139H55V117" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M26 161L692 161" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="26" y="201" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Agent loop</text>
+  <text x="115" y="244" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">Observe</text>
+  <text x="361" y="244" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">Choose tool</text>
+  <path d="M193 238L281 238" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="607" y="244" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">Call tool</text>
+  <path d="M439 238L527 238" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M607 258V281H115V258" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
 </svg>

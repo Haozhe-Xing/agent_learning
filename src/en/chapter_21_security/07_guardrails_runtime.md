@@ -818,7 +818,7 @@ A single filtering layer (regex/keywords) is fast but easy to bypass; an LLM aud
 
 > ⚠️ **fail-closed is the safe default**: whenever any layer (especially the LLM audit) fails to parse, times out, or returns an uncertain result, it **must block by default rather than allow by default**. Many people write `passed: True` when "the LLM auditor fails to parse" — that quietly opens the safety gate exactly when something goes wrong, and it is the worst mistake you can make in Chapter 21. The repository's `reference-agent/src/reference_agent/security/guardrails.py` provides a **tested, fail-closed** minimal injection guard you can use as a baseline implementation.
 
-![The dual-layer Guardrails filtering mechanism](../svg/chapter_21_security_07_guardrails_chain.svg)
+![The dual-layer Guardrails filtering mechanism](../svg/chapter_21_security_07_dual_review.svg)
 
 Both layers must pass. Require an explicit Boolean true, a safe category, a nonempty reason and confidence of at least 0.9. This illustrative threshold needs calibration. A missing auditor, timeout, contradictory result or invalid structure puts the request on hold for human review.
 

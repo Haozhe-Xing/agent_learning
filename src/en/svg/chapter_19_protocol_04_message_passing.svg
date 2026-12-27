@@ -1,82 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="mp" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#3498db"/>
-    </marker>
-  </defs>
-  <rect width="800" height="360" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Inter-Agent Message Passing &amp; State Sharing Architecture</text>
-
-  <!-- Three patterns -->
-  <!-- Pattern 1: Direct messaging -->
-  <rect x="20" y="55" width="245" height="175" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="142" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">Direct Message Passing</text>
-
-  <rect x="50" y="95" width="70" height="30" rx="5" fill="#3498db" opacity="0.3"/>
-  <text x="85" y="115" text-anchor="middle" font-size="11" fill="#2c3e50">Agent A</text>
-  <rect x="170" y="95" width="70" height="30" rx="5" fill="#3498db" opacity="0.3"/>
-  <text x="205" y="115" text-anchor="middle" font-size="11" fill="#2c3e50">Agent B</text>
-  <line x1="120" y1="110" x2="167" y2="110" stroke="#3498db" stroke-width="1.5" marker-end="url(#mp)"/>
-
-  <text x="35" y="148" font-size="11" fill="#444">• Peer-to-peer communication</text>
-  <text x="35" y="166" font-size="11" fill="#444">• Low latency, high efficiency</text>
-  <text x="35" y="184" font-size="11" fill="#444">• Suitable for pairwise collaboration</text>
-  <text x="35" y="202" font-size="11" fill="#27ae60">✓ Simple and direct</text>
-  <text x="35" y="220" font-size="11" fill="#e74c3c">✗ Poor scalability</text>
-
-  <!-- Pattern 2: Message bus -->
-  <rect x="278" y="55" width="245" height="175" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="400" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#e67e22">Message Bus / Event-Driven</text>
-
-  <rect x="370" y="92" width="60" height="22" rx="4" fill="#e67e22" opacity="0.35"/>
-  <text x="400" y="108" text-anchor="middle" font-size="10" fill="#2c3e50">Event Bus</text>
-  <rect x="300" y="120" width="55" height="20" rx="4" fill="#e67e22" opacity="0.2"/>
-  <text x="327" y="135" text-anchor="middle" font-size="9" fill="#444">Agent 1</text>
-  <rect x="373" y="120" width="55" height="20" rx="4" fill="#e67e22" opacity="0.2"/>
-  <text x="400" y="135" text-anchor="middle" font-size="9" fill="#444">Agent 2</text>
-  <rect x="446" y="120" width="55" height="20" rx="4" fill="#e67e22" opacity="0.2"/>
-  <text x="473" y="135" text-anchor="middle" font-size="9" fill="#444">Agent 3</text>
-
-  <text x="293" y="156" font-size="11" fill="#444">• Publish / subscribe pattern</text>
-  <text x="293" y="174" font-size="11" fill="#444">• Decouples communicating parties</text>
-  <text x="293" y="192" font-size="11" fill="#444">• Suitable for multi-agent collaboration</text>
-  <text x="293" y="210" font-size="11" fill="#27ae60">✓ Highly scalable</text>
-  <text x="293" y="228" font-size="11" fill="#e74c3c">✗ Adds complexity</text>
-
-  <!-- Pattern 3: Shared state -->
-  <rect x="536" y="55" width="244" height="175" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="658" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#8e44ad">Shared State (State Store)</text>
-
-  <rect x="618" y="92" width="80" height="22" rx="4" fill="#8e44ad" opacity="0.3"/>
-  <text x="658" y="108" text-anchor="middle" font-size="10" fill="#2c3e50">Shared State</text>
-  <rect x="558" y="120" width="50" height="20" rx="4" fill="#8e44ad" opacity="0.2"/>
-  <text x="583" y="135" text-anchor="middle" font-size="9" fill="#444">read/write</text>
-  <rect x="633" y="120" width="50" height="20" rx="4" fill="#8e44ad" opacity="0.2"/>
-  <text x="658" y="135" text-anchor="middle" font-size="9" fill="#444">read/write</text>
-  <rect x="708" y="120" width="50" height="20" rx="4" fill="#8e44ad" opacity="0.2"/>
-  <text x="733" y="135" text-anchor="middle" font-size="9" fill="#444">read/write</text>
-
-  <text x="549" y="156" font-size="11" fill="#444">• Similar to blackboard pattern</text>
-  <text x="549" y="174" font-size="11" fill="#444">• Global state visible to all</text>
-  <text x="549" y="192" font-size="11" fill="#444">• LangGraph State pattern</text>
-  <text x="549" y="210" font-size="11" fill="#27ae60">✓ State consistency</text>
-  <text x="549" y="228" font-size="11" fill="#e74c3c">✗ Concurrency control is hard</text>
-
-  <!-- MCP integration key points -->
-  <rect x="20" y="245" width="760" height="100" rx="8" fill="#2980b9" opacity="0.08" stroke="#2980b9" stroke-width="1.5"/>
-  <text x="400" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#2980b9">MCP Tool Server Integration Key Points</text>
-
-  <text x="160" y="295" text-anchor="middle" font-size="12" fill="#444">🔧 Server side</text>
-  <text x="160" y="315" text-anchor="middle" font-size="11" fill="#666">Standardized tool definitions</text>
-  <text x="160" y="332" text-anchor="middle" font-size="11" fill="#666">stdio / SSE transport</text>
-
-  <text x="400" y="295" text-anchor="middle" font-size="12" fill="#444">🔌 Client side</text>
-  <text x="400" y="315" text-anchor="middle" font-size="11" fill="#666">Auto-discover tools</text>
-  <text x="400" y="332" text-anchor="middle" font-size="11" fill="#666">Session lifecycle management</text>
-
-  <text x="640" y="295" text-anchor="middle" font-size="12" fill="#444">🤖 Agent side</text>
-  <text x="640" y="315" text-anchor="middle" font-size="11" fill="#666">BaseTool adapter bridge</text>
-  <text x="640" y="332" text-anchor="middle" font-size="11" fill="#666">Framework-agnostic invocation</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 439" width="720" height="439" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How messages change shared state</title>
+  <desc id="desc">Send directly, publish an event or share a record. This MCP server stores the draft in memory, so a restart discards it.</desc>
+  <rect x="0" y="0" width="720" height="439" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">How messages change shared state</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="130" y="111" text-anchor="middle" font-weight="650" font-size="18" fill="#112C46">Direct message</text>
+  <text x="130" y="232" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Address one peer</text>
+  <path d="M245 89L245 241" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="111" text-anchor="middle" font-weight="650" font-size="18" fill="#112C46">Event bus</text>
+  <text x="360" y="232" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Notify subscribers</text>
+  <path d="M475 89L475 241" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="590" y="111" text-anchor="middle" font-weight="650" font-size="18" fill="#112C46">Shared state</text>
+  <text x="590" y="232" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Access one record</text>
+  <circle cx="68" cy="167" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="68" y="173" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">A</text>
+  <path d="M92 167L165 167" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M158 172L165 167L158 162" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <circle cx="189" cy="167" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="189" y="173" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">B</text>
+  <circle cx="284" cy="167" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="284" y="173" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">A</text>
+  <path d="M305 167L340 167" stroke="#2055B4" stroke-width="2" fill="none"/>
+  <path d="M333 172L340 167L333 162" stroke="#2055B4" stroke-width="2.35" fill="none"/>
+  <path d="M350 140L350 192" stroke="#036E61" stroke-width="6" fill="none"/>
+  <path d="M360 143L411 143" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M404 148L411 143L404 138" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <circle cx="434" cy="143" r="15" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="434" y="149" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">B</text>
+  <path d="M360 191L411 191" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M404 196L411 191L404 186" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <circle cx="434" cy="191" r="15" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="434" y="197" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">C</text>
+  <circle cx="511" cy="167" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="511" y="173" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">A</text>
+  <circle cx="668" cy="167" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="668" y="173" text-anchor="middle" font-weight="600" font-size="16" fill="#FFFFFF">B</text>
+  <path transform="translate(572 149) scale(1.50000)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <path d="M532 167L565 167" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M558 172L565 167L558 162" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <path d="M615 167L647 167" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M640 172L647 167L640 162" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <rect x="28" y="267" width="664" height="150" rx="8" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1.4"/>
+  <text x="47" y="303" text-anchor="start" font-weight="650" font-size="18" fill="#036E61">Example  /  A draft in one process</text>
+  <text x="47" y="341" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#112C46">write_file("draft.txt", "18:00")</text>
+  <path d="M360 335L411 335" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M404 340L411 335L404 330" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="427" y="341" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="15" fill="#112C46">read_file("draft.txt")</text>
+  <text x="47" y="390" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">The read returns 18:00. Restarting the process discards the draft.</text>
 </svg>

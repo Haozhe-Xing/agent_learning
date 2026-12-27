@@ -1,111 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">From prompts to two training stages</title>
+  <desc id="desc">Prompting changes the input. SFT learns the tool format from demonstrations. GRPO uses relative rewards to update the policy.</desc>
   <defs>
-    <filter id="shadow">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" style="stop-color:#f0f4f8"/>
-      <stop offset="100%" style="stop-color:#e8eef5"/>
-    </linearGradient>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-
-  <rect width="900" height="520" fill="url(#bgGrad)" rx="16"/>
-
-  <!-- Title -->
-  <text x="450" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a365d" font-family="system-ui">Agentic-RL Training Architecture Overview</text>
-
-  <!-- Left: Prompt Approach -->
-  <rect x="30" y="70" width="260" height="420" rx="14" fill="#fff5f5" stroke="#fc8181" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="160" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#c53030" font-family="system-ui">Prompt Approach</text>
-
-  <rect x="55" y="120" width="210" height="50" rx="10" fill="#fff" stroke="#fc8181" stroke-width="1"/>
-  <text x="160" y="150" text-anchor="middle" font-size="13" fill="#2d3748" font-family="system-ui">General Base Model (GPT-4/Qwen)</text>
-
-  <text x="160" y="195" text-anchor="middle" font-size="20" fill="#c53030">＋</text>
-
-  <rect x="55" y="210" width="210" height="50" rx="10" fill="#fff" stroke="#fc8181" stroke-width="1"/>
-  <text x="160" y="240" text-anchor="middle" font-size="13" fill="#2d3748" font-family="system-ui">Carefully Designed Prompt</text>
-
-  <text x="160" y="285" text-anchor="middle" font-size="20" fill="#c53030">＋</text>
-
-  <rect x="55" y="300" width="210" height="50" rx="10" fill="#fff" stroke="#fc8181" stroke-width="1"/>
-  <text x="160" y="330" text-anchor="middle" font-size="13" fill="#2d3748" font-family="system-ui">Tool Definitions / Examples</text>
-
-  <text x="160" y="380" text-anchor="middle" font-size="20" fill="#c53030">↓</text>
-
-  <rect x="55" y="395" width="210" height="50" rx="10" fill="#fed7d7" stroke="#fc8181" stroke-width="1.5"/>
-  <text x="160" y="415" text-anchor="middle" font-size="12" font-weight="bold" fill="#c53030" font-family="system-ui">Ceiling = Base Model Capability</text>
-  <text x="160" y="435" text-anchor="middle" font-size="11" fill="#742a2a" font-family="system-ui">Cannot optimize for specific tasks</text>
-
-  <!-- Middle arrow -->
-  <text x="340" y="290" text-anchor="middle" font-size="28" fill="#4a5568">→</text>
-
-  <!-- Right: Agentic-RL Approach -->
-  <rect x="380" y="70" width="490" height="420" rx="14" fill="#f0fff4" stroke="#68d391" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="625" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#276749" font-family="system-ui">Agentic-RL Approach</text>
-
-  <!-- SFT Phase -->
-  <rect x="405" y="120" width="200" height="150" rx="12" fill="#fff" stroke="#4299e1" stroke-width="1.5"/>
-  <text x="505" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#2b6cb0" font-family="system-ui">Phase 1: SFT</text>
-  <text x="505" y="170" text-anchor="middle" font-size="11" fill="#4a5568" font-family="system-ui">Supervised Fine-tuning + LoRA</text>
-
-  <rect x="420" y="185" width="170" height="24" rx="6" fill="#ebf8ff" stroke="#4299e1" stroke-width="0.5"/>
-  <text x="505" y="202" text-anchor="middle" font-size="10" fill="#2b6cb0" font-family="system-ui">📋 High-quality Agent Trajectory Data</text>
-
-  <rect x="420" y="215" width="170" height="24" rx="6" fill="#ebf8ff" stroke="#4299e1" stroke-width="0.5"/>
-  <text x="505" y="232" text-anchor="middle" font-size="10" fill="#2b6cb0" font-family="system-ui">🎯 Learn Agent Behavior Format</text>
-
-  <rect x="420" y="245" width="170" height="18" rx="6" fill="#bee3f8"/>
-  <text x="505" y="258" text-anchor="middle" font-size="10" fill="#2b6cb0" font-family="system-ui">Imitate "the right way to do things"</text>
-
-  <!-- Arrow -->
-  <line x1="605" y1="195" x2="640" y2="195" stroke="#4a5568" stroke-width="2" marker-end="url(#arrowhead)"/>
-  <defs>
-    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#4a5568"/>
-    </marker>
-  </defs>
-
-  <!-- GRPO Phase -->
-  <rect x="645" y="120" width="200" height="150" rx="12" fill="#fff" stroke="#48bb78" stroke-width="1.5"/>
-  <text x="745" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#276749" font-family="system-ui">Phase 2: GRPO</text>
-  <text x="745" y="170" text-anchor="middle" font-size="11" fill="#4a5568" font-family="system-ui">Reinforcement Learning Optimization</text>
-
-  <rect x="660" y="185" width="170" height="24" rx="6" fill="#f0fff4" stroke="#48bb78" stroke-width="0.5"/>
-  <text x="745" y="202" text-anchor="middle" font-size="10" fill="#276749" font-family="system-ui">🏆 Reward Function Evaluation</text>
-
-  <rect x="660" y="215" width="170" height="24" rx="6" fill="#f0fff4" stroke="#48bb78" stroke-width="0.5"/>
-  <text x="745" y="232" text-anchor="middle" font-size="10" fill="#276749" font-family="system-ui">🔄 Group Comparison Optimization</text>
-
-  <rect x="660" y="245" width="170" height="18" rx="6" fill="#c6f6d5"/>
-  <text x="745" y="258" text-anchor="middle" font-size="10" fill="#276749" font-family="system-ui">Beyond imitation, explore optimal policy</text>
-
-  <!-- Six core capabilities -->
-  <text x="625" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#276749" font-family="system-ui">Six Core Capabilities Improved by Training</text>
-
-  <rect x="405" y="315" width="140" height="30" rx="8" fill="#c6f6d5" stroke="#48bb78" stroke-width="0.5"/>
-  <text x="475" y="335" text-anchor="middle" font-size="11" fill="#276749" font-family="system-ui">🎯 Instruction Following</text>
-
-  <rect x="555" y="315" width="140" height="30" rx="8" fill="#c6f6d5" stroke="#48bb78" stroke-width="0.5"/>
-  <text x="625" y="335" text-anchor="middle" font-size="11" fill="#276749" font-family="system-ui">🔧 Tool Use</text>
-
-  <rect x="705" y="315" width="140" height="30" rx="8" fill="#c6f6d5" stroke="#48bb78" stroke-width="0.5"/>
-  <text x="775" y="335" text-anchor="middle" font-size="11" fill="#276749" font-family="system-ui">🧠 Multi-step Reasoning</text>
-
-  <rect x="405" y="355" width="140" height="30" rx="8" fill="#c6f6d5" stroke="#48bb78" stroke-width="0.5"/>
-  <text x="475" y="375" text-anchor="middle" font-size="11" fill="#276749" font-family="system-ui">🔄 Self-correction</text>
-
-  <rect x="555" y="355" width="140" height="30" rx="8" fill="#c6f6d5" stroke="#48bb78" stroke-width="0.5"/>
-  <text x="625" y="375" text-anchor="middle" font-size="11" fill="#276749" font-family="system-ui">🔍 Exploration Strategy</text>
-
-  <rect x="705" y="355" width="140" height="30" rx="8" fill="#c6f6d5" stroke="#48bb78" stroke-width="0.5"/>
-  <text x="775" y="375" text-anchor="middle" font-size="11" fill="#276749" font-family="system-ui">⚡ Efficiency Optimization</text>
-
-  <!-- Final result -->
-  <rect x="455" y="405" width="340" height="55" rx="12" fill="#276749" filter="url(#shadow)"/>
-  <text x="625" y="428" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff" font-family="system-ui">✅ Capabilities Internalized into Model Weights</text>
-  <text x="625" y="448" text-anchor="middle" font-size="11" fill="#c6f6d5" font-family="system-ui">Continuously improvable · Efficient inference · Deep task customization</text>
-
-  <!-- Bottom caption -->
-  <text x="450" y="508" text-anchor="middle" font-size="11" fill="#718096" font-family="system-ui">Fig 18-1  Agentic-RL Training Architecture: From Prompt Approach to Two-phase SFT+GRPO Training</text>
+  <rect x="0" y="0" width="720" height="310" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Prompting</text>
+  <text x="220" y="41" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Send instructions, examples and tool descriptions.</text>
+  <path d="M27 68L693 68" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="105" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Training</text>
+  <text x="220" y="105" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Imitate traces, then improve the policy using rewards.</text>
+  <circle cx="95" cy="169" r="31" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(95,169) scale(0.82)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="95" y="227" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Demonstrations</text>
+  <text x="95" y="250" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Example calls</text>
+  <circle cx="272" cy="169" r="31" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(272,169) scale(0.82)">
+  <path d="M-11 -12L-23 0L-11 12M11 -12L23 0L11 12M5 -19L-5 19" fill="none" stroke="#2055B4" stroke-width="3"/>
+  </g>
+  <text x="272" y="227" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">SFT</text>
+  <text x="272" y="250" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Learn the format</text>
+  <path d="M137 169L230 169" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="448" cy="169" r="31" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(448,169) scale(0.82)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#087668" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="448" y="227" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">GRPO</text>
+  <text x="448" y="250" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Score alternatives</text>
+  <path d="M313 169L406 169" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="625" cy="169" r="31" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(625,169) scale(0.82)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="625" y="227" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Updated policy</text>
+  <text x="625" y="250" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Evaluate on tasks</text>
+  <path d="M490 169L583 169" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="360" y="289" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Both SFT and GRPO update trainable parameters.</text>
 </svg>

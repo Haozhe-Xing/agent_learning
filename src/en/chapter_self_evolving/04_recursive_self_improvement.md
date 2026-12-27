@@ -14,11 +14,7 @@ Imagine an agent that organizes book tags. It first learns to trim whitespace. T
 
 Trace what each version passes forward. Suppose version 2 changes how the agent schedules work. If the updated scheduler also organizes the trials for version 3, the update participates in a recursive loop. A fixed optimizer that repeatedly scores candidates and delivers its best result follows a conventional search process. A system can both accumulate experience and improve how it generates its next version.
 
-```text
-Current version → Run tasks and log outcomes → Propose a candidate
-       ↑                                                ↓
-Next round starts from the accepted version ← Independent evaluation
-```
+![The hint has spaces at both ends. In round 2, only the proposer using the updated rule recognizes unicode.](../svg/chapter_self_evolving_04_rounds.svg)
 
 A round usually starts with a reproducible baseline. Evaluate the candidate and baseline on the same tasks with the same resource budget. Acceptance criteria can cover task success, attempts needed to find an improvement, cost, and critical regressions. If evaluation rejects a candidate, the accepted version remains the starting point. Record the parent version, the change, the scores, and the decision so you can compare versions and roll back.
 

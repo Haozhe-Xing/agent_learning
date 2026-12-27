@@ -1,44 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="319" viewBox="0 0 720 319" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">原始 RAG 怎样组合问题与文档</title>
+  <desc id="desc">DPR 从知识库选择前 k 篇文档。BART 同时接收问题与候选文档。RAG-Sequence 按整段回答加权，RAG-Token 按词元加权。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="520" height="300" fill="#f8f9fa" rx="12"/>
-  <text x="260" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">RAG 原始架构：检索 → 增强 → 生成</text>
-
-  <!-- Query -->
-  <rect x="195" y="48" width="130" height="40" rx="10" fill="#4dabf7" opacity="0.2" stroke="#4dabf7" stroke-width="2"/>
-  <text x="260" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">📝 输入查询 q</text>
-
-  <!-- Arrow down -->
-  <path d="M 260 90 L 260 115" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Retriever -->
-  <rect x="140" y="118" width="240" height="55" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="260" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">🔍 检索模型（DPR）</text>
-  <text x="260" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">从知识库检索 top-k 相关文档 {z₁, z₂, …, zₖ}</text>
-
-  <!-- Knowledge base on the right -->
-  <rect x="410" y="118" width="90" height="55" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="455" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#e67e22">📚 知识库</text>
-  <text x="455" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#888">文档集合</text>
-  <path d="M 382 145 L 408 145" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <!-- Arrow down -->
-  <path d="M 260 175 L 260 200" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Generator -->
-  <rect x="140" y="203" width="240" height="55" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="260" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">🧠 生成模型（BART）</text>
-  <text x="260" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">基于查询 q + 检索文档生成回答</text>
-
-  <!-- Variants -->
-  <text x="90" y="218" font-family="Arial, sans-serif" font-size="9" fill="#9b59b6">RAG-Sequence：</text>
-  <text x="90" y="230" font-family="Arial, sans-serif" font-size="8" fill="#888">每个文档独立生成</text>
-  <text x="90" y="242" font-family="Arial, sans-serif" font-size="8" fill="#888">然后加权汇总</text>
-
-  <!-- Arrow down to answer -->
-  <path d="M 260 260 L 260 278" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="260" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">📋 生成回答</text>
+  <rect x="0" y="0" width="720" height="319" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <rect x="22.0" y="99.0" width="112" height="48" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="78" y="129" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">问题 q</text>
+  <path d="M141 123L200 123" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(255,117) scale(1)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="255" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">DPR</text>
+  <text x="255" y="188" text-anchor="middle" font-size="15" font-weight="500" fill="#456079">检索</text>
+  <path d="M299 123L362 123" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <g transform="translate(405,113) scale(0.85)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <g transform="translate(424,126) scale(0.85)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="415" y="177" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">前 k 篇文档</text>
+  <path d="M458 123L514 123" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="521.0" y="99.0" width="98" height="48" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="570" y="129" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">BART</text>
+  <text x="570" y="177" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">生成</text>
+  <path d="M626 123L650 123" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <g transform="translate(676,123) scale(0.8)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <path d="M78 91V55Q78 41 92 41H556Q570 41 570 55V91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="325" y="71" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">原始问题</text>
+  <path d="M27 204L693 204" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="31" y="246" text-anchor="start" font-size="19" font-weight="700" fill="#122942">RAG-Sequence</text>
+  <text x="31" y="277" text-anchor="start" font-size="17" font-weight="500" fill="#456079">按完整回答加权</text>
+  <rect x="31" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="63" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="95" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="127" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="159" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="191" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="223" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="383" y="246" text-anchor="start" font-size="19" font-weight="700" fill="#122942">RAG-Token</text>
+  <text x="383" y="277" text-anchor="start" font-size="17" font-weight="500" fill="#456079">逐个词元加权</text>
+  <rect x="383" y="291" width="30" height="6" rx="1" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <rect x="415" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="447" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="479" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="511" y="291" width="30" height="6" rx="1" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <rect x="543" y="291" width="30" height="6" rx="1" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <rect x="575" y="291" width="30" height="6" rx="1" fill="#2055B4" stroke="none" stroke-width="1.5"/>
 </svg>

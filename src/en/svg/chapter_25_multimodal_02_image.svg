@@ -1,72 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="295" viewBox="0 0 720 295" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Reading and generating images</title>
+  <desc id="desc">Analysis extracts information from an image. Generation starts with a description and returns an image.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="380" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Vision Model Capability Boundaries &amp; Image Generation</text>
-
-  <!-- Capability assessment -->
-  <text x="400" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">GPT-4o Vision Capability Assessment</text>
-
-  <rect x="30" y="75" width="120" height="60" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="90" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">Scene Description</text>
-  <text x="90" y="116" text-anchor="middle" font-size="10" fill="#27ae60">⭐⭐⭐⭐⭐</text>
-  <text x="90" y="130" text-anchor="middle" font-size="8" fill="#888">Most mature</text>
-
-  <rect x="160" y="75" width="120" height="60" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="220" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">Text Recognition</text>
-  <text x="220" y="116" text-anchor="middle" font-size="10" fill="#27ae60">⭐⭐⭐⭐</text>
-  <text x="220" y="130" text-anchor="middle" font-size="8" fill="#888">Handwriting weaker</text>
-
-  <rect x="290" y="75" width="120" height="60" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="350" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#e67e22">Chart Analysis</text>
-  <text x="350" y="116" text-anchor="middle" font-size="10" fill="#e67e22">⭐⭐⭐⭐</text>
-  <text x="350" y="130" text-anchor="middle" font-size="8" fill="#888">Dense data weaker</text>
-
-  <rect x="420" y="75" width="120" height="60" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="480" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#e67e22">Spatial Reasoning</text>
-  <text x="480" y="116" text-anchor="middle" font-size="10" fill="#e67e22">⭐⭐⭐</text>
-  <text x="480" y="130" text-anchor="middle" font-size="8" fill="#888">Distance inaccurate</text>
-
-  <rect x="550" y="75" width="120" height="60" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="610" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">Counting</text>
-  <text x="610" y="116" text-anchor="middle" font-size="10" fill="#e74c3c">⭐⭐</text>
-  <text x="610" y="130" text-anchor="middle" font-size="8" fill="#888">&gt;10 error-prone</text>
-
-  <rect x="680" y="75" width="95" height="60" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="727" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">Specialized Domain</text>
-  <text x="727" y="116" text-anchor="middle" font-size="10" fill="#e74c3c">⭐⭐⭐</text>
-  <text x="727" y="130" text-anchor="middle" font-size="8" fill="#888">Not replacing experts</text>
-
-  <!-- Two technologies -->
-  <rect x="30" y="155" width="365" height="200" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="212" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">🔍 Image Understanding (GPT-4o Vision)</text>
-
-  <rect x="50" y="195" width="325" height="35" rx="6" fill="white" stroke="#3498db" stroke-width="1"/>
-  <text x="212" y="218" text-anchor="middle" font-size="10" fill="#555">Input: image URL / Base64 encoding</text>
-
-  <rect x="50" y="240" width="325" height="35" rx="6" fill="white" stroke="#3498db" stroke-width="1"/>
-  <text x="212" y="263" text-anchor="middle" font-size="10" fill="#555">Capabilities: scene description, OCR, chart data extraction</text>
-
-  <rect x="50" y="285" width="325" height="35" rx="6" fill="white" stroke="#3498db" stroke-width="1"/>
-  <text x="212" y="308" text-anchor="middle" font-size="10" fill="#555">Tip: detail=low/high controls precision and cost</text>
-
-  <rect x="50" y="330" width="325" height="18" rx="4" fill="#e8f4fd"/>
-  <text x="212" y="344" text-anchor="middle" font-size="9" fill="#3498db">Agent use cases: invoice extraction, screenshot-to-code, chart analysis</text>
-
-  <!-- Image generation -->
-  <rect x="405" y="155" width="365" height="200" rx="10" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="587" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#8e44ad">🎨 Image Generation (DALL-E 3)</text>
-
-  <rect x="425" y="195" width="325" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="587" y="218" text-anchor="middle" font-size="10" fill="#555">Input: text description → auto-enhanced prompt</text>
-
-  <rect x="425" y="240" width="325" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="587" y="263" text-anchor="middle" font-size="10" fill="#555">Sizes: 1024×1024 / 1792×1024 / 1024×1792</text>
-
-  <rect x="425" y="285" width="325" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="587" y="308" text-anchor="middle" font-size="10" fill="#555">Style: vivid (vibrant) / natural (realistic)</text>
-
-  <rect x="425" y="330" width="325" height="18" rx="4" fill="#f0e6f6"/>
-  <text x="587" y="344" text-anchor="middle" font-size="9" fill="#8e44ad">Agent use cases: slide illustrations, product prototypes, creative design</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="295" rx="0" fill="#F8FAFC"/>
+  <text x="32" y="67" text-anchor="start" font-size="20" font-weight="700" fill="#2055B4">Analyze</text>
+  <text x="32" y="95" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Read text or describe a scene</text>
+  <rect x="325" y="51" width="54" height="42" rx="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="365" cy="62" r="4" fill="#2055B4"/>
+  <path d="M326 83l16 -18 14 15 8 -8 14 13" fill="none" stroke="#2055B4" stroke-width="2.1"/>
+  <path d="M395 72H500" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="514.5" y="50.0" width="171" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="600" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Description</text>
+  <text x="32" y="213" text-anchor="start" font-size="20" font-weight="700" fill="#087668">Generate</text>
+  <text x="32" y="241" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">Create an image from a prompt</text>
+  <rect x="292.0" y="196.0" width="138" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="361" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Prompt</text>
+  <path d="M446 218H555" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <rect x="577" y="197" width="54" height="42" rx="5" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <circle cx="617" cy="208" r="4" fill="#087668"/>
+  <path d="M578 229l16 -18 14 15 8 -8 14 13" fill="none" stroke="#087668" stroke-width="2.1"/>
+  <path d="M30 145L690 145" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="480" y="126" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Check dense charts and exact counts</text>
+  <text x="480" y="272" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Decode and check the PNG header</text>
+  </g>
 </svg>

@@ -1,24 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <rect width="520" height="200" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">SFT 阶段 vs RL 阶段学到的能力</text>
-
-  <!-- SFT -->
-  <rect x="16" y="46" width="225" height="130" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="128" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">SFT 阶段</text>
-  <text x="128" y="80" text-anchor="middle" font-size="11" fill="#3b82f6">模仿示范数据</text>
-  <rect x="28" y="88" width="201" height="28" rx="6" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="128" y="107" text-anchor="middle" font-size="12" fill="#1e40af">看到数学题 → 调用计算器</text>
-  <text x="128" y="148" text-anchor="middle" font-size="10" fill="#3b82f6">✅ 格式规范、训练稳定</text>
-  <text x="128" y="164" text-anchor="middle" font-size="10" fill="#ef4444">❌ 能力上界受限于数据质量</text>
-
-  <!-- RL -->
-  <rect x="279" y="46" width="225" height="130" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="391" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">RL 阶段</text>
-  <text x="391" y="80" text-anchor="middle" font-size="11" fill="#22c55e">环境反馈驱动</text>
-  <rect x="291" y="88" width="201" height="72" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="391" y="104" text-anchor="middle" font-size="10" fill="#166534">分析问题结构</text>
-  <text x="391" y="118" text-anchor="middle" font-size="10" fill="#166534">→ 判断是否需要分步</text>
-  <text x="391" y="132" text-anchor="middle" font-size="10" fill="#166534">→ 选择最优工具组合</text>
-  <text x="391" y="146" text-anchor="middle" font-size="10" fill="#166534">→ 验证中间结果 → 主动回溯</text>
-  <text x="391" y="164" text-anchor="middle" font-size="10" fill="#15803d">✅ 可超越数据质量，涌现新能力</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">从模仿到探索</title>
+  <desc id="desc">SFT 模仿示范中的工具使用方式。RL 允许尝试不同的做法，依据反馈调整选择。</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="302" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="25" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">SFT</text>
+  <text x="97" y="40" text-anchor="start" font-size="16" font-weight="500" fill="#456079">模仿示范</text>
+  <rect x="24.5" y="66.0" width="151" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="100" y="93" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">数学题</text>
+  <rect x="283.5" y="66.0" width="151" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="359" y="93" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">调用计算器</text>
+  <rect x="544.5" y="66.0" width="151" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="620" y="93" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">示范答案</text>
+  <path d="M183 87L276 87" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M442 87L536 87" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M25 134L695 134" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="25" y="171" text-anchor="start" font-size="21" font-weight="700" fill="#087668">RL</text>
+  <text x="97" y="170" text-anchor="start" font-size="16" font-weight="500" fill="#456079">尝试并利用反馈</text>
+  <rect x="24.5" y="208.5" width="151" height="43" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="100" y="236" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">数学题</text>
+  <path d="M183 230C236 230 232 200 267 200" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="359" y="206" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">分步求解</text>
+  <path d="M447 200C482 200 476 230 532 230" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M183 230C236 230 232 260 267 260" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="359" y="266" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">调用计算器</text>
+  <path d="M447 260C482 260 476 230 532 230" fill="none" stroke="#087668" stroke-width="2"/>
+  <rect x="543.5" y="208.5" width="153" height="43" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="620" y="236" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">按奖励调整</text>
 </svg>

@@ -1,63 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380" width="500" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="333" viewBox="0 0 720 333" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How MRKL routes a request to an expert</title>
+  <desc id="desc">Choose a predefined expert according to the request. The highlighted route sends a math question to a calculator and returns its result.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#3498db"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrowC5D4E1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#C5D4E1"/></marker>
   </defs>
-  <rect width="500" height="380" fill="#f8f9fa" rx="12"/>
-  <text x="250" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">MRKL: Router + Expert Module Architecture</text>
-
-  <!-- User Input -->
-  <rect x="175" y="50" width="150" height="40" rx="10" fill="#4dabf7" opacity="0.2" stroke="#4dabf7" stroke-width="2"/>
-  <text x="250" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">📝 User Input</text>
-
-  <!-- Arrow down -->
-  <path d="M 250 92 L 250 120" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Router -->
-  <rect x="150" y="123" width="200" height="50" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="250" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9b59b6">🧠 Router (LLM)</text>
-  <text x="250" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Analyze input type, route to the right expert</text>
-
-  <!-- Arrows to experts -->
-  <path d="M 170 175 L 80 210" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <path d="M 210 175 L 190 210" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <path d="M 290 175 L 310 210" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <path d="M 330 175 L 420 210" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-
-  <!-- Expert 1: Math -->
-  <rect x="20" y="213" width="120" height="55" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="80" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">🔢 Math Expert</text>
-  <text x="80" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Calculator</text>
-
-  <!-- Expert 2: Knowledge -->
-  <rect x="150" y="213" width="120" height="55" rx="10" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="210" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">🔍 Knowledge Expert</text>
-  <text x="210" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Search engine</text>
-
-  <!-- Expert 3: Code -->
-  <rect x="280" y="213" width="120" height="55" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="340" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">💻 Code Expert</text>
-  <text x="340" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Python executor</text>
-
-  <!-- Expert 4: LLM -->
-  <rect x="410" y="213" width="75" height="55" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="1.5"/>
-  <text x="447" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498db">💬 Common sense</text>
-  <text x="447" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">LLM itself</text>
-
-  <!-- Arrows down to aggregation -->
-  <path d="M 80 270 L 210 300" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="M 210 270 L 220 300" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="M 340 270 L 260 300" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="M 447 270 L 280 300" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <!-- Aggregation -->
-  <rect x="155" y="300" width="190" height="40" rx="10" fill="#27ae60" opacity="0.2" stroke="#27ae60" stroke-width="2"/>
-  <text x="250" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">📋 Aggregate Answer</text>
-
-  <!-- Note -->
-  <text x="250" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Routes to predefined expert modules based on input type (hard-coded routing)</text>
+  <rect x="0" y="0" width="720" height="333" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Example math query</text>
+  <g transform="translate(105,149) scale(1.25)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="105" y="204" text-anchor="middle" font-size="20" font-weight="700" fill="#2055B4">Router</text>
+  <text x="105" y="230" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Identify the task</text>
+  <g transform="translate(641,149) scale(1.12)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="641" y="204" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Answer</text>
+  <path d="M147 153C185 153 161 286 209 286" fill="none" stroke="#C5D4E1" stroke-width="1.8" marker-end="url(#arrowC5D4E1)"/>
+  <path d="M550 286C600 286 561 153 602 153" fill="none" stroke="#C5D4E1" stroke-width="1.8" marker-end="url(#arrowC5D4E1)"/>
+  <g transform="translate(251,286) scale(0.72)">
+  <path d="M-21 -16Q-21 -20 -17 -20H7Q12 -20 12 -15V-3Q12 2 7 2H-9L-16 8V2Q-21 2 -21 -3Z" fill="#FFFFFF" stroke="#456079" stroke-width="2"/>
+  <path d="M-5 0Q-5 -5 0 -5H18Q22 -5 22 -1V11Q22 15 18 15H15V21L8 15H-1Q-5 15 -5 11Z" fill="#E5EEFE" stroke="#456079" stroke-width="2"/>
+  <path d="M-13 -12H4M2 5H15" fill="none" stroke="#456079" stroke-width="2"/>
+  </g>
+  <text x="286" y="292" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Common sense</text>
+  <text x="529" y="292" text-anchor="end" font-size="17" font-weight="650" fill="#456079">LLM</text>
+  <path d="M147 153C185 153 161 217 209 217" fill="none" stroke="#C5D4E1" stroke-width="1.8" marker-end="url(#arrowC5D4E1)"/>
+  <path d="M550 217C600 217 561 153 602 153" fill="none" stroke="#C5D4E1" stroke-width="1.8" marker-end="url(#arrowC5D4E1)"/>
+  <g transform="translate(251,217) scale(0.72)">
+  <path d="M-11 -12L-23 0L-11 12M11 -12L23 0L11 12M5 -19L-5 19" fill="none" stroke="#456079" stroke-width="3"/>
+  </g>
+  <text x="286" y="223" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Code</text>
+  <text x="529" y="223" text-anchor="end" font-size="17" font-weight="650" fill="#456079">Python runtime</text>
+  <path d="M147 153C185 153 161 148 209 148" fill="none" stroke="#C5D4E1" stroke-width="1.8" marker-end="url(#arrowC5D4E1)"/>
+  <path d="M550 148C600 148 561 153 602 153" fill="none" stroke="#C5D4E1" stroke-width="1.8" marker-end="url(#arrowC5D4E1)"/>
+  <g transform="translate(251,148) scale(0.72)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#456079" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#456079" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#456079" stroke-width="2"/>
+  </g>
+  <text x="286" y="154" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Facts</text>
+  <text x="529" y="154" text-anchor="end" font-size="17" font-weight="650" fill="#456079">Search engine</text>
+  <rect x="218" y="51" width="326" height="56" rx="8" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <path d="M147 153C185 153 161 79 209 79" fill="none" stroke="#2055B4" stroke-width="2.8" marker-end="url(#arrow2055B4)"/>
+  <path d="M550 79C600 79 561 153 602 153" fill="none" stroke="#087668" stroke-width="2.8" marker-end="url(#arrow087668)"/>
+  <g transform="translate(251,79) scale(0.72)">
+  <rect x="-16" y="-22" width="32" height="44" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.5"/>
+  <rect x="-10" y="-15" width="20" height="8" rx="2" fill="#E5EEFE" stroke="#2055B4" stroke-width="1.5"/>
+  <circle cx="-9" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="-9" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="-9" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="0" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="0" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="7" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="9" cy="14" r="1.85" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="286" y="85" text-anchor="start" font-size="17" font-weight="650" fill="#122942">Math</text>
+  <text x="529" y="85" text-anchor="end" font-size="17" font-weight="650" fill="#2055B4">Calculator</text>
 </svg>

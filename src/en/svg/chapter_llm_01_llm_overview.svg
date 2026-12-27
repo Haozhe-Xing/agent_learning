@@ -1,95 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
-  <!-- Background -->
-  <rect width="800" height="480" fill="#f8f9fa" rx="12"/>
-  
-  <!-- Title -->
-  <text x="400" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">How Large Language Models Work</text>
-  
-  <!-- Input Section -->
-  <rect x="30" y="70" width="160" height="80" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="2"/>
-  <text x="110" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">User Input</text>
-  <text x="110" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">"What's the weather today?"</text>
-  <text x="110" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Prompt / Context</text>
-  
-  <!-- Arrow 1 -->
-  <path d="M 195 110 L 235 110" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Tokenizer -->
-  <rect x="238" y="70" width="130" height="80" rx="10" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="2"/>
-  <text x="303" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">Tokenizer</text>
-  <text x="303" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Text → Token</text>
-  <text x="303" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">[Today][weather][how is]</text>
-  
-  <!-- Arrow 2 -->
-  <path d="M 372 110 L 412 110" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Transformer Block -->
-  <rect x="415" y="55" width="180" height="110" rx="10" fill="#9b59b6" opacity="0.15" stroke="#9b59b6" stroke-width="2"/>
-  <text x="505" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9b59b6">Transformer</text>
-  <text x="505" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• Attention mechanism</text>
-  <text x="505" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• Multi-layer encoding</text>
-  <text x="505" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• Context understanding</text>
-  <text x="505" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">• Probability prediction</text>
-  
-  <!-- Arrow 3 -->
-  <path d="M 598 110 L 638 110" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Output -->
-  <rect x="641" y="70" width="130" height="80" rx="10" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="2"/>
-  <text x="706" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">Model Output</text>
-  <text x="706" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Token → Text</text>
-  <text x="706" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">"I cannot access real-time..."</text>
-  
-  <!-- Training Stages Section -->
-  <text x="400" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">Three Training Stages</text>
-  
-  <!-- Stage 1 -->
-  <rect x="50" y="225" width="200" height="90" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="150" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3498db">① Pre-training</text>
-  <text x="150" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Trillion Token text</text>
-  <text x="150" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Predict next word</text>
-  <text x="150" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">→ Language understanding + knowledge</text>
-  
-  <!-- Arrow between stages -->
-  <path d="M 255 270 L 293 270" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Stage 2 -->
-  <rect x="296" y="225" width="200" height="90" rx="10" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="396" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">② Instruction fine-tuning</text>
-  <text x="396" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Human-labeled instruction pairs</text>
-  <text x="396" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Supervised learning</text>
-  <text x="396" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">→ Follow instructions</text>
-  
-  <!-- Arrow between stages -->
-  <path d="M 500 270 L 538 270" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  
-  <!-- Stage 3 -->
-  <rect x="541" y="225" width="210" height="90" rx="10" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="646" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">③ RLHF</text>
-  <text x="646" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Human preference feedback</text>
-  <text x="646" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Reinforcement learning</text>
-  <text x="646" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">→ Safe + helpful + harmless</text>
-  
-  <!-- Limitations Section -->
-  <rect x="50" y="345" width="330" height="105" rx="10" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="215" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#e74c3c">⚠️ Core Limitations</text>
-  <text x="70" y="390" font-family="Arial, sans-serif" font-size="11" fill="#555">• Knowledge cutoff: Unaware of post-training events</text>
-  <text x="70" y="408" font-family="Arial, sans-serif" font-size="11" fill="#555">• Hallucination: Confidently provides incorrect information</text>
-  <text x="70" y="426" font-family="Arial, sans-serif" font-size="11" fill="#555">• Context window: Limited "working memory"</text>
-  <text x="70" y="444" font-family="Arial, sans-serif" font-size="11" fill="#555">• Probabilistic output: Same input can give different outputs</text>
-  
-  <!-- Solutions Section -->
-  <rect x="420" y="345" width="330" height="105" rx="10" fill="#27ae60" opacity="0.08" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="585" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">✅ Agent Solution</text>
-  <text x="440" y="390" font-family="Arial, sans-serif" font-size="11" fill="#555">• Tool calls: Search engine for real-time info</text>
-  <text x="440" y="408" font-family="Arial, sans-serif" font-size="11" fill="#555">• RAG: External knowledge base improves accuracy</text>
-  <text x="440" y="426" font-family="Arial, sans-serif" font-size="11" fill="#555">• Memory management: Conversation history and summary compression</text>
-  <text x="440" y="444" font-family="Arial, sans-serif" font-size="11" fill="#555">• Temperature adjustment: Controls output stability</text>
-  
-  <!-- Arrow marker -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="313" viewBox="0 0 720 313" role="img" aria-labelledby="title desc">
+  <title id="title">From context to the next token</title>
+  <desc id="desc">The model uses attention to combine information from earlier tokens and assign next-token scores. One chosen token, good, joins the prefix for the next prediction.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
+  <rect width="720" height="313" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="122" y="41" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Input tokens</text>
+    <text x="360" y="41" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Attention</text>
+    <text x="592" y="41" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Next token</text>
+    <rect x="18.5" y="95" width="59" height="46" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="48.0" y="124" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="700">Today</text>
+    <rect x="81.5" y="95" width="36" height="46" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="99.5" y="124" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="700">the</text>
+    <rect x="121.5" y="95" width="76" height="46" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="159.5" y="124" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="700">weather</text>
+    <rect x="201.5" y="95" width="24" height="46" rx="5" fill="#E7EFFC" stroke="none" stroke-width="1.6"/>
+    <text x="213.5" y="124" text-anchor="middle" fill="#2055B4" font-size="16" font-weight="700">is</text>
+    <path d="M230 118H267" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M297 76C335 76 350 118 394 118" stroke="#2055B4" stroke-width="2" fill="none"/>
+    <circle cx="294" cy="76" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M297 104C335 104 350 118 394 118" stroke="#2055B4" stroke-width="4" fill="none"/>
+    <circle cx="294" cy="104" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M297 132C335 132 350 118 394 118" stroke="#2055B4" stroke-width="2" fill="none"/>
+    <circle cx="294" cy="132" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M297 160C335 160 350 118 394 118" stroke="#2055B4" stroke-width="3" fill="none"/>
+    <circle cx="294" cy="160" r="8" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <circle cx="402" cy="118" r="12" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <path d="M430 118H473" stroke="#2055B4" stroke-width="2.3" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="489" y="81" text-anchor="start" fill="#087668" font-size="16" font-weight="700">good</text>
+    <rect x="545" y="71" width="90" height="10" rx="3" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="690" y="81" text-anchor="end" fill="#087668" font-size="16" font-weight="700">70%</text>
+    <text x="489" y="109" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">nice</text>
+    <rect x="545" y="99" width="19" height="10" rx="3" fill="#95B0D6" stroke="none" stroke-width="1.6"/>
+    <text x="690" y="109" text-anchor="end" fill="#465F78" font-size="16" font-weight="700">15%</text>
+    <text x="489" y="137" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">sunny</text>
+    <rect x="545" y="127" width="13" height="10" rx="3" fill="#95B0D6" stroke="none" stroke-width="1.6"/>
+    <text x="690" y="137" text-anchor="end" fill="#465F78" font-size="16" font-weight="700">10%</text>
+    <text x="489" y="165" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">other</text>
+    <rect x="545" y="155" width="6" height="10" rx="3" fill="#95B0D6" stroke="none" stroke-width="1.6"/>
+    <text x="690" y="165" text-anchor="end" fill="#465F78" font-size="16" font-weight="700">5%</text>
+    <text x="123" y="204" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Read in order</text>
+    <text x="355" y="204" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Combine context</text>
+    <text x="588" y="204" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">Sample by probability</text>
+    <path d="M592 224V247Q592 266 573 266H514" stroke="#087668" stroke-width="2.6" fill="none"/>
+    <path d="M210 266H141Q122 266 122 247V224" stroke="#087668" stroke-width="2.6" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="362" y="254" text-anchor="middle" fill="#087668" font-size="17" font-weight="600">Append the selected token</text>
+    <text x="362" y="282" text-anchor="middle" fill="#122942" font-size="20" font-weight="700">Today the weather is good</text>
+  </g>
 </svg>

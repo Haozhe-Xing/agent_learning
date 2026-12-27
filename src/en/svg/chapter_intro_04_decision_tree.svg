@@ -1,84 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" width="500" height="420">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="388" viewBox="0 0 720 388" role="img" aria-labelledby="title desc">
+  <title id="title">Choosing an implementation</title>
+  <desc id="desc">Keep a human approval step when required. Use code for stable rules or strict latency. For open-ended work, an agent can adapt the plan and call deterministic tools.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#3498db"/>
-    </marker>
-    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="500" height="420" fill="#f8f9fa" rx="12"/>
-  <text x="250" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">When to use Traditional Programs? When to use Agents?</text>
-
-  <!-- Start -->
-  <rect x="175" y="50" width="150" height="45" rx="10" fill="#4dabf7" opacity="0.25" stroke="#4dabf7" stroke-width="2"/>
-  <text x="250" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">What is your task?</text>
-
-  <!-- Q1 -->
-  <path d="M 250 97 L 250 120" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <polygon points="250,123 310,145 250,167 190,145" fill="#fff3bf" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="250" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">Rules clear,</text>
-  <text x="250" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">logic fixed?</text>
-
-  <!-- Yes branch -->
-  <path d="M 310 145 L 400 145" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <text x="355" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Yes</text>
-  <rect x="403" y="120" width="80" height="50" rx="8" fill="#d3f9d8" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="443" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">✅ Traditional</text>
-  <text x="443" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Program</text>
-
-  <!-- No branch Q2 -->
-  <path d="M 250 167 L 250 190" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="235" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">No</text>
-  <polygon points="250,193 310,215 250,237 190,215" fill="#fff3bf" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="250" y="211" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">Needs to understand</text>
-  <text x="250" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">natural language?</text>
-
-  <!-- Yes branch Q2 -->
-  <path d="M 310 215 L 400 215" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <text x="355" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Yes</text>
-  <rect x="403" y="190" width="80" height="50" rx="8" fill="#d3f9d8" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="443" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">✅ Agent</text>
-  <text x="443" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Customer service QA</text>
-
-  <!-- No branch Q3 -->
-  <path d="M 250 237 L 250 260" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="235" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">No</text>
-  <polygon points="250,263 310,285 250,307 190,285" fill="#fff3bf" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="250" y="281" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">Needs high</text>
-  <text x="250" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">reliability/predictability?</text>
-
-  <!-- Yes branch Q3 -->
-  <path d="M 310 285 L 400 285" stroke="#3498db" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <text x="355" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Yes</text>
-  <rect x="403" y="260" width="80" height="50" rx="8" fill="#d3f9d8" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="443" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">✅ Traditional</text>
-  <text x="443" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Program</text>
-
-  <!-- No branch Q4 -->
-  <path d="M 250 307 L 250 330" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="235" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">No</text>
-  <polygon points="250,333 310,355 250,377 190,355" fill="#fff3bf" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="250" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22">Vague, open-ended</text>
-  <text x="250" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#e67e22"> reliability?</text>
-
-  <!-- Yes branch Q4 -->
-  <path d="M 310 355 L 400 355" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <text x="355" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#27ae60">Yes</text>
-  <rect x="403" y="330" width="80" height="50" rx="8" fill="#d3f9d8" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="443" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">✅ Agent</text>
-  <text x="443" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Research/Analysis</text>
-
-  <!-- No branch final -->
-  <line x1="190" y1="355" x2="80" y2="355" stroke="#e67e22" stroke-width="1.5" fill="none"/>
-  <line x1="80" y1="355" x2="80" y2="395" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
-  <text x="135" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">No</text>
-  <rect x="30" y="395" width="100" height="18" rx="6" fill="#fff3bf" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="80" y="408" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e67e22">💡 Use both together</text>
+  <rect width="720" height="388" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="33" y="40" text-anchor="start" fill="#122942" font-size="20" font-weight="700">What constraints apply?</text>
+    <text x="458" y="40" text-anchor="start" fill="#122942" font-size="20" font-weight="700">Suggested approach</text>
+    <path d="M30 58H689" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <path d="M49 115v18" stroke="#2055B4" stroke-width="2.2" fill="none"/>
+    <text x="49" y="155" text-anchor="middle" fill="#465F78" font-size="16" font-weight="700">No</text>
+    <path d="M49 164v25" stroke="#2055B4" stroke-width="2.2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <circle cx="49" cy="103" r="10" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.5"/>
+    <circle cx="49" cy="103" r="4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="79" y="100" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Is human approval required?</text>
+    <text x="79" y="124" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Approvals or data migrations</text>
+    <text x="382" y="94" text-anchor="middle" fill="#087668" font-size="16" font-weight="700">Yes</text>
+    <path d="M352 103h54" stroke="#087668" stroke-width="2.4" fill="none" marker-end="url(#arrow087668)"/>
+    <g transform="translate(431 103) scale(0.65)">
+    <circle cx="0" cy="-10" r="10" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-19 20Q-19 6 0 6Q19 6 19 20Z" stroke="#087668" stroke-width="2.7" fill="#DDF3EE"/>
+    </g>
+    <text x="461" y="100" text-anchor="start" fill="#087668" font-size="17" font-weight="700">Workflow with review</text>
+    <text x="461" y="124" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">AI offers suggestions</text>
+    <path d="M49 215v18" stroke="#2055B4" stroke-width="2.2" fill="none"/>
+    <text x="49" y="255" text-anchor="middle" fill="#465F78" font-size="16" font-weight="700">No</text>
+    <path d="M49 264v25" stroke="#2055B4" stroke-width="2.2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <circle cx="49" cy="203" r="10" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.5"/>
+    <circle cx="49" cy="203" r="4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="79" y="200" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Fixed rules or tight latency?</text>
+    <text x="79" y="224" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Billing or inventory updates</text>
+    <text x="382" y="194" text-anchor="middle" fill="#087668" font-size="16" font-weight="700">Yes</text>
+    <path d="M352 203h54" stroke="#087668" stroke-width="2.4" fill="none" marker-end="url(#arrow087668)"/>
+    <g transform="translate(431 203) scale(0.65)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#087668" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#087668" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#087668" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="461" y="200" text-anchor="start" fill="#087668" font-size="17" font-weight="700">Conventional code</text>
+    <text x="461" y="224" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Apply defined rules</text>
+    <circle cx="49" cy="303" r="10" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.5"/>
+    <circle cx="49" cy="303" r="4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="79" y="300" text-anchor="start" fill="#122942" font-size="18" font-weight="700">Do steps depend on feedback?</text>
+    <text x="79" y="324" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Debugging or exploring data</text>
+    <text x="382" y="294" text-anchor="middle" fill="#087668" font-size="16" font-weight="700">Yes</text>
+    <path d="M352 303h54" stroke="#087668" stroke-width="2.4" fill="none" marker-end="url(#arrow087668)"/>
+    <g transform="translate(431 303) scale(0.65)">
+    <path d="M-16 17V1Q-16 -5 -10 -5H13M-16 -16V1M5 -13L14 -5L5 3" stroke="#087668" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-17" r="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <circle cx="-16" cy="17" r="4" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    </g>
+    <text x="461" y="300" text-anchor="start" fill="#087668" font-size="17" font-weight="700">Agent with tools</text>
+    <text x="461" y="324" text-anchor="start" fill="#465F78" font-size="16" font-weight="400">Adapt the plan</text>
+    <path d="M49 315V356H107" stroke="#2055B4" stroke-width="2.2" fill="none" marker-end="url(#arrow2055B4)"/>
+    <text x="73" y="346" text-anchor="middle" fill="#465F78" font-size="16" font-weight="700">No</text>
+    <text x="123" y="363" text-anchor="start" fill="#122942" font-size="17" font-weight="400">Start with a simple script. Add a model if needed.</text>
+  </g>
 </svg>

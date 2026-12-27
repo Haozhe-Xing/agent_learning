@@ -1,52 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420">
-  <rect width="760" height="420" fill="#f0f4f8" rx="14"/>
-  <text x="380" y="32" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Agent 生产部署架构</text>
-
-  <!-- 用户层 -->
-  <rect x="220" y="50" width="320" height="40" rx="14" fill="#9b59b6"/>
-  <text x="380" y="75" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="white">👤 客户端（Web / App / API）</text>
-
-  <!-- 箭头 -->
-  <line x1="380" y1="90" x2="380" y2="110" stroke="#95a5a6" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 网关层 -->
-  <rect x="140" y="110" width="480" height="50" rx="14" fill="#3498db"/>
-  <text x="380" y="140" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="white">🌐 API 网关 / 负载均衡（Nginx / Kong）</text>
-
-  <line x1="380" y1="160" x2="380" y2="180" stroke="#95a5a6" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 应用层 -->
-  <rect x="40" y="180" width="680" height="80" rx="14" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="60" y="205" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">🚀 应用层（FastAPI / Flask）</text>
-  <rect x="60" y="215" width="150" height="35" rx="8" fill="#27ae60"/>
-  <text x="135" y="237" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">Agent 实例 #1</text>
-  <rect x="230" y="215" width="150" height="35" rx="8" fill="#27ae60"/>
-  <text x="305" y="237" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">Agent 实例 #2</text>
-  <rect x="400" y="215" width="150" height="35" rx="8" fill="#27ae60"/>
-  <text x="475" y="237" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="white">Agent 实例 #N</text>
-  <text x="600" y="237" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#27ae60">水平扩展 →</text>
-
-  <line x1="380" y1="260" x2="380" y2="280" stroke="#95a5a6" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 基础设施层 -->
-  <rect x="40" y="280" width="680" height="70" rx="14" fill="#e67e22" opacity="0.15" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="60" y="305" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">🗄️ 基础设施层</text>
-  <rect x="60" y="315" width="120" height="28" rx="8" fill="#e67e22"/>
-  <text x="120" y="334" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">Redis 缓存</text>
-  <rect x="200" y="315" width="120" height="28" rx="8" fill="#e67e22"/>
-  <text x="260" y="334" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">向量数据库</text>
-  <rect x="340" y="315" width="120" height="28" rx="8" fill="#e67e22"/>
-  <text x="400" y="334" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">PostgreSQL</text>
-  <rect x="480" y="315" width="120" height="28" rx="8" fill="#e67e22"/>
-  <text x="540" y="334" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="white">消息队列</text>
-
-  <!-- 外部服务 -->
-  <rect x="40" y="365" width="680" height="40" rx="14" fill="#95a5a6" opacity="0.2" stroke="#95a5a6" stroke-width="1"/>
-  <text x="380" y="390" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#7f8c8d">☁️ 外部 LLM API（OpenAI / Anthropic / DeepSeek） · MCP Servers · 第三方工具</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="314" viewBox="0 0 720 314" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">网关怎样分发请求</title>
+  <desc id="desc">客户端通过网关访问多个副本。副本使用共享服务并调用外部模型。</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="314" rx="0" fill="#F8FAFC"/>
+  <circle cx="64" cy="132" r="27" fill="#E2ECFF"/>
+  <g transform="translate(64 132) scale(1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -13H16V13H-16Z M-16 -5H16 M-10 -9h.2 M-5 -9h.2 M-10 1H-3V7H-10Z M2 1H10 M2 7H7"/>
+  </g>
+  <text x="64" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">客户端</text>
+  <path d="M101 132H142" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="149.5" y="110.0" width="133" height="44" rx="7" fill="#2055B4"/>
+  <text x="216" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">负载均衡</text>
+  <path d="M290 132C342 132 287 55 341 55" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="347.0" y="33.0" width="115" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="404.5" y="61" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">实例 1</text>
+  <path d="M290 132C342 132 287 132 341 132" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="347.0" y="110.0" width="115" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="404.5" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">实例 2</text>
+  <path d="M290 132C342 132 287 209 341 209" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <rect x="347.0" y="187.0" width="115" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="404.5" y="215" text-anchor="middle" font-size="17" font-weight="700" fill="#2055B4">实例 N</text>
+  <rect x="536" y="29" width="160" height="207" rx="8" fill="#DAF2EC"/>
+  <text x="616" y="70" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">Redis 缓存</text>
+  <text x="616" y="121" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">数据库</text>
+  <text x="616" y="172" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">消息队列</text>
+  <text x="616" y="223" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">外部模型</text>
+  <path d="M469 55H526" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)" marker-start="url(#arrow-087668)"/>
+  <path d="M469 132H526" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)" marker-start="url(#arrow-087668)"/>
+  <path d="M469 209H526" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)" marker-start="url(#arrow-087668)"/>
+  <path d="M29 254L691 254" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="360" y="289" text-anchor="middle" font-size="17" font-weight="500" fill="#4B627A">增加应用副本可以分担请求。会话数据放在共享存储中。</text>
+  </g>
 </svg>

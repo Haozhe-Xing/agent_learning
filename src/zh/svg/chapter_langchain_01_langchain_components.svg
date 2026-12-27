@@ -1,116 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">LangChain 的五类组件</title>
+  <desc id="desc">链串联提示模板、模型和输出解析器。Agent 可以根据模型回复继续调用工具，或直接回答。</desc>
   <defs>
-    <style>
-      text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }
-    </style>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <!-- 背景 -->
-  <rect width="820" height="480" rx="16" fill="#f8f9fa"/>
-  <!-- 标题 -->
-  <text x="410" y="38" text-anchor="middle" font-size="20" font-weight="bold" fill="#2c3e50">LangChain 核心组件体系</text>
-
-  <!-- 根节点 -->
-  <rect x="300" y="55" width="220" height="44" rx="10" fill="#2c3e50"/>
-  <text x="410" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="white">LangChain Core</text>
-
-  <!-- 连接线到5个子节点 -->
-  <line x1="410" y1="99" x2="410" y2="118" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="410" y1="118" x2="90" y2="118" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="410" y1="118" x2="730" y2="118" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="90" y1="118" x2="90" y2="138" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="250" y1="118" x2="250" y2="138" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="410" y1="118" x2="410" y2="138" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="570" y1="118" x2="570" y2="138" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="730" y1="118" x2="730" y2="138" stroke="#95a5a6" stroke-width="1.5"/>
-
-  <!-- 5个主模块 -->
-  <!-- Model I/O -->
-  <rect x="20" y="138" width="140" height="40" rx="8" fill="#3498db"/>
-  <text x="90" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Model I/O</text>
-  <text x="90" y="169" text-anchor="middle" font-size="10" fill="#d6eaf8">模型交互层</text>
-
-  <!-- Data Connection -->
-  <rect x="180" y="138" width="140" height="40" rx="8" fill="#27ae60"/>
-  <text x="250" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Data Connection</text>
-  <text x="250" y="169" text-anchor="middle" font-size="10" fill="#d5f5e3">数据连接层</text>
-
-  <!-- Chains -->
-  <rect x="340" y="138" width="140" height="40" rx="8" fill="#8e44ad"/>
-  <text x="410" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Chains</text>
-  <text x="410" y="169" text-anchor="middle" font-size="10" fill="#e8daef">处理链</text>
-
-  <!-- Agents -->
-  <rect x="500" y="138" width="140" height="40" rx="8" fill="#e67e22"/>
-  <text x="570" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Agents</text>
-  <text x="570" y="169" text-anchor="middle" font-size="10" fill="#fdebd0">智能体</text>
-
-  <!-- Memory -->
-  <rect x="660" y="138" width="140" height="40" rx="8" fill="#e74c3c"/>
-  <text x="730" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Memory</text>
-  <text x="730" y="169" text-anchor="middle" font-size="10" fill="#fadbd8">记忆</text>
-
-  <!-- 子项连接线 -->
-  <line x1="90" y1="178" x2="90" y2="200" stroke="#95a5a6" stroke-width="1.2"/>
-  <line x1="250" y1="178" x2="250" y2="200" stroke="#95a5a6" stroke-width="1.2"/>
-  <line x1="410" y1="178" x2="410" y2="200" stroke="#95a5a6" stroke-width="1.2"/>
-  <line x1="570" y1="178" x2="570" y2="200" stroke="#95a5a6" stroke-width="1.2"/>
-  <line x1="730" y1="178" x2="730" y2="200" stroke="#95a5a6" stroke-width="1.2"/>
-
-  <!-- Model I/O 子项 -->
-  <rect x="18" y="200" width="144" height="100" rx="6" fill="white" stroke="#3498db" stroke-width="1.2"/>
-  <text x="90" y="218" text-anchor="middle" font-size="10" fill="#2980b9">LLMs / Chat Models</text>
-  <text x="90" y="218" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="16">调用各种语言模型</text>
-  <line x1="30" y1="242" x2="150" y2="242" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="90" y="258" text-anchor="middle" font-size="10" fill="#2980b9">Prompts</text>
-  <text x="90" y="258" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">提示词模板管理</text>
-  <line x1="30" y1="280" x2="150" y2="280" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="90" y="294" text-anchor="middle" font-size="10" fill="#2980b9">Output Parsers</text>
-
-  <!-- Data Connection 子项 -->
-  <rect x="178" y="200" width="144" height="130" rx="6" fill="white" stroke="#27ae60" stroke-width="1.2"/>
-  <text x="250" y="218" text-anchor="middle" font-size="10" fill="#1e8449">Document Loaders</text>
-  <text x="250" y="218" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">加载各种文档</text>
-  <line x1="190" y1="240" x2="310" y2="240" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="250" y="254" text-anchor="middle" font-size="10" fill="#1e8449">Text Splitters</text>
-  <text x="250" y="254" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">文本分割</text>
-  <line x1="190" y1="276" x2="310" y2="276" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="250" y="290" text-anchor="middle" font-size="10" fill="#1e8449">Embedding Models</text>
-  <text x="250" y="290" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">向量嵌入</text>
-  <line x1="190" y1="312" x2="310" y2="312" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="250" y="322" text-anchor="middle" font-size="10" fill="#1e8449">Vector Stores</text>
-
-  <!-- Chains 子项 -->
-  <rect x="338" y="200" width="144" height="100" rx="6" fill="white" stroke="#8e44ad" stroke-width="1.2"/>
-  <text x="410" y="218" text-anchor="middle" font-size="10" fill="#7d3c98">LLMChain</text>
-  <text x="410" y="218" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">最基础的链</text>
-  <line x1="350" y1="240" x2="470" y2="240" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="410" y="254" text-anchor="middle" font-size="10" fill="#7d3c98">ConversationChain</text>
-  <text x="410" y="254" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">对话链</text>
-  <line x1="350" y1="276" x2="470" y2="276" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="410" y="290" text-anchor="middle" font-size="10" fill="#7d3c98">LCEL Chains</text>
-  <text x="410" y="290" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">新式声明语法</text>
-
-  <!-- Agents 子项 -->
-  <rect x="498" y="200" width="144" height="100" rx="6" fill="white" stroke="#e67e22" stroke-width="1.2"/>
-  <text x="570" y="218" text-anchor="middle" font-size="10" fill="#ca6f1e">Tools</text>
-  <text x="570" y="218" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">工具定义</text>
-  <line x1="510" y1="240" x2="630" y2="240" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="570" y="254" text-anchor="middle" font-size="10" fill="#ca6f1e">AgentExecutor</text>
-  <text x="570" y="254" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">执行环境</text>
-  <line x1="510" y1="276" x2="630" y2="276" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="570" y="290" text-anchor="middle" font-size="10" fill="#ca6f1e">Agent Types</text>
-  <text x="570" y="290" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">ReAct, OpenAI等</text>
-
-  <!-- Memory 子项 -->
-  <rect x="658" y="200" width="144" height="80" rx="6" fill="white" stroke="#e74c3c" stroke-width="1.2"/>
-  <text x="730" y="218" text-anchor="middle" font-size="10" fill="#c0392b">ConversationBuffer</text>
-  <text x="730" y="218" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">对话历史记忆</text>
-  <line x1="670" y1="240" x2="790" y2="240" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="730" y="254" text-anchor="middle" font-size="10" fill="#c0392b">VectorStoreMemory</text>
-  <text x="730" y="254" text-anchor="middle" font-size="10" fill="#7f8c8d" dy="14">向量记忆</text>
-
-  <!-- LCEL 说明 -->
-  <rect x="200" y="380" width="420" height="50" rx="10" fill="#eaf4fb" stroke="#3498db" stroke-width="1.5"/>
-  <text x="410" y="400" text-anchor="middle" font-size="12" font-weight="bold" fill="#2980b9">💡 LCEL 管道语法（推荐）</text>
-  <text x="410" y="420" text-anchor="middle" font-size="11" fill="#5d6d7e">chain = prompt | llm | output_parser  （| 符号连接各组件）</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="352" rx="0" fill="#F8FAFC"/>
+  <text x="32" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">链</text>
+  <text x="164" y="41" text-anchor="start" font-size="17" font-weight="500" fill="#4B627A">按预设顺序处理数据</text>
+  <circle cx="126" cy="96" r="26" fill="#E2ECFF"/>
+  <g transform="translate(126 96) scale(1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="126" y="151" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">提示模板</text>
+  <text x="126" y="176" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">填入变量</text>
+  <path d="M164 96H322" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="360" cy="96" r="26" fill="#E2ECFF"/>
+  <g transform="translate(360 96) scale(1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M0 -8L-12 8H12L0 -8 M-5 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M-17 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="#FFFFFF"/>
+  </g>
+  <text x="360" y="151" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">模型</text>
+  <text x="360" y="176" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">生成回复</text>
+  <path d="M398 96H556" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="594" cy="96" r="26" fill="#E2ECFF"/>
+  <g transform="translate(594 96) scale(1)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-8 -9L-17 0L-8 9 M8 -9L17 0L8 9 M4 -14L-4 14"/>
+  </g>
+  <text x="594" y="151" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">输出解析器</text>
+  <text x="594" y="176" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">提取结果</text>
+  <path d="M32 200L688 200" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <text x="32" y="237" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Agent</text>
+  <text x="164" y="237" text-anchor="start" font-size="17" font-weight="500" fill="#4B627A">根据回复决定下一步</text>
+  <rect x="40.0" y="269.0" width="158" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="119" y="297" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">工具</text>
+  <rect x="287.0" y="269.0" width="146" height="44" rx="7" fill="#087668"/>
+  <text x="360" y="297" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">模型</text>
+  <rect x="525.5" y="269.0" width="151" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="601" y="297" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">最终回答</text>
+  <path d="M280 281H205" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M205 304H280" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M441 291H517" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="243" y="331" text-anchor="middle" font-size="15" font-weight="500" fill="#087668">返回结果</text>
+  <text x="481" y="331" text-anchor="middle" font-size="15" font-weight="500" fill="#087668">无需工具</text>
+  </g>
 </svg>

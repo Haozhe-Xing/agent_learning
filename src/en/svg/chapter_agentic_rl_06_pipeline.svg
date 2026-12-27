@@ -1,80 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="377" viewBox="0 0 720 377" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Training and scoring a math agent</title>
+  <desc id="desc">Format GSM8K data, train with SFT and GRPO, then evaluate. The four reward components have maxima of 0.50, 0.20, 0.20 and 0.10.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="tp" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#e67e22"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="380" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Complete Agentic-RL Training Pipeline</text>
-
-  <!-- Four phases -->
-  <rect x="30" y="60" width="170" height="110" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="115" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">① Data Preparation</text>
-  <text x="115" y="108" text-anchor="middle" font-size="10" fill="#555">GSM8K dataset</text>
-  <text x="115" y="126" text-anchor="middle" font-size="10" fill="#555">Format as conversation template</text>
-  <text x="115" y="144" text-anchor="middle" font-size="10" fill="#555">Inject tool call format</text>
-  <text x="115" y="162" text-anchor="middle" font-size="9" fill="#3498db">8,500 math problems</text>
-
-  <line x1="200" y1="115" x2="218" y2="115" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#tp)"/>
-
-  <rect x="220" y="60" width="170" height="110" rx="10" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="305" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#8e44ad">② SFT Training</text>
-  <text x="305" y="108" text-anchor="middle" font-size="10" fill="#555">Qwen2.5-1.5B-Instruct</text>
-  <text x="305" y="126" text-anchor="middle" font-size="10" fill="#555">LoRA r=64, α=128</text>
-  <text x="305" y="144" text-anchor="middle" font-size="10" fill="#555">Learn tool call format</text>
-  <text x="305" y="162" text-anchor="middle" font-size="9" fill="#8e44ad">3 epochs, lr=2e-4</text>
-
-  <line x1="390" y1="115" x2="408" y2="115" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#tp)"/>
-
-  <rect x="410" y="60" width="170" height="110" rx="10" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="495" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">③ GRPO Training</text>
-  <text x="495" y="108" text-anchor="middle" font-size="10" fill="#555">Group Relative PO</text>
-  <text x="495" y="126" text-anchor="middle" font-size="10" fill="#555">Format + Correctness reward</text>
-  <text x="495" y="144" text-anchor="middle" font-size="10" fill="#555">Tool use reward</text>
-  <text x="495" y="162" text-anchor="middle" font-size="9" fill="#e74c3c">No Critic model needed</text>
-
-  <line x1="580" y1="115" x2="598" y2="115" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#tp)"/>
-
-  <rect x="600" y="60" width="170" height="110" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="685" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">④ Evaluation</text>
-  <text x="685" y="108" text-anchor="middle" font-size="10" fill="#555">GSM8K accuracy</text>
-  <text x="685" y="126" text-anchor="middle" font-size="10" fill="#555">Tool call success rate</text>
-  <text x="685" y="144" text-anchor="middle" font-size="10" fill="#555">Reasoning quality comparison</text>
-  <text x="685" y="162" text-anchor="middle" font-size="9" fill="#27ae60">Base vs SFT vs GRPO</text>
-
-  <!-- Reward function design -->
-  <text x="400" y="200" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">GRPO Multi-dimensional Reward Function Design</text>
-
-  <rect x="30" y="218" width="175" height="140" rx="8" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="117" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">Correctness Reward</text>
-  <text x="117" y="262" text-anchor="middle" font-size="10" fill="#555">Answer exactly matches → +1.0</text>
-  <text x="117" y="280" text-anchor="middle" font-size="10" fill="#555">Answer wrong → +0.0</text>
-  <text x="117" y="300" text-anchor="middle" font-size="10" fill="#555">Numeric tolerance 1e-5</text>
-  <rect x="40" y="318" width="155" height="25" rx="4" fill="#fce4e4"/>
-  <text x="117" y="336" text-anchor="middle" font-size="9" fill="#e74c3c">Weight: Core signal</text>
-
-  <rect x="220" y="218" width="175" height="140" rx="8" fill="white" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="307" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Format Reward</text>
-  <text x="307" y="262" text-anchor="middle" font-size="10" fill="#555">Has think tag → +0.2</text>
-  <text x="307" y="280" text-anchor="middle" font-size="10" fill="#555">Has answer tag → +0.1</text>
-  <text x="307" y="300" text-anchor="middle" font-size="10" fill="#555">Complete XML format → +0.1</text>
-  <rect x="230" y="318" width="155" height="25" rx="4" fill="#fdf2e9"/>
-  <text x="307" y="336" text-anchor="middle" font-size="9" fill="#e67e22">Encourage structured reasoning</text>
-
-  <rect x="410" y="218" width="175" height="140" rx="8" fill="white" stroke="#3498db" stroke-width="1.5"/>
-  <text x="497" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">Tool Use Reward</text>
-  <text x="497" y="262" text-anchor="middle" font-size="10" fill="#555">Correct tool call → +0.3</text>
-  <text x="497" y="280" text-anchor="middle" font-size="10" fill="#555">Correct param format → +0.1</text>
-  <text x="497" y="300" text-anchor="middle" font-size="10" fill="#555">Correct result usage → +0.1</text>
-  <rect x="420" y="318" width="155" height="25" rx="4" fill="#e8f4fd"/>
-  <text x="497" y="336" text-anchor="middle" font-size="9" fill="#3498db">Encourage learning to use tools</text>
-
-  <rect x="600" y="218" width="170" height="140" rx="8" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="685" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60">KL Penalty</text>
-  <text x="685" y="262" text-anchor="middle" font-size="10" fill="#555">β = 0.04 (initial)</text>
-  <text x="685" y="280" text-anchor="middle" font-size="10" fill="#555">Constrain policy drift</text>
-  <text x="685" y="300" text-anchor="middle" font-size="10" fill="#555">Prevent mode collapse</text>
-  <rect x="610" y="318" width="150" height="25" rx="4" fill="#e8f8e8"/>
-  <text x="685" y="336" text-anchor="middle" font-size="9" fill="#27ae60">Stable training</text>
+  <rect x="0" y="0" width="720" height="377" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <circle cx="95" cy="52" r="31" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(95,52) scale(0.82)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="95" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">GSM8K</text>
+  <text x="95" y="133" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Prepare data</text>
+  <circle cx="272" cy="52" r="31" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(272,52) scale(0.82)">
+  <path d="M-18 18L-15 7L9 -17Q13 -21 17 -17T17 -9L-7 15ZM-15 7L-7 15M7 -15L15 -7M0 19H20" fill="#E5EEFE" stroke="#2055B4" stroke-width="2.4"/>
+  </g>
+  <text x="272" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">SFT</text>
+  <text x="272" y="133" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Learn format</text>
+  <path d="M137 52L230 52" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="448" cy="52" r="31" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(448,52) scale(0.82)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#087668" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="448" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">GRPO</text>
+  <text x="448" y="133" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">8 answers each</text>
+  <path d="M313 52L406 52" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="625" cy="52" r="31" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(625,52) scale(0.82)">
+  <circle cx="0" cy="0" r="19" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-10 0L-3 7L10 -8" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="625" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#122942">Evaluate</text>
+  <text x="625" y="133" text-anchor="middle" font-size="16" font-weight="500" fill="#456079">Accuracy, format</text>
+  <path d="M490 52L583 52" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M28 154L692 154" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="26" y="190" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Reward caps</text>
+  <rect x="30" y="211" width="328" height="41" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="195.0" y="238" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">0.50</text>
+  <text x="195.0" y="278" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">Accuracy</text>
+  <rect x="360" y="211" width="130" height="41" rx="2" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="426.0" y="238" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">0.20</text>
+  <text x="426.0" y="278" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">Format</text>
+  <rect x="492" y="211" width="130" height="41" rx="2" fill="#122942" stroke="none" stroke-width="1.5"/>
+  <text x="558.0" y="238" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">0.20</text>
+  <text x="558.0" y="278" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">Reasoning</text>
+  <rect x="624" y="211" width="64" height="41" rx="2" fill="#456079" stroke="none" stroke-width="1.5"/>
+  <text x="657.0" y="238" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">0.10</text>
+  <text x="657.0" y="278" text-anchor="middle" font-size="16" font-weight="600" fill="#122942">Brevity</text>
+  <text x="360" y="320" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">Over 800 words, brevity scores −0.05. Total reward is floored at 0.</text>
+  <text x="360" y="352" text-anchor="middle" font-size="17" font-weight="500" fill="#456079">The separate KL penalty has coefficient 0.05.</text>
 </svg>

@@ -1,84 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="345" viewBox="0 0 720 345" role="img" aria-labelledby="title desc">
+  <title id="title">Agent libraries by responsibility</title>
+  <desc id="desc">Frameworks organize model calls, document retrieval and external tools. Configuration, validation, retries and display support the application.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="680" height="300" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Agent Development Technology Stack Overview</text>
-
-  <!-- 5 columns -->
-  <!-- LLM Interface Layer -->
-  <rect x="20" y="50" width="120" height="220" rx="10" fill="white" stroke="#3498db" stroke-width="1.5"/>
-  <rect x="20" y="50" width="120" height="36" rx="10" fill="#3498db"/>
-  <rect x="20" y="72" width="120" height="14" fill="#3498db"/>
-  <text x="80" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="white">LLM Interface</text>
-  <text x="80" y="110" text-anchor="middle" font-size="11" fill="#2980b9" font-weight="bold">openai</text>
-  <text x="80" y="126" text-anchor="middle" font-size="10" fill="#7f8c8d">OpenAI official SDK</text>
-  <line x1="30" y1="134" x2="130" y2="134" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="80" y="150" text-anchor="middle" font-size="11" fill="#2980b9" font-weight="bold">anthropic</text>
-  <text x="80" y="166" text-anchor="middle" font-size="10" fill="#7f8c8d">Claude API</text>
-  <line x1="30" y1="174" x2="130" y2="174" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="80" y="190" text-anchor="middle" font-size="11" fill="#2980b9" font-weight="bold">ollama</text>
-  <text x="80" y="206" text-anchor="middle" font-size="10" fill="#7f8c8d">Local models</text>
-
-  <!-- Agent Framework Layer -->
-  <rect x="155" y="50" width="120" height="220" rx="10" fill="white" stroke="#27ae60" stroke-width="1.5"/>
-  <rect x="155" y="50" width="120" height="36" rx="10" fill="#27ae60"/>
-  <rect x="155" y="72" width="120" height="14" fill="#27ae60"/>
-  <text x="215" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Agent Framework</text>
-  <text x="215" y="110" text-anchor="middle" font-size="11" fill="#1e8449" font-weight="bold">langchain</text>
-  <text x="215" y="126" text-anchor="middle" font-size="10" fill="#7f8c8d">Most popular framework</text>
-  <line x1="165" y1="134" x2="265" y2="134" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="215" y="150" text-anchor="middle" font-size="11" fill="#1e8449" font-weight="bold">langgraph</text>
-  <text x="215" y="166" text-anchor="middle" font-size="10" fill="#7f8c8d">Stateful graph framework</text>
-  <line x1="165" y1="174" x2="265" y2="174" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="215" y="190" text-anchor="middle" font-size="11" fill="#1e8449" font-weight="bold">openai-agents</text>
-  <text x="215" y="206" text-anchor="middle" font-size="10" fill="#7f8c8d">Official Agent SDK</text>
-
-  <!-- Vector Database -->
-  <rect x="290" y="50" width="120" height="220" rx="10" fill="white" stroke="#8e44ad" stroke-width="1.5"/>
-  <rect x="290" y="50" width="120" height="36" rx="10" fill="#8e44ad"/>
-  <rect x="290" y="72" width="120" height="14" fill="#8e44ad"/>
-  <text x="350" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Vector Database</text>
-  <text x="350" y="110" text-anchor="middle" font-size="11" fill="#7d3c98" font-weight="bold">chromadb</text>
-  <text x="350" y="126" text-anchor="middle" font-size="10" fill="#7f8c8d">Lightweight local vector DB</text>
-  <line x1="300" y1="134" x2="400" y2="134" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="350" y="150" text-anchor="middle" font-size="11" fill="#7d3c98" font-weight="bold">faiss-cpu</text>
-  <text x="350" y="166" text-anchor="middle" font-size="10" fill="#7f8c8d">High-performance vector search</text>
-  <line x1="300" y1="174" x2="400" y2="174" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="350" y="190" text-anchor="middle" font-size="11" fill="#7d3c98" font-weight="bold">pinecone</text>
-  <text x="350" y="206" text-anchor="middle" font-size="10" fill="#7f8c8d">Cloud vector database</text>
-
-  <!-- Tools and Integration -->
-  <rect x="425" y="50" width="120" height="220" rx="10" fill="white" stroke="#e67e22" stroke-width="1.5"/>
-  <rect x="425" y="50" width="120" height="36" rx="10" fill="#e67e22"/>
-  <rect x="425" y="72" width="120" height="14" fill="#e67e22"/>
-  <text x="485" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Tools &amp; Integrations</text>
-  <text x="485" y="110" text-anchor="middle" font-size="11" fill="#ca6f1e" font-weight="bold">requests</text>
-  <text x="485" y="126" text-anchor="middle" font-size="10" fill="#7f8c8d">HTTP requests</text>
-  <line x1="435" y1="134" x2="535" y2="134" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="485" y="150" text-anchor="middle" font-size="11" fill="#ca6f1e" font-weight="bold">beautifulsoup4</text>
-  <text x="485" y="166" text-anchor="middle" font-size="10" fill="#7f8c8d">Web page parsing</text>
-  <line x1="435" y1="174" x2="535" y2="174" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="485" y="190" text-anchor="middle" font-size="11" fill="#ca6f1e" font-weight="bold">tavily-python</text>
-  <text x="485" y="206" text-anchor="middle" font-size="10" fill="#7f8c8d">AI search API</text>
-
-  <!-- Engineering Tools -->
-  <rect x="560" y="50" width="100" height="220" rx="10" fill="white" stroke="#e74c3c" stroke-width="1.5"/>
-  <rect x="560" y="50" width="100" height="36" rx="10" fill="#e74c3c"/>
-  <rect x="560" y="72" width="100" height="14" fill="#e74c3c"/>
-  <text x="610" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Eng. Tools</text>
-  <text x="610" y="110" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">python-dotenv</text>
-  <text x="610" y="126" text-anchor="middle" font-size="10" fill="#7f8c8d">Env var management</text>
-  <line x1="570" y1="134" x2="650" y2="134" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="610" y="150" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">pydantic</text>
-  <text x="610" y="166" text-anchor="middle" font-size="10" fill="#7f8c8d">Data validation</text>
-  <line x1="570" y1="174" x2="650" y2="174" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="610" y="190" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">tenacity</text>
-  <text x="610" y="206" text-anchor="middle" font-size="10" fill="#7f8c8d">Retry mechanism</text>
-  <line x1="570" y1="214" x2="650" y2="214" stroke="#ecf0f1" stroke-width="1"/>
-  <text x="610" y="230" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">rich</text>
-  <text x="610" y="246" text-anchor="middle" font-size="10" fill="#7f8c8d">Terminal beautifier</text>
-
-  <!-- Bottom note -->
-  <text x="340" y="285" text-anchor="middle" font-size="11" fill="#95a5a6">💡 Recommended: use uv to manage dependencies: uv add openai langchain langgraph chromadb</text>
+  <rect width="720" height="345" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="31" y="24" width="658" height="72" rx="7" fill="#122942" stroke="none" stroke-width="1.6"/>
+    <text x="360" y="54" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="700">Orchestrate tasks and state</text>
+    <text x="360" y="80" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="400">LangChain     ·     LangGraph     ·     OpenAI Agents SDK</text>
+    <path d="M133 99V130" stroke="#2055B4" stroke-width="2.4" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(133 162) scale(0.78)">
+    <rect x="-16" y="-16" width="32" height="32" rx="5" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.7"/>
+    <path d="M-9 -22v6M-9 16v6M-22 -9h6M16 -9h6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <path d="M0 -22v6M0 16v6M-22 0h6M16 0h6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <path d="M9 -22v6M9 16v6M-22 9h6M16 9h6" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.6"/>
+    </g>
+    <text x="133" y="209" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">Model calls</text>
+    <text x="133" y="235" text-anchor="middle" fill="#087668" font-size="17" font-weight="700" font-family="Menlo, Consolas, monospace">openai</text>
+    <path d="M360 99V130" stroke="#2055B4" stroke-width="2.4" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(360 162) scale(0.78)">
+    <path d="M-22 5L0 16L22 5M-22 14L0 25L22 14" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <path d="M-23 -6L0 -18L23 -6L0 6Z" stroke="#2055B4" stroke-width="2.7" fill="#E7EFFC"/>
+    </g>
+    <text x="360" y="209" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">Document search</text>
+    <text x="360" y="235" text-anchor="middle" fill="#087668" font-size="17" font-weight="700" font-family="Menlo, Consolas, monospace">chromadb</text>
+    <path d="M587 99V130" stroke="#2055B4" stroke-width="2.4" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(587 162) scale(0.78)">
+    <path d="M-20 19L-4 3Q-9 -6 -2 -13Q3 -18 10 -16L2 -8L10 0L18 -8Q20 -1 15 4Q9 10 1 8L-15 24Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    </g>
+    <text x="587" y="209" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">Tool connections</text>
+    <text x="587" y="235" text-anchor="middle" fill="#087668" font-size="17" font-weight="700" font-family="Menlo, Consolas, monospace">requests  ·  mcp</text>
+    <path d="M31 253V264H689V253" stroke="#C6D5E3" stroke-width="1.7" fill="none"/>
+    <text x="105" y="295" text-anchor="middle" fill="#122942" font-size="17" font-weight="600">Configuration</text>
+    <text x="105" y="320" text-anchor="middle" fill="#465F78" font-size="16" font-weight="500" font-family="Menlo, Consolas, monospace">python-dotenv</text>
+    <text x="273" y="295" text-anchor="middle" fill="#122942" font-size="17" font-weight="600">Validation</text>
+    <text x="273" y="320" text-anchor="middle" fill="#465F78" font-size="16" font-weight="500" font-family="Menlo, Consolas, monospace">pydantic</text>
+    <text x="444" y="295" text-anchor="middle" fill="#122942" font-size="17" font-weight="600">Retries</text>
+    <text x="444" y="320" text-anchor="middle" fill="#465F78" font-size="16" font-weight="500" font-family="Menlo, Consolas, monospace">tenacity</text>
+    <text x="616" y="295" text-anchor="middle" fill="#122942" font-size="17" font-weight="600">Terminal output</text>
+    <text x="616" y="320" text-anchor="middle" fill="#465F78" font-size="16" font-weight="500" font-family="Menlo, Consolas, monospace">rich</text>
+  </g>
 </svg>

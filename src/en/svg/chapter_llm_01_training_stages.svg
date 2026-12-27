@@ -1,39 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" width="760" height="160">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="278" viewBox="0 0 720 278" role="img" aria-labelledby="title desc">
+  <title id="title">Three training signals for a chat model</title>
+  <desc id="desc">Pretraining uses next-token targets. Supervised fine-tuning uses instruction and answer pairs. Preference alignment learns from comparisons of replies.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow95B0D6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#95B0D6"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="760" height="160" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">From Pre-training to Conversation: Three Training Stages</text>
-
-  <!-- Stage 1 -->
-  <rect x="30" y="45" width="210" height="100" rx="12" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
-  <text x="135" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2980b9">📚 Stage 1: Pre-training</text>
-  <text x="135" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Data: Trillion Tokens of massive text</text>
-  <text x="135" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Task: Predict next word</text>
-  <text x="135" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Result: Language understanding + world knowledge</text>
-  <text x="135" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Pre-training</text>
-
-  <!-- Arrow -->
-  <path d="M 243 95 L 268 95" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Stage 2 -->
-  <rect x="271" y="45" width="210" height="100" rx="12" fill="#fff3e0" stroke="#f39c12" stroke-width="2"/>
-  <text x="376" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e67e22">🎯 Stage 2: Instruction Fine-tuning</text>
-  <text x="376" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Data: Human-labeled instruction-response pairs</text>
-  <text x="376" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Task: Learn to "follow instructions"</text>
-  <text x="376" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Result: Able to follow human instructions</text>
-  <text x="376" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Instruction Fine-tuning</text>
-
-  <!-- Arrow -->
-  <path d="M 484 95 L 509 95" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Stage 3 -->
-  <rect x="512" y="45" width="218" height="100" rx="12" fill="#e8f5e9" stroke="#27ae60" stroke-width="2"/>
-  <text x="621" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27ae60">👍 Stage 3: RLHF</text>
-  <text x="621" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Data: Human ranking preferences for outputs</text>
-  <text x="621" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Task: Make responses match human expectations</text>
-  <text x="621" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Result: Safer, more helpful, harmless</text>
-  <text x="621" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Reinforcement Learning from Human Feedback</text>
+  <rect width="720" height="278" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="124" y="43" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">Pretraining</text>
+    <rect x="58" y="84" width="28" height="33" rx="3" fill="#E7EFFC" stroke="#2055B4" stroke-width="1.8"/>
+    <path d="M65 96h14m-14 7h9" stroke="#2055B4" stroke-width="2" fill="none"/>
+    <rect x="92" y="84" width="28" height="33" rx="3" fill="#E7EFFC" stroke="#2055B4" stroke-width="1.8"/>
+    <path d="M99 96h14m-14 7h9" stroke="#2055B4" stroke-width="2" fill="none"/>
+    <rect x="126" y="84" width="28" height="33" rx="3" fill="#E7EFFC" stroke="#2055B4" stroke-width="1.8"/>
+    <path d="M133 96h14m-14 7h9" stroke="#2055B4" stroke-width="2" fill="none"/>
+    <rect x="160" y="84" width="28" height="33" rx="3" fill="#FFFFFF" stroke="#2055B4" stroke-width="1.8"/>
+    <text x="174" y="107" text-anchor="middle" fill="#2055B4" font-size="19" font-weight="700">?</text>
+    <text x="124" y="163" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Learn from text</text>
+    <text x="124" y="188" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Predict the next token</text>
+    <text x="124" y="246" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">Base model</text>
+    <text x="360" y="43" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">Fine-tuning (SFT)</text>
+    <g transform="translate(317 95) scale(0.85)">
+    <path d="M-16 -17H16Q22 -17 22 -11V8Q22 14 16 14H-2L-13 22V14H-16Q-22 14 -22 8V-11Q-22 -17 -16 -17Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <circle cx="-10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="0" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="10" cy="-1" r="2.3" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <path d="M345 100h32" stroke="#95B0D6" stroke-width="2.4" fill="none" marker-end="url(#arrow95B0D6)"/>
+    <g transform="translate(405 105) scale(0.79)">
+    <path d="M-17 -22H5L17 -10V22H-17Z" stroke="#087668" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M5 -22V-10H17" stroke="#087668" stroke-width="2.7" fill="#DDF3EE"/>
+    <path d="M-9 -9H-3M-9 0H9M-9 8H6" stroke="#087668" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="360" y="163" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Use worked examples</text>
+    <text x="360" y="188" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Follow instructions</text>
+    <text x="360" y="246" text-anchor="middle" fill="#2055B4" font-size="18" font-weight="700">Instruction model</text>
+    <text x="596" y="43" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">Preference alignment</text>
+    <path d="M548 76h58m-58 10h41" stroke="#087668" stroke-width="3" fill="none"/>
+    <g transform="translate(638 81) scale(0.56)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-10 0L-3 7L11 -7" stroke="#087668" stroke-width="3.2" fill="none"/>
+    </g>
+    <path d="M548 111h58m-58 10h41" stroke="#465F78" stroke-width="3" fill="none"/>
+    <g transform="translate(638 116) scale(0.56)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#465F78" stroke-width="2.7"/>
+    <path d="M-7 -7L7 7M-7 7L7 -7" stroke="#465F78" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="596" y="163" text-anchor="middle" fill="#122942" font-size="17" font-weight="400">Compare replies</text>
+    <text x="596" y="188" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">Learn from preferences</text>
+    <text x="596" y="246" text-anchor="middle" fill="#087668" font-size="18" font-weight="700">Chat model</text>
+    <path d="M207 100h72" stroke="#2055B4" stroke-width="2.4" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M443 100h72" stroke="#2055B4" stroke-width="2.4" fill="none" marker-end="url(#arrow2055B4)"/>
+    <path d="M31 212H689" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+  </g>
 </svg>

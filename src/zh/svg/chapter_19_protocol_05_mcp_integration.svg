@@ -1,69 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="mi" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#27ae60"/>
-    </marker>
-  </defs>
-  <rect width="800" height="340" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">MCP 工具集成架构：Server-Client 解耦</text>
-
-  <!-- MCP Server -->
-  <rect x="20" y="55" width="220" height="200" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="130" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">MCP Server</text>
-  <text x="130" y="96" text-anchor="middle" font-size="10" fill="#666">（任意语言实现）</text>
-  
-  <rect x="35" y="108" width="190" height="25" rx="4" fill="#27ae60" opacity="0.2"/>
-  <text x="130" y="126" text-anchor="middle" font-size="11" fill="#444">🔧 文件操作工具</text>
-  <rect x="35" y="140" width="190" height="25" rx="4" fill="#27ae60" opacity="0.2"/>
-  <text x="130" y="158" text-anchor="middle" font-size="11" fill="#444">🗄 数据库查询工具</text>
-  <rect x="35" y="172" width="190" height="25" rx="4" fill="#27ae60" opacity="0.2"/>
-  <text x="130" y="190" text-anchor="middle" font-size="11" fill="#444">🌐 HTTP 请求工具</text>
-  <rect x="35" y="204" width="190" height="25" rx="4" fill="#27ae60" opacity="0.2"/>
-  <text x="130" y="222" text-anchor="middle" font-size="11" fill="#444">📊 自定义分析工具</text>
-
-  <!-- 传输层 -->
-  <rect x="260" y="100" width="120" height="110" rx="8" fill="#e67e22" opacity="0.15" stroke="#e67e22" stroke-width="1.5"/>
-  <text x="320" y="125" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">传输层</text>
-  <text x="320" y="148" text-anchor="middle" font-size="11" fill="#444">stdio</text>
-  <text x="320" y="168" text-anchor="middle" font-size="11" fill="#444">Streamable HTTP</text>
-  <text x="320" y="188" text-anchor="middle" font-size="11" fill="#444">本例用进程内连接</text>
-  
-  <line x1="240" y1="155" x2="258" y2="155" stroke="#e67e22" stroke-width="1.5" marker-end="url(#mi)"/>
-  <line x1="380" y1="155" x2="398" y2="155" stroke="#e67e22" stroke-width="1.5" marker-end="url(#mi)"/>
-
-  <!-- MCP Client -->
-  <rect x="400" y="55" width="180" height="200" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="490" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">MCP Client</text>
-  <text x="490" y="96" text-anchor="middle" font-size="10" fill="#666">（动态工具发现）</text>
-  
-  <rect x="412" y="110" width="156" height="28" rx="4" fill="#3498db" opacity="0.2"/>
-  <text x="490" y="129" text-anchor="middle" font-size="11" fill="#444">① list_tools()</text>
-  <rect x="412" y="145" width="156" height="28" rx="4" fill="#3498db" opacity="0.2"/>
-  <text x="490" y="164" text-anchor="middle" font-size="11" fill="#444">② 解析工具 Schema</text>
-  <rect x="412" y="180" width="156" height="28" rx="4" fill="#3498db" opacity="0.2"/>
-  <text x="490" y="199" text-anchor="middle" font-size="11" fill="#444">③ call_tool(name, args)</text>
-  <rect x="412" y="215" width="156" height="28" rx="4" fill="#3498db" opacity="0.2"/>
-  <text x="490" y="234" text-anchor="middle" font-size="11" fill="#444">④ 返回结果</text>
-
-  <!-- Agent 框架 -->
-  <rect x="600" y="55" width="180" height="200" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="690" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#8e44ad">Agent 框架</text>
-  <text x="690" y="96" text-anchor="middle" font-size="10" fill="#666">（LangChain / 自定义）</text>
-  
-  <rect x="612" y="115" width="156" height="30" rx="4" fill="#8e44ad" opacity="0.15"/>
-  <text x="690" y="135" text-anchor="middle" font-size="11" fill="#444">MCPTool 适配器</text>
-  <text x="690" y="165" font-size="11" fill="#444" text-anchor="middle">↓ 包装为 BaseTool</text>
-  <rect x="612" y="178" width="156" height="30" rx="4" fill="#8e44ad" opacity="0.15"/>
-  <text x="690" y="198" text-anchor="middle" font-size="11" fill="#444">Agent 推理循环</text>
-  <text x="690" y="228" font-size="11" fill="#444" text-anchor="middle">↓ 输出结果</text>
-
-  <line x1="580" y1="155" x2="598" y2="155" stroke="#8e44ad" stroke-width="1.5" marker-end="url(#mi)"/>
-
-  <!-- 底部核心价值 -->
-  <rect x="20" y="270" width="760" height="55" rx="8" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="400" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">MCP 核心价值</text>
-  <text x="200" y="313" text-anchor="middle" font-size="11" fill="#555">工具实现与使用解耦</text>
-  <text x="400" y="313" text-anchor="middle" font-size="11" fill="#555">一次实现，多框架复用</text>
-  <text x="600" y="313" text-anchor="middle" font-size="11" fill="#555">标准化 → 生态繁荣</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 398" width="720" height="398" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">跟着示例调用一次加法工具</title>
+  <desc id="desc">客户端与服务器在同一进程内。发现协议版本后列出工具，调用 add 传入 12 和 8，检查错误状态后取出文本 20。</desc>
+  <rect x="0" y="0" width="720" height="398" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">跟着示例调用一次加法工具</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">mcp_demo.py</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="29" y="104" text-anchor="start" font-weight="600" font-size="17" fill="#49627A">客户端</text>
+  <text x="417" y="104" text-anchor="start" font-weight="600" font-size="17" fill="#49627A">示例中的结果</text>
+  <text x="42" y="148" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="17" fill="#112C46">Client(server)</text>
+  <path d="M312 142L386 142" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M379 147L386 142L379 137" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="418" y="148" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#2055B4">2026-07-28</text>
+  <text x="42" y="192" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="17" fill="#112C46">list_tools()</text>
+  <path d="M312 186L386 186" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M379 191L386 186L379 181" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="418" y="192" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#2055B4">add</text>
+  <text x="42" y="236" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="17" fill="#112C46">call_tool("add", …)</text>
+  <path d="M312 230L386 230" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M379 235L386 230L379 225" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="418" y="236" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#036E61">12 + 8 = 20</text>
+  <text x="42" y="280" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="17" fill="#112C46">result.is_error</text>
+  <path d="M312 274L386 274" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M379 279L386 274L379 269" stroke="#91A8BA" stroke-width="2.35" fill="none"/>
+  <text x="418" y="280" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#036E61">False</text>
+  <rect x="28" y="296" width="664" height="41" rx="7" fill="#DCF3ED" stroke="none" stroke-width="1.4"/>
+  <text x="42" y="324" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="17" fill="#112C46">block.text</text>
+  <path d="M312 318L386 318" stroke="#036E61" stroke-width="2" fill="none"/>
+  <path d="M379 323L386 318L379 313" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <text x="418" y="324" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#036E61">"20"</text>
+  <text x="360" y="373" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">客户端和服务器在同一个 Python 进程里运行。</text>
 </svg>

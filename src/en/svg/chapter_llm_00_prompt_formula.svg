@@ -1,34 +1,33 @@
-<svg width="980" height="330" viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#5A7BB8"/>
-    </marker>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#B7C5D8" flood-opacity="0.32"/>
-    </filter>
-  </defs>
-  <rect width="980" height="330" rx="28" fill="#F8FBFF"/>
-  <text x="490" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#243B64">Five parts of a useful prompt</text>
-  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="18" font-weight="700">
-    <g filter="url(#shadow)">
-      <rect x="55" y="135" width="130" height="70" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="120" y="177" fill="#243B64">Context</text>
-      <rect x="225" y="135" width="130" height="70" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="290" y="177" fill="#243B64">Goal</text>
-      <rect x="395" y="135" width="130" height="70" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="460" y="177" fill="#243B64">Materials</text>
-      <rect x="565" y="135" width="130" height="70" rx="18" fill="#FFFFFF" stroke="#D7E4F5"/>
-      <text x="630" y="177" fill="#243B64">Constraints</text>
-      <rect x="735" y="135" width="150" height="70" rx="18" fill="#385FA8"/>
-      <text x="810" y="177" fill="#FFFFFF">Output format</text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" role="img" aria-labelledby="title desc">
+  <title id="title">An annotated prompt for a class outline</title>
+  <desc id="desc">Five lines give the context, goal, materials, constraints and output format for a 90-minute introductory AI lesson.</desc>
+  <rect width="720" height="322" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M191 24H646L690 68V298H191Z" stroke="#C6D5E3" stroke-width="1.6" fill="#FFFFFF"/>
+    <path d="M646 24V68H690" stroke="#C6D5E3" stroke-width="1.6" fill="#EFF4FA"/>
+    <text x="30" y="70" text-anchor="start" fill="#2055B4" font-size="18" font-weight="700">Context</text>
+    <path d="M143 65H207" stroke="#95B0D6" stroke-width="1.6" fill="none"/>
+    <circle cx="207" cy="65" r="3.2" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="227" y="71" text-anchor="start" fill="#122942" font-size="17" font-weight="400">I teach a 90-minute AI class for beginners.</text>
+    <path d="M226 90H655" stroke="#C6D5E3" stroke-width="1.1" fill="none"/>
+    <text x="30" y="119" text-anchor="start" fill="#2055B4" font-size="18" font-weight="700">Goal</text>
+    <path d="M143 114H207" stroke="#95B0D6" stroke-width="1.6" fill="none"/>
+    <circle cx="207" cy="114" r="3.2" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="227" y="120" text-anchor="start" fill="#122942" font-size="17" font-weight="400">Plan a lesson where everyone tries a prompt.</text>
+    <path d="M226 139H655" stroke="#C6D5E3" stroke-width="1.1" fill="none"/>
+    <text x="30" y="168" text-anchor="start" fill="#2055B4" font-size="18" font-weight="700">Materials</text>
+    <path d="M143 163H207" stroke="#95B0D6" stroke-width="1.6" fill="none"/>
+    <circle cx="207" cy="163" r="3.2" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="227" y="169" text-anchor="start" fill="#122942" font-size="17" font-weight="400">Use the library notice I’ve attached.</text>
+    <path d="M226 188H655" stroke="#C6D5E3" stroke-width="1.1" fill="none"/>
+    <text x="30" y="217" text-anchor="start" fill="#2055B4" font-size="18" font-weight="700">Constraints</text>
+    <path d="M143 212H207" stroke="#95B0D6" stroke-width="1.6" fill="none"/>
+    <circle cx="207" cy="212" r="3.2" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <text x="227" y="218" text-anchor="start" fill="#122942" font-size="17" font-weight="400">Skip formulas. Add an activity every 20 minutes.</text>
+    <path d="M226 237H655" stroke="#C6D5E3" stroke-width="1.1" fill="none"/>
+    <text x="30" y="266" text-anchor="start" fill="#087668" font-size="18" font-weight="700">Format</text>
+    <path d="M143 261H207" stroke="#95B0D6" stroke-width="1.6" fill="none"/>
+    <circle cx="207" cy="261" r="3.2" fill="#087668" stroke="none" stroke-width="2"/>
+    <text x="227" y="267" text-anchor="start" fill="#122942" font-size="17" font-weight="400">Make a table with times, activities and exercises.</text>
   </g>
-  <g stroke="#5A7BB8" stroke-width="3" fill="none" marker-end="url(#arrow)">
-    <path d="M185 170 H218"/>
-    <path d="M355 170 H388"/>
-    <path d="M525 170 H558"/>
-    <path d="M695 170 H728"/>
-  </g>
-  <rect x="215" y="250" width="550" height="42" rx="21" fill="#E2EDFF"/>
-  <text x="490" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#385FA8">Clear instructions help the model produce a useful first draft.</text>
 </svg>

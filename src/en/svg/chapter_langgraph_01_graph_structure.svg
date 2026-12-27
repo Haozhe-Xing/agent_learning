@@ -1,60 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Branches and cycles in a graph</title>
+  <desc id="desc">The model can request a tool, update state with the result and analyze again, or produce a reply and finish.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-122942" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#122942"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="640" height="280" rx="14" fill="#f0f4f8"/>
-  <text x="320" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">LangGraph Graph Structure Example</text>
-
-  <!-- START -->
-  <rect x="270" y="50" width="80" height="36" rx="18" fill="#2c3e50"/>
-  <text x="310" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="white">START</text>
-
-  <!--LLM [CN] -->
-  <rect x="210" y="115" width="200" height="44" rx="10" fill="#3498db"/>
-  <text x="310" y="132" text-anchor="middle" font-size="13" font-weight="bold" fill="white">🧠 LLM Analysis</text>
-  <text x="310" y="150" text-anchor="middle" font-size="11" fill="#d6eaf8">Reasoning / Decision / Planning</text>
-
-  <!-- [CN] -->
-  <!--Needtools [CN] -->
-  <rect x="60" y="200" width="160" height="44" rx="10" fill="#e67e22"/>
-  <text x="140" y="217" text-anchor="middle" font-size="12" font-weight="bold" fill="white">🔧 Execute Tools</text>
-  <text x="140" y="233" text-anchor="middle" font-size="11" fill="#fdebd0">Call external APIs / functions</text>
-
-  <!--Directanswer [CN] -->
-  <rect x="420" y="200" width="160" height="44" rx="10" fill="#27ae60"/>
-  <text x="500" y="217" text-anchor="middle" font-size="12" font-weight="bold" fill="white">💬 Generate Reply</text>
-  <text x="500" y="233" text-anchor="middle" font-size="11" fill="#d5f5e3">Answer user directly</text>
-
-  <!-- END -->
-  <rect x="420" y="260" width="160" height="0" rx="0" fill="none"/>
-  <rect x="460" y="255" width="80" height="0" rx="0" fill="none"/>
-
-  <!-- [CN] Line-->
-  <line x1="310" y1="86" x2="310" y2="113" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-  <!--LLM [CN] -->
-  <line x1="310" y1="159" x2="310" y2="175" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="310" y1="175" x2="140" y2="175" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="310" y1="175" x2="500" y2="175" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="140" y1="175" x2="140" y2="198" stroke="#e67e22" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <line x1="500" y1="175" x2="500" y2="198" stroke="#27ae60" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-  <!-- [CN] -->
-  <text x="225" y="170" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">Need tools</text>
-  <text x="405" y="170" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">Direct answer</text>
-
-  <!-- [CN] LLM（ [CN] ）-->
-  <line x1="60" y1="222" x2="40" y2="222" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <line x1="40" y1="222" x2="40" y2="137" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <line x1="40" y1="137" x2="208" y2="137" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
-  <text x="22" y="185" text-anchor="middle" font-size="10" fill="#e74c3c" transform="rotate(-90, 22, 185)">Update state → loop</text>
-
-  <!-- ENDNode -->
-  <rect x="460" y="255" width="80" height="0" rx="0" fill="none"/>
-  <line x1="500" y1="244" x2="500" y2="260" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="460" y="260" width="80" height="0" rx="0" fill="none"/>
-  <text x="500" y="275" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">END</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="290" rx="0" fill="#F8FAFC"/>
+  <circle cx="63" cy="146" r="11" fill="#122942"/>
+  <text x="63" y="188" text-anchor="middle" font-size="16" font-weight="700" fill="#122942">START</text>
+  <path d="M82 146H147" fill="none" stroke="#122942" stroke-width="2.2" marker-end="url(#arrow-122942)"/>
+  <rect x="155.0" y="119.0" width="140" height="54" rx="7" fill="#2055B4"/>
+  <text x="225" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Analyze</text>
+  <path d="M305 137H339Q350 137 350 126V80Q350 69 361 69H451" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M305 155H339Q350 155 350 166V215Q350 226 361 226H451" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="406" y="55" text-anchor="middle" font-size="16" font-weight="500" fill="#2055B4">Use tool</text>
+  <text x="406" y="210" text-anchor="middle" font-size="16" font-weight="500" fill="#087668">Ready</text>
+  <rect x="460.0" y="47.0" width="138" height="44" rx="7" fill="#E2ECFF"/>
+  <text x="529" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">Run tool</text>
+  <rect x="460.0" y="204.0" width="138" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="529" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">Reply</text>
+  <path d="M530 40V33Q530 19 516 19H239Q225 19 225 33V109" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)" stroke-dasharray="6 5"/>
+  <text x="277" y="69" text-anchor="middle" font-size="16" font-weight="500" fill="#2055B4">Update state</text>
+  <path d="M606 226H645" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <circle cx="668" cy="226" r="14" fill="#FFFFFF" stroke="#087668" stroke-width="2.5"/>
+  <circle cx="668" cy="226" r="9" fill="#087668"/>
+  <text x="668" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#087668">END</text>
+  </g>
 </svg>

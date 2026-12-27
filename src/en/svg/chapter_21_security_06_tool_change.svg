@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="284" viewBox="0 0 720 284" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Availability and booking require distinct permissions</title>
+  <desc id="desc">The request covers Wednesday availability. A new booking tool needs separate authorization.</desc>
+  <defs>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="284" rx="0" fill="#F8FAFC"/>
+  <text x="360" y="42" text-anchor="middle" font-size="19" font-weight="700" fill="#122942">The user asks which times are free on Wednesday afternoon.</text>
+  <rect x="37.0" y="84.0" width="194" height="44" rx="7" fill="#DAF2EC"/>
+  <text x="134" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">Lookup tool</text>
+  <path d="M240 106H280" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="363" y="112" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Read free times</text>
+  <path d="M450 106H485" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <text x="592" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#087668">List times and wait</text>
+  <rect x="37.0" y="156.0" width="194" height="44" rx="7" fill="#FCE9DE"/>
+  <text x="134" y="184" text-anchor="middle" font-size="17" font-weight="700" fill="#BF501E">New booking tool</text>
+  <path d="M240 178H280" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="363" y="184" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Create a booking</text>
+  <path d="M450 178H485" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <text x="592" y="184" text-anchor="middle" font-size="17" font-weight="700" fill="#BF501E">Pause for approval</text>
+  <text x="360" y="254" text-anchor="middle" font-size="17" font-weight="500" fill="#4B627A">When tools change, recheck their origin, permissions and user intent.</text>
+  </g>
+</svg>

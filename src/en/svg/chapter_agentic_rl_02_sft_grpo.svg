@@ -1,111 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="314" viewBox="0 0 720 314" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">A checkpoint connects SFT to GRPO</title>
+  <desc id="desc">Fit demonstrations with LoRA. Use the resulting policy to sample multiple answers per question and learn from relative rewards.</desc>
   <defs>
-    <filter id="shadow2">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
-    <marker id="arrow2" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#4a5568"/>
-    </marker>
-    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#3182ce"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#38a169"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-
-  <rect width="900" height="460" fill="#f0f4f8" rx="16"/>
-
-  <!-- Title -->
-  <text x="450" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a365d" font-family="system-ui">SFT → GRPO Complete Training Pipeline</text>
-
-  <!-- ========= SFT Phase ========= -->
-  <rect x="20" y="55" width="420" height="370" rx="14" fill="#ebf8ff" stroke="#4299e1" stroke-width="1.5" filter="url(#shadow2)"/>
-  <text x="230" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#2b6cb0" font-family="system-ui">Phase 1: SFT Supervised Fine-tuning</text>
-
-  <!-- Training data -->
-  <rect x="45" y="95" width="160" height="60" rx="10" fill="#fff" stroke="#4299e1" stroke-width="1"/>
-  <text x="125" y="117" text-anchor="middle" font-size="12" font-weight="bold" fill="#2b6cb0" font-family="system-ui">📋 Training Data</text>
-  <text x="125" y="137" text-anchor="middle" font-size="10" fill="#4a5568" font-family="system-ui">Agent Interaction Trajectories</text>
-  <text x="125" y="150" text-anchor="middle" font-size="9" fill="#718096" font-family="system-ui">(500-2000 samples)</text>
-
-  <!-- Base model -->
-  <rect x="240" y="95" width="175" height="60" rx="10" fill="#fff" stroke="#4299e1" stroke-width="1"/>
-  <text x="328" y="117" text-anchor="middle" font-size="12" font-weight="bold" fill="#2b6cb0" font-family="system-ui">🤖 Base Model</text>
-  <text x="328" y="137" text-anchor="middle" font-size="10" fill="#4a5568" font-family="system-ui">Qwen2.5-7B (frozen)</text>
-  <text x="328" y="150" text-anchor="middle" font-size="9" fill="#718096" font-family="system-ui">+ LoRA r=16-32</text>
-
-  <!-- Arrows to training -->
-  <line x1="125" y1="155" x2="125" y2="175" stroke="#3182ce" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-  <line x1="328" y1="155" x2="328" y2="175" stroke="#3182ce" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-
-  <!-- SFT training process -->
-  <rect x="45" y="180" width="370" height="55" rx="10" fill="#4299e1" filter="url(#shadow2)"/>
-  <text x="230" y="202" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff" font-family="system-ui">SFT Training (Cross-entropy Loss)</text>
-  <text x="230" y="222" text-anchor="middle" font-size="10" fill="#bee3f8" font-family="system-ui">L = -Σ log P(y_t | y_&lt;t, x)    lr=2e-4, epochs=3</text>
-
-  <!-- Arrow -->
-  <line x1="230" y1="235" x2="230" y2="255" stroke="#3182ce" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
-
-  <!-- SFT output -->
-  <rect x="95" y="260" width="270" height="50" rx="10" fill="#fff" stroke="#4299e1" stroke-width="1.5"/>
-  <text x="230" y="282" text-anchor="middle" font-size="12" font-weight="bold" fill="#2b6cb0" font-family="system-ui">SFT Model</text>
-  <text x="230" y="300" text-anchor="middle" font-size="10" fill="#4a5568" font-family="system-ui">✅ Mastered Agent behavior format (think/tool_call)</text>
-
-  <!-- SFT metrics -->
-  <rect x="45" y="325" width="370" height="85" rx="10" fill="#fff" stroke="#bee3f8" stroke-width="1"/>
-  <text x="230" y="347" text-anchor="middle" font-size="11" font-weight="bold" fill="#2b6cb0" font-family="system-ui">SFT Phase Key Metrics</text>
-  <text x="65" y="367" font-size="10" fill="#4a5568" font-family="system-ui">• Training loss: steady decrease → ~0.5-1.0</text>
-  <text x="65" y="383" font-size="10" fill="#4a5568" font-family="system-ui">• Format compliance: ~5% → ~85%</text>
-  <text x="65" y="399" font-size="10" fill="#4a5568" font-family="system-ui">• Accuracy improvement: ~30% → ~45% (limited gain)</text>
-
-  <!-- ========= Middle connecting arrow ========= -->
-  <line x1="440" y1="285" x2="475" y2="285" stroke="#4a5568" stroke-width="2.5" marker-end="url(#arrow2)"/>
-  <text x="458" y="275" text-anchor="middle" font-size="18" fill="#4a5568">→</text>
-
-  <!-- ========= GRPO Phase ========= -->
-  <rect x="460" y="55" width="420" height="370" rx="14" fill="#f0fff4" stroke="#48bb78" stroke-width="1.5" filter="url(#shadow2)"/>
-  <text x="670" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#276749" font-family="system-ui">Phase 2: GRPO Reinforcement Learning</text>
-
-  <!-- Input -->
-  <rect x="485" y="95" width="160" height="50" rx="10" fill="#fff" stroke="#48bb78" stroke-width="1"/>
-  <text x="565" y="117" text-anchor="middle" font-size="12" font-weight="bold" fill="#276749" font-family="system-ui">📝 Question Set</text>
-  <text x="565" y="135" text-anchor="middle" font-size="10" fill="#4a5568" font-family="system-ui">GSM8K Math Problems</text>
-
-  <!-- SFT model -->
-  <rect x="680" y="95" width="175" height="50" rx="10" fill="#fff" stroke="#48bb78" stroke-width="1"/>
-  <text x="768" y="117" text-anchor="middle" font-size="12" font-weight="bold" fill="#276749" font-family="system-ui">🤖 SFT Model</text>
-  <text x="768" y="135" text-anchor="middle" font-size="10" fill="#4a5568" font-family="system-ui">Starting point for GRPO</text>
-
-  <!-- Sampling -->
-  <line x1="670" y1="145" x2="670" y2="163" stroke="#38a169" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-
-  <rect x="510" y="168" width="320" height="45" rx="10" fill="#48bb78"/>
-  <text x="670" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff" font-family="system-ui">Sample G=8 Responses (temperature=0.7)</text>
-  <text x="670" y="204" text-anchor="middle" font-size="10" fill="#c6f6d5" font-family="system-ui">y₁, y₂, ..., y₈ ~ π_θ(·|x)</text>
-
-  <!-- Reward computation -->
-  <line x1="670" y1="213" x2="670" y2="228" stroke="#38a169" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-
-  <rect x="510" y="233" width="320" height="40" rx="10" fill="#fff" stroke="#48bb78" stroke-width="1.5"/>
-  <text x="670" y="250" text-anchor="middle" font-size="12" font-weight="bold" fill="#276749" font-family="system-ui">🏆 Reward Function Evaluation</text>
-  <text x="670" y="266" text-anchor="middle" font-size="10" fill="#4a5568" font-family="system-ui">r₁=1.0, r₂=0.0, r₃=1.0, ... → accuracy+format+efficiency</text>
-
-  <!-- Advantage computation -->
-  <line x1="670" y1="273" x2="670" y2="288" stroke="#38a169" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-
-  <rect x="510" y="293" width="320" height="35" rx="10" fill="#c6f6d5" stroke="#48bb78" stroke-width="1"/>
-  <text x="670" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="#276749" font-family="system-ui">Group Normalization → Aᵢ = (rᵢ - mean) / std</text>
-  <text x="670" y="323" text-anchor="middle" font-size="9" fill="#4a5568" font-family="system-ui">Correct → positive advantage (reinforce) | Wrong → negative advantage (suppress)</text>
-
-  <!-- Update -->
-  <line x1="670" y1="328" x2="670" y2="343" stroke="#38a169" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-
-  <rect x="485" y="348" width="370" height="65" rx="10" fill="#fff" stroke="#c6f6d5" stroke-width="1"/>
-  <text x="670" y="368" text-anchor="middle" font-size="11" font-weight="bold" fill="#276749" font-family="system-ui">GRPO Phase Key Metrics</text>
-  <text x="505" y="385" font-size="10" fill="#4a5568" font-family="system-ui">• mean_reward: steadily increasing (0.3 → 0.7)</text>
-  <text x="505" y="400" font-size="10" fill="#4a5568" font-family="system-ui">• Accuracy: ~45% → ~60% (significant improvement!)</text>
-
-  <!-- Bottom caption -->
-  <text x="450" y="448" text-anchor="middle" font-size="11" fill="#718096" font-family="system-ui">Fig 18-2  Two-phase Training from SFT to GRPO: Learn format first, then learn reasoning</text>
+  <rect x="0" y="0" width="720" height="314" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="28" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">SFT</text>
+  <text x="28" y="81" text-anchor="start" font-size="18" font-weight="650" fill="#122942">Learn from examples</text>
+  <text x="28" y="109" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Freeze base, fit LoRA on traces</text>
+  <text x="381" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#087668">GRPO</text>
+  <text x="381" y="81" text-anchor="start" font-size="18" font-weight="650" fill="#122942">Use group rewards</text>
+  <text x="381" y="109" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Sample 8 answers per question</text>
+  <g transform="translate(73,185) scale(1.05)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <path d="M115 185L197 185" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="207.5" y="160.5" width="167" height="49" rx="7" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="291" y="191" text-anchor="middle" font-size="17" font-weight="650" fill="#FFFFFF">SFT checkpoint</text>
+  <path d="M385 185C425 185 416 137 452 137" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <circle cx="460" cy="137" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M385 185C425 185 416 151 452 151" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <circle cx="460" cy="151" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M385 185C425 185 416 165 452 165" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <circle cx="460" cy="165" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M385 185C425 185 416 179 452 179" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <circle cx="460" cy="179" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M385 185C425 185 416 193 452 193" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <circle cx="460" cy="193" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M385 185C425 185 416 207 452 207" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <circle cx="460" cy="207" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M385 185C425 185 416 221 452 221" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <circle cx="460" cy="221" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M385 185C425 185 416 235 452 235" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <circle cx="460" cy="235" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M475 185L530 185" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="539.5" y="160.5" width="149" height="49" rx="7" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="614" y="191" text-anchor="middle" font-size="17" font-weight="650" fill="#FFFFFF">Update policy</text>
+  <path d="M28 258L692 258" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="360" y="291" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">Aᵢ = (rᵢ − μ) / (σ + ε)     ·     Use the mean and SD for that question.</text>
 </svg>

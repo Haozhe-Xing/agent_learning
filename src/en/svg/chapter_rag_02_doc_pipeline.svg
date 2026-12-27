@@ -1,18 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 322" width="660" height="322" role="img" aria-labelledby="title desc" lang="en">
-<title id="title">One notice, three steps</title><desc id="desc">Read the East notice. Keep its heading and source ID B on every chunk.</desc>
-<defs><marker id="end" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#536987"/></marker></defs>
-<rect width="660" height="322" rx="16" fill="#f4f7fb"/>
-<g font-family="system-ui, Arial, sans-serif">
-<text x="28" y="39" text-anchor="start" fill="#132c47" font-size="23" font-weight="700">One notice, three steps</text>
-<rect x="26" y="60" width="607" height="62" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="49" y="98" text-anchor="start" fill="#264c9f" font-size="18" font-weight="700">01   Read</text>
-<text x="244" y="98" text-anchor="start" fill="#173453" font-size="18" font-weight="500">B · East branch exam hours</text>
-<path d="M329 122 v20" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<rect x="26" y="148" width="607" height="62" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="49" y="186" text-anchor="start" fill="#264c9f" font-size="18" font-weight="700">02   Split</text>
-<text x="244" y="186" text-anchor="start" fill="#173453" font-size="18" font-weight="500">“Open until 20:00 this Saturday.”</text>
-<path d="M329 210 v20" stroke="#536987" stroke-width="2.5" fill="none" marker-end="url(#end)"/>
-<rect x="26" y="236" width="607" height="62" rx="10" fill="#fff" stroke="#d0dcea"/>
-<text x="49" y="274" text-anchor="start" fill="#264c9f" font-size="18" font-weight="700">03   Keep source</text>
-<text x="244" y="274" text-anchor="start" fill="#00695e" font-size="18" font-weight="500">B#0 · East · Exam Saturday · 20:00</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Keep the source with each chunk</title>
+  <desc id="desc">Load notice B and its source, then split out the exam-week Saturday hours. Retain the East branch heading and chunk ID B#0.</desc>
+  <defs>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="302" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="43" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Read notice B</text>
+  <text x="410" y="43" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Split and keep the source</text>
+  <path d="M28 70H278L310 102V270H28Z" fill="#FFFFFF" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M278 70V102H310" fill="#ECF1F7" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="49" y="109" text-anchor="start" font-size="20" font-weight="700" fill="#122942">East branch</text>
+  <text x="49" y="138" text-anchor="start" font-size="18" font-weight="500" fill="#122942">Exam-week hours</text>
+  <path d="M50 157L287 157" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <rect x="40" y="171" width="257" height="42" rx="4" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="49" y="198" text-anchor="start" font-size="17" font-weight="650" fill="#2055B4">Saturday open until 20:00</text>
+  <path d="M50 231L260 231" fill="none" stroke="#C5D4E1" stroke-width="4"/>
+  <path d="M50 247L202 247" fill="none" stroke="#C5D4E1" stroke-width="4"/>
+  <path d="M319 193H344Q357 193 357 180V128Q357 115 370 115H399" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="410" y="92" text-anchor="start" font-size="18" font-weight="700" fill="#2055B4">Chunk B#0</text>
+  <text x="410" y="122" text-anchor="start" font-size="18" font-weight="600" fill="#122942">Saturday open until 20:00</text>
+  <path d="M410 150L690 150" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="410" y="181" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Source</text>
+  <text x="517" y="181" text-anchor="start" font-size="18" font-weight="650" fill="#087668">B</text>
+  <text x="410" y="218" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Branch</text>
+  <text x="517" y="218" text-anchor="start" font-size="18" font-weight="650" fill="#087668">East</text>
+  <text x="410" y="255" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Period</text>
+  <text x="517" y="255" text-anchor="start" font-size="18" font-weight="650" fill="#087668">Exam week</text>
+</svg>

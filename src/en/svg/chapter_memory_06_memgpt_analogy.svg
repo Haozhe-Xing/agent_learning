@@ -1,53 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" font-family="Arial, sans-serif">
-  <!-- Background -->
-  <rect width="580" height="300" rx="12" fill="#f8f9fa"/>
-
-  <!-- Title -->
-  <text x="290" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">🧠 MemGPT Core Analogy: Operating System ↔ LLM Agent</text>
-
-  <!-- Left column: Computer OS -->
-  <rect x="30" y="55" width="245" height="230" rx="10" fill="#3498db" fill-opacity="0.1" stroke="#3498db" stroke-width="2"/>
-  <text x="152" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">🖥️ Computer Operating System</text>
-
-  <rect x="50" y="92" width="205" height="32" rx="8" fill="#3498db" fill-opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="152" y="113" text-anchor="middle" font-size="12" fill="#2c3e50">CPU Registers</text>
-
-  <rect x="50" y="132" width="205" height="32" rx="8" fill="#3498db" fill-opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="152" y="153" text-anchor="middle" font-size="12" fill="#2c3e50">Main Memory (RAM)</text>
-
-  <rect x="50" y="172" width="205" height="32" rx="8" fill="#3498db" fill-opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="152" y="193" text-anchor="middle" font-size="12" fill="#2c3e50">Hard Disk / SSD</text>
-
-  <rect x="50" y="212" width="205" height="32" rx="8" fill="#3498db" fill-opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="152" y="233" text-anchor="middle" font-size="12" fill="#2c3e50">Page Fault</text>
-
-  <rect x="50" y="252" width="205" height="28" rx="8" fill="#3498db" fill-opacity="0.2" stroke="#3498db" stroke-width="1.5"/>
-  <text x="152" y="271" text-anchor="middle" font-size="12" fill="#2c3e50">Page Replacement / Virtual Memory</text>
-
-  <!-- Middle arrows -->
-  <text x="290" y="113" text-anchor="middle" font-size="16" fill="#f39c12">↔</text>
-  <text x="290" y="153" text-anchor="middle" font-size="16" fill="#f39c12">↔</text>
-  <text x="290" y="193" text-anchor="middle" font-size="16" fill="#f39c12">↔</text>
-  <text x="290" y="233" text-anchor="middle" font-size="16" fill="#f39c12">↔</text>
-  <text x="290" y="271" text-anchor="middle" font-size="16" fill="#f39c12">↔</text>
-
-  <!-- Right column: LLM Agent (MemGPT) -->
-  <rect x="305" y="55" width="245" height="230" rx="10" fill="#27ae60" fill-opacity="0.1" stroke="#27ae60" stroke-width="2"/>
-  <text x="427" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">🤖 LLM Agent (MemGPT)</text>
-
-  <rect x="325" y="92" width="205" height="32" rx="8" fill="#27ae60" fill-opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="427" y="113" text-anchor="middle" font-size="12" fill="#2c3e50">LLM Attention Focus</text>
-
-  <rect x="325" y="132" width="205" height="32" rx="8" fill="#27ae60" fill-opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="427" y="153" text-anchor="middle" font-size="12" fill="#2c3e50">Context Window</text>
-
-  <rect x="325" y="172" width="205" height="32" rx="8" fill="#27ae60" fill-opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="427" y="193" text-anchor="middle" font-size="12" fill="#2c3e50">External Storage (DB / Files)</text>
-
-  <rect x="325" y="212" width="205" height="32" rx="8" fill="#27ae60" fill-opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="427" y="233" text-anchor="middle" font-size="12" fill="#2c3e50">Info not in context → load in</text>
-
-  <rect x="325" y="252" width="205" height="28" rx="8" fill="#27ae60" fill-opacity="0.2" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="427" y="271" text-anchor="middle" font-size="12" fill="#2c3e50">Memory swap in/out / "Infinite" memory</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="325" viewBox="0 0 720 325" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How MemGPT manages a limited context</title>
+  <desc id="desc">An operating system pages data between RAM and disk. MemGPT can bring external records into the main context and save information outside it.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="325" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="73" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Operating system</text>
+  <text x="26" y="99" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Paging</text>
+  <rect x="219" y="44" width="152" height="57" rx="6" fill="#FFFFFF" stroke="#C5D4E1" stroke-width="1.5"/>
+  <rect x="231" y="56" width="23" height="33" rx="2" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="257" y="56" width="23" height="33" rx="2" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="283" y="56" width="23" height="33" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="309" y="56" width="23" height="33" rx="2" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="335" y="56" width="23" height="33" rx="2" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="295" y="129" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">RAM</text>
+  <g transform="translate(610,72) scale(1.37)">
+  <path d="M-20 -15V14C-20 24 20 24 20 14V-15" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 -15C-20 -25 20 -25 20 -15S-20 -5 -20 -15Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 5c0 10 40 10 40 0" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 -5c0 10 40 10 40 0" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="610" y="129" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Disk</text>
+  <path d="M556 60L389 60" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M389 90L556 90" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="473" y="49" text-anchor="middle" font-size="16" font-weight="600" fill="#2055B4">Page in</text>
+  <text x="473" y="116" text-anchor="middle" font-size="16" font-weight="600" fill="#087668">Page out</text>
+  <text x="26" y="233" text-anchor="start" font-size="21" font-weight="700" fill="#122942">MemGPT</text>
+  <text x="26" y="259" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Memory management</text>
+  <rect x="219" y="204" width="152" height="57" rx="6" fill="#FFFFFF" stroke="#C5D4E1" stroke-width="1.5"/>
+  <rect x="231" y="214" width="128" height="8" rx="2" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="231" y="227" width="88" height="8" rx="2" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <rect x="231" y="240" width="128" height="8" rx="2" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="295" y="289" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Main context</text>
+  <g transform="translate(610,232) scale(1.37)">
+  <path d="M-20 -15V14C-20 24 20 24 20 14V-15" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 -15C-20 -25 20 -25 20 -15S-20 -5 -20 -15Z" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 5c0 10 40 10 40 0" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M-20 -5c0 10 40 10 40 0" fill="none" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="610" y="289" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">External storage</text>
+  <path d="M556 220L389 220" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M389 250L556 250" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="473" y="209" text-anchor="middle" font-size="16" font-weight="600" fill="#2055B4">Retrieve</text>
+  <text x="473" y="276" text-anchor="middle" font-size="16" font-weight="600" fill="#087668">Store</text>
+  <path d="M26 155L694 155" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
 </svg>

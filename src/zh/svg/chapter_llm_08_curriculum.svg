@@ -1,42 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" width="500" height="340" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <rect width="500" height="340" rx="12" fill="#f8fafc"/>
-  <text x="250" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">课程学习：从易到难的训练节奏</text>
-
-  <!-- 阶段1 -->
-  <rect x="24" y="46" width="452" height="80" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
-  <text x="80" y="68" font-size="13" font-weight="bold" fill="#15803d">第 1 阶段（Warm-up）</text>
-  <text x="80" y="86" font-size="11" fill="#166534">先用简单问题建立基本能力</text>
-  <rect x="280" y="56" width="180" height="60" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="370" y="76" text-anchor="middle" font-size="11" fill="#166534">通过率：60%—80%</text>
-  <text x="370" y="94" text-anchor="middle" font-size="11" fill="#166534">建立"做对有奖励"的</text>
-  <text x="370" y="110" text-anchor="middle" font-size="11" fill="#166534">基本理解</text>
-
-  <!-- 箭头 -->
-  <line x1="250" y1="126" x2="250" y2="144" stroke="#6366f1" stroke-width="2.5">
-    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
-  </line>
-  <polygon points="244,144 256,144 250,154" fill="#6366f1"/>
-
-  <!-- 阶段2 -->
-  <rect x="24" y="156" width="452" height="80" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
-  <text x="80" y="178" font-size="13" font-weight="bold" fill="#a16207">第 2 阶段（Ramp-up）</text>
-  <text x="80" y="196" font-size="11" fill="#a16207">逐步增加难度</text>
-  <rect x="280" y="166" width="180" height="60" rx="6" fill="#fef08a" stroke="#facc15" stroke-width="1"/>
-  <text x="370" y="186" text-anchor="middle" font-size="11" fill="#a16207">通过率：30%—60%</text>
-  <text x="370" y="204" text-anchor="middle" font-size="11" fill="#a16207">模型开始探索</text>
-  <text x="370" y="220" text-anchor="middle" font-size="11" fill="#a16207">更复杂的策略</text>
-
-  <!-- 箭头 -->
-  <polygon points="244,236 256,236 250,246" fill="#6366f1"/>
-
-  <!-- 阶段3 -->
-  <rect x="24" y="248" width="452" height="80" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
-  <text x="80" y="270" font-size="13" font-weight="bold" fill="#b91c1c">第 3 阶段（Challenge）</text>
-  <text x="80" y="288" font-size="11" fill="#b91c1c">挑战高难度问题</text>
-  <rect x="280" y="258" width="180" height="60" rx="6" fill="#fecaca" stroke="#f87171" stroke-width="1"/>
-  <text x="370" y="278" text-anchor="middle" font-size="11" fill="#b91c1c">通过率：10%—30%</text>
-  <text x="370" y="296" text-anchor="middle" font-size="11" fill="#b91c1c">涌现真正有创造性</text>
-  <text x="370" y="312" text-anchor="middle" font-size="11" fill="#b91c1c">的解题策略</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="312" viewBox="0 0 720 312" role="img" aria-labelledby="title desc">
+  <title id="title">按通过率安排训练难度</title>
+  <desc id="desc">用三个示例区间，展示从较容易到较难的训练安排。</desc>
+  <rect width="720" height="312" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="29" y="42" text-anchor="start" fill="#122942" font-size="21" font-weight="700">按当前模型的答对率选择题目</text>
+    <text x="205" y="85" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">0%</text>
+    <path d="M205 96V100M205 138V154M205 192V208M205 246V249" stroke="#C6D5E3" stroke-width="1.4" fill="none" stroke-dasharray="3 5"/>
+    <text x="297" y="85" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">20%</text>
+    <path d="M297 96V100M297 138V154M297 192V208M297 246V249" stroke="#C6D5E3" stroke-width="1.4" fill="none" stroke-dasharray="3 5"/>
+    <text x="389" y="85" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">40%</text>
+    <path d="M389 96V100M389 138V154M389 192V208M389 246V249" stroke="#C6D5E3" stroke-width="1.4" fill="none" stroke-dasharray="3 5"/>
+    <text x="481" y="85" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">60%</text>
+    <path d="M481 96V100M481 138V154M481 192V208M481 246V249" stroke="#C6D5E3" stroke-width="1.4" fill="none" stroke-dasharray="3 5"/>
+    <text x="573" y="85" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">80%</text>
+    <path d="M573 96V100M573 138V154M573 192V208M573 246V249" stroke="#C6D5E3" stroke-width="1.4" fill="none" stroke-dasharray="3 5"/>
+    <text x="665" y="85" text-anchor="middle" fill="#465F78" font-size="16" font-weight="400">100%</text>
+    <path d="M665 96V100M665 138V154M665 192V208M665 246V249" stroke="#C6D5E3" stroke-width="1.4" fill="none" stroke-dasharray="3 5"/>
+    <text x="31" y="125" text-anchor="start" fill="#122942" font-size="18" font-weight="700">热身</text>
+    <rect x="481.0" y="102" width="92.0" height="34" rx="6" fill="#087668" stroke="none" stroke-width="1.6"/>
+    <text x="527.0" y="125" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">60–80%</text>
+    <text x="31" y="179" text-anchor="start" fill="#122942" font-size="18" font-weight="700">提高难度</text>
+    <rect x="343.0" y="156" width="138.0" height="34" rx="6" fill="#2055B4" stroke="none" stroke-width="1.6"/>
+    <text x="412.0" y="179" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">30–60%</text>
+    <text x="31" y="233" text-anchor="start" fill="#122942" font-size="18" font-weight="700">挑战</text>
+    <rect x="251.0" y="210" width="92.0" height="34" rx="6" fill="#2055B4" stroke="none" stroke-width="1.6"/>
+    <text x="297.0" y="233" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">10–30%</text>
+    <path d="M30 260H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="289" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">区间仅为示例。随着模型变化，重新测量题目的通过率。</text>
+  </g>
 </svg>

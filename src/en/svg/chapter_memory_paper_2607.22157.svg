@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="355" viewBox="0 0 720 355" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Mistral Large success rate over four trials</title>
+  <desc id="desc">Trial indices run from 0 to 3. Corrective feedback yields the highest success rate in each trial, ahead of outcome feedback and static RAG.</desc>
+  <rect x="0" y="0" width="720" height="355" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="32" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Mistral Large</text>
+  <text x="200" y="44" text-anchor="start" font-size="19" font-weight="600" fill="#456079">Success rate per trial</text>
+  <path d="M76 284L545 284" fill="none" stroke="#C5D4E1" stroke-width="1.4"/>
+  <text x="59" y="290" text-anchor="end" font-size="17" font-weight="500" fill="#456079">0</text>
+  <path d="M76 219.553L545 219.553" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <text x="59" y="225.553" text-anchor="end" font-size="17" font-weight="500" fill="#456079">0.1</text>
+  <path d="M76 155.105L545 155.105" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <text x="59" y="161.105" text-anchor="end" font-size="17" font-weight="500" fill="#456079">0.2</text>
+  <path d="M76 90.625L545 90.625" fill="none" stroke="#C5D4E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <text x="59" y="96.625" text-anchor="end" font-size="17" font-weight="500" fill="#456079">0.3</text>
+  <text x="131.072" y="313" text-anchor="middle" font-size="17" font-weight="600" fill="#456079">0</text>
+  <path d="M131.072 284L131.072 290" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <text x="260.78" y="313" text-anchor="middle" font-size="17" font-weight="600" fill="#456079">1</text>
+  <path d="M260.78 284L260.78 290" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <text x="390.434" y="313" text-anchor="middle" font-size="17" font-weight="600" fill="#456079">2</text>
+  <path d="M390.434 284L390.434 290" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <text x="520.142" y="313" text-anchor="middle" font-size="17" font-weight="600" fill="#456079">3</text>
+  <path d="M520.142 284L520.142 290" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <text x="570" y="313" text-anchor="start" font-size="17" font-weight="600" fill="#456079">Trial index</text>
+  <path d="M122 244.025L251.708 237.59L381.362 250.493L511.07 237.59" fill="none" stroke="#456079" stroke-width="2.5"/>
+  <circle cx="122" cy="244.025" r="5" fill="#456079" stroke="none" stroke-width="2"/>
+  <circle cx="251.708" cy="237.59" r="5" fill="#456079" stroke="none" stroke-width="2"/>
+  <circle cx="381.362" cy="250.493" r="5" fill="#456079" stroke="none" stroke-width="2"/>
+  <circle cx="511.07" cy="237.59" r="5" fill="#456079" stroke="none" stroke-width="2"/>
+  <path d="M523.0699999999999 237.59L545 237.59" fill="none" stroke="#456079" stroke-width="1.6"/>
+  <text x="554" y="243.59" text-anchor="start" font-size="16" font-weight="650" fill="#456079">Static RAG</text>
+  <path d="M131.072 250.493L260.78 231.155L390.434 197.647L520.142 191.18" fill="none" stroke="#2055B4" stroke-width="2.5"/>
+  <rect x="126.072" y="245.493" width="10" height="10" rx="0" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="255.78" y="226.155" width="10" height="10" rx="0" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="385.434" y="192.647" width="10" height="10" rx="0" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <rect x="515.142" y="186.18" width="10" height="10" rx="0" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <path d="M532.142 191.18L545 191.18" fill="none" stroke="#2055B4" stroke-width="1.6"/>
+  <text x="554" y="197.18" text-anchor="start" font-size="16" font-weight="650" fill="#2055B4">Outcome feedback</text>
+  <path d="M140.144 224.07L269.852 164.108L399.56 177.66L529.214 131.25" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <path d="M140.144 224.07m0 -7l7 12h-14Z" fill="#087668" stroke="#087668" stroke-width="1"/>
+  <path d="M269.852 164.108m0 -7l7 12h-14Z" fill="#087668" stroke="#087668" stroke-width="1"/>
+  <path d="M399.56 177.66m0 -7l7 12h-14Z" fill="#087668" stroke="#087668" stroke-width="1"/>
+  <path d="M529.214 131.25m0 -7l7 12h-14Z" fill="#087668" stroke="#087668" stroke-width="1"/>
+  <path d="M541.214 131.25L545 131.25" fill="none" stroke="#087668" stroke-width="1.6"/>
+  <text x="554" y="137.25" text-anchor="start" font-size="16" font-weight="650" fill="#087668">Corrections</text>
+</svg>

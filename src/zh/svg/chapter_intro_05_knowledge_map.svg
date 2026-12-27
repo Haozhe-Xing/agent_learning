@@ -1,52 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 280" width="840" height="280">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="840" height="280" rx="14" fill="#f0f4f8"/>
-  <text x="420" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">第一章核心知识图谱</text>
-
-  <!-- 中心节点 -->
-  <rect x="310" y="50" width="200" height="44" rx="10" fill="#2c3e50"/>
-  <text x="420" y="77" text-anchor="middle" font-size="14" font-weight="bold" fill="white">第1章 什么是 Agent？</text>
-
-  <!-- 连接线 -->
-  <line x1="420" y1="94" x2="420" y2="110" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="75" y1="110" x2="765" y2="110" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="75"  y1="110" x2="75"  y2="128" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="209" y1="110" x2="209" y2="128" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="343" y1="110" x2="343" y2="128" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="477" y1="110" x2="477" y2="128" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="611" y1="110" x2="611" y2="128" stroke="#95a5a6" stroke-width="1.5"/>
-  <line x1="765" y1="110" x2="765" y2="128" stroke="#95a5a6" stroke-width="1.5"/>
-
-  <!-- 6个子节点，每个宽120px，间距14px，从x=15开始 -->
-  <rect x="15"  y="128" width="120" height="40" rx="8" fill="#3498db"/>
-  <text x="75"  y="143" text-anchor="middle" font-size="11" font-weight="bold" fill="white">1.1 演进历程</text>
-  <text x="75"  y="159" text-anchor="middle" font-size="10" fill="#d6eaf8">规则→意图→LLM→Agent</text>
-
-  <rect x="149" y="128" width="120" height="40" rx="8" fill="#27ae60"/>
-  <text x="209" y="143" text-anchor="middle" font-size="11" font-weight="bold" fill="white">1.2 核心定义</text>
-  <text x="209" y="159" text-anchor="middle" font-size="10" fill="#d5f5e3">LLM+Prompt+Tools+Memory</text>
-
-  <rect x="283" y="128" width="120" height="40" rx="8" fill="#8e44ad"/>
-  <text x="343" y="143" text-anchor="middle" font-size="11" font-weight="bold" fill="white">1.3 核心架构</text>
-  <text x="343" y="159" text-anchor="middle" font-size="10" fill="#e8daef">感知→思考→行动循环</text>
-
-  <rect x="417" y="128" width="120" height="40" rx="8" fill="#e67e22"/>
-  <text x="477" y="143" text-anchor="middle" font-size="11" font-weight="bold" fill="white">1.4 与传统程序区别</text>
-  <text x="477" y="159" text-anchor="middle" font-size="10" fill="#fdebd0">确定性 vs 自主决策</text>
-
-  <rect x="551" y="128" width="120" height="40" rx="8" fill="#e74c3c"/>
-  <text x="611" y="143" text-anchor="middle" font-size="11" font-weight="bold" fill="white">1.5 应用场景</text>
-  <text x="611" y="159" text-anchor="middle" font-size="10" fill="#fadbd8">编程/数据/教育/办公...</text>
-
-  <rect x="705" y="128" width="120" height="40" rx="8" fill="#16a085"/>
-  <text x="765" y="143" text-anchor="middle" font-size="11" font-weight="bold" fill="white">1.6 发展历史</text>
-  <text x="765" y="159" text-anchor="middle" font-size="10" fill="#d1f2eb">符号主义→LLM时代</text>
-
-  <!-- 详细说明 -->
-  <rect x="30" y="195" width="780" height="65" rx="10" fill="white" stroke="#bdc3c7" stroke-width="1"/>
-  <text x="420" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">核心公式</text>
-  <text x="420" y="235" text-anchor="middle" font-size="13" fill="#8e44ad" font-weight="bold">Agent = LLM + Prompt + Tools + Memory + Orchestration</text>
-  <text x="420" y="252" text-anchor="middle" font-size="11" fill="#7f8c8d">感知环境 → LLM 推理决策 → 调用工具行动 → 观察结果 → 循环直到目标达成</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="516" viewBox="0 0 720 516" role="img" aria-labelledby="title">
+  <title id="title">第 1 章  ·  什么是 Agent？</title>
+  <rect width="720" height="516" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">第 1 章  ·  什么是 Agent？</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">从一个问题出发，看程序如何决定下一步。</text>
+    <rect x="20" y="96" width="334" height="88" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="32" y="107" width="50" height="31" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="57" y="129" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">1.1</text>
+    <text x="93" y="130" text-anchor="start" fill="#172e4c" font-size="19" font-weight="700">对话系统的演变</text>
+    <text x="35" y="163" text-anchor="start" fill="#425b78" font-size="16" font-weight="500">规则、意图识别、LLM 和 Agent</text>
+    <rect x="366" y="96" width="334" height="88" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="378" y="107" width="50" height="31" rx="7" fill="#dcf4ec" stroke="none"/>
+    <text x="403" y="129" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">1.2</text>
+    <text x="439" y="130" text-anchor="start" fill="#172e4c" font-size="19" font-weight="700">基本构成</text>
+    <text x="381" y="163" text-anchor="start" fill="#425b78" font-size="16" font-weight="500">模型、提示、工具与记忆</text>
+    <rect x="20" y="196" width="334" height="88" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="32" y="207" width="50" height="31" rx="7" fill="#fff1db" stroke="none"/>
+    <text x="57" y="229" text-anchor="middle" fill="#995412" font-size="17" font-weight="700">1.3</text>
+    <text x="93" y="230" text-anchor="start" fill="#172e4c" font-size="19" font-weight="700">执行循环</text>
+    <text x="35" y="263" text-anchor="start" fill="#425b78" font-size="16" font-weight="500">观察环境，决定并执行下一步</text>
+    <rect x="366" y="196" width="334" height="88" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="378" y="207" width="50" height="31" rx="7" fill="#eeeaff" stroke="none"/>
+    <text x="403" y="229" text-anchor="middle" fill="#6047a7" font-size="17" font-weight="700">1.4</text>
+    <text x="439" y="230" text-anchor="start" fill="#172e4c" font-size="19" font-weight="700">与传统程序的区别</text>
+    <text x="381" y="263" text-anchor="start" fill="#425b78" font-size="16" font-weight="500">哪些步骤固定，哪些交给模型？</text>
+    <rect x="20" y="296" width="334" height="88" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="32" y="307" width="50" height="31" rx="7" fill="#e5efff" stroke="none"/>
+    <text x="57" y="329" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">1.5</text>
+    <text x="93" y="330" text-anchor="start" fill="#172e4c" font-size="19" font-weight="700">应用场景</text>
+    <text x="35" y="363" text-anchor="start" fill="#425b78" font-size="16" font-weight="500">写代码、分析数据、辅导与办公</text>
+    <rect x="366" y="296" width="334" height="88" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <rect x="378" y="307" width="50" height="31" rx="7" fill="#dcf4ec" stroke="none"/>
+    <text x="403" y="329" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">1.6</text>
+    <text x="439" y="330" text-anchor="start" fill="#172e4c" font-size="19" font-weight="700">发展历史</text>
+    <text x="381" y="363" text-anchor="start" fill="#425b78" font-size="16" font-weight="500">从符号推理到大语言模型</text>
+    <rect x="20" y="398" width="680" height="98" rx="10" fill="#e5efff" stroke="none"/>
+    <text x="360" y="429" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">把这些部分串起来</text>
+    <text x="360" y="457" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">编排逻辑把模型、提示、工具和记忆组织在一起。</text>
+    <text x="360" y="482" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">每次执行后检查结果，再决定继续、停下或请用户确认。</text>
+  </g>
 </svg>

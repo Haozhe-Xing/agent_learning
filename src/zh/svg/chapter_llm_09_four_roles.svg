@@ -1,57 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="284" viewBox="0 0 720 284" role="img" aria-labelledby="title desc">
+  <title id="title">自动调优中的四种分工</title>
+  <desc id="desc">执行者回答，评估者检查，改写者提出候选，选择器比较验证结果。</desc>
   <defs>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L0,8 L9,4 z" fill="#4f46e5"/>
-    </marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2055B4"/></marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087668"/></marker>
   </defs>
-  <rect width="800" height="380" rx="18" fill="#f8fafc"/>
-  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Prompt 自动调优的四个角色</text>
-  <text x="400" y="58" text-anchor="middle" font-size="13" fill="#64748b">执行 → 评估 → 改写 → 选择，像教研组改教材</text>
-
-  <!-- 执行者 -->
-  <rect x="40" y="100" width="155" height="90" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="117" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d4ed8">执行者</text>
-  <text x="117" y="150" text-anchor="middle" font-size="11" fill="#2563eb">按当前 Prompt 完成任务</text>
-  <text x="117" y="168" text-anchor="middle" font-size="11" fill="#2563eb">产出输出和 trace</text>
-  <text x="117" y="183" text-anchor="middle" font-size="10" fill="#94a3b8">类比：做题的学生</text>
-
-  <!-- 评估者 -->
-  <rect x="230" y="100" width="155" height="90" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="307" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#15803d">评估者</text>
-  <text x="307" y="150" text-anchor="middle" font-size="11" fill="#16a34a">判断答案好不好</text>
-  <text x="307" y="168" text-anchor="middle" font-size="11" fill="#16a34a">给分数和文字反馈</text>
-  <text x="307" y="183" text-anchor="middle" font-size="10" fill="#94a3b8">类比：批改作业的老师</text>
-
-  <!-- 改写者 -->
-  <rect x="420" y="100" width="155" height="90" rx="14" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>
-  <text x="497" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#be185d">改写者</text>
-  <text x="497" y="150" text-anchor="middle" font-size="11" fill="#db2777">根据反馈修改 Prompt</text>
-  <text x="497" y="168" text-anchor="middle" font-size="11" fill="#db2777">生成新候选版本</text>
-  <text x="497" y="183" text-anchor="middle" font-size="10" fill="#94a3b8">类比：修改讲义的老师</text>
-
-  <!-- 选择器 -->
-  <rect x="610" y="100" width="155" height="90" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
-  <text x="687" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#6d28d9">选择器</text>
-  <text x="687" y="150" text-anchor="middle" font-size="11" fill="#7c3aed">决定保留哪个版本</text>
-  <text x="687" y="168" text-anchor="middle" font-size="11" fill="#7c3aed">综合多维度判断</text>
-  <text x="687" y="183" text-anchor="middle" font-size="10" fill="#94a3b8">类比：教研组选教材</text>
-
-  <!-- 箭头 -->
-  <line x1="195" y1="145" x2="225" y2="145" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="385" y1="145" x2="415" y2="145" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr)"/>
-  <line x1="575" y1="145" x2="605" y2="145" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr)"/>
-
-  <!-- 底部循环回执行者 -->
-  <path d="M687 190 L687 230 L117 230 L117 195" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr)"/>
-
-  <!-- 各角色可由谁扮演 -->
-  <rect x="40" y="260" width="725" height="100" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="400" y="286" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">四个角色可以由同一个或不同组件扮演</text>
-
-  <text x="117" y="312" text-anchor="middle" font-size="11" fill="#3b82f6">执行者 → 便宜小模型</text>
-  <text x="307" y="312" text-anchor="middle" font-size="11" fill="#22c55e">评估者 → 规则 / 单测 / 人工</text>
-  <text x="497" y="312" text-anchor="middle" font-size="11" fill="#ec4899">改写者 → 更强的模型</text>
-  <text x="687" y="312" text-anchor="middle" font-size="11" fill="#8b5cf6">选择器 → 验证集 + 安全检查</text>
-
-  <text x="400" y="346" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">核心流水线：执行 → 观察 → 解释 → 修改 → 验证 → 选择</text>
+  <rect width="720" height="284" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(91 59) scale(0.82)">
+    <rect x="-23" y="-18" width="46" height="37" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.6"/>
+    <path d="M-22 -8H22M-8 0L-14 5L-8 10M8 0L14 5L8 10M2 -1L-2 11" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    <circle cx="-16" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    <circle cx="-10" cy="-13" r="1.4" fill="#2055B4" stroke="none" stroke-width="2"/>
+    </g>
+    <text x="91" y="111" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">执行者</text>
+    <text x="91" y="137" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">用当前提示作答</text>
+    <path d="M135 59h91" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(270 59) scale(0.82)">
+    <circle cx="-4" cy="-4" r="15" fill="#E7EFFC" stroke="#2055B4" stroke-width="2.8"/>
+    <path d="M7 7L20 20M-12 -5Q-11 -11 -5 -12" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="270" y="111" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">评估者</text>
+    <text x="270" y="137" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">找出错误并打分</text>
+    <path d="M314 59h91" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(449 59) scale(0.82)">
+    <path d="M-20 20L-16 7L10 -19Q13 -22 16 -19L20 -15Q22 -13 20 -10L-6 16Z" stroke="#2055B4" stroke-width="2.7" fill="#FFFFFF"/>
+    <path d="M-16 7L-6 16M5 -14L15 -5M3 20H21" stroke="#2055B4" stroke-width="2.7" fill="none"/>
+    </g>
+    <text x="449" y="111" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">改写者</text>
+    <text x="449" y="137" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">根据反馈改写</text>
+    <path d="M493 59h91" stroke="#2055B4" stroke-width="2.5" fill="none" marker-end="url(#arrow2055B4)"/>
+    <g transform="translate(628 59) scale(0.82)">
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" stroke="#087668" stroke-width="2.7"/>
+    <path d="M-10 0L-3 7L11 -7" stroke="#087668" stroke-width="3.2" fill="none"/>
+    </g>
+    <text x="628" y="111" text-anchor="middle" fill="#122942" font-size="19" font-weight="700">选择器</text>
+    <text x="628" y="137" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">比较验证集表现</text>
+    <path d="M628 158V178Q628 199 607 199H495" stroke="#087668" stroke-width="2.3" fill="none"/>
+    <path d="M223 199H112Q91 199 91 178V158" stroke="#087668" stroke-width="2.3" fill="none" marker-end="url(#arrow087668)"/>
+    <text x="359" y="205" text-anchor="middle" fill="#087668" font-size="17" font-weight="700">把选中的版本交给执行者</text>
+    <path d="M30 232H690" stroke="#C6D5E3" stroke-width="1.5" fill="none"/>
+    <text x="360" y="261" text-anchor="middle" fill="#465F78" font-size="17" font-weight="400">同一个模型可承担多个角色，也可以让测试程序负责评估。</text>
+  </g>
 </svg>

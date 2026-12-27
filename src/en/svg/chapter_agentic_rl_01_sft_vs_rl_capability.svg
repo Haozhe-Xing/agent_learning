@@ -1,24 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
-  <rect width="520" height="200" rx="12" fill="#f8fafc"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Capabilities Learned During SFT vs RL Phase</text>
-
-  <!-- SFT -->
-  <rect x="16" y="46" width="225" height="130" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="128" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">SFT Phase</text>
-  <text x="128" y="80" text-anchor="middle" font-size="11" fill="#3b82f6">Imitate demonstration data</text>
-  <rect x="28" y="88" width="201" height="28" rx="6" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="128" y="107" text-anchor="middle" font-size="12" fill="#1e40af">See math problem → call calculator</text>
-  <text x="128" y="148" text-anchor="middle" font-size="10" fill="#3b82f6">✅ Proper format, stable training</text>
-  <text x="128" y="164" text-anchor="middle" font-size="10" fill="#ef4444">❌ Upper bound limited by data quality</text>
-
-  <!-- RL -->
-  <rect x="279" y="46" width="225" height="130" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="391" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">RL Phase</text>
-  <text x="391" y="80" text-anchor="middle" font-size="11" fill="#22c55e">Environment feedback driven</text>
-  <rect x="291" y="88" width="201" height="72" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="391" y="104" text-anchor="middle" font-size="10" fill="#166534">Analyze problem structure</text>
-  <text x="391" y="118" text-anchor="middle" font-size="10" fill="#166534">→ Determine if step-by-step needed</text>
-  <text x="391" y="132" text-anchor="middle" font-size="10" fill="#166534">→ Choose optimal tool combination</text>
-  <text x="391" y="146" text-anchor="middle" font-size="10" fill="#166534">→ Verify intermediate results → backtrack</text>
-  <text x="391" y="164" text-anchor="middle" font-size="10" fill="#15803d">✅ Can surpass data quality, emerge new abilities</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">From imitation to exploration</title>
+  <desc id="desc">SFT imitates a demonstrated tool call. RL can explore alternatives and use feedback to adjust the choice.</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="302" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="25" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">SFT</text>
+  <text x="97" y="40" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Imitate a demonstration</text>
+  <rect x="24.5" y="66.0" width="151" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="100" y="93" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Math problem</text>
+  <rect x="283.5" y="66.0" width="151" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="359" y="93" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Use calculator</text>
+  <rect x="544.5" y="66.0" width="151" height="42" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="620" y="93" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">Example answer</text>
+  <path d="M183 87L276 87" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M442 87L536 87" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M25 134L695 134" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="25" y="171" text-anchor="start" font-size="21" font-weight="700" fill="#087668">RL</text>
+  <text x="97" y="170" text-anchor="start" font-size="16" font-weight="500" fill="#456079">Explore and use feedback</text>
+  <rect x="24.5" y="208.5" width="151" height="43" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="100" y="236" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Math problem</text>
+  <path d="M183 230C236 230 232 200 267 200" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="359" y="206" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">Work in steps</text>
+  <path d="M447 200C482 200 476 230 532 230" fill="none" stroke="#087668" stroke-width="2"/>
+  <path d="M183 230C236 230 232 260 267 260" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="359" y="266" text-anchor="middle" font-size="17" font-weight="600" fill="#122942">Use calculator</text>
+  <path d="M447 260C482 260 476 230 532 230" fill="none" stroke="#087668" stroke-width="2"/>
+  <rect x="543.5" y="208.5" width="153" height="43" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="620" y="236" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Use rewards</text>
 </svg>

@@ -1,69 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">固定流程和动态工具选择</title>
+  <desc id="desc">基本流程执行一次查询，增强版只重试查询。Agent 可根据结果选下一种工具。</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="da" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#2980b9"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="800" height="360" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="35" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">数据分析Agent：管道式 vs Agent循环架构</text>
-
-  <!-- 管道式 -->
-  <rect x="30" y="55" width="740" height="120" rx="10" fill="#3498db" opacity="0.08" stroke="#3498db" stroke-width="2"/>
-  <text x="70" y="78" font-size="13" font-weight="bold" fill="#3498db">管道式架构（Pipeline）— 本章选择</text>
-
-  <rect x="50" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="95" y="112" text-anchor="middle" font-size="9" fill="white">Text-to-SQL</text>
-  <line x1="140" y1="107" x2="158" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="160" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="205" y="104" text-anchor="middle" font-size="10" fill="white">执行查询</text>
-  <text x="205" y="118" text-anchor="middle" font-size="9" fill="white">增强版可修正 2 次</text>
-  <line x1="250" y1="107" x2="268" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="270" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="315" y="112" text-anchor="middle" font-size="9" fill="white">统计分析</text>
-  <line x1="360" y1="107" x2="378" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="380" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="425" y="112" text-anchor="middle" font-size="9" fill="white">图表生成</text>
-  <line x1="470" y1="107" x2="488" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="490" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="535" y="112" text-anchor="middle" font-size="9" fill="white">洞察提取</text>
-  <line x1="580" y1="107" x2="598" y2="107" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#da)"/>
-
-  <rect x="600" y="90" width="90" height="35" rx="6" fill="#3498db" opacity="0.9"/>
-  <text x="645" y="112" text-anchor="middle" font-size="9" fill="white">报告生成</text>
-
-  <text x="50" y="155" font-size="10" fill="#2980b9">✅ 可预测、易调试、延迟可控</text>
-  <text x="400" y="155" font-size="11" fill="#9b481f">局部修正仅重复查询步骤，无法改动流程顺序</text>
-
-  <!-- Agent循环 -->
-  <rect x="30" y="180" width="740" height="155" rx="10" fill="#8e44ad" opacity="0.08" stroke="#8e44ad" stroke-width="2"/>
-  <text x="70" y="203" font-size="13" font-weight="bold" fill="#8e44ad">Agent 循环架构 — 更灵活</text>
-
-  <rect x="280" y="215" width="240" height="45" rx="10" fill="#8e44ad" opacity="0.9"/>
-  <text x="400" y="238" text-anchor="middle" font-size="12" fill="white" font-weight="bold">🧠 Agent 推理核心</text>
-  <text x="400" y="253" text-anchor="middle" font-size="9" fill="#d2b4de">观察 → 思考 → 选择工具 → 行动</text>
-
-  <!-- 工具环绕 -->
-  <rect x="50" y="220" width="100" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="100" y="242" text-anchor="middle" font-size="9" fill="#8e44ad">SQL 生成器</text>
-
-  <rect x="160" y="220" width="100" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="210" y="242" text-anchor="middle" font-size="9" fill="#8e44ad">数据分析器</text>
-
-  <rect x="540" y="220" width="100" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="590" y="242" text-anchor="middle" font-size="9" fill="#8e44ad">图表生成器</text>
-
-  <rect x="650" y="220" width="100" height="35" rx="6" fill="white" stroke="#8e44ad" stroke-width="1"/>
-  <text x="700" y="242" text-anchor="middle" font-size="9" fill="#8e44ad">报告生成器</text>
-
-  <!-- 循环标记 -->
-  <path d="M400,260 Q400,290 350,290 Q300,290 300,270" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="4,3"/>
-  <text x="400" y="300" text-anchor="middle" font-size="10" fill="#8e44ad">🔄 动态多轮交互，可自我纠错</text>
-
-  <text x="50" y="320" font-size="10" fill="#27ae60">✅ 灵活、可纠错、适应复杂场景</text>
-  <text x="400" y="320" font-size="10" fill="#e74c3c">❌ 延迟不确定、成本较高、调试困难</text>
+  <rect x="0" y="0" width="720" height="306" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="40" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">固定流程</text>
+  <text x="690" y="39" text-anchor="end" font-size="16" font-weight="500" fill="#456079">增强版最多重试查询两次</text>
+  <rect x="28.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="81" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">查询</text>
+  <rect x="168.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="221" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">统计</text>
+  <path d="M142 91L161 91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="308.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="361" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">绘图</text>
+  <path d="M282 91L301 91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="448.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="501" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">提炼发现</text>
+  <path d="M422 91L441 91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <rect x="588.5" y="71.5" width="105" height="39" rx="7" fill="#E5EEFE" stroke="none" stroke-width="1.5"/>
+  <text x="641" y="97" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">报告</text>
+  <path d="M562 91L581 91" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M107 117V139H55V117" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M26 161L692 161" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="26" y="201" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Agent 循环</text>
+  <text x="115" y="244" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">观察结果</text>
+  <text x="361" y="244" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">选择工具</text>
+  <path d="M193 238L281 238" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="607" y="244" text-anchor="middle" font-size="18" font-weight="600" fill="#122942">调用工具</text>
+  <path d="M439 238L527 238" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M607 258V281H115V258" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
 </svg>

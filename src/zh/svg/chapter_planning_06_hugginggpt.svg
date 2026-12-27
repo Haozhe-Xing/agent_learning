@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="305" viewBox="0 0 720 305" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">HuggingGPT 怎样把照片变成语音？</title>
+  <desc id="desc">ChatGPT 先拆分任务，根据模型说明选择图像描述和语音合成模型。第一个模型的文字作为第二个模型的输入，最后汇总。</desc>
+  <defs>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="305" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#122942">请用语音描述这张照片。</text>
+  <path d="M26 60L694 60" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="26" y="97" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">ChatGPT</text>
+  <text x="145" y="97" text-anchor="start" font-size="17" font-weight="500" fill="#456079">拆分任务，按模型说明选择两个专业模型。</text>
+  <circle cx="65" cy="172" r="37" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(65,172) scale(1)">
+  <rect x="-24" y="-20" width="48" height="40" rx="4" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.5"/>
+  <circle cx="10" cy="-8" r="4" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <path d="M-19 15L-7 -5L3 8L10 0L19 15Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="65" y="236" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">照片</text>
+  <circle cx="357" cy="172" r="37" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(357,172) scale(1)">
+  <path d="M-17 -22H6L17 -11V22H-17Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M6 -22V-11H17" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 -4H10M-10 4H10M-10 12H2" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <text x="357" y="236" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">图像描述</text>
+  <circle cx="650" cy="172" r="37" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(650,172) scale(1)">
+  <path d="M-24 -4L-24 4" fill="none" stroke="#087668" stroke-width="3"/>
+  <path d="M-18 -10L-18 10" fill="none" stroke="#087668" stroke-width="3"/>
+  <path d="M-12 -16L-12 16" fill="none" stroke="#087668" stroke-width="3"/>
+  <path d="M-6 -7L-6 7" fill="none" stroke="#087668" stroke-width="3"/>
+  <path d="M0 -21L0 21" fill="none" stroke="#087668" stroke-width="3"/>
+  <path d="M6 -13L6 13" fill="none" stroke="#087668" stroke-width="3"/>
+  <path d="M12 -5L12 5" fill="none" stroke="#087668" stroke-width="3"/>
+  <path d="M18 -9L18 9" fill="none" stroke="#087668" stroke-width="3"/>
+  <path d="M24 -4L24 4" fill="none" stroke="#087668" stroke-width="3"/>
+  </g>
+  <text x="650" y="236" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">语音</text>
+  <path d="M110 172L313 172" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M401 172L605 172" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="211" y="153" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">图像描述模型</text>
+  <text x="502" y="153" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">语音合成模型</text>
+  <text x="26" y="281" text-anchor="start" font-size="19" font-weight="700" fill="#087668">ChatGPT</text>
+  <text x="145" y="281" text-anchor="start" font-size="17" font-weight="500" fill="#456079">整理文字说明和朗读音频，交给用户。</text>
+</svg>

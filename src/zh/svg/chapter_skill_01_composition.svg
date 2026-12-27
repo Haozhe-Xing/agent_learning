@@ -1,36 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" width="700" height="200">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-  </defs>
-  <rect width="700" height="200" fill="#f0f4f8" rx="14"/>
-  <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">技能的组合与任务分配</text>
-
-  <!-- 用户请求 -->
-  <rect x="200" y="48" width="300" height="32" rx="8" fill="#f39c12" opacity="0.15" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="350" y="69" text-anchor="middle" font-size="12" fill="#2c3e50">用户：&quot;帮我分析竞品的市场策略&quot;</text>
-
-  <line x1="350" y1="80" x2="350" y2="100" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr1)"/>
-
-  <!-- 协调 Agent -->
-  <rect x="230" y="102" width="240" height="30" rx="8" fill="#2c3e50"/>
-  <text x="350" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="white">🤖 协调 Agent：需要三个技能</text>
-
-  <!-- 三个分支 -->
-  <line x1="350" y1="132" x2="350" y2="142" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="120" y1="142" x2="580" y2="142" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="120" y1="142" x2="120" y2="155" stroke="#3498db" stroke-width="1.5" marker-end="url(#arr1)"/>
-  <line x1="350" y1="142" x2="350" y2="155" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr1)"/>
-  <line x1="580" y1="142" x2="580" y2="155" stroke="#9b59b6" stroke-width="1.5" marker-end="url(#arr1)"/>
-
-  <rect x="40" y="157" width="160" height="32" rx="8" fill="#3498db"/>
-  <text x="120" y="178" text-anchor="middle" font-size="11" font-weight="bold" fill="white">🌐 网页爬取技能 → Web Agent</text>
-
-  <rect x="270" y="157" width="160" height="32" rx="8" fill="#27ae60"/>
-  <text x="350" y="178" text-anchor="middle" font-size="11" font-weight="bold" fill="white">📊 数据分析技能 → Data Agent</text>
-
-  <rect x="500" y="157" width="170" height="32" rx="8" fill="#9b59b6"/>
-  <text x="585" y="178" text-anchor="middle" font-size="11" font-weight="bold" fill="white">✍️ 报告撰写技能 → Writer Agent</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" width="720" height="348" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">把竞品分析交给三个 Agent</title>
+  <desc id="desc">协调者把采集、分析和写作分给三个 Agent。价格记录是分析的输入，比较结果交给写作者。</desc>
+  <rect x="0" y="0" width="720" height="348" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">把竞品分析交给三个 Agent</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="360" y="103" text-anchor="middle" font-weight="650" font-size="19" fill="#2055B4">协调 Agent 分派任务</text>
+  <path d="M360 114V137H130V161M360 137H590V161M360 137V161" stroke="#91A8BA" stroke-width="2" fill="none"/>
+  <path d="M125 154L130 161L135 154" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <path d="M355 154L360 161L365 154" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <path d="M585 154L590 161L595 154" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <path transform="translate(112.5 176.5) scale(1.45833)" d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM2 12H22M12 2Q3 12 12 22Q21 12 12 2Z" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="130" y="243" text-anchor="middle" font-weight="650" font-size="19" fill="#112C46">Web Agent</text>
+  <text x="130" y="271" text-anchor="middle" font-weight="500" font-size="17" fill="#49627A">采集公开报价</text>
+  <text x="130" y="320" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">价格表</text>
+  <path transform="translate(342.5 176.5) scale(1.45833)" d="M2 21H22M5 17V13H8V17ZM11 17V4H14V17ZM17 17V9H20V17Z" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="360" y="243" text-anchor="middle" font-weight="650" font-size="19" fill="#112C46">Data Agent</text>
+  <text x="360" y="271" text-anchor="middle" font-weight="500" font-size="17" fill="#49627A">比较价格差异</text>
+  <text x="360" y="320" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">对比结果</text>
+  <path d="M198 314L293 314" stroke="#036E61" stroke-width="2.3" fill="none"/>
+  <path d="M286 319L293 314L286 309" stroke="#036E61" stroke-width="2.35" fill="none"/>
+  <path transform="translate(572.5 176.5) scale(1.45833)" d="M4 15L16 3L21 8L9 20L3 21ZM13 6L18 11M13 21H22" fill="none" stroke="#112C46" stroke-width="1.75"/>
+  <text x="590" y="243" text-anchor="middle" font-weight="650" font-size="19" fill="#112C46">Writer Agent</text>
+  <text x="590" y="271" text-anchor="middle" font-weight="500" font-size="17" fill="#49627A">撰写竞品报告</text>
+  <text x="590" y="320" text-anchor="middle" font-weight="600" font-size="17" fill="#036E61">竞品报告</text>
+  <path d="M428 314L523 314" stroke="#036E61" stroke-width="2.3" fill="none"/>
+  <path d="M516 319L523 314L516 309" stroke="#036E61" stroke-width="2.35" fill="none"/>
 </svg>

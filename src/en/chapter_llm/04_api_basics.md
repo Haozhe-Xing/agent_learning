@@ -1,8 +1,22 @@
-# 2.4 Model API Basics (OpenAI / Open-Source Models)
+# 2.4 Model API Basics
 
-Enough theory — let's write some code! This section will walk you through your first real model API call and help you master production-essential skills like streaming output and error handling.
+Why does one example read `response.output_text` while another reads `choices[0].message.content`? They use different APIs. OpenAI’s [migration guide](https://developers.openai.com/api/docs/guides/migrate-to-responses) recommends Responses for new projects. Existing Chat Completions integrations remain supported.
 
-The examples in this section use models that support Chat Completions. When switching models, check endpoint and tool support. GPT-6.2 tool calling, for example, uses the Responses API. The Assistants API was retired on August 26, 2026. See the [API changelog](https://developers.openai.com/api/docs/changelog) and [Assistants migration guide](https://developers.openai.com/api/docs/assistants/migration).
+| What to look for | Responses API | Chat Completions |
+|---|---|---|
+| Python call | `client.responses.create(input=...)` | `client.chat.completions.create(messages=...)` |
+| Plain text | `response.output_text` | `response.choices[0].message.content` |
+| Function requests | Items of type `function_call` in `response.output` | The assistant message’s `tool_calls` |
+| Returning a result | Match `function_call_output` by `call_id` | Match the tool message by `tool_call_id` |
+| History you manage | Append every item in `response.output` in order | Append the complete assistant message |
+
+Check tool support separately. For example, [GPT-6.2 Astra and Sol](https://developers.openai.com/api/docs/changelog) can generate text on either endpoint and require Responses for tool calls. The [Assistants API](https://developers.openai.com/api/docs/assistants/migration) found in older tutorials was retired on August 26, 2026.
+
+**Try it offline first.** From the repository root, run the following command to compare two sample temperatures using only the Python standard library. Find both lines containing `call_sh`. Which field holds Shanghai’s result in each case? [Section 3.2](../chapter_tools/02_function_calling.md) walks through the two exchanges.
+
+```bash
+python3 examples/chapter03/weather_tools.py
+```
 
 ![Model API Call Flow and Best Practices](../svg/chapter_llm_04_api_basics.svg)
 

@@ -3,9 +3,9 @@
 > 🎯 **本节学习目标**：深入理解自监督学习如何解决“AI 什么时候该用工具”这一难题，掌握 Function Calling 的自训练思路。
 
 > 📖 *"The best way to predict the future is to invent it."*  
-> *"让 LLM 使用工具"是 Agent 研究中最活跃的方向之一。本节深入解读三篇奠基性论文。*
+> *"让 LLM 使用工具"是 Agent 研究中最活跃的方向之一。本节精读 Toolformer 和 Gorilla，图中同时列出相关研究，供延伸阅读。*
 
-![工具学习前沿论文三部曲](../svg/chapter_tools_06_papers.svg)
+![工具学习论文导读，精读 Toolformer 与 Gorilla，延伸阅读 ToolkenGPT、TALM 和 ART](../svg/chapter_tools_06_papers.svg)
 
 ---
 

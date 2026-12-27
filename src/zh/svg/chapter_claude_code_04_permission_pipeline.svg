@@ -1,54 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="680" height="440" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Claude Code 六阶段权限判定流水线</text>
-
-  <!-- 请求 -->
-  <rect x="260" y="48" width="160" height="36" rx="8" fill="#2c3e50"/>
-  <text x="340" y="71" text-anchor="middle" font-size="12" font-weight="bold" fill="white">工具调用请求</text>
-  <line x1="340" y1="84" x2="340" y2="104" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 1 -->
-  <rect x="140" y="108" width="400" height="40" rx="8" fill="#3498db"/>
-  <text x="160" y="133" font-size="12" font-weight="bold" fill="white">1. Tool allow-list 检查</text>
-  <text x="460" y="133" text-anchor="end" font-size="10" fill="#d6eaf8">系统级硬黑名单</text>
-  <line x1="340" y1="148" x2="340" y2="162" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 2 -->
-  <rect x="140" y="166" width="400" height="40" rx="8" fill="#3498db"/>
-  <text x="160" y="191" font-size="12" font-weight="bold" fill="white">2. Workspace 路径白名单检查</text>
-  <text x="460" y="191" text-anchor="end" font-size="10" fill="#d6eaf8">是否在用户授权目录</text>
-  <line x1="340" y1="206" x2="340" y2="220" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 3 -->
-  <rect x="140" y="224" width="400" height="40" rx="8" fill="#9b59b6"/>
-  <text x="160" y="249" font-size="12" font-weight="bold" fill="white">3. PreToolUse Hooks</text>
-  <text x="460" y="249" text-anchor="end" font-size="10" fill="#e8daef">自定义事件拦截</text>
-  <line x1="340" y1="264" x2="340" y2="278" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 4 -->
-  <rect x="140" y="282" width="400" height="40" rx="8" fill="#e67e22"/>
-  <text x="160" y="307" font-size="12" font-weight="bold" fill="white">4. 用户确认（交互模式）</text>
-  <text x="460" y="307" text-anchor="end" font-size="10" fill="#fdebd0">弹窗或默认行为</text>
-  <line x1="340" y1="322" x2="340" y2="336" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 5 -->
-  <rect x="140" y="340" width="400" height="40" rx="8" fill="#27ae60"/>
-  <text x="160" y="365" font-size="12" font-weight="bold" fill="white">5. 沙箱执行</text>
-  <text x="460" y="365" text-anchor="end" font-size="10" fill="#d5f5e3">Docker / sandbox-fs</text>
-  <line x1="340" y1="380" x2="340" y2="394" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 6 -->
-  <rect x="140" y="398" width="400" height="40" rx="8" fill="#c0392b"/>
-  <text x="160" y="423" font-size="12" font-weight="bold" fill="white">6. PostToolUse Hooks</text>
-  <text x="460" y="423" text-anchor="end" font-size="10" fill="#f5b7b1">执行后审计</text>
-
-  <!-- 拒绝分支 -->
-  <text x="555" y="260" text-anchor="start" font-size="10" fill="#c0392b">任一阶段 deny → 终止</text>
-  <text x="555" y="278" text-anchor="start" font-size="10" fill="#c0392b">回写 error 给 LLM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 416" width="720" height="416" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">执行前的检查与执行后的审计</title>
+  <desc id="desc">先核对可用工具、目录、规则与用户授权。拒绝就停止并说明原因。执行后记录结果，事后检查不能撤销已产生的副作用。</desc>
+  <rect x="0" y="0" width="720" height="416" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">执行前的检查与执行后的审计</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <circle cx="52" cy="107" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="52" y="113" text-anchor="middle" font-weight="700" font-size="17" fill="#FFFFFF">1</text>
+  <text x="89" y="113" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">检查工具范围</text>
+  <path d="M52 123L52 145" stroke="#91A8BA" stroke-width="1.5" fill="none"/>
+  <circle cx="52" cy="160" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="52" y="166" text-anchor="middle" font-weight="700" font-size="17" fill="#FFFFFF">2</text>
+  <text x="89" y="166" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">核对工作区路径</text>
+  <path d="M52 176L52 198" stroke="#91A8BA" stroke-width="1.5" fill="none"/>
+  <circle cx="52" cy="213" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="52" y="219" text-anchor="middle" font-weight="700" font-size="17" fill="#FFFFFF">3</text>
+  <text x="89" y="219" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">PreToolUse</text>
+  <path d="M52 229L52 251" stroke="#91A8BA" stroke-width="1.5" fill="none"/>
+  <circle cx="52" cy="266" r="15" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="52" y="272" text-anchor="middle" font-weight="700" font-size="17" fill="#FFFFFF">4</text>
+  <text x="89" y="272" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">按需请求用户确认</text>
+  <path d="M52 282L52 304" stroke="#91A8BA" stroke-width="1.5" fill="none"/>
+  <circle cx="52" cy="319" r="15" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="52" y="325" text-anchor="middle" font-weight="700" font-size="17" fill="#FFFFFF">5</text>
+  <text x="89" y="325" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">在受限环境中执行</text>
+  <path d="M52 335L52 357" stroke="#91A8BA" stroke-width="1.5" fill="none"/>
+  <circle cx="52" cy="372" r="15" fill="#036E61" stroke="none" stroke-width="1.5"/>
+  <text x="52" y="378" text-anchor="middle" font-weight="700" font-size="17" fill="#FFFFFF">6</text>
+  <text x="89" y="378" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">PostToolUse</text>
+  <path d="M370 107H389V266H370" stroke="#B64B19" stroke-width="2" fill="none"/>
+  <path d="M389 186L427 186" stroke="#B64B19" stroke-width="2" fill="none"/>
+  <path d="M420 191L427 186L420 181" stroke="#B64B19" stroke-width="2.35" fill="none"/>
+  <text x="452" y="177" text-anchor="start" font-weight="650" font-size="17" fill="#B64B19">拒绝时停止</text>
+  <text x="452" y="204" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">说明被拒绝的原因</text>
+  <path d="M411 288L691 288" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="421" y="326" text-anchor="start" font-weight="500" font-size="17" fill="#036E61">执行后可以审计。</text>
+  <text x="421" y="354" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">审计不会自动撤销改动。</text>
 </svg>

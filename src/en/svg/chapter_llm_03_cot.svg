@@ -1,91 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
-  <!-- Background -->
-  <rect width="800" height="420" fill="#f8f9fa" rx="12"/>
-  
-  <!-- Title -->
-  <text x="400" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#2c3e50">Chain-of-Thought (CoT) Reasoning Comparison</text>
-  
-  <!-- Left: Direct Answer (Without CoT) -->
-  <rect x="30" y="55" width="350" height="330" rx="10" fill="#e74c3c" opacity="0.08" stroke="#e74c3c" stroke-width="2"/>
-  <text x="205" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e74c3c">❌ Without CoT (Direct answer)</text>
-  
-  <!-- Question box -->
-  <rect x="50" y="95" width="310" height="50" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1"/>
-  <text x="205" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Question: Roger has 5 tennis balls, he bought</text>
-  <text x="205" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">2 cans, 3 balls each. How many total?</text>
-  
-  <!-- Arrow down -->
-  <path d="M 205 148 L 205 168" stroke="#e74c3c" stroke-width="2" marker-end="url(#red-arrow)"/>
-  
-  <!-- Direct answer box -->
-  <rect x="80" y="170" width="250" height="40" rx="8" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="205" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#c0392b">Model outputs directly: 11</text>
-  
-  <!-- Wrong mark -->
-  <circle cx="345" cy="190" r="15" fill="#e74c3c" opacity="0.8"/>
-  <text x="345" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">✗</text>
-  
-  <!-- Problem analysis -->
-  <rect x="50" y="225" width="310" height="145" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
-  <text x="205" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e74c3c">Problem Analysis</text>
-  <text x="65" y="268" font-family="Arial, sans-serif" font-size="11" fill="#666">• Model skips reasoning, answers impulsively</text>
-  <text x="65" y="286" font-family="Arial, sans-serif" font-size="11" fill="#666">• Prone to errors in multi-step calculations</text>
-  <text x="65" y="304" font-family="Arial, sans-serif" font-size="11" fill="#666">• Cannot determine where error occurred</text>
-  <text x="65" y="322" font-family="Arial, sans-serif" font-size="11" fill="#666">• The correct answer should be:</text>
-  <text x="65" y="340" font-family="Arial, sans-serif" font-size="11" fill="#e74c3c">  5 + (2 × 3) = 5 + 6 = 11  ✓ (this one is correct)</text>
-  <text x="65" y="358" font-family="Arial, sans-serif" font-size="11" fill="#666">• But accuracy for complex problems is low when answered directly</text>
-  
-  <!-- Right: With CoT -->
-  <rect x="420" y="55" width="350" height="330" rx="10" fill="#27ae60" opacity="0.08" stroke="#27ae60" stroke-width="2"/>
-  <text x="595" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#27ae60">✅ With CoT (Chain-of-Thought reasoning)</text>
-  
-  <!-- Same question box -->
-  <rect x="440" y="95" width="310" height="50" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1"/>
-  <text x="595" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">Question: Roger has 5 tennis balls, he bought</text>
-  <text x="595" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555">2 cans, 3 balls each. How many total?</text>
-  
-  <!-- Arrow down -->
-  <path d="M 595 148 L 595 168" stroke="#27ae60" stroke-width="2" marker-end="url(#green-arrow)"/>
-  
-  <!-- CoT trigger -->
-  <rect x="460" y="170" width="270" height="28" rx="6" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1"/>
-  <text x="595" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-style="italic" fill="#1a8a4a">"Let's think step by step..." triggers CoT</text>
-  
-  <!-- Arrow down -->
-  <path d="M 595 200 L 595 218" stroke="#27ae60" stroke-width="2" marker-end="url(#green-arrow)"/>
-  
-  <!-- Steps boxes -->
-  <rect x="440" y="220" width="310" height="28" rx="6" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1"/>
-  <text x="595" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2980b9">Step 1: Roger starts with 5 tennis balls</text>
-  
-  <path d="M 595 250 L 595 262" stroke="#27ae60" stroke-width="1.5" marker-end="url(#green-arrow)"/>
-  
-  <rect x="440" y="264" width="310" height="28" rx="6" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1"/>
-  <text x="595" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2980b9">Step 2: 3 balls/can × 2 cans = 6 balls</text>
-  
-  <path d="M 595 294 L 595 306" stroke="#27ae60" stroke-width="1.5" marker-end="url(#green-arrow)"/>
-  
-  <rect x="440" y="308" width="310" height="28" rx="6" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1"/>
-  <text x="595" y="327" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2980b9">Step 3: Total = 5 + 6 = 11 balls</text>
-  
-  <path d="M 595 338 L 595 350" stroke="#27ae60" stroke-width="1.5" marker-end="url(#green-arrow)"/>
-  
-  <!-- Final answer -->
-  <rect x="460" y="352" width="270" height="28" rx="8" fill="#27ae60" opacity="0.25" stroke="#27ae60" stroke-width="2"/>
-  <text x="595" y="371" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1a8a4a">Answer: 11 tennis balls ✓</text>
-  
-  <!-- Arrow markers -->
-  <defs>
-    <marker id="red-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-    <marker id="green-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-  </defs>
-  
-  <!-- Bottom stats -->
-  <rect x="30" y="398" width="740" height="10" rx="5" fill="#ecf0f1"/>
-  <rect x="30" y="398" width="185" height="10" rx="5" fill="#e74c3c" opacity="0.5"/>
-  <rect x="420" y="398" width="350" height="10" rx="5" fill="#27ae60" opacity="0.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="329" viewBox="0 0 720 329" role="img" aria-labelledby="title desc">
+  <title id="title">Checking a tennis ball count in two steps</title>
+  <desc id="desc">Roger starts with five tennis balls and buys two cans of three. The new cans contain six. Adding the original five gives eleven.</desc>
+  <rect width="720" height="329" rx="12" fill="#F8FAFC"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="32" y="42" text-anchor="start" fill="#122942" font-size="22" font-weight="700">Roger has 5 tennis balls and buys 2 cans of 3.</text>
+    <path d="M31 64H689" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <text x="128" y="98" text-anchor="middle" fill="#465F78" font-size="18" font-weight="600">Original</text>
+    <text x="360" y="98" text-anchor="middle" fill="#465F78" font-size="18" font-weight="600">New cans</text>
+    <text x="592" y="98" text-anchor="middle" fill="#465F78" font-size="18" font-weight="600">Total</text>
+    <g transform="translate(93 148) scale(1)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(128 148) scale(1)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(163 148) scale(1)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(111 183) scale(1)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(145 183) scale(1)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <rect x="316" y="114" width="38" height="103" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+    <path d="M315 118h40" stroke="#087668" stroke-width="3" fill="none"/>
+    <g transform="translate(335 137) scale(0.89)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(335 166) scale(0.89)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(335 195) scale(0.89)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <rect x="366" y="114" width="38" height="103" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+    <path d="M365 118h40" stroke="#087668" stroke-width="3" fill="none"/>
+    <g transform="translate(385 137) scale(0.89)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(385 166) scale(0.89)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(385 195) scale(0.89)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(536 148) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(564 148) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(592 148) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(620 148) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(648 148) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#E7EFFC" stroke="#2055B4" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#2055B4" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(522 183) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(550 183) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(578 183) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(606 183) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(634 183) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <g transform="translate(662 183) scale(0.87)">
+    <circle cx="0" cy="0" r="13" fill="#DDF3EE" stroke="#087668" stroke-width="2"/>
+    <path d="M-8 -10Q2 0 -8 10M8 -10Q-2 0 8 10" stroke="#087668" stroke-width="1.6" fill="none"/>
+    </g>
+    <text x="245" y="175" text-anchor="middle" fill="#465F78" font-size="33" font-weight="500">+</text>
+    <text x="473" y="175" text-anchor="middle" fill="#465F78" font-size="33" font-weight="500">=</text>
+    <text x="128" y="251" text-anchor="middle" fill="#2055B4" font-size="21" font-weight="700">5 balls</text>
+    <text x="360" y="251" text-anchor="middle" fill="#087668" font-size="21" font-weight="700">2 × 3 = 6</text>
+    <text x="592" y="251" text-anchor="middle" fill="#122942" font-size="21" font-weight="700">5 + 6 = 11</text>
+    <path d="M30 275H690" stroke="#C6D5E3" stroke-width="1.4" fill="none"/>
+    <text x="32" y="307" text-anchor="start" fill="#465F78" font-size="17" font-weight="400">Count the new balls first, then add the original five. Check each step above.</text>
+  </g>
 </svg>

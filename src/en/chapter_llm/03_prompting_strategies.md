@@ -426,6 +426,16 @@ The prompting strategies in this section all have solid academic research founda
 
 ---
 
+## A Preview of Automatic Prompt Optimization
+
+Suppose the sentiment classifier above often labels neutral reviews as positive. **Automatic prompt optimization (APO)** can use those errors to revise the instructions and compare both prompts on the same set of labeled reviews.
+
+![The optimizer scores outputs, analyzes mistakes, revises the prompt and tests it again on the same tasks. Model weights stay fixed.](../svg/chapter_llm_03_prompt_opt_loop.svg)
+
+[Section 11.1](../chapter_self_evolving/01_automatic_prompt_optimization.md) shows how to check whether a revision also works on new examples.
+
+---
+
 ## References
 
 [1] BROWN T B, MANN B, RYDER N, et al. Language models are few-shot learners[C]//NeurIPS. 2020.

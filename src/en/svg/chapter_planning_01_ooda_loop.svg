@@ -1,41 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">The OODA decision loop</title>
+  <desc id="desc">Observe the environment, orient using context, decide and act. The result starts the next observation.</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="600" height="320" rx="14" fill="#f0f4f8"/>
-  <text x="300" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">OODA Decision Loop</text>
-
-  <!-- 4 nodes -->
-  <rect x="220" y="50" width="160" height="50" rx="10" fill="#3498db"/>
-  <text x="300" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="white">👁 Observe</text>
-  <text x="300" y="90" text-anchor="middle" font-size="11" fill="#d6eaf8">Gather and organize current environment info</text>
-
-  <rect x="380" y="140" width="160" height="50" rx="10" fill="#27ae60"/>
-  <text x="460" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="white">🧭 Orient</text>
-  <text x="460" y="180" text-anchor="middle" font-size="11" fill="#d5f5e3">Understand situation in knowledge framework</text>
-
-  <rect x="220" y="230" width="160" height="50" rx="10" fill="#e67e22"/>
-  <text x="300" y="252" text-anchor="middle" font-size="13" font-weight="bold" fill="white">🎯 Decide</text>
-  <text x="300" y="270" text-anchor="middle" font-size="11" fill="#fdebd0">Formulate a concrete action plan</text>
-
-  <rect x="60" y="140" width="160" height="50" rx="10" fill="#8e44ad"/>
-  <text x="140" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="white">⚡ Act</text>
-  <text x="140" y="180" text-anchor="middle" font-size="11" fill="#e8daef">Execute plan, generate response</text>
-
-  <!-- Loop arrows -->
-  <line x1="340" y1="100" x2="400" y2="140" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <line x1="460" y1="190" x2="380" y2="230" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <line x1="260" y1="230" x2="200" y2="190" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <line x1="140" y1="140" x2="260" y2="100" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-  <!-- Feedback loop label -->
-  <text x="300" y="175" text-anchor="middle" font-size="12" fill="#e74c3c" font-weight="bold">↺ Feedback Loop</text>
-  <text x="300" y="192" text-anchor="middle" font-size="11" fill="#7f8c8d">Each action result</text>
-  <text x="300" y="207" text-anchor="middle" font-size="11" fill="#7f8c8d">re-triggers observation</text>
-
-  <!-- Bottom note -->
-  <text x="300" y="300" text-anchor="middle" font-size="11" fill="#95a5a6">The agent's decision process is fundamentally a continuous OODA loop</text>
+  <rect x="0" y="0" width="720" height="344" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <circle cx="235" cy="78" r="42" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(235,78) scale(1.1)">
+  <path d="M-25 0Q0 -32 25 0Q0 32 -25 0Z" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.5"/>
+  <circle cx="0" cy="0" r="10" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="0" cy="0" r="4" fill="#2055B4" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="176" y="75" text-anchor="end" font-size="22" font-weight="700" fill="#2055B4">Observe</text>
+  <text x="176" y="102" text-anchor="end" font-size="17" font-weight="500" fill="#122942">Gather evidence</text>
+  <circle cx="485" cy="78" r="42" fill="#E5EEFE" stroke="none" stroke-width="2"/>
+  <g transform="translate(485,78) scale(1.1)">
+  <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-10 15L-5 -4L10 -15L5 4Z" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M-5 -4L10 -15L5 4Z" fill="#2055B4" stroke="#2055B4" stroke-width="1"/>
+  </g>
+  <text x="544" y="75" text-anchor="start" font-size="22" font-weight="700" fill="#2055B4">Orient</text>
+  <text x="544" y="102" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Interpret context</text>
+  <circle cx="485" cy="265" r="42" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(485,265) scale(1.1)">
+  <path d="M-18 19V10Q-18 0 -8 0H8Q18 0 18 -10V-18M-18 10V-18" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <path d="M10 -10L18 -18L26 -10M-26 -10L-18 -18L-10 -10" fill="none" stroke="#087668" stroke-width="2.5"/>
+  <circle cx="-18" cy="19" r="5" fill="#087668" stroke="none" stroke-width="2"/>
+  </g>
+  <text x="544" y="262" text-anchor="start" font-size="22" font-weight="700" fill="#087668">Decide</text>
+  <text x="544" y="289" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Choose a step</text>
+  <circle cx="235" cy="265" r="42" fill="#D9F3ED" stroke="none" stroke-width="2"/>
+  <g transform="translate(235,265) scale(1.1)">
+  <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M-6 -10L10 0L-6 10Z" fill="#087668" stroke="#087668" stroke-width="2"/>
+  </g>
+  <text x="176" y="262" text-anchor="end" font-size="22" font-weight="700" fill="#087668">Act</text>
+  <text x="176" y="289" text-anchor="end" font-size="17" font-weight="500" fill="#122942">Carry out the plan</text>
+  <path d="M288 78L430 78" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M485 132L485 211" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <path d="M430 265L288 265" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M235 211L235 132" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="360" y="170" text-anchor="middle" font-size="29" font-weight="700" fill="#122942">OODA</text>
+  <text x="360" y="199" text-anchor="middle" font-size="17" font-weight="600" fill="#456079">Repeat</text>
+  <text x="217" y="178" text-anchor="end" font-size="16" font-weight="650" fill="#087668">Feedback</text>
 </svg>

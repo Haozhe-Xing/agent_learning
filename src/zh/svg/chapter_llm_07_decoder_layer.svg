@@ -1,110 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
-  <defs>
-    <marker id="arr-llm07a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <filter id="sh-llm07a">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
-  </defs>
-
-  <rect width="800" height="480" fill="#f8f9fa" rx="12"/>
-  <text x="400" y="30" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Decoder-Only Transformer 一层的标准结构</text>
-  <text x="400" y="48" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#777">Pre-Norm + 残差连接 · GQA/MLA 注意力 · SwiGLU FFN（2024+ 共识版）</text>
-
-  <!-- 中心轴 -->
-  <line x1="400" y1="70" x2="400" y2="440" stroke="#bdc3c7" stroke-width="2"/>
-
-  <!-- 输入 -->
-  <rect x="330" y="60" width="140" height="30" rx="6" fill="#2c3e50"/>
-  <text x="400" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">输入 x + 位置编码 (RoPE)</text>
-
-  <!-- ========= 注意力块 ========= -->
-  <rect x="150" y="105" width="500" height="165" rx="10" fill="#3498db" opacity="0.04" stroke="#3498db" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="175" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="bold" fill="#2980b9">注意力子层</text>
-
-  <!-- 残差分叉 -->
-  <text x="440" y="115" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e74c3c">residual = x</text>
-  <line x1="400" y1="90" x2="400" y2="130" stroke="#bdc3c7" stroke-width="2" marker-end="url(#arr-llm07a)"/>
-
-  <!-- 分叉线（残差） -->
-  <line x1="400" y1="96" x2="620" y2="96" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <line x1="620" y1="96" x2="620" y2="255" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/>
-
-  <!-- RMSNorm -->
-  <rect x="330" y="132" width="140" height="32" rx="6" fill="#9b59b6" filter="url(#sh-llm07a)"/>
-  <text x="400" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">RMSNorm</text>
-
-  <line x1="400" y1="164" x2="400" y2="185" stroke="#bdc3c7" stroke-width="2" marker-end="url(#arr-llm07a)"/>
-
-  <!-- 注意力 -->
-  <rect x="290" y="187" width="220" height="50" rx="8" fill="#3498db" filter="url(#sh-llm07a)"/>
-  <text x="400" y="208" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">🧠 因果自注意力</text>
-  <text x="400" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#d4e6f9">GQA / MLA + Causal Mask</text>
-
-  <line x1="400" y1="237" x2="400" y2="255" stroke="#bdc3c7" stroke-width="2" marker-end="url(#arr-llm07a)"/>
-
-  <!-- 残差相加 -->
-  <circle cx="400" cy="265" r="14" fill="white" stroke="#e74c3c" stroke-width="2"/>
-  <text x="400" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e74c3c">+</text>
-  <line x1="620" y1="255" x2="416" y2="260" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr-llm07a)"/>
-  <text x="530" y="252" font-family="Arial, sans-serif" font-size="9" fill="#e74c3c">+ residual</text>
-
-  <!-- ========= FFN 块 ========= -->
-  <rect x="150" y="290" width="500" height="130" rx="10" fill="#27ae60" opacity="0.04" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="175" y="307" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="bold" fill="#27ae60">FFN 子层</text>
-
-  <line x1="400" y1="279" x2="400" y2="312" stroke="#bdc3c7" stroke-width="2" marker-end="url(#arr-llm07a)"/>
-
-  <!-- 残差分叉2 -->
-  <line x1="400" y1="284" x2="620" y2="284" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <line x1="620" y1="284" x2="620" y2="405" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/>
-
-  <!-- RMSNorm 2 -->
-  <rect x="330" y="314" width="140" height="32" rx="6" fill="#9b59b6" filter="url(#sh-llm07a)"/>
-  <text x="400" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">RMSNorm</text>
-
-  <line x1="400" y1="346" x2="400" y2="360" stroke="#bdc3c7" stroke-width="2" marker-end="url(#arr-llm07a)"/>
-
-  <!-- SwiGLU FFN -->
-  <rect x="290" y="362" width="220" height="40" rx="8" fill="#27ae60" filter="url(#sh-llm07a)"/>
-  <text x="400" y="380" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" fill="white">⚡ SwiGLU FFN</text>
-  <text x="400" y="396" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#d4f0e0">或 MoE 路由到 Top-K 专家</text>
-
-  <line x1="400" y1="402" x2="400" y2="415" stroke="#bdc3c7" stroke-width="2" marker-end="url(#arr-llm07a)"/>
-
-  <!-- 残差相加2 -->
-  <circle cx="400" cy="420" r="14" fill="white" stroke="#e74c3c" stroke-width="2"/>
-  <text x="400" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e74c3c">+</text>
-  <line x1="620" y1="405" x2="416" y2="416" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr-llm07a)"/>
-
-  <!-- 输出 -->
-  <line x1="400" y1="434" x2="400" y2="452" stroke="#bdc3c7" stroke-width="2" marker-end="url(#arr-llm07a)"/>
-  <rect x="330" y="452" width="140" height="24" rx="6" fill="#2c3e50"/>
-  <text x="400" y="468" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">输出 → 下一层</text>
-
-  <!-- 右侧注释 -->
-  <rect x="660" y="132" width="120" height="108" rx="6" fill="white" stroke="#9b59b6" stroke-width="1"/>
-  <text x="720" y="150" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="bold" fill="#8e44ad">组件演进</text>
-  <text x="720" y="168" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">LayerNorm → RMSNorm</text>
-  <text x="720" y="184" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">MHA → GQA → MLA</text>
-  <text x="720" y="200" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">ReLU → SwiGLU</text>
-  <text x="720" y="216" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">正弦 → RoPE</text>
-  <text x="720" y="232" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">Dense → MoE</text>
-
-  <!-- 左侧说明 -->
-  <rect x="30" y="160" width="110" height="80" rx="6" fill="#3498db" opacity="0.06"/>
-  <text x="85" y="178" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="bold" fill="#2980b9">Pre-Norm</text>
-  <text x="85" y="194" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">Norm 在注意力</text>
-  <text x="85" y="208" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">前面（非后面）</text>
-  <text x="85" y="222" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">训练更稳定</text>
-
-  <rect x="30" y="342" width="110" height="65" rx="6" fill="#27ae60" opacity="0.06"/>
-  <text x="85" y="360" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="bold" fill="#27ae60">SwiGLU</text>
-  <text x="85" y="376" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">Swish + 门控</text>
-  <text x="85" y="392" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" fill="#555">比 ReLU 效果更好</text>
-
-  <!-- N × -->
-  <text x="730" y="380" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="#2c3e50">× N 层</text>
-  <text x="730" y="398" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555">如 80 层（Llama 3）</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="498" viewBox="0 0 720 498" role="img" aria-labelledby="title">
+  <title id="title">解码器中的一层</title>
+  <rect width="720" height="498" rx="14" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="360" y="41" text-anchor="middle" fill="#172e4c" font-size="24" font-weight="700">解码器中的一层</text>
+    <text x="360" y="73" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">先对已有词元做注意力计算，再逐个位置处理结果。</text>
+    <rect x="20" y="93" width="680" height="149" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <text x="36" y="122" text-anchor="start" fill="#2259a2" font-size="19" font-weight="700">1   因果自注意力</text>
+    <circle cx="57" cy="173" r="19" fill="#e5efff" stroke="none"/>
+    <text x="57" y="179" text-anchor="middle" fill="#2259a2" font-size="20" font-weight="700">x</text>
+    <path d="M80 173L108 173m-7.0 -5.6L108 173l-7.0 5.6" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="113" y="151" width="112" height="44" rx="8" fill="#e5efff" stroke="none"/>
+    <text x="169" y="179" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">RMSNorm</text>
+    <path d="M230 173L253 173m-7.0 -5.6L253 173l-7.0 5.6" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="259" y="139" width="325" height="68" rx="8" fill="#e5efff" stroke="none"/>
+    <text x="421" y="168" text-anchor="middle" fill="#2259a2" font-size="17" font-weight="700">将 RoPE 用在 Q 和 K 上</text>
+    <text x="421" y="192" text-anchor="middle" fill="#172e4c" font-size="16" font-weight="500">只能看当前位置及之前的词元</text>
+    <path d="M588 173L608 173m-7.0 -5.6L608 173l-7.0 5.6" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="630" cy="173" r="17" fill="#2259a2" stroke="none"/>
+    <text x="630" y="180" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">+</text>
+    <path d="M651 173L669 173m-7.0 -5.6L669 173l-7.0 5.6" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="681" y="179" text-anchor="middle" fill="#2259a2" font-size="19" font-weight="700">h</text>
+    <path d="M57 192v32H247M432 224H630" stroke="#2259a2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M630 224L630 194m-5.6 7.0L630 194l5.6 7.0" stroke="#2259a2" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="247" y="210" width="185" height="26" rx="0" fill="#fff" stroke="none"/>
+    <text x="339" y="229" text-anchor="middle" fill="#2259a2" font-size="16" font-weight="700">残差连接：加回 x</text>
+    <rect x="20" y="254" width="680" height="149" rx="12" fill="#fff" stroke="#dce6ef"/>
+    <text x="36" y="283" text-anchor="start" fill="#006e5c" font-size="19" font-weight="700">2   前馈网络</text>
+    <circle cx="57" cy="334" r="19" fill="#dcf4ec" stroke="none"/>
+    <text x="57" y="340" text-anchor="middle" fill="#006e5c" font-size="20" font-weight="700">h</text>
+    <path d="M80 334L108 334m-7.0 -5.6L108 334l-7.0 5.6" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="113" y="312" width="112" height="44" rx="8" fill="#dcf4ec" stroke="none"/>
+    <text x="169" y="340" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">RMSNorm</text>
+    <path d="M230 334L253 334m-7.0 -5.6L253 334l-7.0 5.6" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="259" y="300" width="325" height="68" rx="8" fill="#dcf4ec" stroke="none"/>
+    <text x="421" y="329" text-anchor="middle" fill="#006e5c" font-size="17" font-weight="700">SwiGLU</text>
+    <text x="421" y="353" text-anchor="middle" fill="#172e4c" font-size="16" font-weight="500">稠密层或由路由器选择专家（MoE）</text>
+    <path d="M588 334L608 334m-7.0 -5.6L608 334l-7.0 5.6" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="630" cy="334" r="17" fill="#006e5c" stroke="none"/>
+    <text x="630" y="341" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">+</text>
+    <path d="M651 334L669 334m-7.0 -5.6L669 334l-7.0 5.6" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="681" y="340" text-anchor="middle" fill="#006e5c" font-size="19" font-weight="700">y</text>
+    <path d="M57 353v32H247M432 385H630" stroke="#006e5c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M630 385L630 355m-5.6 7.0L630 355l5.6 7.0" stroke="#006e5c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="247" y="371" width="185" height="26" rx="0" fill="#fff" stroke="none"/>
+    <text x="339" y="390" text-anchor="middle" fill="#006e5c" font-size="16" font-weight="700">残差连接：加回 h</text>
+    <text x="360" y="448" text-anchor="middle" fill="#172e4c" font-size="17" font-weight="500">每个子层都先归一化，再计算，最后加回该子层的输入。</text>
+    <text x="360" y="477" text-anchor="middle" fill="#425b78" font-size="17" font-weight="500">输出 y 传给下一层。注意力可以采用 GQA 等实现。</text>
+  </g>
 </svg>

@@ -14,7 +14,7 @@
 
 ![7B 模型混合精度训练显存占用估算](../svg/chapter_agentic_rl_dist_memory_wall.svg)
 
-如上图所示，优化器状态（Adam 的 m + v 动量）是最大的开销来源，单项就超过 A100 的全部显存。加上参数、梯度和激活值，7B 模型混合精度训练需要 **106~138 GB**，远超单卡 A100 的 80 GB 上限。
+Adam 的两个 FP32 动量共占 56 GB，是最大的单项开销。图中按 BF16 权重（14 GB）和 FP32 梯度（28 GB）估算，不另存 FP32 主权重。三项合计 98 GB，加上 8–40 GB 的激活值，训练共需 **106–138 GB**，超过单张 A100 的 80 GB 显存。
 
 ### 算力墙：一张卡等不起
 
@@ -268,7 +268,7 @@ class TensorParallelAttention(nn.Module):
 
 ![流水线并行 PP：顺序执行 vs 1F1B 调度甘特图](../svg/chapter_agentic_rl_dist_pp.svg)
 
-如上图所示，无 PP 时 GPU 大部分时间空闲等待；1F1B 调度则让每个 GPU 在稳定阶段交替执行前向和反向，显著提升利用率。气泡率公式为：
+上图中，顺序执行时每次只有一张卡工作。1F1B 让不同阶段重叠处理微批次，在稳定阶段交替执行前向和反向。假设各阶段等长、前反向各占一格且忽略通信时间，图中每张卡有 14 个时间格，其中 6 格空闲，气泡率为 6/14 ≈ 42.9%。一般公式为
 
 $$\text{bubble} = \frac{P-1}{M+P-1}$$
 
@@ -297,13 +297,13 @@ class GPipe:
 
 **1F1B 调度**（Megatron-LM 提出，更优）：
 
-1F1B 的核心改进在于**显存峰值更低**——它只需缓存 `stages` 个 micro-batch 的激活值（而 GPipe 需要缓存所有 M 个），因此在相同气泡率下更节省显存。详见上方甘特图中的调度对比。
+1F1B 让已完成反向传播的微批次及时释放激活。若阶段从 0 编号，第 i 级同时保留的微批次数最多为 **min(M, P − i)**。图中四级的峰值分别是 4、3、2、1，GPipe 则每级都要保留 4 个。当 M 远大于 P 时，这一差距更明显。
 
 ```python
 class OneFOneB:
     """
     1F1B 调度核心思路：
-    稳定状态下，每个时间步都是 1 次前向 + 1 次反向
+    稳定阶段按顺序交替执行前向和反向，每个时间格只做一种操作。
     避免了 GPipe 需要缓存所有 micro-batch 激活值的问题
     """
     def schedule(self, num_stages, num_micro_batches):
@@ -314,14 +314,17 @@ class OneFOneB:
         """
         schedule = {stage: [] for stage in range(num_stages)}
         
-        # Warmup phase: 前 PP_stages 个 micro-batch 只做前向
+        # 仅列出各级实际执行的操作，省略图中的空闲时间格。
         for stage in range(num_stages):
-            for mb in range(num_stages - stage):
-                schedule[stage].append(f"F{mb}")
-        
-        # Steady state: 每个 GPU 都是 1F1B 交替
-        # ...（实际实现见 Megatron-LM 源码）
-        
+            warmup = min(num_stages - stage - 1, num_micro_batches)
+            ops = schedule[stage]
+            for mb in range(1, warmup + 1):
+                ops.append(f"F{mb}")
+            for mb in range(1, num_micro_batches - warmup + 1):
+                ops.extend([f"F{mb + warmup}", f"B{mb}"])
+            for mb in range(num_micro_batches - warmup + 1, num_micro_batches + 1):
+                ops.append(f"B{mb}")
+
         return schedule
 ```
 
@@ -422,12 +425,13 @@ class RingAttention:
 
 ### 问题来源
 
-在标准 DDP 中，每个 GPU 存储**完整**的：
-- 模型参数（Parameters）：FP16，2 byte/param
-- 梯度（Gradients）：FP32，4 byte/param  
-- 优化器状态（Optimizer states）：Adam 需要 m + v，FP32，8 byte/param
+本节用另一种常见的混合精度配置比较分片策略。这里的梯度占 2 字节，优化器保留 FP32 主权重。标准 DDP 的每张卡都保存完整的模型状态。
 
-总计约 **16 byte/param**。对 70B 模型 = **1120 GB**，即使 1000 张 A100 仍需每卡 > 1GB，但实际问题是**每张卡存储了完全相同的优化器状态**——这是巨大的冗余！
+- 模型权重（P）使用 FP16，每参数 2 字节。
+- 梯度（G）使用 FP16，每参数 2 字节。
+- 优化器状态（OS）包括 FP32 主权重和 Adam 的两个 FP32 动量，每参数 4 + 4 + 4 = 12 字节。
+
+三项合计 **16 字节/参数**。70B 模型的状态占 **1,120 GB**。标准 DDP 即使增加到 1,000 张卡，每卡仍需完整的 1,120 GB。以下只计算常驻模型状态，激活值、临时缓冲区和通信开销另计。
 
 ### ZeRO 三阶段
 
@@ -435,18 +439,20 @@ class RingAttention:
 
 ![ZeRO 0/1/2/3 三阶段分片对比（以 4 GPU、16 byte/param 为例）](../svg/chapter_agentic_rl_dist_zero.svg)
 
-如上图所示，ZeRO 分三个阶段递进分片，逐步消除优化器状态、梯度、模型参数的冗余：
+设 N 为数据并行组的 GPU 数。下表以 N = 4 为例，按每卡相对标准 DDP 的模型状态占用计算节省比例。
 
-| 阶段 | 分片内容 | 每卡显存（N=4） | 节省 |
-|------|---------|--------------|------|
-| ZeRO-0（DDP） | 无分片 | 80 B/param | — |
-| ZeRO-1 | 优化器状态 | ~38 B/param | 52% |
-| ZeRO-2 | + 梯度 | ~21 B/param | 74% |
-| ZeRO-3 | + 模型参数 | 80/N B/param | N 倍 |
+| 阶段 | 分片内容 | 每参数字节数 | 四卡时每参数字节数 | 7B 模型每卡 | 节省 |
+|------|---------|--------------|-------------------|-------------|------|
+| ZeRO-0（DDP） | 无分片 | 2 + 2 + 12 | 16 | 112 GB | — |
+| ZeRO-1 | 优化器状态 | 4 + 12/N | 7 | 49 GB | 56.25% |
+| ZeRO-2 | 再分片梯度 | 2 + 14/N | 5.5 | 38.5 GB | 65.625% |
+| ZeRO-3 | 再分片权重 | 16/N | 4 | 28 GB | 75% |
 
-$$\text{ZeRO-3 每卡显存} = \frac{16 \text{ byte/param}}{N_{\text{GPUs}}}$$
+若模型共有 K 个参数，则 ZeRO-3 每卡常驻模型状态为
 
-1000 张 A100 训练 70B 模型，每卡约 1.12GB，轻松放下！
+$$M_{\mathrm{ZeRO\text{-}3}} = \frac{16 K}{N}\ \mathrm{bytes}$$
+
+例如，70B 模型在 1,000 张卡上均匀分片，每卡模型状态约为 1,120 / 1,000 = **1.12 GB**。实际峰值还取决于激活值及逐层聚合参数所需的空间。
 
 ```python
 # 使用 DeepSpeed ZeRO 训练
@@ -721,7 +727,7 @@ model.gradient_checkpointing_enable()  # 一行代码，节省 ~50% 显存
 | **EP** | MoE 专家 | 专家参数分布 | AllToAll 动态路由 |
 
 > 💡 **Agent 开发者的核心收获**：  
-> 如果你在用 LLaMA-Factory 或 Axolotl 微调模型，**FSDP（ZeRO-3）+ Gradient Checkpointing** 是小团队的最优选择——支持 8 卡以内训练 70B 模型。  
+> 用 LLaMA-Factory 或 Axolotl 微调时，可组合 **FSDP（ZeRO-3）和梯度检查点**。按上面的全量训练配置，70B 模型分到 8 张卡后，每卡模型状态仍需 140 GB，超过 80 GB。小团队可考虑参数高效微调或卸载。
 > 如果你在设计从零预训练，需要认真规划 3D 并行（TP × PP × DP）的组合。
 
 ---

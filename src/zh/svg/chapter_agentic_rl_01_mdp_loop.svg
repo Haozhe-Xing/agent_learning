@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 858 297" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" text-anchor="middle" fill="#2c3e50">
+  <title>Agent 与环境的交互循环</title>
+  <desc>Agent 根据当前状态选择动作。环境返回奖励和下一状态，直到任务终止。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#496680"/>
+    </marker>
+  </defs>
+  <rect width="858" height="297" rx="14" fill="#f8f9fa"/>
+  <text x="429" y="37" font-size="20" font-weight="bold">Agent 与环境的交互循环</text>
+  <rect x="35" y="66" width="195" height="80" rx="12" fill="#eaf4fd" stroke="#2578b3" stroke-width="1.6"/>
+  <text x="132.5" y="97" font-size="17" font-weight="bold" fill="#2578b3">当前状态 sₜ</text>
+  <text x="132.5" y="123" font-size="13">对话历史与工具结果</text>
+  <rect x="286" y="66" width="190" height="80" rx="12" fill="#f4edfd" stroke="#7644a5" stroke-width="1.6"/>
+  <text x="381" y="97" font-size="17" font-weight="bold" fill="#7644a5">策略 πθ</text>
+  <text x="381" y="123" font-size="13">根据状态选择动作</text>
+  <rect x="623" y="66" width="200" height="80" rx="12" fill="#e8f7ed" stroke="#217a50" stroke-width="1.6"/>
+  <text x="723" y="97" font-size="17" font-weight="bold" fill="#217a50">环境</text>
+  <text x="723" y="123" font-size="13">执行动作，更新状态</text>
+  <g fill="none" stroke="#496680" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M231 106 H283"/>
+    <path d="M477 106 H620"/>
+    <path d="M723 147 V210 H132 V149"/>
+  </g>
+  <text x="549" y="92" font-size="15" font-weight="bold">动作 aₜ</text>
+  <text x="549" y="130" font-size="12">如调用工具</text>
+  <text x="429" y="192" font-size="16" font-weight="bold" fill="#217a50">下一状态 sₜ₊₁ 与即时奖励 rₜ</text>
+  <text x="429" y="235" font-size="13">若未终止，以 sₜ₊₁ 作为下一步的输入</text>
+  <text x="429" y="273" font-size="14" fill="#7644a5">训练目标是让策略获得尽可能高的期望折扣累积奖励</text>
+</svg>

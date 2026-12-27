@@ -1,89 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
-      <path d="M0,0 L0,7 L9,3.5 z" fill="#7f8c8d"/>
-    </marker>
-    <linearGradient id="g1" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#3498db;stop-opacity:0.18"/>
-      <stop offset="100%" style="stop-color:#3498db;stop-opacity:0.06"/>
-    </linearGradient>
-    <linearGradient id="g2" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#e67e22;stop-opacity:0.18"/>
-      <stop offset="100%" style="stop-color:#e67e22;stop-opacity:0.06"/>
-    </linearGradient>
-    <linearGradient id="g3" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#27ae60;stop-opacity:0.22"/>
-      <stop offset="100%" style="stop-color:#27ae60;stop-opacity:0.08"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Background -->
-  <rect width="760" height="320" fill="#f8f9fa" rx="14"/>
-  <text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Three Paradigm Evolution of AI Engineering</text>
-
-  <!-- Paradigm 1 -->
-  <rect x="20" y="50" width="210" height="210" rx="12" fill="url(#g1)" stroke="#3498db" stroke-width="2"/>
-  <rect x="40" y="62" width="90" height="20" rx="10" fill="#3498db" opacity="0.85"/>
-  <text x="85" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">2022 — 2024</text>
-  <text x="125" y="76" text-anchor="middle" font-size="18" fill="#3498db">✍️</text>
-  <text x="125" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">Prompt Engineering</text>
-  <text x="125" y="115" text-anchor="middle" font-size="11" fill="#2c3e50">Prompting</text>
-  <line x1="35" y1="123" x2="215" y2="123" stroke="#3498db" stroke-width="0.8" opacity="0.3"/>
-  <text x="40" y="141" font-size="10" font-weight="bold" fill="#3498db">Core Focus</text>
-  <text x="40" y="157" font-size="10" fill="#555">How to ask the right questions</text>
-  <text x="40" y="172" font-size="10" fill="#555">Make model single-output better</text>
-  <text x="40" y="192" font-size="10" font-weight="bold" fill="#e74c3c">Key Pain Point</text>
-  <text x="40" y="207" font-size="10" fill="#777">Unstable output, relies on model discipline</text>
-  <text x="40" y="222" font-size="10" fill="#777">Cannot ensure long-task reliability</text>
-  <rect x="40" y="238" width="150" height="18" rx="9" fill="#3498db" opacity="0.12"/>
-  <text x="115" y="251" text-anchor="middle" font-size="9" fill="#3498db">Single-point optimization · Input-driven</text>
-
-  <!-- Arrow 1 -->
-  <path d="M 232 155 L 258 155" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="245" y="148" text-anchor="middle" font-size="8" fill="#999">includes</text>
-
-  <!-- Paradigm 2 -->
-  <rect x="260" y="50" width="210" height="210" rx="12" fill="url(#g2)" stroke="#e67e22" stroke-width="2"/>
-  <rect x="280" y="62" width="90" height="20" rx="10" fill="#e67e22" opacity="0.85"/>
-  <text x="325" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">2024 — 2025</text>
-  <text x="365" y="76" text-anchor="middle" font-size="18" fill="#e67e22">📦</text>
-  <text x="365" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#e67e22">Context Engineering</text>
-  <text x="365" y="115" text-anchor="middle" font-size="11" fill="#2c3e50">Context Management</text>
-  <line x1="275" y1="123" x2="455" y2="123" stroke="#e67e22" stroke-width="0.8" opacity="0.3"/>
-  <text x="280" y="141" font-size="10" font-weight="bold" fill="#e67e22">Core Focus</text>
-  <text x="280" y="157" font-size="10" fill="#555">Providing the right info to the model</text>
-  <text x="280" y="172" font-size="10" fill="#555">Managing context window and attention</text>
-  <text x="280" y="192" font-size="10" font-weight="bold" fill="#e74c3c">Key Pain Point</text>
-  <text x="280" y="207" font-size="10" fill="#777">Chaotic context management in long tasks</text>
-  <text x="280" y="222" font-size="10" fill="#777">Hard to quantify information quality</text>
-  <rect x="280" y="238" width="150" height="18" rx="9" fill="#e67e22" opacity="0.12"/>
-  <text x="355" y="251" text-anchor="middle" font-size="9" fill="#e67e22">Info optimization · Input quality</text>
-
-  <!-- Arrow 2 -->
-  <path d="M 472 155 L 498 155" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="485" y="148" text-anchor="middle" font-size="8" fill="#999">includes</text>
-
-  <!-- Paradigm 3 -->
-  <rect x="500" y="50" width="240" height="210" rx="12" fill="url(#g3)" stroke="#27ae60" stroke-width="2.5"/>
-  <rect x="520" y="62" width="90" height="20" rx="10" fill="#27ae60" opacity="0.85"/>
-  <text x="565" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">2025 — 2026</text>
-  <rect x="676" y="57" width="50" height="20" rx="10" fill="#e74c3c"/>
-  <text x="701" y="71" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">🔥 NEW</text>
-  <text x="620" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">Harness Engineering</text>
-  <text x="620" y="115" text-anchor="middle" font-size="11" fill="#2c3e50">Runtime Control</text>
-  <line x1="515" y1="123" x2="725" y2="123" stroke="#27ae60" stroke-width="0.8" opacity="0.3"/>
-  <text x="520" y="141" font-size="10" font-weight="bold" fill="#27ae60">Core Focus</text>
-  <text x="520" y="157" font-size="10" fill="#555">Make Agent systems reliably run</text>
-  <text x="520" y="172" font-size="10" fill="#555">Runtime constraints · Validation · Feedback loop</text>
-  <text x="520" y="192" font-size="10" font-weight="bold" fill="#27ae60">Problems Solved</text>
-  <text x="520" y="207" font-size="10" fill="#555">Context anxiety · Completion bias</text>
-  <text x="520" y="222" font-size="10" fill="#555">Doom loops · Pollution · Entropy</text>
-  <rect x="520" y="238" width="180" height="18" rx="9" fill="#27ae60" opacity="0.12"/>
-  <text x="610" y="251" text-anchor="middle" font-size="9" fill="#27ae60">System reliability · Runtime control</text>
-
-  <!-- Bottom: layered relationship -->
-  <rect x="20" y="275" width="720" height="36" rx="8" fill="#ecf0f1"/>
-  <text x="380" y="291" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">Progressive layering (not replacement):</text>
-  <text x="380" y="306" text-anchor="middle" font-size="10" fill="#555">Harness Engineering ⊇ Context Engineering ⊇ Prompt Engineering</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">From prompt engineering to harness engineering</title>
+  <desc id="desc">The prompt is part of the context. The harness also controls tool access, verifies results and provides feedback.</desc>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="350" rx="0" fill="#F8FAFC"/>
+  <rect x="26" y="20" width="668" height="310" rx="10" fill="#DAF2EC" stroke="#087668" stroke-width="1.7"/>
+  <text x="50" y="58" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Harness engineering</text>
+  <text x="50" y="90" text-anchor="start" font-size="17" font-weight="500" fill="#122942">How do we control and verify actions?</text>
+  <text x="671" y="59" text-anchor="end" font-size="16" font-weight="600" fill="#087668">2025–2026</text>
+  <rect x="72" y="118" width="576" height="204" rx="10" fill="#E2ECFF" stroke="#2055B4" stroke-width="1.7"/>
+  <text x="96" y="156" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Context engineering</text>
+  <text x="96" y="188" text-anchor="start" font-size="17" font-weight="500" fill="#122942">What should the model see?</text>
+  <text x="625" y="157" text-anchor="end" font-size="16" font-weight="600" fill="#2055B4">2024–2025</text>
+  <rect x="118" y="216" width="484" height="98" rx="10" fill="#FFFFFF" stroke="#122942" stroke-width="1.7"/>
+  <text x="142" y="254" text-anchor="start" font-size="21" font-weight="700" fill="#122942">Prompt engineering</text>
+  <text x="142" y="286" text-anchor="start" font-size="17" font-weight="500" fill="#122942">How do we phrase the request?</text>
+  <text x="579" y="255" text-anchor="end" font-size="16" font-weight="600" fill="#122942">2022–2024</text>
+  </g>
 </svg>

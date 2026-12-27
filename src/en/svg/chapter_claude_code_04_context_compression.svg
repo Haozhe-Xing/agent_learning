@@ -1,47 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" width="720" height="180">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-  </defs>
-  <rect width="720" height="180" rx="14" fill="#f0f4f8"/>
-  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Three-Level Context Compression</text>
-
-  <!--Stage1 0-40%-->
-  <rect x="20" y="50" width="155" height="100" rx="10" fill="#d4edda" stroke="#28a745" stroke-width="2"/>
-  <text x="97" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#155724">0 ~ 40%</text>
-  <text x="97" y="93" text-anchor="middle" font-size="13" fill="#155724">✅ Normal Operation</text>
-  <text x="97" y="110" text-anchor="middle" font-size="11" fill="#155724">Best Reasoning Quality</text>
-  <text x="97" y="128" text-anchor="middle" font-size="10" fill="#7f8c8d">No Intervention Needed</text>
-
-  <line x1="175" y1="100" x2="195" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Stage2 40-70% microcompact-->
-  <rect x="198" y="50" width="155" height="100" rx="10" fill="#fff3cd" stroke="#ffc107" stroke-width="2"/>
-  <text x="275" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#856404">40 ~ 70%</text>
-  <text x="275" y="93" text-anchor="middle" font-size="12" fill="#856404">⚡ microcompact</text>
-  <text x="275" y="110" text-anchor="middle" font-size="11" fill="#856404">Light Compression, Auto-triggered</text>
-  <text x="275" y="128" text-anchor="middle" font-size="10" fill="#7f8c8d">Keep Recent Conversations + Key Decisions</text>
-  <text x="275" y="142" text-anchor="middle" font-size="10" fill="#7f8c8d">Nearly Invisible to User</text>
-
-  <line x1="353" y1="100" x2="373" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Stage3 70-85% autocompact-->
-  <rect x="376" y="50" width="155" height="100" rx="10" fill="#ffe0b2" stroke="#ff9800" stroke-width="2"/>
-  <text x="453" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">70 ~ 85%</text>
-  <text x="453" y="93" text-anchor="middle" font-size="12" fill="#e65100">⚡⚡ autocompact</text>
-  <text x="453" y="110" text-anchor="middle" font-size="11" fill="#e65100">Deep Compression, Auto-triggered</text>
-  <text x="453" y="128" text-anchor="middle" font-size="10" fill="#7f8c8d">Equivalent to /compact</text>
-  <text x="453" y="142" text-anchor="middle" font-size="10" fill="#7f8c8d">Keep Core State Summary</text>
-
-  <line x1="531" y1="100" x2="551" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!--Stage4 85%+   /clear-->
-  <rect x="554" y="50" width="148" height="100" rx="10" fill="#f8d7da" stroke="#dc3545" stroke-width="2"/>
-  <text x="628" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#721c24">85%+</text>
-  <text x="628" y="93" text-anchor="middle" font-size="12" fill="#721c24">⚡⚡⚡ Recommend /clear</text>
-  <text x="628" y="110" text-anchor="middle" font-size="11" fill="#721c24">Full Reset</text>
-  <text x="628" y="128" text-anchor="middle" font-size="10" fill="#7f8c8d">Keep Only CLAUDE.md</text>
-  <text x="628" y="142" text-anchor="middle" font-size="10" fill="#7f8c8d">Use When Switching Tasks</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">What survives history compression</title>
+  <desc id="desc">From trimming old outputs to rebuilding a concise working state, preserve the information needed to continue. Illustrative lengths.</desc>
+  <rect x="0" y="0" width="720" height="346" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">What survives history compression</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="120" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">microcompact</text>
+  <rect x="205" y="101" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="228" y="101" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="251" y="101" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="274" y="101" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="297" y="101" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="320" y="101" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="343" y="101" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="388" y="120" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">Trim old results, keep decisions.</text>
+  <path d="M28 152L692 152" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="196" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">autocompact</text>
+  <rect x="205" y="177" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="228" y="177" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="251" y="177" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="274" y="177" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="297" y="177" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="320" y="177" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="343" y="177" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="388" y="196" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">Summarize earlier turns.</text>
+  <path d="M28 228L692 228" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="28" y="272" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">/compact</text>
+  <rect x="205" y="253" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="228" y="253" width="18" height="26" rx="3" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <rect x="251" y="253" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="274" y="253" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="297" y="253" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="320" y="253" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <rect x="343" y="253" width="18" height="26" rx="3" fill="#DAE3EB" stroke="none" stroke-width="1.4"/>
+  <text x="388" y="272" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">Keep the state needed to resume.</text>
+  <text x="360" y="325" text-anchor="middle" font-weight="500" font-size="15" fill="#49627A">Bars illustrate retained context. Actual sizes depend on the session.</text>
 </svg>

@@ -1,61 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="385" viewBox="0 0 720 385" role="img" aria-labelledby="title desc" xml:lang="zh" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">四种推理从哪里出发？</title>
+  <desc id="desc">演绎将规则用于个例，归纳从多例总结规律，溯因从结果提出解释，类比将已有方法迁移到相似问题。</desc>
   <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="680" height="320" rx="14" fill="#f8f9fa"/>
-  <text x="340" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">推理模式四大类型</text>
-
-  <!-- 演绎推理 -->
-  <rect x="20" y="50" width="150" height="120" rx="10" fill="#3498db"/>
-  <text x="95" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">演绎推理</text>
-  <text x="95" y="92" text-anchor="middle" font-size="11" fill="#d6eaf8">Deductive</text>
-  <line x1="30" y1="100" x2="160" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-  <text x="95" y="116" text-anchor="middle" font-size="10" fill="white">从一般到特殊</text>
-  <text x="95" y="132" text-anchor="middle" font-size="10" fill="#d6eaf8">"所有Python函数</text>
-  <text x="95" y="148" text-anchor="middle" font-size="10" fill="#d6eaf8">都有返回值"</text>
-  <text x="95" y="162" text-anchor="middle" font-size="10" fill="#aed6f1">→ 逻辑必然成立</text>
-
-  <!-- 归纳推理 -->
-  <rect x="185" y="50" width="150" height="120" rx="10" fill="#27ae60"/>
-  <text x="260" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">归纳推理</text>
-  <text x="260" y="92" text-anchor="middle" font-size="11" fill="#d5f5e3">Inductive</text>
-  <line x1="195" y1="100" x2="325" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-  <text x="260" y="116" text-anchor="middle" font-size="10" fill="white">从特殊到一般</text>
-  <text x="260" y="132" text-anchor="middle" font-size="10" fill="#d5f5e3">"见过100个快速</text>
-  <text x="260" y="148" text-anchor="middle" font-size="10" fill="#d5f5e3">排序实现..."</text>
-  <text x="260" y="162" text-anchor="middle" font-size="10" fill="#a9dfbf">→ 总结一般规律</text>
-
-  <!-- 溯因推理 -->
-  <rect x="350" y="50" width="150" height="120" rx="10" fill="#8e44ad"/>
-  <text x="425" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">溯因推理</text>
-  <text x="425" y="92" text-anchor="middle" font-size="11" fill="#e8daef">Abductive</text>
-  <line x1="360" y1="100" x2="490" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-  <text x="425" y="116" text-anchor="middle" font-size="10" fill="white">最佳解释推断</text>
-  <text x="425" y="132" text-anchor="middle" font-size="10" fill="#e8daef">"程序崩溃了，</text>
-  <text x="425" y="148" text-anchor="middle" font-size="10" fill="#e8daef">可能是空指针"</text>
-  <text x="425" y="162" text-anchor="middle" font-size="10" fill="#d2b4de">→ 检查验证假设</text>
-
-  <!-- 类比推理 -->
-  <rect x="515" y="50" width="150" height="120" rx="10" fill="#e67e22"/>
-  <text x="590" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="white">类比推理</text>
-  <text x="590" y="92" text-anchor="middle" font-size="11" fill="#fdebd0">Analogical</text>
-  <line x1="525" y1="100" x2="655" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-  <text x="590" y="116" text-anchor="middle" font-size="10" fill="white">相似问题迁移</text>
-  <text x="590" y="132" text-anchor="middle" font-size="10" fill="#fdebd0">"这个问题和</text>
-  <text x="590" y="148" text-anchor="middle" font-size="10" fill="#fdebd0">之前的XX类似"</text>
-  <text x="590" y="162" text-anchor="middle" font-size="10" fill="#f0b27a">→ 迁移解决方案</text>
-
-  <!-- 底部：Agent 综合运用 -->
-  <rect x="20" y="195" width="640" height="100" rx="10" fill="white" stroke="#bdc3c7" stroke-width="1.2"/>
-  <text x="340" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">Agent 综合运用多种推理模式</text>
-  <text x="340" y="240" text-anchor="middle" font-size="11" fill="#7f8c8d">面对复杂问题时，Agent 会灵活切换推理模式：</text>
-  <text x="340" y="258" text-anchor="middle" font-size="11" fill="#3498db">演绎</text>
-  <text x="360" y="258" text-anchor="middle" font-size="11" fill="#7f8c8d">（验证逻辑）→</text>
-  <text x="420" y="258" text-anchor="middle" font-size="11" fill="#27ae60">归纳</text>
-  <text x="440" y="258" text-anchor="middle" font-size="11" fill="#7f8c8d">（总结规律）→</text>
-  <text x="505" y="258" text-anchor="middle" font-size="11" fill="#8e44ad">溯因</text>
-  <text x="525" y="258" text-anchor="middle" font-size="11" fill="#7f8c8d">（诊断问题）→</text>
-  <text x="590" y="258" text-anchor="middle" font-size="11" fill="#e67e22">类比</text>
-  <text x="610" y="258" text-anchor="middle" font-size="11" fill="#7f8c8d">（迁移经验）</text>
-  <text x="340" y="280" text-anchor="middle" font-size="11" fill="#95a5a6">元认知能力：知道自己不知道什么，选择最合适的推理方式</text>
+  <rect x="0" y="0" width="720" height="385" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <path d="M360 25L360 360" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <path d="M26 193L694 193" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="32" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#122942">演绎</text>
+  <text x="32" y="70" text-anchor="start" font-size="16" font-weight="500" fill="#456079">把规则用于具体情况</text>
+  <rect x="56" y="108" width="74" height="28" rx="5" fill="#E5EEFE" stroke="#2055B4" stroke-width="2"/>
+  <path d="M69 122L116 122" fill="none" stroke="#2055B4" stroke-width="3"/>
+  <path d="M145 122L254 122" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <circle cx="277" cy="122" r="13" fill="#087668" stroke="none" stroke-width="2"/>
+  <text x="93" y="169" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">一般规则</text>
+  <text x="277" y="169" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">个例</text>
+  <text x="390" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#122942">归纳</text>
+  <text x="390" y="70" text-anchor="start" font-size="16" font-weight="500" fill="#456079">从多个例子中概括规律</text>
+  <circle cx="428" cy="122" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="451" cy="112" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="451" cy="132" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="474" cy="122" r="7" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <path d="M499 122L584 122" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="5 4"/>
+  <rect x="598" y="108" width="74" height="28" rx="5" fill="#D9F3ED" stroke="#087668" stroke-width="2"/>
+  <path d="M611 122L659 122" fill="none" stroke="#087668" stroke-width="3"/>
+  <text x="451" y="169" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">多个例子</text>
+  <text x="635" y="169" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">可能的规律</text>
+  <text x="32" y="223" text-anchor="start" font-size="21" font-weight="700" fill="#122942">溯因</text>
+  <text x="32" y="251" text-anchor="start" font-size="16" font-weight="500" fill="#456079">为观察结果提出待验证的解释</text>
+  <circle cx="93" cy="303" r="13" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <path d="M117 303L220 290" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="4 5"/>
+  <circle cx="237" cy="290" r="8" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M117 303L220 316" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="4 5"/>
+  <circle cx="237" cy="316" r="8" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <path d="M117 303L264 303" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="4 5"/>
+  <circle cx="281" cy="303" r="8" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+  <text x="93" y="350" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">现象</text>
+  <text x="277" y="350" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">可能原因</text>
+  <text x="390" y="223" text-anchor="start" font-size="21" font-weight="700" fill="#122942">类比</text>
+  <text x="390" y="251" text-anchor="start" font-size="16" font-weight="500" fill="#456079">将已有方法迁移到相似问题</text>
+  <path d="M429 316l22 -28l22 28Z" fill="none" stroke="#2055B4" stroke-width="2"/>
+  <circle cx="429" cy="316" r="6" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="451" cy="288" r="6" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <circle cx="473" cy="316" r="6" fill="#2055B4" stroke="none" stroke-width="2"/>
+  <path d="M613 316l22 -28l22 28Z" fill="none" stroke="#087668" stroke-width="2"/>
+  <circle cx="613" cy="316" r="6" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="635" cy="288" r="6" fill="#087668" stroke="none" stroke-width="2"/>
+  <circle cx="657" cy="316" r="6" fill="#087668" stroke="none" stroke-width="2"/>
+  <path d="M498 303L584 303" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)" stroke-dasharray="5 4"/>
+  <text x="451" y="350" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">旧问题</text>
+  <text x="635" y="350" text-anchor="middle" font-size="16" font-weight="650" fill="#087668">相似问题</text>
 </svg>

@@ -1,32 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Four reflection tokens in Self-RAG</title>
+  <desc id="desc">Decide whether retrieval is needed. The retrieval path checks passage relevance before generation, then checks support and usefulness.</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
+    <marker id="arrow2055B4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow456079" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#456079"/></marker>
   </defs>
-  <rect width="480" height="300" rx="12" fill="#f8fafc"/>
-  <text x="240" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Self-RAG: Adaptive Retrieval Workflow</text>
-
-  <rect x="160" y="44" width="160" height="28" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="240" y="63" text-anchor="middle" font-size="11" fill="#1d4ed8">User: "Python 3.12 new features？"</text>
-  <line x1="240" y1="72" x2="240" y2="88" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="100" y="90" width="280" height="28" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="240" y="109" text-anchor="middle" font-size="11" fill="#3730a3">Model Think → [Retrieve: Yes] (time-sensitive, search needed)</text>
-  <line x1="240" y1="118" x2="240" y2="134" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="100" y="136" width="280" height="28" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="240" y="155" text-anchor="middle" font-size="11" fill="#15803d">Retrieve → Return documents</text>
-  <line x1="240" y1="164" x2="240" y2="180" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="100" y="182" width="280" height="28" rx="6" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="240" y="201" text-anchor="middle" font-size="11" fill="#a16207">Model Evaluate → [IsRel: Relevant]</text>
-  <line x1="240" y1="210" x2="240" y2="226" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="100" y="228" width="280" height="28" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="240" y="247" text-anchor="middle" font-size="11" fill="#9d174d">Generate Response</text>
-  <line x1="240" y1="256" x2="240" y2="272" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="60" y="274" width="360" height="20" rx="6" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="240" y="289" text-anchor="middle" font-size="10" font-weight="bold" fill="#14532d">Self-Check → [IsSup: Fully Supported] [IsUse: 5] → Output</text>
+  <rect x="0" y="0" width="720" height="320" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="26" y="43" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Retrieve evidence?</text>
+  <text x="28" y="79" text-anchor="start" font-size="18" font-weight="650" fill="#122942">[Retrieve]</text>
+  <path d="M240 63H309" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="275" y="48" text-anchor="middle" font-size="16" font-weight="600" fill="#2055B4">Yes</text>
+  <g transform="translate(350,63) scale(0.89)">
+  <circle cx="-4" cy="-4" r="15" fill="#FFFFFF" stroke="#2055B4" stroke-width="2.8"/>
+  <path d="M7 7L21 21" fill="none" stroke="#2055B4" stroke-width="4"/>
+  <path d="M-12 -4Q-11 -11 -5 -12" fill="none" stroke="#2055B4" stroke-width="2"/>
+  </g>
+  <path d="M388 63L440 63" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="456" y="51" text-anchor="start" font-size="19" font-weight="700" fill="#2055B4">[IsRel]</text>
+  <text x="456" y="81" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Is the passage relevant?</text>
+  <path d="M575 95V122Q575 137 560 137H374Q359 137 359 152V165" fill="none" stroke="#2055B4" stroke-width="2" marker-end="url(#arrow2055B4)"/>
+  <text x="465" y="125" text-anchor="middle" font-size="16" font-weight="650" fill="#2055B4">Use relevant text</text>
+  <path d="M79 91V175Q79 191 95 191H244" fill="none" stroke="#456079" stroke-width="2" marker-end="url(#arrow456079)" stroke-dasharray="5 4"/>
+  <text x="95" y="159" text-anchor="start" font-size="16" font-weight="500" fill="#456079">No, generate directly</text>
+  <rect x="253.5" y="169.5" width="211" height="43" rx="7" fill="#122942" stroke="none" stroke-width="1.5"/>
+  <text x="359" y="197" text-anchor="middle" font-size="18" font-weight="650" fill="#FFFFFF">Generate answer</text>
+  <path d="M359 217V227H183V244" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="183" y="265" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">[IsSup]</text>
+  <text x="183" y="295" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">If retrieved, check support</text>
+  <path d="M359 217V227H543V244" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="543" y="265" text-anchor="middle" font-size="18" font-weight="700" fill="#087668">[IsUse]</text>
+  <text x="543" y="295" text-anchor="middle" font-size="17" font-weight="500" fill="#122942">Is the answer useful?</text>
 </svg>

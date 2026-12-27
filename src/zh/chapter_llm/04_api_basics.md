@@ -1,8 +1,22 @@
 # 2.4 模型 API 调用入门
 
-理论学够了，动手写代码！本节将带你完成第一次真正的模型 API 调用，并掌握流式输出、错误处理等生产环境必备技能。
+同一个问题，为什么有的示例读 `response.output_text`，有的读 `choices[0].message.content`？它们调用了不同的接口。OpenAI 在[迁移指南](https://developers.openai.com/api/docs/guides/migrate-to-responses)中建议新项目使用 Responses，已有的 Chat Completions 项目可以继续用。
 
-本节使用支持 Chat Completions 的模型。接入其他模型时，先确认端点和工具调用支持，例如 GPT-6.2 的工具调用使用 Responses API。旧版 Assistants API 已于 2026 年 8 月 26 日停用。参见 [API 更新记录](https://developers.openai.com/api/docs/changelog)和 [Assistants 迁移指南](https://developers.openai.com/api/docs/assistants/migration)。
+| 要看什么 | Responses API | Chat Completions |
+|---|---|---|
+| Python 调用 | `client.responses.create(input=...)` | `client.chat.completions.create(messages=...)` |
+| 读取普通文本 | `response.output_text` | `response.choices[0].message.content` |
+| 找到工具调用 | 遍历 `response.output`，找 `function_call` 项 | 读助手消息的 `tool_calls` |
+| 怎么交回结果 | 用 `call_id` 配对 `function_call_output` | 用 `tool_call_id` 配对工具消息 |
+| 自己维护历史 | 按原顺序追加整轮 `response.output` | 追加完整的助手消息 |
+
+选模型时要单独核对工具支持。比如 [GPT-6.2 Astra 和 Sol](https://developers.openai.com/api/docs/changelog) 能在两种接口生成文本，调用工具时要用 Responses。旧教程里的 [Assistants API](https://developers.openai.com/api/docs/assistants/migration) 已于 2026 年 8 月 26 日停用。
+
+**先离线试试。** 在仓库根目录运行下面的命令。它用本地数据回答“北京和上海哪个更暖和”，只需 Python 标准库。找到两行 `call_sh`，看看上海的结果分别放在哪个字段里。[第 3.2 节](../chapter_tools/02_function_calling.md)会拆开这两次调用。
+
+```bash
+python3 examples/chapter03/weather_tools.py
+```
 
 ![模型 API 调用流程与最佳实践](../svg/chapter_llm_04_api_basics.svg)
 

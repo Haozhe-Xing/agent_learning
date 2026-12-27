@@ -1,54 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-  </defs>
-  <rect width="680" height="340" rx="14" fill="#f0f4f8"/>
-  <text x="340" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">行动型 Agent Harness 谱系（2026）</text>
-
-  <!-- 根 -->
-  <rect x="240" y="52" width="200" height="40" rx="8" fill="#2c3e50"/>
-  <text x="340" y="77" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Action-Oriented Harness</text>
-
-  <!-- 4 分支 -->
-  <line x1="340" y1="92" x2="340" y2="115" stroke="#7f8c8d" stroke-width="2"/>
-  <line x1="80" y1="115" x2="600" y2="115" stroke="#7f8c8d" stroke-width="2"/>
-  <line x1="80" y1="115" x2="80" y2="132" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="253" y1="115" x2="253" y2="132" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="427" y1="115" x2="427" y2="132" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="600" y1="115" x2="600" y2="132" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- Hermes -->
-  <rect x="20" y="136" width="120" height="140" rx="8" fill="#8e44ad"/>
-  <text x="80" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Hermes</text>
-  <text x="80" y="176" text-anchor="middle" font-size="9" fill="#e8daef">多渠道 · 自进化</text>
-  <text x="80" y="194" text-anchor="middle" font-size="9" fill="#e8daef">会自己写技能</text>
-  <text x="80" y="216" text-anchor="middle" font-size="9" fill="#f1c40f">Ch.15</text>
-
-  <!-- OpenClaw -->
-  <rect x="193" y="136" width="120" height="140" rx="8" fill="#e67e22"/>
-  <text x="253" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="white">OpenClaw</text>
-  <text x="253" y="176" text-anchor="middle" font-size="9" fill="#fdebd0">多渠道 · 消费级</text>
-  <text x="253" y="194" text-anchor="middle" font-size="9" fill="#fdebd0">Skill 生态</text>
-  <text x="253" y="216" text-anchor="middle" font-size="9" fill="#f1c40f">Ch.14</text>
-
-  <!-- Claude Code -->
-  <rect x="367" y="136" width="120" height="140" rx="8" fill="#c0392b"/>
-  <text x="427" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Claude Code</text>
-  <text x="427" y="176" text-anchor="middle" font-size="9" fill="#f5b7b1">终端 IDE · 工业级</text>
-  <text x="427" y="194" text-anchor="middle" font-size="9" fill="#f5b7b1">source-available</text>
-  <text x="427" y="216" text-anchor="middle" font-size="9" fill="#f1c40f">Ch.16</text>
-
-  <!-- DeepSeek -->
-  <rect x="540" y="136" width="120" height="140" rx="8" fill="#2980b9"/>
-  <text x="600" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="white">DeepSeek Harness</text>
-  <text x="600" y="176" text-anchor="middle" font-size="9" fill="#d6eaf8">终端+Web · 工坊</text>
-  <text x="600" y="194" text-anchor="middle" font-size="9" fill="#d6eaf8">一切皆插件</text>
-  <text x="600" y="216" text-anchor="middle" font-size="9" fill="#f1c40f">Ch.17</text>
-
-  <!-- 底部说明 -->
-  <rect x="40" y="296" width="600" height="32" rx="8" fill="#fef9e7" stroke="#f39c12"/>
-  <text x="340" y="316" text-anchor="middle" font-size="11" fill="#9a7d0a">四者的"用户键"不同：聊天 App / CLI / Web UI —— 但共享同一套最小 Agent 模型</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 368" width="720" height="368" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">四种 Agent 工作环境</title>
+  <desc id="desc">本书从个人助理、技能积累、代码工作区和插件系统四个角度介绍 Agent 运行环境。</desc>
+  <rect x="0" y="0" width="720" height="368" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">四种 Agent 工作环境</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 86.5) scale(1.20833)" d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM2 12H22M12 2Q3 12 12 22Q21 12 12 2Z" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="107" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">OpenClaw</text>
+  <text x="319" y="107" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">第 14 章  ·  从聊天渠道接收任务</text>
+  <path d="M28 137L692 137" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 157.5) scale(1.20833)" d="M2 4Q7 2 12 5Q17 2 22 4V20Q17 18 12 21Q7 18 2 20ZM12 5V21" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="84" y="178" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Hermes</text>
+  <text x="319" y="178" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">第 15 章  ·  把经验整理为可复用技能</text>
+  <path d="M28 208L692 208" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 228.5) scale(1.20833)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="249" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Claude Code</text>
+  <text x="319" y="249" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">第 16 章  ·  在代码仓库中修改和测试</text>
+  <path d="M28 279L692 279" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 299.5) scale(1.20833)" d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="84" y="320" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">DeepSeek Harness</text>
+  <text x="319" y="320" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">第 17 章  ·  用插件组合运行环境</text>
 </svg>

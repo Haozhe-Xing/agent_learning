@@ -1,75 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="800" height="300" rx="12" fill="#f8f9fa"/>
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">Agent Development Learning Resource Map</text>
-
-  <!-- 5 resource categories -->
-  <rect x="20" y="55" width="150" height="120" rx="8" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="95" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">📚 Official Docs</text>
-  <text x="30" y="100" font-size="10" fill="#444">LangChain</text>
-  <text x="30" y="116" font-size="10" fill="#444">LangGraph</text>
-  <text x="30" y="132" font-size="10" fill="#444">OpenAI API</text>
-  <text x="30" y="148" font-size="10" fill="#444">MCP Spec</text>
-  <text x="30" y="164" font-size="10" fill="#888">Primary authority</text>
-
-  <rect x="180" y="55" width="150" height="120" rx="8" fill="#e67e22" opacity="0.12" stroke="#e67e22" stroke-width="2"/>
-  <text x="255" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">🎓 Online Courses</text>
-  <text x="190" y="100" font-size="10" fill="#444">DeepLearning.AI</text>
-  <text x="190" y="116" font-size="10" fill="#444">Hugging Face</text>
-  <text x="190" y="132" font-size="10" fill="#444">Stanford CS</text>
-  <text x="190" y="148" font-size="10" fill="#444">fast.ai</text>
-  <text x="190" y="164" font-size="10" fill="#888">Systematic learning</text>
-
-  <rect x="340" y="55" width="150" height="120" rx="8" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="415" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">🔬 Research Papers</text>
-  <text x="350" y="100" font-size="10" fill="#444">arXiv (AI Agent)</text>
-  <text x="350" y="116" font-size="10" fill="#444">Semantic Scholar</text>
-  <text x="350" y="132" font-size="10" fill="#444">Papers with Code</text>
-  <text x="350" y="148" font-size="10" fill="#444">ACL/NeurIPS</text>
-  <text x="350" y="164" font-size="10" fill="#888">Cutting-edge research</text>
-
-  <rect x="500" y="55" width="140" height="120" rx="8" fill="#8e44ad" opacity="0.12" stroke="#8e44ad" stroke-width="2"/>
-  <text x="570" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#8e44ad">💻 Open Source</text>
-  <text x="510" y="100" font-size="10" fill="#444">AutoGPT</text>
-  <text x="510" y="116" font-size="10" fill="#444">CrewAI</text>
-  <text x="510" y="132" font-size="10" fill="#444">AutoGen</text>
-  <text x="510" y="148" font-size="10" fill="#444">OpenDevin</text>
-  <text x="510" y="164" font-size="10" fill="#888">Hands-on practice</text>
-
-  <rect x="650" y="55" width="130" height="120" rx="8" fill="#e74c3c" opacity="0.12" stroke="#e74c3c" stroke-width="2"/>
-  <text x="715" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#e74c3c">🌐 Community</text>
-  <text x="660" y="100" font-size="10" fill="#444">LangChain Discord</text>
-  <text x="660" y="116" font-size="10" fill="#444">r/LocalLLaMA</text>
-  <text x="660" y="132" font-size="10" fill="#444">Twitter/X AI</text>
-  <text x="660" y="148" font-size="10" fill="#444">GitHub Discuss</text>
-  <text x="660" y="164" font-size="10" fill="#888">Q&amp;A &amp; networking</text>
-
-  <!-- Recommended learning path -->
-  <rect x="20" y="190" width="760" height="95" rx="8" fill="#2980b9" opacity="0.08" stroke="#2980b9" stroke-width="1.5"/>
-  <text x="400" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#2980b9">📍 Recommended Learning Path</text>
-
-  <rect x="40" y="230" width="155" height="40" rx="6" fill="#3498db" opacity="0.15"/>
-  <text x="117" y="248" text-anchor="middle" font-size="11" fill="#3498db" font-weight="bold">Week 1-2</text>
-  <text x="117" y="263" text-anchor="middle" font-size="10" fill="#555">This book + Official Docs</text>
-
-  <text x="210" y="253" font-size="12" fill="#888">→</text>
-
-  <rect x="225" y="230" width="155" height="40" rx="6" fill="#e67e22" opacity="0.15"/>
-  <text x="302" y="248" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">Week 3-4</text>
-  <text x="302" y="263" text-anchor="middle" font-size="10" fill="#555">Deepen with online courses</text>
-
-  <text x="395" y="253" font-size="12" fill="#888">→</text>
-
-  <rect x="410" y="230" width="155" height="40" rx="6" fill="#27ae60" opacity="0.15"/>
-  <text x="487" y="248" text-anchor="middle" font-size="11" fill="#27ae60" font-weight="bold">Week 5-6</text>
-  <text x="487" y="263" text-anchor="middle" font-size="10" fill="#555">Open source practice</text>
-
-  <text x="580" y="253" font-size="12" fill="#888">→</text>
-
-  <rect x="595" y="230" width="165" height="40" rx="6" fill="#8e44ad" opacity="0.15"/>
-  <text x="677" y="248" text-anchor="middle" font-size="11" fill="#8e44ad" font-weight="bold">Ongoing</text>
-  <text x="677" y="263" text-anchor="middle" font-size="10" fill="#555">Papers + community follow-up</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 399" width="720" height="399" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Where to look next</title>
+  <desc id="desc">Consult documentation for API usage, follow a course, reproduce a paper or look up an issue.</desc>
+  <rect x="0" y="0" width="720" height="399" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">Where to look next</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 82.5) scale(1.20833)" d="M2 4Q7 2 12 5Q17 2 22 4V20Q17 18 12 21Q7 18 2 20ZM12 5V21" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="103" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Check a parameter</text>
+  <text x="319" y="103" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">API reference and worked examples</text>
+  <path d="M28 129L692 129" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 145.5) scale(1.20833)" d="M4 15L16 3L21 8L9 20L3 21ZM13 6L18 11M13 21H22" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="84" y="166" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Build a new skill</text>
+  <text x="319" y="166" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Courses, books and exercises</text>
+  <path d="M28 192L692 192" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 208.5) scale(1.20833)" d="M2 21H22M5 17V13H8V17ZM11 17V4H14V17ZM17 17V9H20V17Z" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="229" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Check a research claim</text>
+  <text x="319" y="229" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Methods and results in the paper</text>
+  <path d="M28 255L692 255" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 271.5) scale(1.20833)" d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" fill="none" stroke="#036E61" stroke-width="1.75"/>
+  <text x="84" y="292" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Run a project</text>
+  <text x="319" y="292" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Repository README and examples</text>
+  <path d="M28 318L692 318" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path transform="translate(35.5 334.5) scale(1.20833)" d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10ZM15 15L22 22" fill="none" stroke="#2055B4" stroke-width="1.75"/>
+  <text x="84" y="355" text-anchor="start" font-weight="650" font-size="18" fill="#112C46">Investigate an error</text>
+  <text x="319" y="355" text-anchor="start" font-weight="500" font-size="17" fill="#49627A">Issue tracker and discussions</text>
 </svg>

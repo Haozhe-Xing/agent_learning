@@ -1,92 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" width="700" height="360">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
-    </marker>
-  </defs>
-  <rect width="700" height="360" rx="14" fill="#f0f4f8"/>
-  <text x="350" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Serial vs Sub-agents Parallel Code Review</text>
-
-  <!-- Left: Serial (Inefficient) -->
-  <rect x="20" y="45" width="310" height="290" rx="10" fill="#fce8e8" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="175" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">❌ Inefficient (Serial)</text>
-
-  <rect x="40" y="80" width="270" height="32" rx="6" fill="#e74c3c"/>
-  <text x="175" y="101" text-anchor="middle" font-size="11" fill="white">Review File 1</text>
-  <line x1="175" y1="112" x2="175" y2="125" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
-
-  <rect x="40" y="128" width="270" height="32" rx="6" fill="#e74c3c"/>
-  <text x="175" y="149" text-anchor="middle" font-size="11" fill="white">Review File 2</text>
-  <line x1="175" y1="160" x2="175" y2="173" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
-
-  <rect x="40" y="176" width="270" height="32" rx="6" fill="#e74c3c"/>
-  <text x="175" y="197" text-anchor="middle" font-size="11" fill="white">Review File 3</text>
-  <line x1="175" y1="208" x2="175" y2="221" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
-
-  <text x="175" y="240" text-anchor="middle" font-size="13" fill="#e74c3c">...</text>
-  <line x1="175" y1="248" x2="175" y2="261" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
-
-  <rect x="40" y="264" width="270" height="44" rx="6" fill="#c0392b"/>
-  <text x="175" y="283" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Review File 20</text>
-  <text x="175" y="298" text-anchor="middle" font-size="10" fill="#fadbd8">Context severely bloated, quality degrades</text>
-
-  <!-- Right: Parallel (Efficient) -->
-  <rect x="370" y="45" width="310" height="290" rx="10" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
-  <text x="525" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e8449">✅ Efficient (Sub-agents Parallel)</text>
-
-  <!-- Main Agent -->
-  <rect x="430" y="80" width="190" height="36" rx="8" fill="#2c3e50"/>
-  <text x="525" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Main Agent Groups by Module</text>
-  <line x1="525" y1="116" x2="525" y2="130" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="430" y1="130" x2="620" y2="130" stroke="#2c3e50" stroke-width="1.5"/>
-
-  <!-- 5 Sub Agents -->
-  <line x1="430" y1="130" x2="430" y2="148" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <line x1="480" y1="130" x2="480" y2="148" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <line x1="525" y1="130" x2="525" y2="148" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <line x1="570" y1="130" x2="570" y2="148" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-  <line x1="620" y1="130" x2="620" y2="148" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-
-  <rect x="385" y="150" width="80" height="52" rx="6" fill="#27ae60"/>
-  <text x="425" y="170" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Sub Agent 1</text>
-  <text x="425" y="184" text-anchor="middle" font-size="9" fill="#d5f5e3">auth module</text>
-  <text x="425" y="196" text-anchor="middle" font-size="9" fill="#d5f5e3">4 files</text>
-
-  <rect x="455" y="150" width="80" height="52" rx="6" fill="#27ae60"/>
-  <text x="495" y="170" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Sub Agent 2</text>
-  <text x="495" y="184" text-anchor="middle" font-size="9" fill="#d5f5e3">payment</text>
-  <text x="495" y="196" text-anchor="middle" font-size="9" fill="#d5f5e3">5 files</text>
-
-  <rect x="485" y="150" width="80" height="52" rx="6" fill="#27ae60"/>
-  <text x="525" y="170" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Sub Agent 3</text>
-  <text x="525" y="184" text-anchor="middle" font-size="9" fill="#d5f5e3">API layer</text>
-  <text x="525" y="196" text-anchor="middle" font-size="9" fill="#d5f5e3">4 files</text>
-
-  <rect x="535" y="150" width="80" height="52" rx="6" fill="#27ae60"/>
-  <text x="575" y="170" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Sub Agent 4</text>
-  <text x="575" y="184" text-anchor="middle" font-size="9" fill="#d5f5e3">Data layer</text>
-  <text x="575" y="196" text-anchor="middle" font-size="9" fill="#d5f5e3">4 files</text>
-
-  <rect x="580" y="150" width="80" height="52" rx="6" fill="#27ae60"/>
-  <text x="620" y="170" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Sub Agent 5</text>
-  <text x="620" y="184" text-anchor="middle" font-size="9" fill="#d5f5e3">Test files</text>
-  <text x="620" y="196" text-anchor="middle" font-size="9" fill="#d5f5e3">3 files</text>
-
-  <!-- Merge -->
-  <line x1="425" y1="202" x2="425" y2="225" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="620" y1="202" x2="620" y2="225" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="425" y1="225" x2="620" y2="225" stroke="#27ae60" stroke-width="1.5"/>
-  <line x1="525" y1="225" x2="525" y2="245" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow-green)"/>
-
-  <rect x="420" y="248" width="210" height="52" rx="8" fill="#1e8449"/>
-  <text x="525" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Summary Report</text>
-  <text x="525" y="284" text-anchor="middle" font-size="10" fill="#d5f5e3">Time reduced by ~60%</text>
-  <text x="525" y="298" text-anchor="middle" font-size="10" fill="#d5f5e3">Each Agent has clean context</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 347" width="720" height="347" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">When three independent reviews finish</title>
+  <desc id="desc">Reviews take 3, 4 and 2 minutes. Sequential work takes 9 minutes. In parallel the last one finishes at minute 4, excluding coordination.</desc>
+  <rect x="0" y="0" width="720" height="347" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">When three independent reviews finish</text>
+  <text x="692" y="42" text-anchor="end" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="15" fill="#2055B4">Example</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="168" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">0</text>
+  <path d="M168 113L168 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M168 166L168 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="222" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">1</text>
+  <path d="M222 113L222 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M222 166L222 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="276" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">2</text>
+  <path d="M276 113L276 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M276 166L276 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="330" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">3</text>
+  <path d="M330 113L330 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M330 166L330 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="384" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">4</text>
+  <path d="M384 113L384 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M384 166L384 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="438" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">5</text>
+  <path d="M438 113L438 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M438 166L438 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="492" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">6</text>
+  <path d="M492 113L492 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M492 166L492 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="546" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">7</text>
+  <path d="M546 113L546 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M546 166L546 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="600" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">8</text>
+  <path d="M600 113L600 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M600 166L600 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="654" y="103" text-anchor="middle" font-weight="600" font-size="15" fill="#49627A">9</text>
+  <path d="M654 113L654 126" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <path d="M654 166L654 184" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <text x="27" y="153" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">Sequential</text>
+  <text x="27" y="240" text-anchor="start" font-weight="600" font-size="17" fill="#112C46">Parallel</text>
+  <rect x="168" y="128" width="162" height="36" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <text x="249" y="151.0" text-anchor="middle" font-weight="650" font-size="15" fill="#FFFFFF">A</text>
+  <rect x="168" y="189" width="162" height="28" rx="2" fill="#2055B4" stroke="none" stroke-width="1.4"/>
+  <text x="249" y="208.0" text-anchor="middle" font-weight="650" font-size="15" fill="#FFFFFF">A</text>
+  <rect x="330" y="128" width="216" height="36" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="438" y="151.0" text-anchor="middle" font-weight="650" font-size="15" fill="#FFFFFF">B</text>
+  <rect x="168" y="222" width="216" height="28" rx="2" fill="#036E61" stroke="none" stroke-width="1.4"/>
+  <text x="276" y="241.0" text-anchor="middle" font-weight="650" font-size="15" fill="#FFFFFF">B</text>
+  <rect x="546" y="128" width="108" height="36" rx="2" fill="#112C46" stroke="none" stroke-width="1.4"/>
+  <text x="600" y="151.0" text-anchor="middle" font-weight="650" font-size="15" fill="#FFFFFF">C</text>
+  <rect x="168" y="255" width="108" height="28" rx="2" fill="#112C46" stroke="none" stroke-width="1.4"/>
+  <text x="222" y="274.0" text-anchor="middle" font-weight="650" font-size="15" fill="#FFFFFF">C</text>
+  <path d="M384 180L384 288" stroke="#036E61" stroke-width="1.7" fill="none" stroke-dasharray="4 4"/>
+  <text x="404" y="239" text-anchor="start" font-weight="650" font-size="16" fill="#036E61">All done at minute 4</text>
+  <text x="360" y="323" text-anchor="middle" font-weight="500" font-size="16" fill="#49627A">Time in minutes, excluding dispatch and integration.</text>
 </svg>

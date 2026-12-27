@@ -1,44 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" width="460" height="380" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="293" viewBox="0 0 720 293" role="img" aria-labelledby="title desc" xml:lang="zh-Hans">
+  <title id="title">外部资料中的指令风险</title>
+  <desc id="desc">模型如果把资料误当成命令，就可能超出任务范围。执行前单独核对用户授权。</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#ef4444"/>
-    </marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
+    <marker id="arrow-BF501E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#BF501E"/></marker>
   </defs>
-  <!-- 背景 -->
-  <rect width="460" height="380" rx="12" fill="#fff7f7"/>
-  <!-- 标题 -->
-  <text x="230" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">间接提示注入攻击路径</text>
-
-  <!-- 步骤 1 -->
-  <rect x="50" y="50" width="360" height="46" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="230" y="69" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">① 攻击者控制外部内容</text>
-  <text x="230" y="87" text-anchor="middle" font-size="11" fill="#ef4444">在网页 / 邮件 / PDF / GitHub Issue 中嵌入恶意指令</text>
-
-  <line x1="230" y1="96" x2="230" y2="116" stroke="#ef4444" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- 步骤 2 -->
-  <rect x="50" y="118" width="360" height="46" rx="8" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
-  <text x="230" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#c2410c">② Agent 读取外部内容</text>
-  <text x="230" y="155" text-anchor="middle" font-size="11" fill="#f97316">为完成用户任务，Agent 主动拉取被污染的数据源</text>
-
-  <line x1="230" y1="164" x2="230" y2="184" stroke="#ef4444" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- 步骤 3 -->
-  <rect x="50" y="186" width="360" height="46" rx="8" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-  <text x="230" y="205" text-anchor="middle" font-size="12" font-weight="bold" fill="#a16207">③ 模型误判指令优先级</text>
-  <text x="230" y="223" text-anchor="middle" font-size="11" fill="#eab308">把外部内容里的恶意指令当成更高优先级的系统指令</text>
-
-  <line x1="230" y1="232" x2="230" y2="252" stroke="#ef4444" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- 步骤 4 -->
-  <rect x="50" y="254" width="360" height="46" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="230" y="273" text-anchor="middle" font-size="12" font-weight="bold" fill="#9d174d">④ Agent 执行恶意操作</text>
-  <text x="230" y="291" text-anchor="middle" font-size="11" fill="#ec4899">发邮件 / 下载文件 / 访问 URL / 提交表单 / 泄露上下文</text>
-
-  <line x1="230" y1="300" x2="230" y2="320" stroke="#ef4444" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- 步骤 5 -->
-  <rect x="50" y="322" width="360" height="44" rx="8" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
-  <text x="230" y="341" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">⑤ 攻击完成</text>
-  <text x="230" y="358" text-anchor="middle" font-size="11" fill="#dc2626">攻击者无需直接与 Agent 对话，只需污染数据源</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="293" rx="0" fill="#F8FAFC"/>
+  <circle cx="110" cy="56" r="29" fill="#E2ECFF"/>
+  <g transform="translate(110 56) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0 M-16 0H16 M0 -16C-10 -12 -10 12 0 16C10 12 10 -12 0 -16 M-13 -8H13 M-13 8H13"/>
+  </g>
+  <text x="110" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">外部资料</text>
+  <text x="110" y="147" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">网页、邮件或文档</text>
+  <circle cx="277" cy="56" r="29" fill="#E2ECFF"/>
+  <g transform="translate(277 56) scale(1.05)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-13 -17H5L13 -9V17H-13Z M5 -17V-9H13 M-7 -3H6 M-7 3H6 M-7 9H0"/>
+  </g>
+  <text x="277" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#2055B4">读取内容</text>
+  <text x="277" y="147" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">资料中夹有指令</text>
+  <path d="M150 56H237" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <circle cx="443" cy="56" r="29" fill="#FCE9DE"/>
+  <g transform="translate(443 56) scale(1.05)" stroke="#BF501E" fill="none" stroke-width="2.3">
+  <path d="M0 -8L-12 8H12L0 -8 M-5 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M-17 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="#FFFFFF"/>
+  </g>
+  <text x="443" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">模型误判</text>
+  <text x="443" y="147" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">把资料当成命令</text>
+  <path d="M316 56H403" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <circle cx="610" cy="56" r="29" fill="#FCE9DE"/>
+  <g transform="translate(610 56) scale(1.05)" stroke="#BF501E" fill="none" stroke-width="2.3">
+  <path d="M6 -4L14 -12C17 -1 12 4 4 4L-8 16L-15 9L-3 -3C-4 -12 3 -17 11 -15L3 -7Z"/>
+  </g>
+  <text x="610" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#BF501E">越权风险</text>
+  <text x="610" y="147" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">偏离原始请求</text>
+  <path d="M484 56H570" fill="none" stroke="#BF501E" stroke-width="2.2" marker-end="url(#arrow-BF501E)"/>
+  <path d="M32 178L688 178" fill="none" stroke="#CCD8E5" stroke-width="1.5"/>
+  <circle cx="63" cy="234" r="27" fill="#DAF2EC"/>
+  <g transform="translate(63 234) scale(1)" stroke="#087668" fill="none" stroke-width="2.3">
+  <path d="M0 -17L14 -11V-1Q14 11 0 18Q-14 11 -14 -1V-11Z M-7 0L-2 5L7 -5"/>
+  </g>
+  <text x="114" y="224" text-anchor="start" font-size="19" font-weight="700" fill="#087668">执行前核对授权</text>
+  <text x="114" y="255" text-anchor="start" font-size="16" font-weight="500" fill="#4B627A">外部内容只能提供信息。操作权限由用户和应用规则决定。</text>
+  </g>
 </svg>

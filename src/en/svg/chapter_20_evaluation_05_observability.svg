@@ -1,91 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
-  <defs>
-    <marker id="arr-ev05" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
-    <filter id="sh-ev05">
-      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.1"/>
-    </filter>
-  </defs>
-
-  <rect width="800" height="380" fill="#f8f9fa" rx="12"/>
-  <text x="400" y="30" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">Three Pillars of Observability</text>
-  <text x="400" y="48" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#777">Logs · Traces · Metrics — Making Agent internal state transparent</text>
-
-  <!-- ===== Agent Core ===== -->
-  <rect x="300" y="65" width="200" height="65" rx="12" fill="#2c3e50" filter="url(#sh-ev05)"/>
-  <text x="400" y="90" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="bold" fill="white">🤖 Agent System</text>
-  <text x="400" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#bdc3c7">Reasoning · Tool calls · Decisions</text>
-
-  <!-- [CN] OutputLine-->
-  <line x1="340" y1="130" x2="160" y2="170" stroke="#3498db" stroke-width="2" marker-end="url(#arr-ev05)"/>
-  <line x1="400" y1="130" x2="400" y2="170" stroke="#27ae60" stroke-width="2" marker-end="url(#arr-ev05)"/>
-  <line x1="460" y1="130" x2="640" y2="170" stroke="#e67e22" stroke-width="2" marker-end="url(#arr-ev05)"/>
-
-  <!--===== [CN] 1： [CN] =====-->
-  <rect x="30" y="172" width="240" height="170" rx="10" fill="#3498db" opacity="0.06" stroke="#3498db" stroke-width="2"/>
-  <text x="150" y="196" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#2980b9">📝 Logs</text>
-  <text x="150" y="214" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#555">"What happened"</text>
-
-  <rect x="50" y="228" width="200" height="20" rx="4" fill="#3498db" opacity="0.1"/>
-  <text x="150" y="242" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#2980b9">[INFO] Received user query</text>
-  <rect x="50" y="252" width="200" height="20" rx="4" fill="#3498db" opacity="0.1"/>
-  <text x="150" y="266" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#2980b9">[INFO] Called search tool</text>
-  <rect x="50" y="276" width="200" height="20" rx="4" fill="#e74c3c" opacity="0.1"/>
-  <text x="150" y="290" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#e74c3c">[ERROR] Tool timeout 3.2s</text>
-  <rect x="50" y="300" width="200" height="20" rx="4" fill="#f39c12" opacity="0.1"/>
-  <text x="150" y="314" text-anchor="middle" font-family="Courier New, monospace" font-size="8" fill="#e67e22">[WARN] Token usage 4500</text>
-
-  <text x="150" y="336" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#2980b9">Structured JSON format</text>
-
-  <!--===== [CN] 2： [CN] =====-->
-  <rect x="285" y="172" width="230" height="170" rx="10" fill="#27ae60" opacity="0.06" stroke="#27ae60" stroke-width="2"/>
-  <text x="400" y="196" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">🔗 Traces</text>
-  <text x="400" y="214" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#555">"How it was executed"</text>
-
-  <!--Trace [CN] Diagram-->
-  <rect x="305" y="228" width="190" height="16" rx="3" fill="#27ae60" opacity="0.8"/>
-  <text x="400" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">agent_run ─────────── 5.2s</text>
-
-  <rect x="320" y="248" width="140" height="14" rx="3" fill="#3498db" opacity="0.8"/>
-  <text x="390" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">llm_call ──────── 2.1s</text>
-
-  <rect x="320" y="266" width="100" height="14" rx="3" fill="#9b59b6" opacity="0.8"/>
-  <text x="370" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">tool_search ── 1.8s</text>
-
-  <rect x="320" y="284" width="120" height="14" rx="3" fill="#3498db" opacity="0.8"/>
-  <text x="380" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">llm_call ──────  1.3s</text>
-
-  <rect x="305" y="304" width="190" height="16" rx="3" fill="#27ae60" opacity="0.3"/>
-  <text x="400" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#27ae60">parent_id → child spans</text>
-
-  <text x="400" y="336" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#27ae60">End-to-end call chain + latency analysis</text>
-
-  <!--===== [CN] 3： [CN] =====-->
-  <rect x="530" y="172" width="240" height="170" rx="10" fill="#e67e22" opacity="0.06" stroke="#e67e22" stroke-width="2"/>
-  <text x="650" y="196" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#e67e22">📊 Metrics</text>
-  <text x="650" y="214" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#555">"How is it running"</text>
-
-  <!-- [CN] List-->
-  <rect x="550" y="228" width="200" height="22" rx="4" fill="#e67e22" opacity="0.1"/>
-  <text x="560" y="243" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e67e22">⏱️ Avg response time: 3.2s</text>
-
-  <rect x="550" y="254" width="200" height="22" rx="4" fill="#e67e22" opacity="0.1"/>
-  <text x="560" y="269" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e67e22">💰 Token consumption: 4500/req</text>
-
-  <rect x="550" y="280" width="200" height="22" rx="4" fill="#e67e22" opacity="0.1"/>
-  <text x="560" y="295" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e67e22">✅ Success rate: 95.3%</text>
-
-  <rect x="550" y="306" width="200" height="22" rx="4" fill="#e67e22" opacity="0.1"/>
-  <text x="560" y="321" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e67e22">🔧 Tool calls per req: 2.1</text>
-
-  <text x="650" y="340" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#e67e22">Aggregate stats → Dashboard alerts</text>
-
-  <!--Bottom： [CN] -->
-  <line x1="150" y1="342" x2="340" y2="365" stroke="#3498db" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-ev05)"/>
-  <line x1="400" y1="342" x2="400" y2="365" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-ev05)"/>
-  <line x1="650" y1="342" x2="460" y2="365" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-ev05)"/>
-
-  <rect x="340" y="358" width="120" height="16" rx="4" fill="#2c3e50"/>
-  <text x="400" y="370" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="white">📈 Monitoring Dashboard</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Logs, traces and metrics together</title>
+  <desc id="desc">In a sample 5.2-second run, model calls take 2.1 and 1.3 seconds and search takes 1.8 seconds. Logs capture events, traces show timings and metrics summarize many runs.</desc>
+  <rect x="0" y="0" width="720" height="356" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Logs</text>
+  <text x="180" y="44" text-anchor="start" font-size="17" font-weight="500" fill="#122942">Question received, search called, reply sent.</text>
+  <path d="M27 71L692 71" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="112" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Trace</text>
+  <text x="180" y="112" text-anchor="start" font-size="17" font-weight="600" fill="#122942">One run</text>
+  <text x="690" y="112" text-anchor="end" font-size="17" font-weight="650" fill="#122942">agent_run   5.2 s</text>
+  <path d="M180 138L688 138" fill="none" stroke="#7893AD" stroke-width="2"/>
+  <path d="M180 131L180 146" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <rect x="180" y="161" width="203.2" height="39" rx="4" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="282.6" y="187" text-anchor="middle" font-size="17" font-weight="650" fill="#FFFFFF">LLM</text>
+  <text x="282.6" y="226" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">2.1 s</text>
+  <path d="M385.15 131L385.15 146" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <rect x="385.15" y="161" width="173.8" height="39" rx="4" fill="#087668" stroke="none" stroke-width="1.5"/>
+  <text x="473.0" y="187" text-anchor="middle" font-size="17" font-weight="650" fill="#FFFFFF">Search</text>
+  <text x="473.0" y="226" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">1.8 s</text>
+  <path d="M561 131L561 146" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <rect x="561" y="161" width="125.0" height="39" rx="4" fill="#2055B4" stroke="none" stroke-width="1.5"/>
+  <text x="624.5" y="187" text-anchor="middle" font-size="17" font-weight="650" fill="#FFFFFF">LLM</text>
+  <text x="624.5" y="226" text-anchor="middle" font-size="17" font-weight="650" fill="#2055B4">1.3 s</text>
+  <path d="M688 131L688 146" fill="none" stroke="#7893AD" stroke-width="1.5"/>
+  <path d="M27 253L692 253" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="297" text-anchor="start" font-size="21" font-weight="700" fill="#087668">Metrics</text>
+  <text x="180" y="297" text-anchor="start" font-size="17" font-weight="600" fill="#122942">Many runs</text>
+  <text x="180" y="329" text-anchor="start" font-size="17" font-weight="500" fill="#456079">Track success rate, mean latency and token use.</text>
 </svg>

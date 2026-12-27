@@ -1,48 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="317" viewBox="0 0 720 317" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">How MemRL updates memory values</title>
+  <desc id="desc">Find similar experiences and consider their past utility. Outcomes change the memory values while the language model remains frozen.</desc>
   <defs>
-    <marker id="mr_arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
-    </marker>
+    <marker id="arrow087668" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#087668"/></marker>
   </defs>
-  <rect width="760" height="340" fill="#f8f9fa" rx="12"/>
-  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#2c3e50">MemRL: Retrieval Considers Not Just "Similarity", But Also "Usefulness"</text>
-
-  <text x="200" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#7f8c8d">Traditional RAG Retrieval</text>
-  <rect x="60" y="78" width="280" height="70" rx="9" fill="#95a5a6" opacity="0.12" stroke="#7f8c8d" stroke-width="1.4"/>
-  <text x="200" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#555">Only Ranked by Semantic Similarity</text>
-  <text x="200" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#555">Recall If "Similar", Regardless of Past Success</text>
-
-  <text x="560" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1d9e75">MemRL Retrieval (Models Retrieval as an MDP)</text>
-  <rect x="420" y="78" width="280" height="70" rx="9" fill="#1d9e75" opacity="0.12" stroke="#0f6e56" stroke-width="1.4"/>
-  <text x="560" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0f6e56">Joint Scoring by Similarity + Historical Success Rate</text>
-  <text x="560" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0f6e56">Experiences That Were Used and Succeeded Get Higher Weights</text>
-
-  <text x="380" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">Runtime Non-Parametric Reinforcement Learning Loop (LLM Weights Frozen Throughout)</text>
-
-  <g font-family="Arial, sans-serif">
-    <rect x="55" y="205" width="150" height="52" rx="9" fill="#3498db" opacity="0.13" stroke="#2471a3" stroke-width="1.5"/>
-    <text x="130" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2471a3">Retrieve Memory</text>
-    <text x="130" y="245" text-anchor="middle" font-size="11" fill="#555">Select Experience Based on Current State</text>
-
-    <rect x="245" y="205" width="150" height="52" rx="9" fill="#3498db" opacity="0.13" stroke="#2471a3" stroke-width="1.5"/>
-    <text x="320" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2471a3">Execute Task</text>
-    <text x="320" y="245" text-anchor="middle" font-size="11" fill="#555">Frozen LLM Generates Action</text>
-
-    <rect x="435" y="205" width="150" height="52" rx="9" fill="#3498db" opacity="0.13" stroke="#2471a3" stroke-width="1.5"/>
-    <text x="510" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2471a3">Get Success/Failure</text>
-    <text x="510" y="245" text-anchor="middle" font-size="11" fill="#555">Environment Returns Reward</text>
-
-    <rect x="605" y="205" width="120" height="52" rx="9" fill="#e67e22" opacity="0.13" stroke="#b9690e" stroke-width="1.5"/>
-    <text x="665" y="227" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b9690e">Update Weights</text>
-    <text x="665" y="245" text-anchor="middle" font-size="11" fill="#555">Adjust Memory Score</text>
-  </g>
-
-  <line x1="205" y1="231" x2="239" y2="231" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#mr_arrow)"/>
-  <line x1="395" y1="231" x2="429" y2="231" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#mr_arrow)"/>
-  <line x1="585" y1="231" x2="599" y2="231" stroke="#7f8c8d" stroke-width="1.6" marker-end="url(#mr_arrow)"/>
-
-  <path d="M 665 257 L 665 292 L 130 292 L 130 259" fill="none" stroke="#8e44ad" stroke-width="1.8" marker-end="url(#mr_arrow)"/>
-  <text x="397" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#7d3c98">What's Adjusted Is the "Value Weight of Memory Items", Not Model Parameters — So No Fine-Tuning Needed, No Catastrophic Forgetting</text>
-
-  <text x="380" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#95a5a6">Analogy: Give a Genius (Frozen LLM) a Self-Scoring Notebook — Only Optimize the Notebook, Don't Perform Surgery on the Brain</text>
+  <rect x="0" y="0" width="720" height="317" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.5"/>
+  <text x="27" y="41" text-anchor="start" font-size="21" font-weight="700" fill="#2055B4">Similarity search</text>
+  <text x="691" y="41" text-anchor="end" font-size="17" font-weight="600" fill="#456079">Rank by semantic similarity</text>
+  <path d="M26 64L693 64" fill="none" stroke="#C5D4E1" stroke-width="1.5"/>
+  <text x="27" y="102" text-anchor="start" font-size="21" font-weight="700" fill="#087668">MemRL</text>
+  <text x="691" y="102" text-anchor="end" font-size="17" font-weight="600" fill="#456079">Combine similarity and past utility</text>
+  <rect x="24.0" y="133.0" width="132" height="44" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="90" y="161" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Retrieve</text>
+  <rect x="204.0" y="133.0" width="132" height="44" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="270" y="161" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Act</text>
+  <path d="M163 155L196 155" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="384.0" y="133.0" width="132" height="44" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="450" y="161" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Get reward</text>
+  <path d="M343 155L376 155" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <rect x="564.0" y="133.0" width="132" height="44" rx="7" fill="#D9F3ED" stroke="none" stroke-width="1.5"/>
+  <text x="630" y="161" text-anchor="middle" font-size="17" font-weight="650" fill="#087668">Update value</text>
+  <path d="M523 155L556 155" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <path d="M630 185V241H90V185" fill="none" stroke="#087668" stroke-width="2" marker-end="url(#arrow087668)"/>
+  <text x="360" y="223" text-anchor="middle" font-size="17" font-weight="600" fill="#087668">Reuse updated values next time</text>
+  <text x="360" y="287" text-anchor="middle" font-size="18" font-weight="650" fill="#122942">The language model stays frozen.</text>
 </svg>

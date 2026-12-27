@@ -1,49 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180" width="700" height="180">
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
-    </marker>
-    <marker id="arrow-weak" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#bdc3c7"/>
-    </marker>
-  </defs>
-  <rect width="700" height="180" fill="#f8f9fa" rx="12"/>
-  <text x="350" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">Attention Mechanism: Understanding Word Relationships</text>
-
-  <!-- Input sequence -->
-  <text x="350" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#888">Input sequence</text>
-  <rect x="40" y="65" width="60" height="40" rx="8" fill="#e3f2fd" stroke="#3498db" stroke-width="1.5"/>
-  <text x="70" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3498db">it</text>
-
-  <rect x="120" y="65" width="60" height="40" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1.5"/>
-  <text x="150" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#888">put</text>
-
-  <rect x="200" y="65" width="60" height="40" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1.5"/>
-  <text x="230" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#888">apple</text>
-
-  <rect x="280" y="65" width="60" height="40" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1.5"/>
-  <text x="310" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#888">into</text>
-
-  <rect x="360" y="65" width="60" height="40" rx="8" fill="#d3f9d8" stroke="#27ae60" stroke-width="2.5"/>
-  <text x="390" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#27ae60">basket</text>
-
-  <!-- Strong attention arrow -->
-  <path d="M 390 65 Q 390 30 70 65" stroke="#27ae60" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <text x="230" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#27ae60">Strong attention ("it" = "basket")</text>
-
-  <!-- Weak attention arrow -->
-  <path d="M 230 65 Q 230 50 70 65" stroke="#bdc3c7" stroke-width="1.5" fill="none" stroke-dasharray="4,3" marker-end="url(#arrow-weak)"/>
-  <text x="150" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#bdc3c7">Weak attention</text>
-
-  <!-- Result -->
-  <rect x="480" y="65" width="190" height="40" rx="10" fill="#d3f9d8" stroke="#27ae60" stroke-width="2"/>
-  <text x="575" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#27ae60">✅ "it" = "basket"</text>
-
-  <!-- Arrow to result -->
-  <path d="M 423 85 L 477 85" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Explanation -->
-  <rect x="40" y="125" width="620" height="40" rx="8" fill="#e8f5e9"/>
-  <text x="350" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27ae60">Attention: When processing each word, determines which preceding words are most important</text>
-  <text x="350" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#888">Transformer's multi-head attention allows the model to attend to the most relevant positions in the input sequence when generating each word</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="414" viewBox="0 0 700 414" role="img" aria-labelledby="title desc">
+  <title id="title">What gets attention at the word “it”?</title>
+  <desc id="desc">She put the apple in the basket, then took it away. Illustrative weights for one attention head are 20% for apple, 60% for basket and 20% for all other positions combined. These weights do not settle what “it” refers to.</desc>
+  <rect width="700" height="414" rx="16" fill="#f5f8fc"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#192f4b">
+    <text x="350" y="43" text-anchor="middle" font-size="26" font-weight="700" fill="#182e4c">What gets attention at the word “it”?</text>
+    <text x="80" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#192f4b">She put the</text>
+    <rect x="149" y="70" width="82" height="44" rx="9" fill="#ffeed9" stroke="none"/>
+    <text x="190" y="100" text-anchor="middle" font-size="21" font-weight="700" fill="#964816">apple</text>
+    <text x="278" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#192f4b">in the</text>
+    <rect x="325.5" y="70" width="91" height="44" rx="9" fill="#d4f3ec" stroke="none"/>
+    <text x="371" y="100" text-anchor="middle" font-size="21" font-weight="700" fill="#006755">basket</text>
+    <text x="471" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#192f4b">, then took</text>
+    <rect x="542" y="70" width="46" height="44" rx="9" fill="#2959a9" stroke="none"/>
+    <text x="565" y="100" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">it</text>
+    <text x="629" y="100" text-anchor="middle" font-size="21" font-weight="500" fill="#192f4b">away.</text>
+    <rect x="23" y="133" width="654" height="207" rx="13" fill="white" stroke="#dde5ee"/>
+    <text x="45" y="171" text-anchor="start" font-size="19" font-weight="700" fill="#192f4b">Weights for one attention head</text>
+    <text x="653" y="170" text-anchor="end" font-size="16" font-weight="500" fill="#546985">Illustrative values</text>
+    <g aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(53 212)">
+        <path d="M-1-6C-13-14-18-1-10 10Q-6 16 0 13Q7 16 10 10C18-2 12-13 1-6Z" fill="#f9ba7e" stroke="#9e5018" stroke-width="1.8"/>
+        <path d="M0-6Q-4-14-1-16" fill="none" stroke="#7b4927" stroke-width="2"/>
+        <path d="M1-10Q3-18 12-15Q10-8 1-10" fill="#19745d"/>
+      </g>
+      <g transform="translate(53 260)" stroke="#076454" stroke-width="2">
+        <path d="M-11-4Q0-25 11-4" fill="none"/>
+        <path d="M-15-4H15L11 11H-11Z" fill="#86d8c2"/>
+        <path d="M-16-4H16M-6 1L-5 6M0 1V6M6 1L5 6"/>
+      </g>
+      <g fill="#6c809b"><circle cx="43" cy="308" r="3"/><circle cx="53" cy="308" r="3"/><circle cx="63" cy="308" r="3"/></g>
+    </g>
+    <text x="83" y="219" text-anchor="start" font-size="20" font-weight="600" fill="#192f4b">apple</text>
+    <rect x="200" y="203" width="380" height="18" rx="9" fill="#e9eef6" stroke="none"/>
+    <rect x="200" y="203" width="76" height="18" rx="9" fill="#ce701f" stroke="none"/>
+    <text x="646" y="219" text-anchor="end" font-size="21" font-weight="700" fill="#193653">20%</text>
+    <text x="83" y="267" text-anchor="start" font-size="20" font-weight="600" fill="#192f4b">basket</text>
+    <rect x="200" y="251" width="380" height="18" rx="9" fill="#e9eef6" stroke="none"/>
+    <rect x="200" y="251" width="228" height="18" rx="9" fill="#0b8674" stroke="none"/>
+    <text x="646" y="267" text-anchor="end" font-size="21" font-weight="700" fill="#193653">60%</text>
+    <text x="83" y="315" text-anchor="start" font-size="20" font-weight="600" fill="#192f4b">all others</text>
+    <rect x="200" y="299" width="380" height="18" rx="9" fill="#e9eef6" stroke="none"/>
+    <rect x="200" y="299" width="76" height="18" rx="9" fill="#7389a7" stroke="none"/>
+    <text x="646" y="315" text-anchor="end" font-size="21" font-weight="700" fill="#193653">20%</text>
+    <text x="350" y="370" text-anchor="middle" font-size="19" font-weight="700" fill="#075f52">In this example, “basket” receives more weight than “apple”.</text>
+    <text x="350" y="397" text-anchor="middle" font-size="18" font-weight="500" fill="#354d67">The weights alone cannot tell us what “it” refers to.</text>
+  </g>
 </svg>

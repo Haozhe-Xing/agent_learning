@@ -1,51 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="242" viewBox="0 0 720 242" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Application checks around a model call</title>
+  <desc id="desc">Screen input before inference and check privacy, factuality and format before release.</desc>
   <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#22c55e"/>
-    </marker>
+    <marker id="arrow-087668" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#087668"/></marker>
+    <marker id="arrow-2055B4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#2055B4"/></marker>
   </defs>
-  <rect width="520" height="200" rx="12" fill="#f0fdf4"/>
-  <text x="260" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Guardrails-Enhanced Trust Chain</text>
-
-  <!-- User Input -->
-  <rect x="16" y="50" width="90" height="40" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="61" y="75" text-anchor="middle" font-size="11" fill="#1d4ed8">User Input</text>
-
-  <line x1="106" y1="70" x2="130" y2="70" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- Input Guardrails -->
-  <rect x="132" y="44" width="110" height="52" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
-  <text x="187" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">Input Guardrails</text>
-  <text x="187" y="80" text-anchor="middle" font-size="10" fill="#166534">Programmatic check</text>
-  <text x="187" y="92" text-anchor="middle" font-size="10" fill="#166534">(Unbypassable)</text>
-
-  <line x1="242" y1="70" x2="266" y2="70" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- LLM -->
-  <rect x="268" y="50" width="80" height="40" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="308" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338ca">LLM</text>
-
-  <line x1="348" y1="70" x2="372" y2="70" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- Output Guardrails -->
-  <rect x="374" y="44" width="110" height="52" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
-  <text x="429" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">Output Guardrails</text>
-  <text x="429" y="80" text-anchor="middle" font-size="10" fill="#166534">Programmatic check</text>
-  <text x="429" y="92" text-anchor="middle" font-size="10" fill="#166534">(Unbypassable)</text>
-
-  <line x1="484" y1="70" x2="504" y2="70" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
-
-  <!-- Final Output -->
-  <rect x="506" y="50" width="8" height="40" rx="2" fill="#4ade80"/>
-
-  <!-- Annotations -->
-  <text x="187" y="118" text-anchor="middle" font-size="10" fill="#15803d">↑ Injection detection / Topic constraint</text>
-  <text x="187" y="132" text-anchor="middle" font-size="10" fill="#15803d">PII detection / Format restriction</text>
-  <text x="429" y="118" text-anchor="middle" font-size="10" fill="#15803d">↑ Content safety / Format validation</text>
-  <text x="429" y="132" text-anchor="middle" font-size="10" fill="#15803d">Hallucination detection / Compliance review</text>
-
-  <!-- Explanation -->
-  <rect x="16" y="152" width="488" height="36" rx="8" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
-  <text x="260" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Core idea: Don't rely on model "self-awareness", enforce safety with code</text>
-  <text x="260" y="182" text-anchor="middle" font-size="10" fill="#166534">Programmatic checks = Auditable + Dynamically adjustable + Cannot be bypassed by Prompt</text>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="720" height="242" rx="0" fill="#F8FAFC"/>
+  <circle cx="52" cy="119" r="23" fill="#E2ECFF"/>
+  <g transform="translate(52 119) scale(0.88)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-16 -12H16V9H-3L-11 16V9H-16Z M-9 -5H9 M-9 2H4"/>
+  </g>
+  <text x="52" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Input</text>
+  <circle cx="360" cy="119" r="23" fill="#E2ECFF"/>
+  <g transform="translate(360 119) scale(0.88)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M0 -8L-12 8H12L0 -8 M-5 -10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M-17 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M7 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="#FFFFFF"/>
+  </g>
+  <text x="360" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Model</text>
+  <circle cx="668" cy="119" r="23" fill="#E2ECFF"/>
+  <g transform="translate(668 119) scale(0.88)" stroke="#2055B4" fill="none" stroke-width="2.3">
+  <path d="M-13 -17H5L13 -9V17H-13Z M5 -17V-9H13 M-7 -3H6 M-7 3H6 M-7 9H0"/>
+  </g>
+  <text x="668" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="#122942">Reply</text>
+  <path d="M195 94V144 M215 94V144" fill="none" stroke="#087668" stroke-width="4"/>
+  <text x="205" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#087668">Input checks</text>
+  <text x="205" y="207" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Injection risk, privacy and size</text>
+  <path d="M85 119H184" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M226 119H325" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  <path d="M505 94V144 M525 94V144" fill="none" stroke="#087668" stroke-width="4"/>
+  <text x="515" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#087668">Output checks</text>
+  <text x="515" y="207" text-anchor="middle" font-size="16" font-weight="500" fill="#4B627A">Privacy, facts and format</text>
+  <path d="M395 119H494" fill="none" stroke="#2055B4" stroke-width="2.2" marker-end="url(#arrow-2055B4)"/>
+  <path d="M536 119H635" fill="none" stroke="#087668" stroke-width="2.2" marker-end="url(#arrow-087668)"/>
+  </g>
 </svg>

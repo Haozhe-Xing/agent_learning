@@ -1,34 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280">
-  <defs>
-    <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; }</style>
-  </defs>
-  <rect width="700" height="280" fill="#f0f4f8" rx="14"/>
-  <text x="350" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">技能系统三层架构</text>
-
-  <!-- 技能管理层 -->
-  <rect x="50" y="48" width="600" height="62" rx="10" fill="#9b59b6" opacity="0.12" stroke="#9b59b6" stroke-width="2"/>
-  <text x="350" y="68" text-anchor="middle" font-size="14" font-weight="bold" fill="#9b59b6">技能管理层（Skill Management）</text>
-  <text x="160" y="96" text-anchor="middle" font-size="11" fill="#555">🗂 技能注册</text>
-  <text x="310" y="96" text-anchor="middle" font-size="11" fill="#555">🔍 技能发现</text>
-  <text x="460" y="96" text-anchor="middle" font-size="11" fill="#555">🎯 技能选择</text>
-  <text x="600" y="96" text-anchor="middle" font-size="11" fill="#555">📋 版本管理</text>
-
-  <!-- 技能定义层 -->
-  <rect x="50" y="120" width="600" height="72" rx="10" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="2"/>
-  <text x="350" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">技能定义层（Skill Definition）</text>
-  <rect x="80" y="153" width="160" height="28" rx="6" fill="#3498db" opacity="0.2"/>
-  <text x="160" y="172" text-anchor="middle" font-size="11" fill="#2c3e50">📝 Prompt-based（提示型）</text>
-  <rect x="270" y="153" width="160" height="28" rx="6" fill="#3498db" opacity="0.2"/>
-  <text x="350" y="172" text-anchor="middle" font-size="11" fill="#2c3e50">💻 Code-based（代码型）</text>
-  <rect x="460" y="153" width="170" height="28" rx="6" fill="#3498db" opacity="0.2"/>
-  <text x="545" y="172" text-anchor="middle" font-size="11" fill="#2c3e50">🔄 Workflow-based（工作流型）</text>
-
-  <!-- 基础工具层 -->
-  <rect x="50" y="202" width="600" height="62" rx="10" fill="#27ae60" opacity="0.12" stroke="#27ae60" stroke-width="2"/>
-  <text x="350" y="222" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">基础工具层（Tool Layer）</text>
-  <text x="130" y="250" text-anchor="middle" font-size="11" fill="#555">🔍 search</text>
-  <text x="260" y="250" text-anchor="middle" font-size="11" fill="#555">📄 read_file</text>
-  <text x="400" y="250" text-anchor="middle" font-size="11" fill="#555">🗃 sql_query</text>
-  <text x="540" y="250" text-anchor="middle" font-size="11" fill="#555">📊 plot_chart</text>
-  <text x="630" y="250" text-anchor="middle" font-size="11" fill="#555">...</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" width="720" height="363" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">技能系统的三层分工</title>
+  <desc id="desc">从上到下，管理层选择技能，定义层规定做法，基础工具层提供可执行操作。</desc>
+  <rect x="0" y="0" width="720" height="363" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+  <text x="28" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#112C46">技能系统的三层分工</text>
+  <path d="M28 65L692 65" stroke="#DAE3EB" stroke-width="1.5" fill="none"/>
+  <rect x="28" y="86" width="664" height="74" rx="8" fill="#E4EDFE" stroke="#DAE3EB" stroke-width="1"/>
+  <text x="46" y="130" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#2055B4">03</text>
+  <text x="91" y="117" text-anchor="start" font-weight="650" font-size="19" fill="#2055B4">管理</text>
+  <text x="91" y="142" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">注册、发现、选择和版本控制</text>
+  <path d="M415 102L415 144" stroke="#91A8BA" stroke-width="1" fill="none"/>
+  <text x="449" y="130" text-anchor="start" font-weight="600" font-size="16" fill="#112C46">选择销售分析技能</text>
+  <rect x="28" y="178" width="664" height="74" rx="8" fill="#DCF3ED" stroke="#DAE3EB" stroke-width="1"/>
+  <text x="46" y="222" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#036E61">02</text>
+  <text x="91" y="209" text-anchor="start" font-weight="650" font-size="19" fill="#036E61">定义</text>
+  <text x="91" y="234" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">提示词、代码或工作流</text>
+  <path d="M415 194L415 236" stroke="#91A8BA" stroke-width="1" fill="none"/>
+  <text x="449" y="222" text-anchor="start" font-weight="600" font-size="16" fill="#112C46">按月汇总后绘图</text>
+  <path d="M60 160L60 176" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M55 169L60 176L65 169" stroke="#49627A" stroke-width="2.35" fill="none"/>
+  <rect x="28" y="270" width="664" height="74" rx="8" fill="#FFFFFF" stroke="#DAE3EB" stroke-width="1"/>
+  <text x="46" y="314" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="17" fill="#112C46">01</text>
+  <text x="91" y="301" text-anchor="start" font-weight="650" font-size="19" fill="#112C46">基础工具</text>
+  <text x="91" y="326" text-anchor="start" font-weight="500" font-size="16" fill="#49627A">执行具体的函数或 API 调用</text>
+  <path d="M415 286L415 328" stroke="#91A8BA" stroke-width="1" fill="none"/>
+  <text x="449" y="314" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="16" fill="#112C46">read_csv, plot_chart</text>
+  <path d="M60 252L60 268" stroke="#49627A" stroke-width="2" fill="none"/>
+  <path d="M55 261L60 268L65 261" stroke="#49627A" stroke-width="2.35" fill="none"/>
 </svg>
