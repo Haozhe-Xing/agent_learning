@@ -352,6 +352,7 @@ html:not(.sidebar-visible) .content main {
 .navy .content img,
 .coal .content img,
 .ayu .content img {
+  box-sizing: border-box;
   background: #f8f9fa;
   padding: 8px;
   border-radius: 10px;
@@ -785,7 +786,7 @@ html:not(.sidebar-visible) .content main {
 
 /* 收起侧栏时仍能从当前小节切换语言，避免聚焦按钮时自动回到页首。 */
 @media screen {
-  #mdbook-menu-bar:has(.lang-toggle) {
+  :is(#mdbook-menu-bar, #menu-bar):has(.lang-toggle) {
     position: sticky;
     top: 0 !important;
   }
@@ -902,6 +903,7 @@ html:not(.sidebar-visible) .content main {
 }
 
 /* Keep diagrams legible without enlarging the rest of the page. */
+.content img[aria-haspopup="dialog"] { cursor: zoom-in; }
 html:has(dialog.diagram-reader[open]) { overflow: hidden; }
 dialog.diagram-reader {
   box-sizing: border-box;
@@ -946,4 +948,42 @@ dialog.diagram-reader {
   max-width: none;
   height: auto;
   cursor: zoom-out;
+}
+
+/* Keep mdBook's numbering across a prompt that interrupts an ordered list. */
+.content main > ol[start] > li::before { content: counter(list-item); }
+
+/* The messages are prose. Let them wrap and keep Copy visible on touch devices. */
+.content main:has(> h2#chatgpt) pre:has(> code.language-text) {
+  padding: 0.9rem 1.4rem 1.2rem;
+  white-space: normal;
+}
+.content main:has(> h2#chatgpt) pre > code.language-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 1.5rem/1.65 var(--body-font, system-ui, sans-serif);
+  padding: 0;
+  background: transparent;
+}
+.content main:has(> h2#chatgpt) pre > .buttons {
+  visibility: visible;
+  opacity: 1;
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 0 0.6rem;
+}
+.content main:has(> h2#chatgpt) pre button.clip-button {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  min-height: 36px;
+  color: var(--links);
+  font: 600 1.4rem/1.25 system-ui, sans-serif;
+}
+.content main:has(> h2#chatgpt) pre button.clip-button::before {
+  content: "Copy prompt";
+  filter: none;
+}
+.content main:has(> h2#chatgpt) pre button.clip-button:lang(zh)::before {
+  content: "复制提问";
 }

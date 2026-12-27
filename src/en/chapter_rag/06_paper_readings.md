@@ -200,7 +200,7 @@ For Agents requiring RAG capabilities, LightRAG provides a more practical choice
 
 Agentic RAG upgrades RAG from a "passive pipeline" to "Agent-directed intelligent retrieval":
 
-![Agentic RAG: Workflow Comparison](../svg/chapter_rag_07_agentic_rag.svg)
+![Agentic RAG adds the library branch to a second search to confirm its closing time.](../svg/chapter_rag_07_agentic_rag.svg)
 
 ### Key Technical Components
 
@@ -243,9 +243,30 @@ Agentic RAG is one of the most practical architectural patterns in Agent develop
 
 ---
 
-## 📰 Latest Papers Bulletin
+## Research reading {#-latest-papers-bulletin}
 
-> 🗓️ This section is maintained by daily auto-update tasks. Last updated: **August 5, 2026**
+<!-- research-reading -->
+
+### Do the retrieved passages belong together?
+
+Revision 7 of the library notice says “Saturday, 8 am, east door”. Revision 8 changes this to “9 am, west door”. The new time reaches the index before the new entrance. Both halves of “9 am, east door” have a source, yet no published notice ever said that.
+
+Store a document ID and revision with each passage. Expose the new revision once its required passages are ready. If the old notice has been withdrawn, flag the gap. The paper studies delayed, reordered and reversed updates. Replay revision 7 and check that it cannot overwrite revision 8.
+
+Further reading · [ChronoStream-RAG](https://arxiv.org/abs/2612.27585) (preprint)
+
+<details>
+<summary>Reading questions for 5 additional papers</summary>
+
+- [Guaranteeing Faithful Evidence Extraction in Speculative Retrieval-Augmented Generation](https://arxiv.org/abs/2609.10046) — Can every quoted passage be located in the retrieved source?
+- [Multi-Granularity Context-Enhanced RAG over Multimodal Knowledge Graphs](https://arxiv.org/abs/2608.25986) — What does the global summary add to the evidence from sentences close to an image?
+- [LivingRAG: Augmenting Graph RAG with Experience](https://arxiv.org/abs/2608.25960) — When does past retrieval experience stop helping on a new corpus?
+- [When Context Misleads: Intent-Guided Decoding for Robust Retrieval-Augmented Generation](https://arxiv.org/abs/2608.16515) — Can the assistant set aside a relevant-looking passage that answers a different question?
+- [Beyond Semantic Similarity: Rethinking Retrieval for Agentic Search via Direct Corpus Interaction](https://arxiv.org/abs/2605.05242) — Which search tasks benefit from looking through the corpus in stages?
+
+</details>
+
+---
 
 ### [MASS-RAG: Multi-Agent Synthetic Retrieval-Augmented Generation (2026)](https://arxiv.org/abs/2604.18509)
 

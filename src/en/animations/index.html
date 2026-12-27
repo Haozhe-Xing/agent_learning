@@ -27,7 +27,7 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
     gap: 20px;
     max-width: 900px;
     width: 100%;
@@ -106,7 +106,7 @@
 </head>
 <body>
   <h1>🎬 Interactive Animation Directory</h1>
-  <p class="subtitle">Agent Learning Tutorial — Visual Explanations of 5 Core Concepts</p>
+  <p class="subtitle">Agent Learning Tutorial — Visual Explanations of 6 Core Concepts</p>
 
   <div class="grid">
     <a class="card c1" href="pta_cycle.html">
@@ -120,7 +120,7 @@
     <a class="card c2" href="react_cycle.html">
       <div class="num">2</div>
       <div class="title">🔗 ReAct Reasoning</div>
-      <div class="chapter">Chapter 6 · Reasoning &amp; Planning</div>
+      <div class="chapter">Chapter 5 · Reasoning &amp; Planning</div>
       <div class="desc">Three-way comparison of Thought → Action → Observation. Demonstrates ReAct, CoT-only, and Act-only modes solving the same multi-hop QA.</div>
       <span class="tag">Thinking Framework</span>
     </a>
@@ -136,7 +136,7 @@
     <a class="card c4" href="function_calling.html">
       <div class="num">4</div>
       <div class="title">🔧 Function Calling</div>
-      <div class="chapter">Chapter 4 · Tool Use</div>
+      <div class="chapter">Chapter 3 · Tool Use</div>
       <div class="desc">Three-column animation of a 5-step communication protocol. Simulates ping-pong message passing between User-LLM-Tool Engine, with multi-turn tool calls.</div>
       <span class="tag">Core Mechanism</span>
     </a>
@@ -147,6 +147,14 @@
       <div class="chapter">Chapter 10 · Agentic RL</div>
       <div class="desc">Change eight rewards and watch the mean, advantages and clipped objective respond.</div>
       <span class="tag">Cutting-edge Algorithm</span>
+    </a>
+
+    <a class="card c3" href="dialogue_success.html">
+      <div class="num">6</div>
+      <div class="title">Multi-turn success</div>
+      <div class="chapter">Chapter 20 · Agent evaluation</div>
+      <div class="desc">Move two failures and see how many students can finish their tasks.</div>
+      <span class="tag">Evaluation</span>
     </a>
   </div>
 </body>

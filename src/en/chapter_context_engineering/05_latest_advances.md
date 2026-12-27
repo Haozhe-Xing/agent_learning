@@ -1,94 +1,60 @@
 # 7.5 Latest Advances in Context Engineering
 
-> 🔬 *"The expansion of context windows is not the destination — the real challenge is how to efficiently utilize the 'attention bandwidth' of every token."*
+Imagine a thousand documents. Only one contains the project code you need. If all the documents fit in the context window, will the assistant find the right code? First estimate capacity, then test retrieval.
 
-In previous sections, we learned the theoretical foundations of context engineering — from the distinction between context vs. prompt engineering, attention budget management, to long-horizon task strategies and GSSC practices. These are the "fundamentals." This section discusses the **latest technological breakthroughs and methodological evolutions** happening in this field, which are fundamentally changing how Agent developers manage context.
+Keep those questions in mind as you explore retrieval, prompt caching and context compaction.
 
 In June 2025, Andrej Karpathy publicly stated his preference for using "Context Engineering" over "Prompt Engineering" as a term [1]. Subsequently, Anthropic [2], LangChain [3], and other leading institutions released systematic context engineering guides. From 2025 to 2026, context engineering rapidly evolved from an emerging concept into a **core engineering discipline** of Agent development.
 
-![Context Engineering Frontier Technology Breakthroughs](../svg/chapter_context_05_advances.svg)
+![Context engineering overview. With 20% reserved, a million-token window holds 1,000 documents of 800 tokens each.](../svg/chapter_context_05_advances.svg)
 
 ## Million-Level Context Windows: From Arms Race to Practical Implementation
 
-### The Explosive Growth of Context Windows
+### How many documents will fit? {#the-explosive-growth-of-context-windows}
 
-From 2024 to 2026, context windows experienced a leap from hundreds of thousands to tens of millions:
+Suppose each document uses 800 tokens including its title and separators. Reserve 20% of the window for instructions, the question and the response. In this example, 1K means 1,000 and 1M means 1,000,000.
 
-| Period | Representative Model | Context Window | Equivalent Text Volume |
-|------|---------|-----------|-----------|
-| Early 2023 | GPT-3.5 | 4K tokens | ~3,000 words |
-| Mid 2023 | Claude 2 | 100K tokens | ~75,000 words |
-| 2024 | GPT-4 Turbo | 128K tokens | ~96,000 words |
-| Early 2025 | Gemini 2.5 Pro | 1M tokens | ~750,000 words (about 10 books) |
-| Mid 2025 | Llama 4 Scout | 10M tokens | ~7,500,000 words (about 100 books) |
-| Jul 2026 | Claude Opus 4.8 / Sonnet 4.8 | 1M+ tokens | 1M token standard pricing, no long-context surcharge |
-| Jul 2026 | GPT-5.5 | 272K (standard) / 2M (extended) | 2× premium for input exceeding 272K |
-| Jul 2026 | Gemini 3.1 Pro | 1M+ tokens | Supports video/audio/image/text multimodal |
-| 2026 (experimental) | Magic.dev LTM-2-Mini | 100M tokens | ~75,000,000 words (theoretical, no public user verification yet) |
+| Example window | Tokens available for documents | Documents that fit |
+|---|---:|---:|
+| 4K | 3,200 | 4 |
+| 128K | 102,400 | 128 |
+| 1M | 800,000 | 1,000 |
+| 10M | 8,000,000 | 10,000 |
 
-Two key trends are worth noting:
+Check the third row by calculating 1,000,000 × 0.8 ÷ 800 = 1,000. For a real task, measure lengths with the target model’s tokenizer and adjust the reserve.
 
-**1. Million-level becomes standard**: By July 2026, Claude 4.8, Gemini 3.x, Llama 5, and other mainstream models all provide 1M+ token context windows. This means "entire book" or even "entire codebase" level input is no longer a dream.
+### Move the evidence and ask again {#real-testing-the-true-capability-of-large-windows}
 
-**2. Pricing strategy divergence**: Anthropic (Claude 4.8) implements standard pricing for 1M+ tokens with no additional fees; while OpenAI (GPT-5.5) charges a significant premium beyond 272K. This pricing strategy directly affects Agent architecture choices.
-
-But bigger windows ≠ problem solved. The **Lost-in-the-Middle** problem we discussed in Section 7.2 has not disappeared — in fact, when windows balloon from 128K to 1M, this problem becomes even more severe.
-
-### Real Testing: The True Capability of Large Windows
+Start with a deliberately limited lookup function. Just one of 100 records belongs to Project Moonlight. Move it to lines 10, 50 and 90 in turn. The function reads only the first and last 20 lines. Which trial will it miss?
 
 ```python
-# A real test: retrieving specific information in a 1M token context
-import time
+def records_at(line):
+    rows = [f"Project {i:03d} = {i:04d}" for i in range(1, 101)]
+    rows[line - 1] = "Moonlight = 4217"
+    return rows
 
-def needle_in_haystack_test(model, context_size, needle_position):
-    """
-    Classic "needle in a haystack" test
-    Insert a key piece of information at a specific position amidst extensive filler text,
-    then ask the model to answer questions related to that information
-    """
-    haystack = generate_padding_text(context_size)
-    needle = "The secret number for project Moonlight is 42-ALPHA-7."
-    
-    # Insert key information at the specified position
-    position = int(len(haystack) * needle_position)
-    context = haystack[:position] + needle + haystack[position:]
-    
-    response = model.query(
-        context=context,
-        question="What is the secret number for project Moonlight?"
-    )
-    return response
+def lookup(rows):
+    for row in rows:
+        name, code = row.split(" = ")
+        if name == "Moonlight":
+            return code
+    return None
 
-# Measured results for each model in 2026 (retrieval accuracy)
-results = {
-    "Claude Opus 4.8 (1M)": {
-        "Beginning 10%": "✅ 99%",
-        "Middle 50%": "✅ 97%",  # Most uniform performance across 1M range
-        "End 90%": "✅ 99%",
-        "Full 100%": "✅ 95%",  # Quality remains stable even at million-level windows
-    },
-    "Gemini 3.1 Pro (1M)": {
-        "Beginning 10%": "✅ 99%",
-        "Middle 50%": "✅ 96%",  # Significantly improved Lost-in-the-Middle
-        "End 90%": "✅ 98%",
-        "Full 100%": "⚠️ 89%",  # Still has performance degradation near full capacity
-    },
-    "GPT-5.5 (272K standard)": {
-        "Beginning 10%": "✅ 99%",
-        "Middle 50%": "✅ 93%",
-        "End 90%": "✅ 97%",
-        "Full 100%": "⚠️ 88%",
-    },
-    "DeepSeek R1 (128K)": {
-        "Beginning 10%": "✅ 98%",
-        "Middle 50%": "⚠️ 88%",
-        "End 90%": "✅ 95%",
-        "Full 100%": "⚠️ 82%",
-    },
-}
+for line in (10, 50, 90):
+    rows = records_at(line)
+    edges = rows[:20] + rows[-20:]
+    print(line, lookup(edges), lookup(rows))
 ```
 
-> 💡 **Practical Advice**: Don't blindly pursue maximum window size. If 128K is sufficient, don't fill 1M. **Context quality is far more important than context quantity** — this is the first principle of context engineering. A solution with perfect recall within 100K tokens often outperforms one with unstable performance at 500K tokens.
+```text
+10 4217 4217
+50 None 4217
+90 4217 4217
+```
+
+The middle column searches the edges. The last searches all the records. Line 50 is present in the input, but the limited lookup misses it. These results describe the two searches in the code. They tell us nothing about a particular model’s accuracy.
+
+To test a model, supply the full text. Use a fresh project code for each set of trials and move only the evidence within that set. Repeat the experiment and calculate accuracy separately for each position. This tests whether the middle-position effect from Section 7.2 occurs on your task.
 
 ## Anthropic's Context Engineering Methodology: From Practice to Theory
 
@@ -903,7 +869,7 @@ class ContextQualityMetrics:
 
 | Advance Direction | Core Breakthrough | Practical Impact on Agent Development |
 |---------|---------|----------------------|
-| Million-level context windows | All mainstream models reach 1M tokens by 2026 | Entire book/codebase-level input becomes possible, but quality management becomes even more critical |
+| Large context windows | Test capacity and retrieval separately | Reserve space for output and test evidence at different positions |
 | Anthropic methodology | JIT context, structured prompts, tool design principles | The industry's first systematic production-grade context engineering guide |
 | ACE self-evolving framework | Agent autonomously optimizes context through execution feedback | Self-improvement without fine-tuning, smaller model + good context ≈ large model |
 | Prompt Caching | Cache reuse for repeated context | Multi-turn Agent cost reduced by 40%~70% |
@@ -912,7 +878,7 @@ class ContextQualityMetrics:
 | Context compaction | Tool result clearing + structured summaries | Long-horizon tasks no longer limited by window size |
 | Dynamic tool context | On-demand tool definition loading | Agent with many tools can save significant context space |
 
-> ⏰ *Note: Context management technology is evolving rapidly. Data in this section is current as of **July 2026**. April 2026 highlights: Google TurboQuant reduced KV Cache memory requirements by 6×, GLM-5.1 supports 6000+ tool calls in a single session, ultra-long-context Agent costs dropped significantly; **July 2026 "Collective Upgrade"**: GPT-5.5, Claude Opus 4.8, Gemini 3.1 Pro, etc. universally pushed context windows into the 2M era (GPT-5.5 extended to 2M), Claude Opus 4.8 maintains 1M+ standard pricing. Note: July batch models and specifications are draft projections based on version increment patterns, pending official release for verification. It is recommended to follow [Anthropic Engineering Blog](https://www.anthropic.com/engineering), [LangChain Blog](https://blog.langchain.com/), and each model provider's API update logs for the latest information.*
+> For a cost estimate, count tokens with the target tokenizer and apply current rates to the cached and uncached portions separately. Check the window limit for that model.
 
 ---
 
@@ -920,20 +886,18 @@ class ContextQualityMetrics:
 
 After reading this chapter, first close the book and answer the following questions in your own words, then expand the reference answers for comparison.
 
-**Exercise 1 (Concept)**: By 2026, mainstream models generally support 1M token or even larger context windows. A student concludes: "Since windows are this large, we can just dump the entire codebase and all documents in directly from now on — context engineering is unnecessary." Use the viewpoints from this chapter to refute them.
+**Exercise 1**　Suppose a project’s source code and documentation take 800,000 tokens and the context window holds one million. Should you send the entire project with every question?
 
 <details>
 <summary>Reference Answer</summary>
 
-This conclusion is wrong for three reasons:
+Compare the two approaches on a set of real questions.
 
-1. **Bigger windows ≠ problem solved**. This chapter explicitly points out that the **Lost-in-the-Middle** problem (middle information being ignored) has not only persisted but worsened when windows balloon from 128K to 1M. The measured results table also shows that most models experience a noticeable drop in retrieval accuracy at "full 100%" capacity.
+1. Choose a question answered in one file. Place the evidence near the beginning, middle and end. Check whether the answer cites the right file.
+2. Ask the same question with only the retrieved files. Check the answer and look for dependencies that retrieval missed.
+3. Compare input tokens, cost and latency. A local question may need only one file. A question spanning modules may need more context.
 
-2. **Context quality is far more important than quantity** — this is the "first principle of context engineering" repeatedly emphasized in this chapter. Anthropic's core philosophy is "finding the **minimal set of high-signal tokens** that maximizes desired outcomes" and treats context as a resource with **diminishing marginal returns**: the 100K-th token is far less valuable than the 1K-th. Dumping too much in only lets noise drown out signal. The practical advice given in this chapter: "If 128K is sufficient, don't fill 1M."
-
-3. **Cost and attention budget**. Dumping everything in means paying for a large number of irrelevant tokens (even with Prompt Caching, there are write costs) and diluting the model's attention to truly critical content. Claude Code's approach is the opposite — it only reads a single `CLAUDE.md` file, then uses grep/glob for **on-demand retrieval** (Just-in-Time Context / JIT), rather than dumping the entire codebase in.
-
-So the correct direction is not "stuff more in," but "curate more precisely" — larger windows make context engineering **more important**, not less necessary.
+Fitting 800,000 tokens settles the capacity question. The experiment tells you which approach works for this project.
 
 </details>
 
@@ -1042,9 +1006,34 @@ This is the Compaction pattern actually adopted by production-grade Agents like 
 
 ---
 
-## 📰 Latest Paper Roundup
+## Research reading {#-latest-paper-roundup}
 
-> 🗓️ This section is maintained by a daily automatic update task. Last updated: **August 4, 2026**
+<!-- research-reading -->
+
+### Which copy of the plan survives a restart?
+
+An assistant edits a plan in its working directory, but the task board still shows yesterday’s version. Which copy should it resume from? This survey compares storage designs for agent state, including their isolation, history and consistency.
+
+Name the authoritative copy, the moment a write counts as complete and the way to read it back. Save revision 4, then simulate losing the temporary workspace. If only revision 3 returns, report the missing change before deciding whether to redo it. A message saying “saved” cannot make a temporary file durable.
+
+Further reading · [Filesystems for AI Agents](https://arxiv.org/abs/2612.31379) (preprint)
+
+<details>
+<summary>Reading questions for 9 additional papers</summary>
+
+- [When Can Agents Forget Their Reasoning? ICLR for Long-Horizon Agent Context Compression](https://arxiv.org/abs/2609.29875) — If observations remain available, which parts of earlier reasoning can be discarded?
+- [IterSynth: Rethinking Deep Search Agents via Role-Decoupled Iterative Synthesis](https://arxiv.org/abs/2609.29444) — Can one role condense results without losing the sources needed by another?
+- [Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity](https://arxiv.org/abs/2609.26891) — Which operations can a single interface represent clearly, and which need more structure?
+- [CliffCompaction: Cost-Efficient Compaction for Long-Horizon Coding Agents](https://arxiv.org/abs/2609.26779) — What makes a good moment to shorten a coding session?
+- [Language Models Can Control Their Own Attention](https://arxiv.org/abs/2609.02737) — What evidence would show that the model actually used the selected context?
+- [SKILL.state: Scalable Long-Horizon Agent Skills](https://arxiv.org/abs/2608.26263) — Where should a skill save its progress across separate calls?
+- [Same Model, Different Harness: Different Coding-Agent Results](https://arxiv.org/abs/2608.26218) — How much can the result change when only the execution loop changes?
+- [AWM: Answerable Working Memory for Long-Document VQA Agents](https://arxiv.org/abs/2608.25618) — Can the final memory support the answer once the original document images are removed?
+- [What Does Context Compression Cost an Agent? Interaction Costs Unrevealed by Task-Completion Metrics](https://arxiv.org/abs/2608.16370) — How many extra interactions does it take to recover details removed from context?
+
+</details>
+
+---
 
 ### [Context Engineering: Paradigm Evolution from Prompt Engineering to Enterprise Multi-Agent Architecture (2026)](https://arxiv.org/abs/2603.09619)
 
@@ -1140,7 +1129,7 @@ This is the Compaction pattern actually adopted by production-grade Agents like 
 
 **Method**: C-DIC (Context-Driven Incremental Compression) treats conversations as **interwoven contextual threads**, maintaining revisable compression states for each thread stored in a single compact conversation memory. Each turn executes a lightweight **"Retrieve-Revise-Writeback"** loop, sharing information across turns and updating stale memories; it also adapts Truncated Backpropagation Through Time (TBPTT) for multi-turn training without requiring full history backpropagation. The framework is shown below:
 
-![C-DIC: Multi-thread revisable compression states + Retrieve-Revise-Writeback loop + TBPTT multi-turn training](../svg/chapter_context_paper_2606.12411.png)
+![A question at turn 224 draws on three dinners mentioned in turns 16, 17 and 28.](../svg/chapter_context_paper_2606.12411.png)
 
 > Image source: C-DIC paper (Source: 2026, arXiv:2606.12411, ICML 2026)
 

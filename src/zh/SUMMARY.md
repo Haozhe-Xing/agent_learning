@@ -5,6 +5,7 @@
 ---
 
 - [第一部分：入门篇](./part1.md)
+  - [动手用 ChatGPT、Claude 和 Gemini](./getting_started/first_chat.md)
 
 - [第1章 什么是 Agent？](./chapter_intro/README.md)
   - [1.1 从聊天机器人到智能体的演进](./chapter_intro/01_evolution.md)

@@ -1,7 +1,32 @@
+// Follow mdBook's initial sidebar breakpoint when resizing an open book.
+;(() => {
+  const toggle = document.querySelector('#mdbook-sidebar-toggle-anchor, #sidebar-toggle-anchor')
+  if (!toggle || !window.matchMedia) return
+  const narrow = window.matchMedia('(max-width: 1079px)')
+  let restore = false
+  narrow.addEventListener('change', ({matches}) => {
+    if (matches) {
+      restore = toggle.checked
+      if (!restore) return
+      // The native handler updates ARIA and also writes the desktop preference.
+      let preference
+      try { preference = localStorage.getItem('mdbook-sidebar') } catch {}
+      toggle.click()
+      try {
+        if (preference === null) localStorage.removeItem('mdbook-sidebar')
+        else if (preference !== undefined) localStorage.setItem('mdbook-sidebar', preference)
+      } catch {}
+    } else if (restore && !toggle.checked) {
+      document.querySelector('#mdbook-sidebar-toggle, #sidebar-toggle')?.click()
+    }
+  })
+})()
+
 // Preserve mdBook's native checkbox viewer as a fallback when JavaScript is off.
 ;(() => {
   const main = document.querySelector('main')
-  if (!main || !window.HTMLDialogElement || !main.querySelector('.checkbox-label > img[src$=".svg"]')) return
+  const diagram = 'img:is([src$=".svg" i], [src$=".png" i])'
+  if (!main || !window.HTMLDialogElement || !main.querySelector(diagram)) return
   const zh = document.documentElement.lang.startsWith('zh')
   const text = (cn, en) => zh ? cn : en
   const dialog = document.createElement('dialog')
@@ -37,18 +62,37 @@
   dialog.onclick = event => {
     if (event.target === dialog || event.target === pic) dialog.close()
   }
-  main.addEventListener('change', event => {
-    const box = event.target
-    if (!box.matches('.checkbox-img:checked')) return
-    const source = box.nextElementSibling
-    if (!source?.matches('img[src$=".svg"]')) return
-    box.checked = false
+  function openDiagram(source) {
     pic.alt = source.alt
     pic.src = source.currentSrc || source.src
     dialog.showModal()
     // Leave the labels readable even on a narrow screen. Fit restores the overview.
-    resize(Math.max(1, 1040 / pane.clientWidth), true)
+    const width = source.src.toLowerCase().endsWith('.png')
+      ? Math.min(source.naturalWidth || 1040, 1040)
+      : 1040
+    resize(width / pane.clientWidth, true)
+  }
+  main.addEventListener('change', event => {
+    const box = event.target
+    if (!box.matches('.checkbox-img:checked')) return
+    const source = box.nextElementSibling
+    if (!source?.matches(diagram)) return
+    box.checked = false
+    openDiagram(source)
   })
+  // mdBook 0.4 (GitHub Pages) emits plain images without a checkbox viewer.
+  for (const source of main.querySelectorAll('p > ' + diagram)) {
+    if (source.closest('a, button, label')) continue
+    source.tabIndex = 0
+    source.setAttribute('role', 'button')
+    source.setAttribute('aria-haspopup', 'dialog')
+    source.addEventListener('click', () => openDiagram(source))
+    source.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return
+      event.preventDefault()
+      openDiagram(source)
+    })
+  }
 })()
 
 
@@ -60,6 +104,14 @@
   // Pair mdBook ids, never offsets. A missing or renamed id should fall back
   // to the chapter, without shifting subsequent pairs. See tools/tests/reader.cjs.
   const pairs = {
+    'getting_started/first_chat.html': [
+      ['mainland', 'mainland'],
+      ['study-abroad', 'study-abroad'],
+      ['chatgpt', 'chatgpt'],
+      ['claude', 'claude'],
+      ['gemini', 'gemini'],
+      ['check', 'check'],
+    ],
     'chapter_intro/05_use_cases.html': [
       ['应用全景概览', 'application-overview'],
       ['场景1-编程开发--ai-编程助手', 'scenario-1--programming--development--ai-coding-assistant'],
@@ -364,6 +416,7 @@
   const matched = new Map(pairIds?.map((ids, i) => [ids[language], 'pair-' + i]))
   function key(heading) {
     if (pairIds) return matched.get(heading.id)
+    if (page === 'chapter_llm/04_api_basics.html' && heading.id === 'first-request') return heading.id
     const title = heading.textContent.trim().replace(/^[^\p{L}\d]+/u, '')
     if (page.endsWith('/index.html')) {
       if (/^(学习目标|chapter goals|learning objectives)$/i.test(title)) return 'goals'

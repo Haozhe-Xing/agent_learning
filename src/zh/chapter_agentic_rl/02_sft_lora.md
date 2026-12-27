@@ -571,6 +571,8 @@ def is_overfitting(train_loss: float, val_loss: float, threshold: float = 0.15) 
 
 SFT 最核心的作用是让模型学会 Agent 的**行为格式**。用一个简单的验证脚本检查：
 
+下面几个片段共用一个生成函数 `generate(model, tokenizer, prompt, temperature=...)`，请按所用模型的接口实现它，只返回本轮生成的文本。格式检查假设每道题都需要调用工具。
+
 ```python
 import re
 import json
@@ -582,6 +584,9 @@ def check_format_accuracy(model, tokenizer, eval_prompts: list[str], num_samples
     Returns:
         包含各维度格式正确率的字典
     """
+    num_samples = min(num_samples, len(eval_prompts))
+    if num_samples <= 0:
+        raise ValueError("At least one evaluation prompt is required")
     results = {"think_tag": 0, "tool_call_format": 0, "json_parseable": 0, "total": num_samples}
     
     for prompt in eval_prompts[:num_samples]:
@@ -732,6 +737,7 @@ def check_output_diversity(
 def sft_graduation_check(
     model, tokenizer, eval_dataset, eval_losses: list[float],
     train_loss: float, val_loss: float,
+    baseline_accuracy: float, answer_extractor, answer_checker,
 ) -> dict:
     """
     SFT 毕业检查：综合评估模型是否准备好进入 RL 阶段。
@@ -746,20 +752,26 @@ def sft_graduation_check(
     report["not_overfitting"] = not is_overfitting(train_loss, val_loss)
     
     # 检查 2：格式正确率
-    format_stats = check_format_accuracy(model, tokenizer, eval_dataset)
-    report["format_ok"] = format_stats["format_accuracy"] >= 0.9
+    prompts = [sample["prompt"] for sample in eval_dataset]
+    format_stats = check_format_accuracy(model, tokenizer, prompts)
+    report["format_ok"] = (
+        format_stats["format_accuracy"] >= 0.90
+        and format_stats["tool_call_accuracy"] >= 0.85
+    )
     
     # 检查 3：任务准确率（需要自定义 extractor 和 checker）
-    # accuracy = evaluate_task_accuracy(model, tokenizer, eval_dataset, ...)
-    # report["accuracy_ok"] = accuracy > baseline_accuracy
+    accuracy = evaluate_task_accuracy(
+        model, tokenizer, eval_dataset, answer_extractor, answer_checker
+    )
+    report["accuracy_ok"] = accuracy > baseline_accuracy
     
     # 检查 4：多样性
-    diversity = check_output_diversity(model, tokenizer, eval_dataset[:20])
+    diversity = check_output_diversity(model, tokenizer, prompts[:20])
     report["diversity_ok"] = diversity["is_healthy"]
     
     # 综合判断
     all_checks = [report["loss_converged"], report["not_overfitting"], 
-                  report["format_ok"], report["diversity_ok"]]
+                  report["format_ok"], report["accuracy_ok"], report["diversity_ok"]]
     report["ready_for_rl"] = all(all_checks)
     
     # 生成建议
@@ -772,7 +784,9 @@ def sft_graduation_check(
         if not report["not_overfitting"]:
             issues.append("出现过拟合，减少 epoch 或增加正则化")
         if not report["format_ok"]:
-            issues.append("格式正确率不足 90%，检查数据格式和 special tokens")
+            issues.append("格式正确率不足 90% 或工具调用格式正确率不足 85%，检查标签和参数")
+        if not report["accuracy_ok"]:
+            issues.append("准确率未超过基座模型，检查任务样本")
         if not report["diversity_ok"]:
             issues.append("输出多样性不足，减少训练步数或增大 dropout")
         report["recommendation"] = "❌ 暂不建议进入 RL。需解决：\n" + "\n".join(f"  - {i}" for i in issues)

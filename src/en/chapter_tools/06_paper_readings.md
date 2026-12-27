@@ -95,9 +95,36 @@ Gorilla can be understood as an early representative of the later engineering pa
 
 ---
 
-## 📰 Latest Paper Updates
+## Research reading {#-latest-paper-updates}
 
-> 🗓️ This section is maintained by a daily auto-update task. Last updated: **August 4, 2026**
+<!-- research-reading -->
+
+### Which room does “the second one” refer to?
+
+A student asks for a free room tomorrow afternoon, then adds “with a projector” and finally says “take the second one”. The second room was A203 in the first list and B106 after filtering. Which belongs in the draft?
+
+Use the list the student just saw. Keep the room IDs and the filters together. If the list is ambiguous, ask for confirmation. The study uses follow-ups to test whether an assistant can carry constraints across requests. [Score the whole conversation](../chapter_20_evaluation/06_agent_evaluation.md#dialogue-success) to see what a check of the last tool call misses.
+
+Further reading · [ToolTurns](https://arxiv.org/abs/2611.14925) (preprint)
+
+<details>
+<summary>Reading questions for 11 additional papers</summary>
+
+- [ToolSearcher: Optimizing Tool Selection at Scale via Reinforcement Learning](https://arxiv.org/abs/2609.30906) — When a catalog grows, how often does the correct tool make the shortlist?
+- [Cartograph: Federated Tool Discovery with Operator-Attested Retrieval for AI Agents](https://arxiv.org/abs/2609.30293) — Who vouches for a remote tool’s identity, and who decides whether to use it?
+- [Stale Does Not Mean Unsafe: Measuring Commit-Guard Precision for Tool-Using LLM Agents in Simulated and Transactional Infrastructure](https://arxiv.org/abs/2609.29522) — Which changes to the state would actually invalidate an earlier decision?
+- [REFLEX with Jev for Efficient Selective Control in LLM Agents](https://arxiv.org/abs/2609.26532) — How many requests can the cheaper controller handle before it has to ask for help?
+- [Closed-World Resolution Against Tool Hallucination in LLM Agents](https://arxiv.org/abs/2609.19425) — What should the assistant return when the catalog has no matching operation?
+- [ToolLoop: Closed-Loop Tool-Use Data Synthesis via Decomposed Generation and Dynamic Self-Feedback](https://arxiv.org/abs/2609.09072) — How does feedback on a failed example change the next training example?
+- [Agents' Overreliance on Unreliable Tools](https://arxiv.org/abs/2609.05587) — What evidence should make an agent question a tool result?
+- [Speculative Macro Commit for Faster Tool-Using Agents](https://arxiv.org/abs/2609.03236) — Which steps can start early without committing a change the user did not request?
+- [Agent Seer: Synthesizing Scenarios from Specification Understanding](https://arxiv.org/abs/2608.26133) — Which missing test cases can you infer from a tool’s parameter descriptions?
+- [JIT-Agent: Scaling Harness Intelligence via Just-in-Time Harness Evolution](https://arxiv.org/abs/2608.25593) — When does preparing a workflow for one request cost more than it saves?
+- [ReCache: Efficient KV Cache Reuse and Compression for Tool-Augmented LLM Agents](https://arxiv.org/abs/2608.19662) — If the same tools appear in a different order, which parts of the cached prefix can be reused?
+
+</details>
+
+---
 
 ### [OpenTools: A Community-Driven Framework for Reliable Tool-Using Agents (2026)](https://arxiv.org/abs/2604.00137)
 
@@ -121,7 +148,7 @@ Gorilla can be understood as an early representative of the later engineering pa
 
 > 🧬 **One-Line Summary**: Migrate "Attention is All You Need" from the token level to the tool level — only let the Schema of relevant tools enter the context, cutting MCP's "tool tax."
 
-**Core Problem**: The MCP protocol relies on "stateless + eager Schema injection" to connect Agents with tools, stuffing all tool Schemas into the context every round, causing a hidden overhead of **10k–60k tokens/round** (what the paper calls the *MCP Tax / Tools Tax*). This not only bloats the KV Cache but can also degrade inference quality when context utilization approaches the ~70% "breakpoint."
+**Core Problem**: In the paper’s baseline, the host includes every tool description and input schema in the model context on every turn. The authors cite deployment reports estimating an overhead of **10k–60k tokens per turn** across multiple servers. The [MCP tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) defines how to list and call tools. The host can choose which descriptions to show the model based on the task and permissions.
 
 **Method**: Proposes a **Tool Attention** middleware layer, generalizing the self-attention idea into "gated attention over tools," with three components collaborating: (i) **Intent-Schema Overlap Score (ISO Score)** — uses sentence vectors to compute similarity between user intent and each tool's Schema; (ii) **State-Aware Gating Function** — determines which tools should be "activated" based on conversation state; (iii) **Two-Stage Lazy-Load Schema Pool** — only promotes the full Schema of relevant tools from the pool to the context when truly needed.
 

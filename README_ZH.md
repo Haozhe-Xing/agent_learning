@@ -25,6 +25,10 @@
 
 </div>
 
+**2026 年 12 月选读**　[两种 API 的工具调用](src/zh/chapter_tools/02_function_calling.md) · [审批与恢复](src/zh/chapter_langgraph/05_human_in_the_loop.md) · [搜索助手的自我改进](src/zh/chapter_self_evolving/04_recursive_self_improvement.md) · [多轮对话评分](src/zh/chapter_20_evaluation/06_agent_evaluation.md)
+
+论文选读按章节维护。中英文提供相同的原文链接，部分历史条目在英文版以阅读问题导入。运行 `python3 scripts/audit_research.py` 可离线对照两版引用，链接齐全并不代表结论已经复现。
+
 ---
 
 ## 试跑一个中断后还能恢复的任务
@@ -70,7 +74,7 @@ report-001: verified
 
 - **26 章完整内容**，覆盖基础、核心能力、框架、多 Agent、生产化和综合项目。
 - 中文与英文版采用对齐的章节目录。
-- **330+ 张原创 SVG 图解**和 [**5 个交互动画**](https://haozhe-xing.github.io/agent_learning/zh/animations/)，解释架构、状态、时序和训练流程。
+- **330+ 张原创 SVG 图解**和 [**6 个交互练习**](https://haozhe-xing.github.io/agent_learning/zh/animations/)，解释架构、状态、时序和训练流程。
 - **从论文到工程的解读**，覆盖 ReAct、Reflexion、MemGPT/Letta、GraphRAG、GRPO、MCP、A2A 等主题。
 - **`reference-agent/` 可运行教学底座**，包含工具调用、输入校验、评估、MCP Server、FastAPI 服务和离线测试。
 
@@ -144,7 +148,7 @@ report-001: verified
 </tr>
 </table>
 
-在线书还提供 Agent Loop、ReAct、Function Calling、RAG、GRPO 采样五个交互动画。
+在线书还提供 Agent Loop、ReAct、Function Calling、RAG、GRPO 采样和多轮对话评估六个交互练习。
 
 ---
 

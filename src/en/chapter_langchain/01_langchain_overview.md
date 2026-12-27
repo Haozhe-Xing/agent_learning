@@ -97,9 +97,15 @@ When choosing a development framework, understanding the positioning of differen
 
 ## Quick Start
 
-```python
-# pip install "langchain>=1,<2" "langchain-openai>=1,<2"
+Run `python --version` and check for **Python 3.11 or later**. The [Python package changelog](https://docs.langchain.com/oss/python/releases/changelog) lists this requirement for `langchain` 1.5 and `langchain-core` 1.8 on November 11, 2026. Chapter 13 uses `langgraph`, which adopted the same minimum in version 1.3 on December 8.
 
+```bash
+python -m pip install "langchain>=1.5,<2" "langchain-openai>=1,<2"
+```
+
+The following example calls a model and requires `OPENAI_API_KEY`.
+
+```python
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.prompts import ChatPromptTemplate
@@ -207,7 +213,7 @@ print(reply2)  # Should remember "Alice"
 
 ## Version notes
 
-Use Python 3.10 or later. Use `langchain.agents.create_agent` for tool-using agents and LCEL for fixed pipelines. Legacy components such as `LLMChain` are available from `langchain-classic`. See the [LangChain v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1).
+Use `langchain.agents.create_agent` for tool-using agents and LCEL for fixed pipelines. Legacy components such as `LLMChain` are available from `langchain-classic`. See the [LangChain v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1).
 
 ## Summary
 

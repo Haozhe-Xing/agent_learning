@@ -1,6 +1,6 @@
 # 8.5 实战：构建你的第一个 Harness 系统
 
-> 🛠️ *"学习 Harness Engineering 最好的方式，就是亲手为你现有的 Agent 搭建一套，然后看着它在一周内将失败率降低 50%。"*
+假设编码助手说“测试都过了”，但日志里根本没有测试命令。搭好这一节的验证步骤后，试着让它再交一次这样的结果，看看流程能否拦住。
 
 ---
 
@@ -13,10 +13,10 @@
 - ✅ 自动监控上下文利用率，防止上下文焦虑
 - ✅ 强制执行 Plan-Build-Verify-Fix 工作流
 - ✅ 工具权限分层，防止危险操作
-- ✅ 死循环检测，自动切换策略
-- ✅ 可观测性仪表盘，实时监控 Agent 行为
+- ✅ 多次编辑同一文件时提示助手重新考虑策略
+- ✅ 用工具调用记录和上下文统计检查运行情况
 
-**完整代码**：约 400 行 Python，可直接运行。
+用 Python 3.11 按文件名保存下面的代码。只做离线练习时，直接看第 3、4 步。完整演示还需要第 7 步的模型配置。
 
 ---
 
@@ -32,7 +32,9 @@ harness_demo/
 │   ├── loop_detector.py       # 死循环检测
 │   └── observability.py       # 可观测性
 ├── agent.py                   # Agent 主体（使用 Harness）
-├── AGENTS.md                  # Agent 宪法
+├── check_gate.py              # 离线验收
+├── sample_project/            # 编程助手的练习目录
+│   └── AGENTS.md              # 项目规则
 └── demo.py                    # 演示脚本
 ```
 
@@ -44,7 +46,7 @@ harness_demo/
 
 > **这一步解决什么问题**：在写任何代码前，先定"宪法"。`AGENTS.md` 声明了强制工作流、架构约束和禁止操作，后面 5 个模块都按它执行——它是"人机对齐"的第一道防线。
 
-首先为演示项目编写 `AGENTS.md`：
+先创建 `sample_project/`，在里面编写 `AGENTS.md`。这是后面交给助手的工作目录。
 
 ```markdown
 # AGENTS.md — Harness Demo Project
@@ -60,8 +62,8 @@ harness_demo/
 
 ## 强制工作流程
 完成任何代码修改后，必须按顺序执行：
-1. `pytest tests/ -v --tb=short`（运行测试）
-2. `ruff check src/ --fix`（Lint 检查并自动修复）
+1. `python -m pytest -q --tb=short`（运行测试）
+2. `python -m ruff check .`（检查代码规范）
 3. 若有测试失败，修复后重新执行步骤 1
 
 ## 架构约束
@@ -84,9 +86,7 @@ harness_demo/
 ```python
 # harness/context_manager.py
 
-import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 import tiktoken
 
 
@@ -121,6 +121,7 @@ class HarnessContextManager:
     3. 提供健康报告
     """
     
+    # 这两个值用于演示，可用实际任务记录校准。
     COMPRESSION_THRESHOLD = 0.40
     DANGER_THRESHOLD = 0.70
     
@@ -219,17 +220,19 @@ class HarnessContextManager:
 
 ## Step 3：工具注册表
 
-> **这一步解决什么问题**：工具是 Agent 的"手"，但不是每只手都该随便伸。这个模块给每个工具打上"只读 / 写入 / 危险"标签，危险操作（rm、删除、执行任意命令）会被拦截——把安全边界交给代码，而不是靠 LLM 自觉。
+注册表只暴露列出的工具。权限标签用于分类和记录，真正的限制需要在调用前执行。运行测试也会执行项目代码。练习时请使用自己创建的临时项目，只放练习文件。这个示例没有提供进程隔离。
 
 ```python
 # harness/tool_registry.py
 
+from dataclasses import dataclass
+import sys
+import time
 from enum import IntEnum
 from typing import Callable, Any
 from functools import wraps
 import json
 import subprocess
-import os
 from pathlib import Path
 
 
@@ -338,7 +341,7 @@ class HarnessToolRegistry:
             parameters={
                 "type": "object",
                 "properties": {
-                    "pattern": {"type": "string", "description": "测试模式（默认运行全部）"},
+                    "pattern": {"type": "string", "description": "pytest -k 表达式（默认运行全部）"},
                 },
                 "required": [],
             },
@@ -409,6 +412,10 @@ class HarnessToolRegistry:
             raise ValueError(f"工具不存在：{tool_name}。可用工具：{list(self.tools.keys())}")
         
         tool = self.tools[tool_name]
+        if tool.permission == PermissionLevel.WRITE_DESTRUCTIVE:
+            raise PermissionError(tool_name)
+        if self.agent_role != "code_writer" and tool.permission != PermissionLevel.READ_ONLY:
+            raise PermissionError(tool_name)
         return tool.func(**kwargs)
     
     def get_tool_definitions(self) -> list[dict]:
@@ -430,7 +437,7 @@ class HarnessToolRegistry:
     def _safe_path(self, path: str) -> Path:
         """确保路径在工作目录内（防止路径遍历）"""
         full_path = (self.workspace / path).resolve()
-        if not str(full_path).startswith(str(self.workspace)):
+        if not full_path.is_relative_to(self.workspace):
             raise ValueError(f"禁止访问工作目录外的文件：{path}")
         return full_path
     
@@ -463,7 +470,7 @@ class HarnessToolRegistry:
     def _search_content(self, pattern: str, path: str = ".") -> str:
         full_path = self._safe_path(path)
         result = subprocess.run(
-            ["grep", "-rn", "--include=*.py", pattern, str(full_path)],
+            ["grep", "-rn", "--include=*.py", "--", pattern, str(full_path)],
             capture_output=True, text=True, timeout=30
         )
         return result.stdout[:3000] if result.stdout else "未找到匹配内容"
@@ -481,38 +488,28 @@ class HarnessToolRegistry:
         full_path.write_text(content, encoding="utf-8")
         return f"✅ 已写入：{path}（{len(content)} 字节）"
     
+    def _run_check(self, args: list[str], timeout: int) -> str:
+        try:
+            process = subprocess.run(
+                [sys.executable, "-B", "-m", *args], cwd=self.workspace,
+                capture_output=True, text=True, errors="replace", timeout=timeout,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return json.dumps({"exit_code": None, "log": str(exc)[:1000]})
+        return json.dumps({
+            "exit_code": process.returncode,
+            "log": (process.stdout + process.stderr)[-1500:],
+        }, ensure_ascii=False)
+
     def _run_tests(self, pattern: str = "") -> str:
-        cmd = ["python", "-m", "pytest", "-v", "--tb=short"]
+        args = ["pytest", "-q", "--tb=short"]
         if pattern:
-            cmd.append(pattern)
-        
-        result = subprocess.run(
-            cmd, capture_output=True, text=True,
-            cwd=str(self.workspace), timeout=120
-        )
-        
-        # 返回摘要而非完整输出（节省上下文）
-        output = result.stdout + result.stderr
-        lines = output.split("\n")
-        
-        # 提取关键行：失败的测试和最终统计
-        key_lines = [l for l in lines if 
-                     "PASSED" in l or "FAILED" in l or "ERROR" in l or 
-                     "passed" in l or "failed" in l or "error" in l]
-        
-        return "\n".join(key_lines[-20:])  # 最多返回最后 20 行关键信息
-    
+            args.extend(["-k", pattern])
+        return self._run_check(args, timeout=120)
+
     def _run_linter(self) -> str:
-        result = subprocess.run(
-            ["python", "-m", "ruff", "check", ".", "--output-format=text"],
-            capture_output=True, text=True,
-            cwd=str(self.workspace), timeout=60
-        )
-        output = result.stdout + result.stderr
-        if not output.strip():
-            return "✅ 无 Lint 问题"
-        return output[:2000]  # 限制输出长度
-    
+        return self._run_check(["ruff", "check", "."], timeout=60)
+
     def get_audit_summary(self) -> str:
         """返回工具调用审计摘要"""
         if not self._audit_log:
@@ -540,13 +537,13 @@ class HarnessToolRegistry:
 
 ## Step 4：验证门控
 
-> **这一步解决什么问题**：Agent 生成的代码可能"语法对但逻辑错"。这个模块实现 Plan-Build-Verify-Fix 自验证循环：改完代码 → 自动跑测试 → 失败就自动修复重试——让"提交的代码真的能跑"，而不是"看起来能跑"。
+让验证程序亲自运行 pytest 和 Ruff。先在当前 Python 环境运行 `python -m pip install pytest ruff`。程序使用退出码判定结果，日志只用来排查失败。空日志不能证明测试通过，pytest 没找到测试时会返回非零退出码。这里还会在任务开始时记下 `tests/` 下已有的 Python 文件，允许新增测试，修改原有测试需单独复核。
 
 ```python
 # harness/validation_gate.py
 
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
+import json
 
 
 @dataclass
@@ -570,75 +567,61 @@ class HarnessValidationGate:
     
     def __init__(self, tool_registry):
         self.tools = tool_registry
-    
-    def validate(
-        self,
-        task_description: str,
-        modified_files: list[str],
-    ) -> ValidationResult:
-        """
-        运行完整验证流程
-        
-        检查项：
-        1. 测试套件通过
-        2. Lint 无错误
-        3. 未删除测试文件
-        4. 修改了预期的文件
-        """
+        tests = self.tools.workspace / "tests"
+        self.baseline = {p: p.read_bytes() for p in tests.rglob("*.py")}
+
+    def validate(self) -> ValidationResult:
         checks = {}
         failures = []
-        
-        # 检查 1：运行测试
-        print("  🧪 运行测试...")
-        test_output = self.tools.call("run_tests")
-        test_passed = "failed" not in test_output.lower() and "error" not in test_output.lower()
-        checks["tests_passed"] = test_passed
-        if not test_passed:
-            failures.append(f"测试失败:\n{test_output[:500]}")
-        
-        # 检查 2：Lint 检查
-        print("  📋 运行 Lint 检查...")
-        lint_output = self.tools.call("run_linter")
-        lint_passed = "无 Lint 问题" in lint_output or lint_output.strip() == ""
-        checks["lint_passed"] = lint_passed
-        if not lint_passed:
-            failures.append(f"Lint 问题:\n{lint_output[:300]}")
-        
-        # 检查 3：检查测试文件完整性（防作弊）
-        print("  🛡️ 检查测试文件完整性...")
-        test_integrity = self._check_test_integrity(modified_files)
-        checks["test_integrity"] = test_integrity
-        if not test_integrity:
-            failures.append("⚠️ 检测到测试文件被删除或显著减少！这是不允许的。")
-        
-        passed = len(failures) == 0
-        
-        if passed:
-            print("  ✅ 所有验证通过！")
-        else:
-            print(f"  ❌ {len(failures)} 项验证失败")
-        
-        return ValidationResult(
-            passed=passed,
-            checks=checks,
-            failures=failures,
-        )
-    
-    def _check_test_integrity(self, modified_files: list[str]) -> bool:
-        """检查测试文件是否被违规删除或大量减少"""
-        for file_path in modified_files:
-            if "test" in file_path.lower():
-                # 读取文件内容检查是否有大量删除
-                try:
-                    content = self.tools.call("read_file", path=file_path)
-                    line_count = len(content.split("\n"))
-                    # 如果测试文件现在少于 5 行，很可能有问题
-                    if line_count < 5 and "test" in file_path.lower():
-                        return False
-                except Exception:
-                    pass
-        return True
+        for name, tool in [("tests_passed", "run_tests"), ("lint_passed", "run_linter")]:
+            try:
+                result = json.loads(self.tools.call(tool))
+                code = result.get("exit_code") if isinstance(result, dict) else None
+                checks[name] = type(code) is int and code == 0
+                if not checks[name]:
+                    failures.append(f"{tool}: {result}")
+            except (ValueError, TypeError, OSError) as exc:
+                checks[name] = False
+                failures.append(f"{tool}: {exc}")
+
+        try:
+            checks["test_integrity"] = all(
+                path.read_bytes() == original for path, original in self.baseline.items()
+            )
+        except OSError:
+            checks["test_integrity"] = False
+        if not checks["test_integrity"]:
+            failures.append("已有测试发生变化或无法读取，请复核。")
+        return ValidationResult(all(checks.values()), checks, failures)
 ```
+
+### 离线验收三次提交
+
+只需把第 3、4 步的两个模块保存到 `harness/`。在它的上级目录新建 `check_gate.py`，运行 `python check_gate.py`。脚本在临时目录里工作，无需模型或 API 密钥。先猜猜下面三次验证各会返回什么。
+
+```python
+# check_gate.py
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from harness.tool_registry import HarnessToolRegistry
+from harness.validation_gate import HarnessValidationGate
+
+with TemporaryDirectory() as folder:
+    tests = Path(folder) / "tests"
+    tests.mkdir()
+    gate = HarnessValidationGate(HarnessToolRegistry(folder))
+    print(gate.validate().passed)
+    case = tests / "test_discount.py"
+    for expected in (70, 80):
+        case.write_text(
+            f"def test_discount():\n    assert 100 - 20 == {expected}\n",
+            encoding="utf-8",
+        )
+        print(gate.validate().passed)
+```
+
+依次输出 `False`、`False`、`True`。第一次没有测试，第二次断言写成了 70，第三次才算对。再试试把一个测试放到创建验证门之前，随后改动它。即使退出码都是 0，原有测试文件发生变化也需要复核。
 
 ---
 
@@ -673,7 +656,7 @@ class HarnessLoopDetector:
         self.threshold = threshold
         self.edit_history: dict[str, list[float]] = defaultdict(list)
     
-    def record_edit(self, file_path: str) -> Optional[LoopWarning]:
+    def record_edit(self, file_path: str) -> LoopWarning | None:
         """
         记录一次文件编辑。
         如果超过阈值，返回警告（否则返回 None）。
@@ -733,8 +716,8 @@ class HarnessLoopDetector:
 ```python
 # agent.py
 
+import os
 import json
-import time
 from openai import OpenAI
 from harness.context_manager import HarnessContextManager
 from harness.tool_registry import HarnessToolRegistry
@@ -778,9 +761,9 @@ class HarnessAgent:
     使用 Harness 系统的编程 Agent
     """
     
-    def __init__(self, workspace: str, api_key: str = None, model: str = "gpt-4.1"):
+    def __init__(self, workspace: str, api_key: str = None, model: str | None = None):
         self.workspace = workspace
-        self.model = model
+        self.model = model or os.environ["OPENAI_MODEL"]
         self.client = OpenAI(api_key=api_key)
         
         # 初始化 Harness 组件
@@ -796,12 +779,9 @@ class HarnessAgent:
         env_context = self._build_env_context()
         self.context_manager.add_message("system", env_context)
         
-        # 跟踪修改的文件（用于验证）
-        self._modified_files: list[str] = []
-        
         print(f"✅ Harness Agent 初始化完成")
         print(f"   工作目录：{workspace}")
-        print(f"   模型：{model}")
+        print(f"   模型：{self.model}")
         print(f"   可用工具：{len(self.tool_registry.tools)} 个")
     
     def _build_env_context(self) -> str:
@@ -849,7 +829,6 @@ class HarnessAgent:
         self.context_manager.add_message("user", task)
         
         iteration = 0
-        last_error = None
         
         while iteration < max_iterations:
             iteration += 1
@@ -892,8 +871,6 @@ class HarnessAgent:
                         file_path = tool_args.get("path", "")
                         warning = self.loop_detector.record_edit(file_path)
                         
-                        if file_path not in self._modified_files:
-                            self._modified_files.append(file_path)
                         
                         if warning:
                             # 注入循环警告
@@ -927,10 +904,7 @@ class HarnessAgent:
                 if any(signal in content.lower() for signal in completion_signals):
                     print("\n🔍 检测到任务完成信号，执行强制验证...")
                     
-                    validation = self.validation_gate.validate(
-                        task_description=task,
-                        modified_files=self._modified_files,
-                    )
+                    validation = self.validation_gate.validate()
                     
                     if validation.passed:
                         print("✅ 验证通过！任务成功完成。")
@@ -976,6 +950,8 @@ class HarnessAgent:
 
 ## Step 7：运行演示
 
+只有接入模型时才需要这一步。在运行脚本的 Python 环境执行 `python -m pip install openai tiktoken pytest ruff`。在本地配置 `OPENAI_API_KEY`，再把 `OPENAI_MODEL` 设为你的账号可用、支持 Chat Completions 工具调用的模型。调用会产生费用。
+
 ```python
 # demo.py
 
@@ -991,7 +967,7 @@ def main():
     agent = HarnessAgent(
         workspace=workspace,
         api_key=api_key,
-        model="gpt-4.1",
+        model=os.environ["OPENAI_MODEL"],
     )
     
     # 执行任务
@@ -1050,11 +1026,11 @@ class HarnessObservabilityDashboard:
     """
     
     METRICS = {
-        "context_utilization": "上下文窗口利用率（目标：始终 < 70%）",
-        "iterations_per_task": "每任务循环次数（目标：< 10 次）",
-        "validation_pass_rate": "验证一次通过率（目标：> 80%）",
+        "context_utilization": "上下文窗口利用率（示例目标：始终 < 70%）",
+        "iterations_per_task": "每任务循环次数（示例目标：< 10 次）",
+        "validation_pass_rate": "验证一次通过率（示例目标：> 80%）",
         "compression_trigger_count": "上下文压缩触发次数（越少越好）",
-        "tool_call_success_rate": "工具调用成功率（目标：> 95%）",
+        "tool_call_success_rate": "工具调用成功率（示例目标：> 95%）",
         "task_completion_latency": "任务完成时延（秒）",
     }
     
@@ -1079,13 +1055,11 @@ class HarnessObservabilityDashboard:
 
 | 组件 | 实现的功能 |
 |------|-----------|
-| **上下文管理器** | 实时监控利用率，40% 时自动触发渐进式压缩 |
+| **上下文管理器** | 监测用量，本例在占用率达到 40% 时尝试压缩 |
 | **工具注册表** | 权限分层、路径遍历防护、审计日志 |
-| **验证门控** | 强制测试 + Lint + 防作弊检查，未通过不允许完成 |
+| **验证门控** | 检查测试与 Ruff 的退出码，核对原有测试文件 |
 | **死循环检测** | 监控同一文件的重复编辑，注入"换思路"建议 |
 | **可观测性** | 六大核心指标追踪 |
-
-**下一步**：尝试在你自己的项目中集成这套 Harness 系统。从最基础的验证门控开始——这一项改进通常就能将你的 Agent 的任务成功率提升 20-40%。
 
 ---
 
@@ -1093,9 +1067,9 @@ class HarnessObservabilityDashboard:
 
 想进一步完善你的 Harness 系统，可以考虑：
 
-1. **加入熵治理**（第9.2节的支柱五）：每周自动扫描代码库，创建清洁 PR
-2. **多 Agent 上下文隔离**（第9.2节的支柱四）：当你开始构建多 Agent 系统时
-3. **AGENTS.md 一致性检查**（第9.3节）：将 `AGENTS.md` 验证加入 CI/CD 流水线
+1. **加入熵治理**（第8.2节的支柱五）：每周自动扫描代码库，创建清洁 PR
+2. **多 Agent 上下文隔离**（第8.2节的支柱四）：当你开始构建多 Agent 系统时
+3. **AGENTS.md 一致性检查**（第8.3节）：将 `AGENTS.md` 验证加入 CI/CD 流水线
 
 ---
 

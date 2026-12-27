@@ -2,9 +2,7 @@
 
 ## 大模型入门：不会编程的人，应该怎么开始使用 AI？
 
-> 🌱 *"用好大模型的第一步，不是理解所有技术细节，而是知道它能做什么、不能做什么，以及怎样把任务说清楚。"*
-
-本章不要求你会编程，也不要求你理解神经网络。我们只从使用者的角度出发，把大模型当成一个日常工具来理解。
+新手可以从[网页版使用指南](./getting_started/first_chat.md)开始，了解怎样用中文提问、修改英文消息和读取图片。指南也介绍了[在中国大陆使用豆包和 Kimi](./getting_started/first_chat.md#mainland)以及[出国留学后使用学校账号](./getting_started/first_chat.md#study-abroad)的方法。
 
 ![零基础读者进入大模型世界的路线图](./svg/chapter_llm_00_beginner_map.svg)
 
@@ -246,11 +244,7 @@
 
 ## 新手到底该用哪个 AI？怎么下载？要不要付费？
 
-很多新手最关心的问题不是模型排行榜，而是三个很实际的问题：**我现在该用哪个？去哪里下载？要不要花钱？**
-
-先给一个直接结论：
-
-> **完全零基础的新手，不要一开始研究所有模型。先选一个容易打开、中文体验好、免费额度够用的聊天产品，用一周再决定要不要付费。**
+选择你能访问、学校允许使用的工具。短问题用文字就能试。要读截图或文档，先看你的账号能不能添加附件。
 
 ![怎么选模型：先看任务，不看排行榜](./svg/chapter_llm_00_model_choice_tree.svg)
 
@@ -264,13 +258,7 @@
 | **主要写代码、改项目** | `Cursor`、`Trae`、`GitHub Copilot`、`Claude Code` | 能和代码编辑器或项目文件结合，不只是聊天 |
 | **想低成本调用 API 或本地部署** | `DeepSeek`、`Qwen`、`Llama` | 更偏开发者场景，普通新手可以暂时不用管 |
 
-如果你还是不知道怎么选，可以按这个顺序来：
-
-1. **第一步**：先用一个国内聊天产品，比如 `豆包` 或 `Kimi`。
-2. **第二步**：如果你能正常访问海外服务，再试 `ChatGPT`、`Claude` 或 `Gemini`。
-3. **第三步**：如果你开始写代码或改项目，再考虑 `Cursor`、`Trae`、`GitHub Copilot` 这类编程工具。
-
-对大多数零基础用户来说，**第一周只用一个工具就够了**。不要今天换这个、明天换那个，否则你很难判断到底是工具不行，还是自己的提问方式还不清楚。
+先用一个工具完成一件小事。比如打开[图书馆练习](./getting_started/first_chat.md)，先用文字提问，再换成图片，看看答案里的两个时间有没有变化。
 
 ### 去哪里下载或打开？
 
@@ -278,7 +266,7 @@
 
 | 使用方式 | 怎么开始 | 适合谁 |
 |---|---|---|
-| **网页端** | 在浏览器里搜索产品名称，进入官网登录使用 | 电脑用户，不想安装软件的人 |
+| **网页端** | 从下表打开官网，按页面提示登录 | 电脑用户，不想安装软件的人 |
 | **手机 App** | 在 `App Store`、安卓应用商店搜索产品名称 | 日常聊天、拍照识图、碎片时间使用 |
 | **桌面客户端** | 从产品官网下载，比如 `Cursor`、`Trae` | 需要读写代码项目、长时间办公的人 |
 | **编辑器插件** | 在 `VS Code`、`JetBrains` 等编辑器插件市场安装 | 已经在写代码的人 |
@@ -296,9 +284,9 @@
 
 | 工具 / 产品 | 类型 | 官方入口 | 新手怎么用                                            |
 |---|---|---|--------------------------------------------------|
-| `ChatGPT` | 聊天产品 / 通用 AI 助手 | [ChatGPT](https://chatgpt.com/) / [OpenAI](https://openai.com/chatgpt/) | 适合通用问答、写作、学习、代码解释                                |
-| `Claude` | 聊天产品 / 长文档与代码助手 | [Claude](https://claude.ai/) | 适合长文档阅读、严谨写作、代码理解                                |
-| `Gemini` | 聊天产品 / 多模态助手 | [Gemini](https://gemini.google.com/) | 适合图片、视频、长资料和 Google 生态                           |
+| `ChatGPT` | 聊天产品 / 通用 AI 助手 | [ChatGPT](https://chatgpt.com/) / [OpenAI](https://openai.com/chatgpt/) | [试试一问一答](./getting_started/first_chat.md#chatgpt) |
+| `Claude` | 聊天产品 / 长文档与代码助手 | [Claude](https://claude.ai/) | [上传通知并改稿](./getting_started/first_chat.md#claude) |
+| `Gemini` | 聊天产品 / 多模态助手 | [Gemini](https://gemini.google.com/) | [传图核对时间](./getting_started/first_chat.md#gemini) |
 | `DeepSeek` | 聊天产品 / 模型 API | [DeepSeek Chat](https://chat.deepseek.com/) / [DeepSeek API 平台](https://platform.deepseek.com/) | 普通用户用聊天网页；开发者再看 API                              |
 | `豆包` | 中文聊天产品 / 多模态助手 | [豆包](https://www.doubao.com/) | 适合中文日常使用、写作、搜索、图片理解                              |
 | `Kimi` | 中文聊天产品 / 长文档阅读 | [Kimi](https://kimi.moonshot.cn/) | 适合上传资料、总结长文档、读论文报告                               |
@@ -341,13 +329,7 @@
 1. **付费不等于答案一定正确**：重要事实、数字、法律、医疗、金融建议仍然要核验。
 2. **不要同时订阅太多工具**：普通用户先固定一个主力工具就够了，等遇到明确瓶颈再换。
 
-一个简单的选择建议是：
-
-> **不想折腾：先用 `豆包` 或 `Kimi`。想要更强综合能力：再试 `ChatGPT`、`Claude` 或 `Gemini`。开始认真写代码：再上 `Cursor`、`WorkBuddy` 或 `GitHub Copilot`。**
-
-最重要的是：
-
-> **不要问“哪个模型永远最好”，而要问“我现在这个任务，用哪个最省事”。**
+**现在就试试。** 用 [ChatGPT](./getting_started/first_chat.md#chatgpt) 练习追问，用 [Claude](./getting_started/first_chat.md#claude) 改一条英文消息，或者让 [Gemini](./getting_started/first_chat.md#gemini) 从图里找出开馆时间。只选一个练习就行。
 
 ## 从聊天窗口到 AI 工具：普通人应该怎么选？
 
@@ -412,15 +394,7 @@
 - `豆包`、`通义`、`文心`、`GLM`：适合中文办公、内容生成和国内应用生态。
 - `DeepSeek`、`Qwen`：常被开发者用于代码、推理、低成本 API 或本地部署。
 
-比如你可以这样问：
-
-```text
-我有一份 20 页的行业报告。
-请先帮我总结成 10 条要点，再列出 3 个我应该重点关注的风险。
-要求：不要编造报告里没有的信息。
-```
-
-聊天产品的优点是门槛低、风险低、反馈快。它不直接操作你的电脑，也不会自动修改文件，所以非常适合建立使用 AI 的基本感觉。
+在[图书馆练习](./getting_started/first_chat.md)里，你自己挑选材料，请助手读完再答。准备让助手访问云盘、修改文件或发消息时，先核对它要访问的内容和你授予的权限。
 
 **适合它的任务**：
 
@@ -685,4 +659,4 @@
 | **第2章** 大语言模型基础 | LLM 原理、Prompt Engineering、API 调用 | 熟练驾驭 Agent 的"大脑" |
 ---
 
-*开始学习：[第1章 什么是 Agent？](./chapter_intro/README.md)*
+[动手试一次对话](./getting_started/first_chat.md) · [继续读第 1 章](./chapter_intro/README.md)

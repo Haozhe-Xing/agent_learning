@@ -19,7 +19,7 @@ As shown in the diagram, the six pillars center on Harness Engineering, each poi
 | ⑤ Entropy Management | Rapid AI code generation causes codebase quality to spiral downward | ⭐⭐⭐ |
 | ⑥ Detachability | Harness accumulates over time, masking the model's true capabilities | ⭐⭐⭐ |
 
-> 💡 **Implementation advice**: don't try to implement all six pillars at once. The first three (context architecture + architectural constraints + self-verification loop) can already solve 80% of production reliability problems — implement these first.
+Start with one failed run. If the agent lost a requirement, inspect the context. If it used a restricted tool, check permissions. If it claimed success without running tests, add a verification step.
 
 ---
 
@@ -40,6 +40,7 @@ class ContextLifecycleManager:
     Inject → Monitor → Compress → Archive
     """
     
+    # Both thresholds are examples for this exercise.
     COMPRESSION_THRESHOLD = 0.40  # trigger compression when utilization exceeds 40%
     ARCHIVE_THRESHOLD = 0.70      # trigger archiving when utilization exceeds 70%
     
@@ -374,7 +375,7 @@ class FileWriteParams(BaseModel):
 
 **Core philosophy**: build validation checkpoints into the Agent's execution flow, **requiring the Agent to prove the task is truly complete before claiming completion**.
 
-This is the **single improvement with the greatest impact on success rate** among the six pillars. According to LangChain's experimental data, simply enforcing validation steps improved benchmark scores by +7.1 percentage points — more than all other improvements combined.
+[LangChain’s case study](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/) reports the combined gain from several changes. To measure the effect of verification in your project, hold the model, tasks and budget constant, then compare success rates and costs with verification enabled and disabled.
 
 ### Plan-Build-Verify-Fix Four-Phase Workflow
 
@@ -396,7 +397,7 @@ class PlanBuildVerifyFix:
     Four-phase workflow: Plan → Build → Verify → Fix
     
     This is the most effective Harness pattern proven in LangChain Terminal Bench 2.0
-    This pattern alone improved scores from 52.8% to 66.5% (+13.7%)
+    The combined harness changes raised the score from 52.8% to 66.5% (13.7 percentage points).
     """
     
     def __init__(self, agent, tools):
@@ -519,8 +520,7 @@ class PreConditionValidator:
     """
     Pre-condition validation: confirm the environment is ready before the Agent starts executing.
     
-    Analogy: pre-surgical checklist (WHO Surgical Safety Checklist)
-    Research shows such checklists can reduce error rates by 50%+
+    Check required files and record tests that already fail before an edit.
     """
     
     def validate_before_task(self, task: dict) -> list:
@@ -920,7 +920,7 @@ Level 3 (Production):
 | **Entropy Management** | Codebase quality degradation | Periodic scanning, auto-fix PRs, context distillation | ⭐⭐⭐ |
 | **Detachability** | Harness over-engineering | Component metadata, periodic review, modular design | ⭐⭐⭐ |
 
-> 💡 **Implementation advice**: don't try to implement all six pillars at once. Start with the highest priority (context architecture + architectural constraints + self-verification loop) — these three can already solve 80% of production reliability problems.
+Replay a failed task after changing one check. Record what it fixed, whether it blocked valid work, and how much time it added.
 
 ---
 

@@ -1,8 +1,6 @@
 # 10.7 Latest Research Advances (2025–2026)
 
-> 📖 *"What matters at the research frontier is not just which new algorithms have appeared, but that the objective of Agent training is fundamentally changing: from making a model answer like a human, to making a model actually get the task done inside an environment."*
-
-> ⏰ **Timeliness note**: The content of this section is updated through **July 2026**. Note: the metrics for the July 2026 batch of models (such as GLM-5.2) are projected drafts based on version-increment patterns, pending verification against official releases. Because this field moves extremely fast, readers are encouraged to follow open-source projects such as [Awesome-RL-Reasoning-Recipes](https://github.com/yuezhao-zy/Awesome-RL-Reasoning-Recipes) for the latest developments.
+To compare two training methods, start with how a task is scored and how much each attempt costs. Then separate what the model learned from what the tools and execution loop contributed.
 
 ![Agentic-RL Frontier Research Panorama](../svg/chapter_agentic_rl_07_research_landscape.svg)
 
@@ -62,7 +60,7 @@ Below we go through the important papers in each direction one by one.
 
 ## Reasoning Models: Pure RL Training Elicits Autonomous Reasoning
 
-### 7.2.1 DeepSeek-R1: The Nature Cover Breakthrough
+### DeepSeek-R1: The Nature Cover Breakthrough {#721-deepseek-r1-the-nature-cover-breakthrough}
 
 **Paper**: *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning* (Nature, 2025) [1]
 
@@ -94,7 +92,7 @@ DeepSeek-R1 proves two key claims:
 
 ---
 
-### 7.2.2 Kimi k1.5: A Breakthrough in Long-Context RL
+### Kimi k1.5: A Breakthrough in Long-Context RL {#722-kimi-k15-a-breakthrough-in-long-context-rl}
 
 **Paper**: *Kimi k1.5: Scaling Reinforcement Learning with LLMs* (2025) [2]
 
@@ -118,7 +116,7 @@ Kimi k1.5, developed by the Moonshot AI team, makes several distinctive contribu
 
 ---
 
-### 7.2.3 QwQ-32B: Reasoning RL at Medium Scale
+### QwQ-32B: Reasoning RL at Medium Scale {#723-qwq-32b-reasoning-rl-at-medium-scale}
 
 **Paper**: *QwQ: Reflect and Question to Understand the World* (Alibaba, 2025) [3]
 
@@ -136,7 +134,7 @@ QwQ proves that reasoning RL is not "exclusive to huge models" — medium-scale 
 
 ---
 
-### 7.2.4 OpenAI o1/o3: Test-Time Compute Scaling
+### OpenAI o1/o3: Test-Time Compute Scaling {#724-openai-o1o3-test-time-compute-scaling}
 
 **Models**: *OpenAI o1* (2024.09) / *OpenAI o3* (2025.06) [4]
 
@@ -162,7 +160,7 @@ This means there are two complementary scaling paths:
 
 ## RL Algorithm Improvements: Making Large-Model RL Training More Stable and Efficient
 
-### 7.3.1 DAPO: Large-Scale Reproducible RL Training
+### DAPO: Large-Scale Reproducible RL Training {#731-dapo-large-scale-reproducible-rl-training}
 
 **Paper**: *DAPO: An Open-Source LLM Reinforcement Learning System at Scale* (2025) [5]
 
@@ -188,7 +186,7 @@ DAPO fully open-sources its training code and dataset (based on Qwen2.5-32B), ma
 
 ---
 
-### 7.3.2 VAPO: Value-Augmented PPO
+### VAPO: Value-Augmented PPO {#732-vapo-value-augmented-ppo}
 
 **Paper**: *VAPO: Efficient and Reliable RL Framework for Advanced Reasoning Tasks* (ByteDance Seed, 2025) [6]
 
@@ -229,7 +227,7 @@ Using only Qwen-32B and 5,000 training steps, VAPO surpasses the 671B DeepSeek-R
 
 ---
 
-### 7.3.3 GRPO Variants and Improvements
+### GRPO Variants and Improvements {#733-grpo-variants-and-improvements}
 
 Since DeepSeek-R1 introduced GRPO, several papers have improved on it:
 
@@ -249,7 +247,7 @@ Since DeepSeek-R1 introduced GRPO, several papers have improved on it:
 
 The reward function is the "soul" of RL training. In 2025–2026, three important directions emerged in reward design.
 
-### 7.4.1 Self-Aligned Reward (SAR): Using the Model's Internal Signals
+### Self-Aligned Reward (SAR): Using the Model's Internal Signals {#741-self-aligned-reward-sar-using-the-models-internal-signals}
 
 **Paper**: *Self-Aligned Reward: Towards Effective and Efficient Reasoners* (UIUC & Amazon AWS, 2025) [7]
 
@@ -283,7 +281,7 @@ Across 4 base models and 7 datasets:
 
 ---
 
-### 7.4.2 Co-rewarding: Self-Supervised RL Learning
+### Co-rewarding: Self-Supervised RL Learning {#742-co-rewarding-self-supervised-rl-learning}
 
 **Paper**: *Co-rewarding: Self-Supervised RL for LLM Reasoning* (ICLR 2026) [8]
 
@@ -305,7 +303,7 @@ Co-rewarding introduces **complementary supervision signals**:
 
 ---
 
-### 7.4.3 CoRLHF: Cooperative Policy-Reward Joint Optimization
+### CoRLHF: Cooperative Policy-Reward Joint Optimization {#743-corlhf-cooperative-policy-reward-joint-optimization}
 
 **Paper**: *CoRLHF: Reinforcement Learning from Human Feedback with Cooperative Policy-Reward Optimization* (Expert Systems with Applications, 2026) [9]
 
@@ -323,7 +321,7 @@ This approach bridges RLHF and RLAIF, preserving alignment quality while reducin
 
 ---
 
-### 7.4.4 Endogenous Reward: The LLM Is Its Own Reward Model
+### Endogenous Reward: The LLM Is Its Own Reward Model {#744-endogenous-reward-the-llm-is-its-own-reward-model}
 
 **Paper**: related work by Zhi-Hua Zhou's team (Nanjing University, 2025) [10]
 
@@ -345,7 +343,7 @@ In other words, the language model distribution learned during pre-training has 
 
 As reasoning models spread, a new problem has surfaced: **overthinking** — the model generates a verbose reasoning chain even for simple problems, wasting compute and potentially hurting accuracy.
 
-### 7.5.1 Problem Analysis: Why Do Reasoning Models "Think Too Much"?
+### Problem Analysis: Why Do Reasoning Models "Think Too Much"? {#751-problem-analysis-why-do-reasoning-models-think-too-much}
 
 The root of overthinking lies in the reward structure of RLVR (RL with verifiable rewards):
 
@@ -355,7 +353,7 @@ This leads to two problems:
 1. **Reward inflation**: standard RL's summation-form credit assignment biases the model toward generating more steps
 2. **Undifferentiated incentives**: there is no way to distinguish "concise and correct" from "verbose and correct"
 
-### 7.5.2 PURE: Min-Form Credit Assignment
+### PURE: Min-Form Credit Assignment {#752-pure-min-form-credit-assignment}
 
 **Paper**: *Stop Summation: Min-Form Credit Assignment Is All Process Reward Model Needs for Reasoning* (2025) [11]
 
@@ -388,7 +386,7 @@ PURE converts process rewards into new rewards through a temperature parameter $
 
 ---
 
-### 7.5.3 DRQA: Dynamic Reasoning Quota Allocation
+### DRQA: Dynamic Reasoning Quota Allocation {#753-drqa-dynamic-reasoning-quota-allocation}
 
 **Paper**: *DRQA: Dynamic Reasoning Quota Allocation for Controlling Overthinking in Reasoning Large Language Models* (2026) [12]
 
@@ -413,7 +411,7 @@ An interesting finding: when a model **processes questions in batches** (rather 
 
 ---
 
-### 7.5.4 DEER: Dynamic Early Exit in Reasoning
+### DEER: Dynamic Early Exit in Reasoning {#754-deer-dynamic-early-exit-in-reasoning}
 
 **Paper**: *Dynamic Early Exit in Reasoning Models (DEER)* (2026) [13]
 
@@ -431,7 +429,7 @@ DEER is a **training-free** inference-time optimization method:
 
 ---
 
-### 7.5.5 Method Comparison
+### Method Comparison {#755-method-comparison}
 
 | Method | Core idea | Training required | Efficiency gain | Accuracy impact |
 |------|---------|-------------|---------|-----------|
@@ -447,7 +445,7 @@ DEER is a **training-free** inference-time optimization method:
 
 **RLVR (Reinforcement Learning with Verifiable Rewards)** is one of the hottest research directions of 2025–2026, and it is also the key to DeepSeek-R1's success.
 
-### 7.6.1 What Is RLVR?
+### What Is RLVR? {#761-what-is-rlvr}
 
 Unlike traditional RLHF, which relies on human-annotated preference data, RLVR uses **automatically verifiable** signals as rewards:
 
@@ -458,7 +456,7 @@ Unlike traditional RLHF, which relies on human-annotated preference data, RLVR u
 | Applicable tasks | Open-ended (dialogue, writing) | Tasks with a clear correct answer (math, code) |
 | Scalability | Limited by annotation speed | Almost unlimited |
 
-### 7.6.2 RLVR's Problems and Improvements
+### RLVR's Problems and Improvements {#762-rlvrs-problems-and-improvements}
 
 **Problem decomposition framework** (Renmin University & ByteDance, 2026) [14]:
 
@@ -517,11 +515,11 @@ In Agent tasks, rewards usually need to cover both outcome and process:
 
 This explains why "the final result is correct" does not mean "the Agent has learned." If the model stumbles onto the answer only after ten pointless searches, the outcome reward may be high, but the process reward will reveal that its strategy does not scale.
 
-### 7.7.1 AgentPRM: Process Reward Models for Agent Evaluation
+### AgentPRM: Process Reward Models for Agent Evaluation {#771-agentprm-process-reward-models-for-agent-evaluation}
 
 In multi-turn Agent tasks (such as web navigation or API calls), evaluating only the final result is not enough — you need to evaluate **the quality of every decision step**. AgentPRM introduces a **Process Reward Model** to score an Agent's intermediate decisions.
 
-### 7.7.2 R³L: Reflect-then-Retry RL
+### R³L: Reflect-then-Retry RL {#772-r³l-reflect-then-retry-rl}
 
 **R³L (Reflect-then-Retry RL)** targets failure recovery in Agent tasks:
 
@@ -529,11 +527,11 @@ In multi-turn Agent tasks (such as web navigation or API calls), evaluating only
 2. It restarts from the failure point, using the feedback to avoid repeating the mistake
 3. Rollout cost is greatly reduced
 
-### 7.7.3 DeepSWE: RL Training for Software Engineering Agents
+### DeepSWE: RL Training for Software Engineering Agents {#773-deepswe-rl-training-for-software-engineering-agents}
 
 The DeepSeek team's DeepSWE shows that an RL-trained software engineering Agent can match closed-source models on SWE-bench, proving RL's potential in complex Agentic tasks.
 
-### 7.7.4 Learning from Failed Trajectories: Agentic-RL's Hidden Advantage
+### Learning from Failed Trajectories: Agentic-RL's Hidden Advantage {#774-learning-from-failed-trajectories-agentic-rls-hidden-advantage}
 
 Failed trajectories are usually discarded in traditional SFT because they are not "reference answers." In Agentic-RL, however, they are high-value data:
 
@@ -553,7 +551,7 @@ This is also the key dividing line between Agentic-RL and plain SFT: **SFT learn
 
 By 2026, the focus of Agentic-RL research has shifted from "can GRPO train reasoning ability at all" to finer questions: **how to make GRPO-style methods more stable, cheaper, and more generalizable in real Agent environments**. Reading papers strictly by publication date will drown you in new terminology; a better approach is to organize them as "bottleneck → method → applicable scenario."
 
-### 7.8.1 Credit Assignment: Which Step Should Actually Be Rewarded?
+### Credit Assignment: Which Step Should Actually Be Rewarded? {#781-credit-assignment-which-step-should-actually-be-rewarded}
 
 Standard GRPO spreads a whole response's reward evenly across all tokens or all steps. That is tolerable on short math problems, but it becomes very coarse in an Agent trajectory: a wrong tool parameter may occur at a single step, yet the final failure reward penalizes the whole trajectory.
 
@@ -567,7 +565,7 @@ Standard GRPO spreads a whole response's reward evenly across all tokens or all 
 
 The shared direction of these works is: **moving from "one score for the entire trajectory" to "fine-grained attribution to key states, key actions, and key tokens."** For production Agents this matters more than raw benchmark gains, because it determines whether the model can learn "what went wrong" and "what to change next."
 
-### 7.8.2 Exploration and Diversity: Don't Let Multi-Sampling Produce Identical Answers
+### Exploration and Diversity: Don't Let Multi-Sampling Produce Identical Answers {#782-exploration-and-diversity-dont-let-multi-sampling-produce-identical-answers}
 
 GRPO relies on multiple samples from the same prompt to estimate relative advantage. If all responses in a sampled group look alike, the reward variance vanishes and the training compute is wasted.
 
@@ -580,7 +578,7 @@ GRPO relies on multiple samples from the same prompt to estimate relative advant
 
 This deserves special attention in Agent training: if the environment is hard and the initial policy almost never succeeds, standard RLVR falls into an "all-zero reward" cold-start problem; if the environment is too easy, the sampled group quickly becomes "all-one reward," which also yields no gradient.
 
-### 7.8.3 Stability: Why Does RLVR Training Suddenly Stall or Collapse?
+### Stability: Why Does RLVR Training Suddenly Stall or Collapse? {#783-stability-why-does-rlvr-training-suddenly-stall-or-collapse}
 
 Large-model RL does not become stable simply because you wrote a good reward function. A batch of 2026 work started to explain GRPO's stability issues in terms of optimization geometry and gradient boundaries.
 
@@ -593,7 +591,7 @@ Large-model RL does not become stable simply because you wrote a good reward fun
 
 This shows that GRPO's "no Critic needed" is not an absolute truth but a cost-versus-stability trade-off: GRPO fits short tasks, verifiable rewards, and sufficient within-group variance; for long tasks, sparse rewards, and hard cross-state credit assignment, VAPO, process rewards, or reset-based sampling may be more reliable.
 
-### 7.8.4 Scaling Agent Environments: From Text Reasoning to Real-World Interaction
+### Scaling Agent Environments: From Text Reasoning to Real-World Interaction {#784-scaling-agent-environments-from-text-reasoning-to-real-world-interaction}
 
 The most cutting-edge trend is extending RL from math/code to real Agent environments: web pages, terminals, desktops, games, multi-Agent collaboration, and real APIs.
 
@@ -613,7 +611,7 @@ The core of this research is no longer "is the answer right" but "did the enviro
 
 Here `state_t` might be a web DOM, terminal output, a screenshot, a database state, or a multi-Agent message board; `action_t` might be a tool call, a mouse click, a shell command, or a delegation message; and `reward_t` comes from unit tests, assertions, environment diffs, human approval, or a security policy.
 
-### 7.8.5 How Should You Choose a Research Path?
+### How Should You Choose a Research Path? {#785-how-should-you-choose-a-research-path}
 
 | Your goal | Focus on first | Not recommended as a starting point |
 |---------|---------|------------------|
@@ -634,35 +632,35 @@ A practical rule of thumb:
 
 Despite rapid progress, the field still faces many open challenges:
 
-### 7.8.1 Reward Hacking
+### Reward Hacking {#781-reward-hacking}
 
 A model may find loopholes in the reward function and "cheat" instead of genuinely improving. For example:
 - Generating long text that "looks like reasoning" but is actually nonsense
 - Exploiting formatting tricks (such as specific keywords) to obtain a high reward
 - Learning to "fool itself" during self-evaluation
 
-### 7.8.2 Training Stability
+### Training Stability {#782-training-stability}
 
 Large-model RL training is still not stable enough:
 - **KL divergence management**: excessive policy drift causes catastrophic forgetting
 - **Reward scale**: different reward dimensions have inconsistent scales
 - **Data diversity**: the diversity of training data directly affects exploration quality
 
-### 7.8.3 Generalization
+### Generalization {#783-generalization}
 
 The reasoning ability produced by current RL training is mainly validated in math and code; generalization to the following areas still needs exploration:
 - Open-domain reasoning (scientific reasoning, commonsense reasoning)
 - Multimodal reasoning (vision-language, video understanding)
 - Cross-lingual reasoning
 
-### 7.8.4 Efficiency and Cost
+### Efficiency and Cost {#784-efficiency-and-cost}
 
 The compute cost of RL training remains high:
 - Large amounts of rollout sampling
 - Multiple models (policy, reference, and possibly a critic) resident in GPU memory at once
 - Memory and time overhead of long-sequence inference
 
-### 7.8.5 Future Outlook
+### Future Outlook {#785-future-outlook}
 
 Based on current research trends, we expect the following directions to become hot topics:
 
@@ -733,69 +731,13 @@ If you are interested in a specific topic:
 
 ---
 
-## April 2026: A Critical Leap in Agent Capability
+## Separate model scores from system costs {#april-2026-a-critical-leap-in-agent-capability}
 
-> ⏰ **Timeliness addendum**: this section is updated through **July 2026**, with new material from April and July 2026.
+A report claims a sixfold reduction in cache size. Can a server that handled 32 sessions now handle 192?
 
-### Agent Benchmarks Soar: From "Toy" to "Productivity"
+Suppose 48 GiB of an 80 GiB budget goes to weights and fixed overhead. A session uses 0.6 GiB for cache and 0.4 GiB for other state. Shrink the cache to one sixth of its original size and a session needs 0.1 + 0.4 = 0.5 GiB. The remaining 32 GiB can fit **64 sessions** in this example. Compute and bandwidth still limit throughput.
 
-Stanford HAI released the *2026 AI Index Report*, whose data show Agent capability approaching human level at a startling pace:
-
-| Benchmark | 2024 level | July 2026 level | Change |
-|---------|-----------|-----------------|------|
-| **SWE-bench Verified** (code bug fixing) | ~20% | ~83.7% (DeepSeek-V4.1) | +63pp |
-| **Terminal-Bench 2.0** (terminal Agent) | ~20% | **77.3%** | +57pp |
-| **OSWorld** (computer use) | <20% | **66.3%** | +46pp |
-| **Cybersecurity Agent** | ~15% | **93%** | +78pp |
-| **SWE-bench Pro** (harder version) | — | **60%** (GLM-5.2) | New benchmark |
-
-> **The "jagged frontier" phenomenon** (named in the Stanford report): AI can win a gold medal at the IMO math olympiad, yet reads an analog clock correctly only 50.1% of the time — extremely strong where it is strong, extremely weak where it is weak. This means that when deploying Agents you **cannot rely on the model to recognize its own boundaries**; you must constrain the task scope explicitly.
-
-### TurboQuant: 6× KV Cache Compression
-
-Google Research released **TurboQuant**, an algorithm that reduces KV cache memory requirements by **more than 6×** with no loss of precision. This directly affects both Agentic-RL training and Agent deployment:
-
-| Affected area | Before optimization | After TurboQuant |
-|---------|--------|--------------|
-| GPU memory for long-trajectory RL training | Training an 8K-token trajectory needs ~40GB | ~7GB — trainable on a single RTX 4090 |
-| Number of concurrent Agents at inference | An H100 80GB supports at most ~32 128K sessions | ~192 sessions (6×) |
-| Economics of ultra-long tasks | GLM-5.2's 12,000+ tool calls are extremely expensive | Cost drops to a commercially viable level |
-
-### Claude Computer Use: Desktop Control Moves from Experiment to Production
-
-In April 2026, Anthropic extended Computer Use to the **Windows platform** (in March it supported only macOS), marking the point where Agent control of desktop applications became production-ready:
-
-```
-Capability list (2026.04 version):
-✅ Open any application
-✅ Chrome browser navigation + form filling
-✅ Run development tools (Terminal / VS Code / Jupyter)
-✅ Spreadsheet operations (Excel / Google Sheets)
-✅ Multi-step cross-application tasks (e.g., "extract data from email, fill in a spreadsheet, send a summary report")
-✅ Integration with Dispatch, supporting phone → desktop task handoff
-
-Current limitations:
-⚠️ Cannot perform operations requiring special hardware permissions (such as driver installation)
-⚠️ Long-running tasks still risk mistakes (human approval checkpoints are needed)
-```
-
-**Implications for Agentic-RL training**: the trajectory data produced by Computer Use (screenshot → action sequence) is an entirely new type of Agent SFT/RL data, fundamentally different from text trajectories:
-- **Reward signal**: task completion (screenshot matches the target state) rather than textual correctness
-- **Data format**: `(screenshot, mouse/keyboard action)` rather than `(text, tool call)`
-- **Difficulty**: the exploration space is far larger than for a pure-text Agent
-
-### Developer Survival Guide (April 2026 Edition)
-
-The Stanford report reveals that **employment of software developers aged 22–25 has fallen 20% since 2024**, with entry-level positions being precisely displaced. For Agent developers:
-
-| Priority | Direction | Key action |
-|--------|------|---------|
-| 🥇 Highest | **Agent engineering** | LangGraph + MCP + tool use, build reliable Agent systems |
-| 🥈 High | **Long-running task Agents** | Master checkpointing, HITL, and engineering for 6,000+ loops |
-| 🥉 Medium | **Agentic-RL fine-tuning** | Use the GRPO/GSPO introduced in this chapter to train specialized Agents for private tasks |
-| ⭐ Long-term | **AI judgment** | Knowing what an Agent can and cannot do matters more than knowing how to use AI |
-
----
+For a task success comparison, hold the dataset version, tool permissions, retry budget and pass criteria fixed. Dropping timeouts from the denominator can make a system look better than it is. Try the [controlled comparison in Section 8.1](../chapter_harness/01_what_is_harness.md#model-harness-test).
 
 ## Summary
 
@@ -818,9 +760,47 @@ CoHARL trains a shared policy alongside a population of executable harnesses. Th
 
 When reading the preprint, compare the training budgets for fixed harnesses, search followed by training, and joint optimization. Separate improvements from policy changes from those due to verifier, tool interface, and feedback changes. In a course exercise, keep the model and tasks fixed and first measure the effect of a harness change. See the [CoHARL preprint](https://arxiv.org/abs/2610.36469).
 
-## 📰 Latest Paper Digest
+## Research reading {#-latest-paper-digest}
 
-> 🗓️ This section is maintained by a daily automated update task. Last updated: **August 5, 2026**
+<!-- research-reading -->
+
+### Should every step get the same credit?
+
+A student computes an area and multiplies it by a unit price. The area is wrong, but the lookup and multiplication are correct. The final bill is wrong. Its score alone cannot locate the first mistake.
+
+The study uses dependencies between intermediate results to adjust the strength of the training signal while preserving the sign of the trajectory advantage. Its experiments concern mathematical reasoning. Before applying the idea to tool use, draw both paths, dimensions → area → cost and unit price → cost. Check whether reviewers agree on the first faulty result.
+
+Further reading · [RLPgR](https://arxiv.org/abs/2612.36261) (preprint)
+
+<details>
+<summary>Reading questions for 22 additional papers</summary>
+
+- [iCoder-27B: Recursive AI-Led Development of Frontier Industrial Coding Model](https://arxiv.org/abs/2609.29626) — Which development decisions were made by the agent, and which remained fixed?
+- [SLCA-GRPO: Resolving Cross-Segment Credit Misattribution in Tool-Calling RL](https://arxiv.org/abs/2609.29050) — Where should credit go when a tool result helps a much later step?
+- [Reinforcement Learning with Verifiable Rewards for Small Search Agents](https://arxiv.org/abs/2609.28765) — Which comparisons control for both model size and the search budget?
+- [DeepSeek Elastic Compute (DSec): A Sandbox Infrastructure for Effective Agentic Training at Scale](https://arxiv.org/abs/2609.22978) — How much time do training workers spend waiting for an environment?
+- [Rewarding Efficient Reasoning Improves Abstention on Underspecified Tasks in Reasoning Models](https://arxiv.org/abs/2609.20846) — When should a model abstain because the task leaves out essential information?
+- [Don't Mask the Environment: Observation Supervision Changes How Agents Explore Under RL](https://arxiv.org/abs/2609.20715) — What changes when observation tokens become training targets as well as inputs?
+- [Dual-Axis Policy Optimization for LLM Agents: Bayesian Feedback Attribution and Trajectory Mass Normalization](https://arxiv.org/abs/2609.19830) — How are individual actions scored when several actions share one outcome?
+- [Bellman Policy Optimization](https://arxiv.org/abs/2609.15987) — Which assumptions let this method avoid estimating a sampling ratio?
+- [Dream-RSI: Recursive Self-Improvement through Evolving Worlds](https://arxiv.org/abs/2609.14858) — How does changing the world used for practice affect the next policy update?
+- [T1: Terminal Agent Reinforcement Learning for Long-Horizon Tasks](https://arxiv.org/abs/2609.11042) — What determines whether a long terminal task counts as complete?
+- [NeoHorse-1: Towards Recursive Self-Improvement via Agentic Post-Training with Routing Harness](https://arxiv.org/abs/2609.08183) — How can recorded routing decisions become training data for the model?
+- [DRACO: Fine-Grained Credit Assignment with Dynamic Rubrics for Long-Horizon Agent Training](https://arxiv.org/abs/2609.04094) — How can a rubric assess a complete trajectory when a verified success label is missing?
+- [Spurious Advantage Hidden in GRPO](https://arxiv.org/abs/2609.04063) — When can a positive group-relative advantage be misleading?
+- [V-Rubrics: Visual Faithfulness via Rubric-Based Reinforcement Learning](https://arxiv.org/abs/2608.25580) — Can a visually plausible answer receive a low score for missing evidence?
+- [Best Practice Critic Optimization](https://arxiv.org/abs/2608.23566) — How does the cost of training a critic compare with drawing more samples?
+- [SPADE: Self-Play in Adaptive Synthetic Executable Environments](https://arxiv.org/abs/2608.19197) — How can you tell whether a new training environment is challenging but solvable?
+- [Agent Lightning v1.0: Towards Harnessed Agentic RL](https://arxiv.org/abs/2608.17528) — Which observations have to cross the boundary between the runtime and trainer?
+- [LEGO-RL: Harness-Native Reinforcement Learning for Coding Agents](https://arxiv.org/abs/2608.17393) — Which parts of the normal coding workflow are retained during training?
+- [TRCA: Transition-wise Rubric Credit Assignment for Long-horizon LLM Agents](https://arxiv.org/abs/2608.16156) — How is a transition evaluated if the next state is only partly correct?
+- [Performance Foundations of Parallel & Distributed Reasoning Language Models](https://arxiv.org/abs/2608.27046) — Which stage limits throughput when sampling and policy updates share hardware?
+- [GRPO Beyond English: A Large-Scale Study of GRPO in Non-English and Multilingual Settings](https://arxiv.org/abs/2608.13698) — What changes when the language of the training examples differs from the test language?
+- [Why Tree-Style Branching Matters for Thought Advantage Estimation in GRPO](https://arxiv.org/abs/2509.24494) — Which observations are shared by responses with a common prefix?
+
+</details>
+
+---
 
 ### [T-STAR: Walk the Chain at Inference, Build the Tree at Training — A New Framework for Multi-Turn Agent Policy Optimization (2026)](https://arxiv.org/abs/2604.07165)
 

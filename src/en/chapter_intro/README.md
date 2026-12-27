@@ -1,14 +1,10 @@
 # Chapter 1: What is an Agent?
 
-> 🎯 *"An Agent is not just a chatbot — it is an intelligent entity capable of autonomously perceiving its environment, making decisions, and taking action."*
-
 ## Chapter Overview
 
-Welcome to the world of Agent development! In this chapter, we start from the most fundamental concepts to help you build a comprehensive understanding of AI Agents.
+In the [library exercise](../getting_started/first_chat.md), you gave the assistant a notice to read. Take away the notice and ask “Can I go inside the library at 8:30 tomorrow?” First the assistant has to work out which library you mean.
 
-If you've used conversational AI like ChatGPT or Claude, you might wonder: "Aren't these Agents?" In fact, there is a fundamental difference. A true Agent doesn't just "talk" — it can "do things." It can use tools, access databases, call APIs, execute code, and even formulate plans and self-correct.
-
-This chapter will help you understand these core differences and lay a solid conceptual foundation for the hands-on development ahead.
+Give it a tool for looking up campus notices. Can it choose the right campus, check the date and use the result to answer? If the search returns nothing, will it ask you a question or guess a time? This chapter follows those decisions. Even within one chat app, the tools and permissions available can change what the assistant can do.
 
 ![Agent Execution Chain Overview](../svg/chapter_intro_agent_chain.svg)
 

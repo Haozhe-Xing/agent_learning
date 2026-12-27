@@ -27,7 +27,7 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
     gap: 20px;
     max-width: 900px;
     width: 100%;
@@ -106,7 +106,7 @@
 </head>
 <body>
   <h1>🎬 交互式动画目录</h1>
-  <p class="subtitle">Agent 学习教程 — 5 个核心概念的可视化解释</p>
+  <p class="subtitle">Agent 学习教程 — 6 个核心概念的可视化解释</p>
 
   <div class="grid">
     <a class="card c1" href="pta_cycle.html">
@@ -120,7 +120,7 @@
     <a class="card c2" href="react_cycle.html">
       <div class="num">2</div>
       <div class="title">🔗 ReAct 推理</div>
-      <div class="chapter">第 6 章 · 推理与规划</div>
+      <div class="chapter">第 5 章 · 推理与规划</div>
       <div class="desc">Thought → Action → Observation 的三方对比演示。同时展示 ReAct、纯 CoT、Act-only 三种模式解决同一个多跳问答。</div>
       <span class="tag">思考框架</span>
     </a>
@@ -136,7 +136,7 @@
     <a class="card c4" href="function_calling.html">
       <div class="num">4</div>
       <div class="title">🔧 Function Calling</div>
-      <div class="chapter">第 4 章 · 工具使用</div>
+      <div class="chapter">第 3 章 · 工具使用</div>
       <div class="desc">5 步通信协议的三栏动画。模拟用户-LLM-工具引擎之间的"乒乓球"式消息传递，含多轮工具调用。</div>
       <span class="tag">核心机制</span>
     </a>
@@ -147,6 +147,14 @@
       <div class="chapter">第 10 章 · Agentic RL</div>
       <div class="desc">修改八条奖励，观察组均值、相对优势和裁剪项怎样变化。</div>
       <span class="tag">前沿算法</span>
+    </a>
+
+    <a class="card c3" href="dialogue_success.html">
+      <div class="num">6</div>
+      <div class="title">多轮对话成功率</div>
+      <div class="chapter">第 20 章 · Agent 评估</div>
+      <div class="desc">移动两次失败的位置，看看能办完整件事的人数如何变化。</div>
+      <span class="tag">评估练习</span>
     </a>
   </div>
 </body>

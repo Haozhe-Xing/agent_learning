@@ -43,6 +43,13 @@ function render(lang, page, hash = '', extraHeading = false) {
 }
 
 for (const [page, chinese, english] of [
+  ['getting_started/first_chat.html', 'mainland', 'mainland'],
+  ['getting_started/first_chat.html', 'study-abroad', 'study-abroad'],
+  ['getting_started/first_chat.html', 'chatgpt', 'chatgpt'],
+  ['getting_started/first_chat.html', 'claude', 'claude'],
+  ['getting_started/first_chat.html', 'gemini', 'gemini'],
+  ['getting_started/first_chat.html', 'check', 'check'],
+  ['chapter_llm/04_api_basics.html', 'first-request', 'first-request'],
   ['chapter_llm/', '-学习路径', '-learning-path'],
   ['chapter_llm/index.html', '本章概览', 'chapter-overview'],
   ['chapter_tools/02_function_calling.html', '完整流程5-步', 'the-complete-function-calling-flow'],

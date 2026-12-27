@@ -14,13 +14,14 @@ Agent 的任务成功率由模型、工具、上下文和运行时共同决定�
 
 ## 模型与 API 规格示例
 
-下表是 **2026-11-27** 核验的几个示例，方便区分历史型号和近期 API 变化。
+接入前要分开查两件事。目标模型能调用哪个接口？你需要的功能在该接口上是否可用？下表按发布时间举例，实际接入时再核对官方文档。
 
 | 类型 | 型号与时间 | 和 Agent 有关的规格 |
 |---|---|---|
 | 历史参照 | GPT-5.5，2026-04-23 发布 | OpenAI API 规格为 1,050,000 token 上下文。参见[发布公告](https://openai.com/index/introducing-gpt-5-5/)及[模型规格](https://developers.openai.com/api/docs/models/gpt-5.5)。 |
 | 历史参照 | Claude Opus 4.8，2026-05-28 发布 | Claude API 文档列出 1M token 上下文。参见[发布公告](https://www.anthropic.com/news/claude-opus-4-8)及[模型规格](https://platform.claude.com/docs/en/models/opus-4-8/overview)。 |
 | API 兼容性 | GPT-6.2 Astra / Sol，2026-11-17 上线 API | 两者支持 Responses 和 Chat Completions。工具调用使用 Responses。参见 [OpenAI API 更新记录](https://developers.openai.com/api/docs/changelog)。 |
+| 多模态输入 | GPT-6.3 Astra，2026-12-11 | 支持 Responses 与 Chat Completions。用 Responses 可直接送入音频，检查视频片段则要提供 `video_read` 工具。参见[发布记录](https://developers.openai.com/api/docs/changelog)。 |
 
 ## 如何选型
 
@@ -72,12 +73,9 @@ Agent 的任务成功率由模型、工具、上下文和运行时共同决定�
 **与本章关系**：对应 2.7 基座模型架构详解，Soofi S 代表了 Mamba-Transformer 混合架构在 MoE 配置下的最新大规模验证——近恒定推理缓存特性对长上下文 Agent 部署具有直接工程价值，与 Cola DLM（扩散范式）共同展示自回归之外基座模型架构的多样化探索方向。
 
 ---
-### [GLM-5.3-Flash：Z.ai 首款原生多模态开源 MoE 模型，MIT 许可、百万上下文（2026）](https://arxiv.org/abs/2602.15763)
 
-**发表**：2026 年 8 月 26 日正式发布 | 技术报告 [arXiv:2602.15763](https://arxiv.org/abs/2602.15763)
+### 名字相近，参数可以照搬吗？
 
-**核心贡献**：Z.ai 于 2026 年 8 月 26 日发布 GLM-5.3-Flash，是 GLM-5 系列首款原生多模态模型。关键参数：320B 总参数 / 18B 激活参数（MoE），首次采用**混合稀疏注意力 + 线性注意力**架构（业界首个在前沿开源模型中使用此设计），搭配 Manifold-Constrained Hyper-Connections（mHC），最大上下文 **1,048,576 tokens**，MIT 许可开放权重。Z.ai 自测显示相比 GLM-5.2 在 Agent 基准上提升显著：DeepSWE v1.1 +17.2pp（63.4 vs 46.2）、AutomationBench v1.0.6 +22.6pp（48.8 vs 26.2）、Toolathlon Verified +18.5pp。正式发布前以"Ox Alpha"名义在 OpenRouter 运行约一周，期间处理约 23.2 万亿 token。通过 SGLang/vLLM/TokenSpeed/KTransformers 支持本地部署。
+[GLM-5 技术报告](https://arxiv.org/abs/2602.15763)介绍的是 GLM-5。想知道 GLM-5.3-Flash 能不能读图，应直接查[这个版本的模型卡](https://huggingface.co/zai-org/GLM-5.3-Flash)。卡片列出原生多模态能力、总参数 320B 和每次激活 18B。部署时仍要为权重安排存储，不能按 18B 估算整个模型的存储空间。
 
-**与本章关系**：直接对应本章「基座模型图谱」与「模型架构创新」知识点，GLM-5.3-Flash 的混合 Sparse+Linear Attention 架构在长上下文推理缓存开销上具有理论优势，其 MIT 许可 + 百万上下文 + 强 Agent 基准表现的组合，使其成为目前最值得关注的开源 Agent 基座模型之一。
-
----
+选两个名字相近的版本，分别查输入类型、许可证和推理框架要求。把同一张带有小字的课表发给你准备部署的版本，验证它能否读出具体教室和上课时间。

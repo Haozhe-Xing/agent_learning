@@ -5,6 +5,7 @@
 ---
 
 - [Part I: Getting Started](./part1.md)
+  - [Try ChatGPT, Claude and Gemini](./getting_started/first_chat.md)
 
 - [Chapter 1: What Is an Agent?](./chapter_intro/README.md)
   - [1.1 From Chatbots to Intelligent Agents](./chapter_intro/01_evolution.md)

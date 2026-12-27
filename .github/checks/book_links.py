@@ -77,6 +77,7 @@ def normalize(root, file, page):
 
 
 def check(root, fix=False, editions=("zh", "en")):
+    root = Path(root).resolve()
     errors = []
     for edition in editions:
         if not (root / edition / "index.html").is_file():

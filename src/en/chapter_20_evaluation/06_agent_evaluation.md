@@ -1,8 +1,20 @@
 # 20.6 Agent-Specific Evaluation Frameworks
 
-> **Goal**: Master frontier methods for agent evaluation, including the Agent-as-Judge paradigm and benchmarks such as τ-bench / OSWorld / SWE-bench, and be able to implement a complete Agent-as-Judge evaluator.
+## Seven requests succeeded. How many students finished? {#dialogue-success}
 
----
+Three students each ask a campus assistant to find an available room, check for a projector and draft a booking. Score the requests independently. A student finishes only when all three succeed.
+
+| Student | Find room | Check projector | Draft booking | Finished |
+|---|---|---|---|---|
+| A | Pass | Pass | Pass | Yes |
+| B | Pass | Fail | Pass | No |
+| C | Pass | Pass | Fail | No |
+
+**Seven of nine requests succeeded, yet only one of three students finished.** B got a draft but still has no idea whether the room can show slides. A check of the final reply alone would miss that failure.
+
+[Move both failures to one student](../animations/dialogue_success.html). The number of successful requests stays at seven, but two students now finish.
+
+The November 2026 [ToolTurns preprint](https://arxiv.org/abs/2611.14925) starts with an underspecified request and follows up twice to test whether an assistant carries constraints across turns. The table uses our own classroom example. In a regression test, record each request outcome, whether the conversation succeeded and the first failed step. If an earlier failure blocks a later step, mark that step as blocked and keep it out of the success count.
 
 ## From LLM-as-Judge to Agent-as-Judge
 

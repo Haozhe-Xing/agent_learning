@@ -67,6 +67,19 @@ The diagram clearly shows the division of responsibilities:
 
 **The relationship between the two**: there is bidirectional interaction between Model and Harness — the Model outputs execution results to the Harness, and the Harness feeds back constraint information and validation conclusions to the Model, guiding the next step. This **closed-loop feedback mechanism** is the core distinction between Harness Engineering and traditional Prompt Engineering.
 
+### Which change improved the result? {#model-harness-test}
+
+We switch from model A to model B and allow one retry after a formatting failure. Success rises from six to nine of the same ten tasks. Did the model earn all three extra successes?
+
+| Same ten tasks | Model A | Model B |
+|---|---:|---:|
+| Original loop, no retries | 6/10 | 7/10 |
+| New loop, one retry after a format error | 8/10 | 9/10 |
+
+Read across a row. Switching models adds one success. Read down a column. Allowing a retry adds two. The classroom example still lacks a number you need for deployment, the cost per completed task. Sum the cost of all attempts, including failures, and divide by the number of successes.
+
+[An October 2026 study](https://arxiv.org/abs/2610.32483) measures whether a run produces a scorable result separately from whether it solves the task. Log both flags. A timeout, a wrong answer and a correct answer each tell you something different.
+
 ---
 
 ## Differences from Other Engineering Paradigms
@@ -142,34 +155,21 @@ As an Agent developer, you don't need to master the complete LLMOps system, but 
 
 ## Five Core Problems: What Does Harness Engineering Solve?
 
-Harness Engineering emerged to solve five categories of systemic problems encountered when running Agents in production. These problems share a common characteristic: **switching to a better model cannot solve them** — because they are system design flaws, not model capability flaws.
+A coding assistant can fail in several ways. Trace each failure to a specific step in the run, then decide where a check would help.
 
 ![Overview of Five Core Problems](../svg/chapter_harness_01_five_problems.svg)
 
-Let's analyze each problem and its Harness solution in depth:
-
 ### Problem 1: Context Anxiety
 
-```python
-# Experimental data (2026 industry research)
-context_performance = {
-    "0-40% utilization":  "✅ Reasoning quality stable",
-    "40-70% utilization": "⚠️ Slight quality degradation, omissions begin",
-    "70-90% utilization": "⚠️ Noticeable quality degradation, Agent starts 'skipping steps'",
-    "90-100% utilization": "❌ Severe quality degradation, Agent develops 'context anxiety'",
-}
+The user starts with “Fix the discount calculation and keep the existing interface.” After reading a dozen files, the assistant renames the function. Look through the log for **the first step where the constraint disappears**. If a summary already dropped the function name, compressing it again can make the problem harder to spot.
 
-# Manifestations of context anxiety:
-# - Silently skipping steps (without saying "I skipped this," just skipping)
-# - Simplifying output ("The code here is similar to above, omitted")
-# - Premature completion (claiming completion before the task is truly done)
-```
+Replay the same task twice. Keep the full history in one run. In the other, compress repeated tool output while preserving the original constraints and the most recent test results. Run the original call example against both changes. Check whether the call still works, whether the discount is correct, and how many tokens each run used.
 
-**Harness solution**: actively monitor context utilization, trigger compression at 40% to prevent entering the danger zone.
+Section 8.2 uses 40% of the context window as an example trigger. Try different thresholds on several traces. Check in particular for requirements that disappear during compression.
 
 ### Problem 2: Completion Bias
 
-Research shows that LLMs have a systematic "optimism bias" — they tend to believe tasks are complete even when validation steps haven't passed.
+When the assistant says it has finished, look for the test results. One step is missing between the edit and the conclusion in this log.
 
 ```python
 # Typical manifestation of completion bias

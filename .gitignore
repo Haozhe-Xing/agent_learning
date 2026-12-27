@@ -24,8 +24,8 @@ venv/
 zhihu_blog/
 内部资料/
 
-scripts
-scripts/
+/scripts/*
+!/scripts/audit_research.py
 # macOS
 .DS_Store
 

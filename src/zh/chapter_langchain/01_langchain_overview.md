@@ -95,10 +95,15 @@ parallel = RunnableParallel(              # 同一个输入同时执行多条链
 
 ## 快速上手（最小片段）
 
-下面的片段展示 LangChain 的"最小可运行骨架"——后续所有能力都建立在这三行之上：
+先用 `python --version` 确认环境为 **Python 3.11 或更高版本**。根据 [Python 包更新记录](https://docs.langchain.com/oss/python/releases/changelog)，`langchain` 1.5 和 `langchain-core` 1.8 自 2026 年 11 月 11 日起要求 Python 3.11+。第 13 章使用的 `langgraph` 从 12 月 8 日发布的 1.3 版起也有同样的要求。
+
+```bash
+python -m pip install "langchain>=1.5,<2" "langchain-openai>=1,<2"
+```
+
+下面的代码需要配置 `OPENAI_API_KEY`，运行时会调用模型。
 
 ```python
-# pip install "langchain>=1,<2" "langchain-openai>=1,<2"
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
@@ -113,7 +118,7 @@ print(chain.invoke({"role": "Python 专家", "domain": "机器学习",
                     "question": "如何用 sklearn 训练一个分类器？"}))
 ```
 
-> 使用 Python 3.10 或以上版本。新项目用 `langchain.agents.create_agent` 构建工具型 Agent，并用 LCEL 组合固定处理链。旧版 `LLMChain` 等组件可通过 `langchain-classic` 使用。详见 [LangChain v1 迁移指南](https://docs.langchain.com/oss/python/migrate/langchain-v1)。
+> 新项目用 `langchain.agents.create_agent` 构建工具型 Agent，并用 LCEL 组合固定处理链。旧版 `LLMChain` 等组件可通过 `langchain-classic` 使用。详见 [LangChain v1 迁移指南](https://docs.langchain.com/oss/python/migrate/langchain-v1)。
 
 ---
 

@@ -171,9 +171,37 @@ The greatest contribution of Anthropic Skills is **lowering the barrier to skill
 
 ---
 
-## 📰 Latest Paper Express
+## Research reading {#-latest-paper-express}
 
-> 🗓️ This section is maintained by a daily automated update task. Last updated: **August 5, 2026**
+<!-- research-reading -->
+
+### Should one detour change a reusable skill?
+
+The east gate is closed for repairs today. The campus assistant can use the west gate now. Saving “always use the west gate” in the navigation skill would send people on a detour tomorrow if the gate reopens.
+
+The study compares replanning during an episode with revising the model of the world afterward. Apply that distinction to skill maintenance. Keep the temporary exception local. Change the shared rule only after confirming a lasting change. Test both a closed gate and a reopened one.
+
+Further reading · [Treating Reasoning as a Cost in Open-World Agentic Planning](https://arxiv.org/abs/2612.20708) (preprint)
+
+<details>
+<summary>Reading questions for 12 additional papers</summary>
+
+- [Stealth Apart, Harm Together: Skill Cascading Attacks on Skill-Based Agent Systems](https://arxiv.org/abs/2609.30383) — Which permissions should be checked again when two skills run in sequence?
+- [A Wrong Turn Does Not Ruin the Journey: Deviation-Guided Skill Self-Evolution for LLM Agents](https://arxiv.org/abs/2609.29154) — Which detours can be turned into useful corrections for a skill?
+- [RRSI: Regularized Recursive Self-Improvement of Agent Harnesses](https://arxiv.org/abs/2609.24972) — How does the method keep a local improvement from breaking other tasks?
+- [COBRA-Skills: Contextual Bandit-Guided Evolution for Agent Skill Optimization](https://arxiv.org/abs/2609.11682) — How do you decide when to try a new skill instead of reusing a familiar one?
+- [Subagents vs Agent Skills: Executing Reusable Knowledge for Long-Horizon Agentic Tasks](https://arxiv.org/abs/2609.09233) — When does passing instructions to a separate agent justify the extra overhead?
+- [SkillAdam: Stable and Efficient Skill Evolution for Agents](https://arxiv.org/abs/2609.08944) — How do you check whether repeated edits are converging on a stable skill?
+- [SkillSpec: Intent-Masked Specification Reasoning for Agent Skill Correctness](https://arxiv.org/abs/2609.06052) — How does the behavior described by the code and instructions differ from what the user intended?
+- [WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution](https://arxiv.org/abs/2608.27454) — How can a shared knowledge base retain the origin of a lesson?
+- [SkillForge: Evolving Verifiable Skills for Reinforcement Learning Agents](https://arxiv.org/abs/2608.24747) — Which parts of a newly proposed skill can be verified automatically?
+- [TRACE: A Self-Evolving Skill Bank for Consistent, Limit-Aware LLM Agents](https://arxiv.org/abs/2608.22793) — How should a skill describe the conditions under which it should stop?
+- [SkillGate: Training In-Policy Skill Selection in Long-Horizon Agents](https://arxiv.org/abs/2608.18852) — How can training distinguish choosing the wrong skill from executing it poorly?
+- [HyperSkill: Self-Evolving LLM Agents via Hypergraph-Structured Skill Memory](https://arxiv.org/abs/2608.16114) — Which relationships between skills are difficult to express in a flat catalog?
+
+</details>
+
+---
 
 ### [MAGEO: From Experience to Skills — Multi-Agent Reusable Policy Learning Framework (2026)](https://arxiv.org/abs/2604.19516)
 

@@ -270,15 +270,15 @@ class ContextBuilder {
 
 ![Prompt Cache 三段分区](../svg/chapter_claude_code_04_prompt_cache_zones.svg)
 
-源码里能看到：
+为便于理解，可把一次请求的输入按变化频率分成三段。
 
-- **Static 段** —— 每次会话都打 `cache_control: ephemeral` 标记；
-- **Stable 段** —— 在项目级 CLAUDE.md 不变时不重置 cache；
-- **Dynamic 段** —— 每次必传，**不**带缓存标记。
+- **Static 段**包含长期不变的系统提示和工具定义。可在前缀末端设置 `cache_control`。
+- **Stable 段**包含项目级 CLAUDE.md 等内容。只要前缀匹配、缓存仍有效，就有机会复用。
+- **Dynamic 段**包括当前消息和工具结果。追加消息仍可保留未变的前缀。
 
 ### 8.3 Prompt Cache 的实际意义
 
-Claude Code 长会话典型的 Token 用量结构（基于源码可见的指标计算逻辑）：
+假设一次长会话请求的输入 Token 构成如下。百分比表示长度占比。
 
 ```
 [Static]      ~30%  ← 第一次写入，cache 命中后 ~10% 价格
@@ -286,33 +286,30 @@ Claude Code 长会话典型的 Token 用量结构（基于源码可见的指标�
 [Dynamic]     ~50%  ← 实时计费
 ```
 
-也就是说：**把 Static 段单独抽出来稳定不变，能直接降低 30% 的 token 消耗**。这一点已经在 Anthropic 官方文档中作为"最佳实践"被反复强调。
+若只有占输入 30% 的 Static 段全部命中，按[提示缓存计价示例](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)采用普通输入单价的 10% 读取，本次输入费用将节省 **30% × (1 − 10%) = 27%**。输入 Token 数并未减少。计算整段会话的成本时，还要计入缓存写入、未命中输入和输出费用。
 
 ### 8.4 验证方式
 
-任何读者都可在自己的 API key 下复现：
+用自己的 API 密钥做以下测试会产生费用。选择可用模型，确保固定前缀达到该模型的最小缓存长度，连续请求两次。
 
 ```python
 import anthropic
 
 client = anthropic.Anthropic()
-
-# 第一次请求：创建 cache
-r1 = client.messages.create(
+request = dict(
     model="claude-opus-4-7",
     system=[{
         "type": "text",
-        "text": "This is a fixed prompt.",
+        "text": "Review each example for clarity and accuracy.\n" * 600,
         "cache_control": {"type": "ephemeral", "ttl": "5m"},
     }],
     messages=[{"role": "user", "content": "Hello"}],
     max_tokens=100,
 )
-print(r1.usage)   # 看 cache_creation_input_tokens
-
-# 第二次同样 system，复用 cache
-r2 = client.messages.create(...)
-print(r2.usage)   # 看 cache_read_input_tokens（应该 > 0）
+r1 = client.messages.create(**request)
+r2 = client.messages.create(**request)
+print(r1.usage.cache_creation_input_tokens)
+print(r2.usage.cache_read_input_tokens)
 ```
 
 ---
@@ -343,7 +340,7 @@ print(r2.usage)   # 看 cache_read_input_tokens（应该 > 0）
 |------|---------|
 | System Prompt 4 模块 | Identity / Tools / Behavioral / Workflow |
 | 行为契约 | 把"良好工程习惯"编码进 LLM，是最值得借鉴的部分 |
-| Prompt Cache | 静态 / 稳定 / 动态三段分区，命中率最高 ~30% |
+| Prompt Cache | 静态 / 稳定 / 动态三段分区，示例中静态段占输入 30% |
 | 权限流水线 | 6 阶段（allow-list / 路径白名单 / hooks / 用户确认 / 沙箱 / post-hooks） |
 | 行业范式 | identity-tools-contracts-workflow 四模块结构、行为契约第一公民、不撒谎 |
 

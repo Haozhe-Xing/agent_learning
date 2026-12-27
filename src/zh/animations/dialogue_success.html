@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九次请求成功七次，有几位同学办完了事？</title>
+<style>
+* { box-sizing:border-box }
+body { background:#f3f6fb; color:#182e4d; font:16px/1.6 system-ui,sans-serif; margin:0 }
+main { max-width:904px; padding:26px 18px 48px; margin:auto }
+header, nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px }
+a { color:#2355a1; font-weight:600 }
+header, small { font-size:14px; color:#415a77 }
+h1 { font-size:clamp(24px,4vw,34px); line-height:1.25; margin:22px 0 10px }
+p { margin:10px 0; color:#334d69 }
+section { margin:22px 0; padding:22px; background:white; border:1px solid #d5dfea; border-radius:18px; box-shadow:0 5px 16px #19385b09 }
+.stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; padding-bottom:14px }
+output { font-size:26px; display:block; font-weight:700; font-variant-numeric:tabular-nums }
+.track { height:9px; background:#e7ecf5; border-radius:6px; overflow:hidden }
+.track i { display:block; height:100%; background:#3262bf }
+.track.teal i { background:#007766 }
+.student { display:grid; grid-template-columns:1fr repeat(3,1.4fr) 1fr; gap:9px; align-items:center; padding:12px 0; border-top:1px solid #e4ebf2 }
+button { min-height:46px; padding:8px; font:600 15px/1.4 system-ui,sans-serif; color:#174783; border-radius:9px; border:1px solid #c4d2e6; background:#ecf3fe; cursor:pointer }
+button[aria-pressed=true] { background:#dff6ed; color:#006350; border-color:#98d2c3 }
+button[aria-pressed=false] { background:#fff0df; color:#8b400b; border-color:#edc28b }
+button[aria-pressed=true]::before { content:"✓ " }
+button[aria-pressed=false]::before { content:"✕ " }
+button:hover { border-color:#24558b }
+button:focus-visible { outline:3px solid #386cdc; outline-offset:2px }
+.status { text-align:right; font-weight:650; color:#854209 }
+.complete { color:#006751 }
+nav { border-top:1px solid #e4ebf2; padding-top:15px; justify-content:flex-start }
+nav button { padding:9px 15px }
+#result { margin:16px 0 0; padding:14px; background:#f0f5fe; border-radius:10px }
+@media(max-width:710px){
+ main { padding:16px 12px 32px }
+ section { padding:14px }
+ .stats { gap:12px; font-size:14px }
+ .student { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+ .student strong { grid-column:1/3 }
+ .student button { grid-row:2; padding:5px 2px; height:100%; font-size:14px }
+ .status { grid-column:3; grid-row:1; font-size:14px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><a href="../chapter_20_evaluation/06_agent_evaluation.html#dialogue-success">← 回到评估章节</a><span>20.6 · 多轮对话</span></header>
+  <h1>九次请求成功七次，有几位同学办完了事？</h1>
+  <p>三位同学各请助手做三件事。每一行是一段对话，三个请求都成功才算办完。点任意一格，切换这次请求的结果。</p>
+  <section>
+    <div class="stats">
+      <div>成功的请求<output id="requests"></output><div class="track" aria-hidden="true"><i></i></div></div>
+      <div>完成的对话<output id="dialogues"></output><div class="track teal" aria-hidden="true"><i></i></div></div>
+    </div>
+    <div id="board">
+      <div class="student">
+        <strong>同学 A</strong>
+        <button type="button" aria-label="同学 A · 查空教室">查空教室</button>
+        <button type="button" aria-label="同学 A · 确认投影">确认投影</button>
+        <button type="button" aria-label="同学 A · 起草预约">起草预约</button>
+        <span class="status"></span>
+      </div>
+      <div class="student">
+        <strong>同学 B</strong>
+        <button type="button" aria-label="同学 B · 查空教室">查空教室</button>
+        <button type="button" aria-label="同学 B · 确认投影">确认投影</button>
+        <button type="button" aria-label="同学 B · 起草预约">起草预约</button>
+        <span class="status"></span>
+      </div>
+      <div class="student">
+        <strong>同学 C</strong>
+        <button type="button" aria-label="同学 C · 查空教室">查空教室</button>
+        <button type="button" aria-label="同学 C · 确认投影">确认投影</button>
+        <button type="button" aria-label="同学 C · 起草预约">起草预约</button>
+        <span class="status"></span>
+      </div>
+    </div>
+    <nav>
+      <button id="together">把两次失败都移到 C</button>
+      <button id="reset">重置</button>
+    </nav>
+    <p aria-live="polite" id="result"></p>
+  </section>
+  <p>试着只保留六次成功。你能让三个人都没办完吗？再移动失败的位置，看能否让两个人办完。</p>
+  <small>这是为本书设计的模拟数据。选题参考 <a href="https://arxiv.org/abs/2611.14925">ToolTurns</a></small>
+</main>
+<script>
+const students = [...document.querySelectorAll('.student')]
+const buttons = [...document.querySelectorAll('.student button')]
+const tracks = document.querySelectorAll('.track i')
+function showScores() {
+  const ok = button => button.getAttribute('aria-pressed') === 'true'
+  const hits = buttons.filter(ok).length
+  let done = 0
+  for (const row of students) {
+    const complete = [...row.querySelectorAll('button')].every(ok)
+    if (complete) done++
+    const label = row.querySelector('.status')
+    label.classList.toggle('complete', complete)
+    label.textContent = complete ? '已完成' : '未完成'
+  }
+  document.getElementById('requests').textContent = hits + ' / 9'
+  document.getElementById('dialogues').textContent = done + ' / 3'
+  tracks[0].style.width = (100 * hits / 9) + '%'
+  tracks[1].style.width = (100 * done / 3) + '%'
+  document.getElementById('result').textContent = hits === 7
+    ? (done === 2 ? '失败集中在一行。成功的请求仍是七次，却有两位同学完成了全部三步。' : '两次失败分布在两行。虽然七次请求成功，只有一位同学完成了全部三步。')
+    : '共 ' + hits + ' 次请求成功。三步都成功的有 ' + done + ' 人。'
+}
+function setFailures(indices) {
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(!indices.includes(i))))
+  showScores()
+}
+buttons.forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))
+  showScores()
+}))
+document.getElementById('together').onclick = () => setFailures([7, 8])
+document.getElementById('reset').onclick = () => setFailures([4, 8])
+setFailures([4, 8])
+</script>
+</body>
+</html>

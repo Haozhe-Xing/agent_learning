@@ -120,6 +120,18 @@ This experiment shows the feedback path for these hints and tasks. The hints and
 
 When reading an RSI paper, identify **what changes, what evaluates it, and how it enters the next round**. Then check the held-out tasks, costs, and evidence across runs. A few successful rounds can demonstrate that the loop works in a specific setup. Sustained gains, transfer to new tasks, and faster improvement each require measurements of their own.
 
+### What should a search agent change? {#search-evolution}
+
+The assistant gives the wrong opening time for Saturday. Before editing the agent, inspect one run.
+
+| What the record shows | Change one thing on the next run |
+|---|---|
+| The search never found the special notice | Include the campus and date in the query |
+| The summary dropped “this Saturday” | Store the effective date with the evidence |
+| The agent stopped at the regular schedule | Check for exceptions before stopping |
+
+The [SearchEvo preprint](https://arxiv.org/abs/2612.15230) allows changes to retrieval tools, evidence memory, loop control and research planning while keeping the evaluation environment fixed. As in our exercise, let the agent propose changes on practice items only. Hold back a normal Saturday and a temporary closure for the final check. A rule that memorizes one opening time should fail at least one of them.
+
 ## 11.4.4 How to verify a round of improvement
 
 - **Give the baseline and candidate the same opportunity.** Record model and task versions. Measure successes, attempts, and cost under the same budget. Report repeated runs when models or tasks introduce randomness.
