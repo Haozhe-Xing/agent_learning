@@ -1201,3 +1201,15 @@ Further reading · [RLPgR](https://arxiv.org/abs/2612.36261) (preprint)
 **Relation to this chapter**: it corresponds directly to this chapter's "PPO algorithm principles" and "RL training stability" topics. From the angle of Critic design, the categorical Critic adds another training-improvement path beyond the GRPO family (which bypasses the Critic via within-group relative advantages) and, together with ESTR (entropy-scaled stability) and KGPS (curriculum selection) already covered, points toward multi-dimensional optimization of training signal quality in Agentic RL.
 
 ---
+
+### [TailRL and rare high scores](https://arxiv.org/abs/2609.02987)
+
+**Optional reading** · Ramasubramanian et al., *Tail-Likelihood Reinforcement Learning*, 2026 preprint.
+
+Two policies both average 0.6. A always earns 0.6. B earns 1 or 0.2 with equal probability. Suppose we need to exceed 0.9 at least once. A can never do so. Over three independent attempts B succeeds with probability $1-(1/2)^3=87.5\%$.
+
+TailRL turns continuous rewards into a series of questions about exceeding different thresholds. It optimizes the expected log probability of success over those thresholds, giving rare high scores more influence during training.
+
+[Section 6.3 of the paper](https://arxiv.org/html/2609.02987v2#S6.SS3) reports a GUI grounding experiment on ScreenSpot-Pro. For each model size, the target was RLOO’s mean Pass@1024. With TailRL, Qwen2.5-VL 3B reached its target in 8 samples and 7B in 4. These are inference sample counts for this task and these models. Training cost and wall-clock time need separate measurements.
+
+---
